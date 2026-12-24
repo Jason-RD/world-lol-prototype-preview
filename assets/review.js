@@ -23,5 +23,5 @@
       if (how === 'type') { e = document.querySelector(sel.slice(0, i)); e.focus(); e = document.querySelector(sel.slice(0, i)); e.value = sel.slice(i + 1); e.dispatchEvent(new Event('input', { bubbles: true })); }
     }
   }
-  (function ready() { if (!root.dataset.ready) return setTimeout(ready, 20); play(all[id]).then(function () { root.dataset.state = id; root.dataset.done = '1'; }); if (!q.get('shot') && self === top) window.WL_BAR(id); })();
+  (function ready() { if (!root.dataset.ready) return setTimeout(ready, 20); play(all[id]).then(function () { root.dataset.state = id; root.dataset.done = '1'; }); if (q.has('review') && !q.get('shot') && self === top) window.WL_BAR(id); })();
 })();

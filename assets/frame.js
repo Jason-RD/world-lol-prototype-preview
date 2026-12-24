@@ -21,7 +21,7 @@
     window.stop(); var src = location.pathname.split('/').pop() + location.search; d.framed = '1';
     root.innerHTML = '<head><title>' + document.title + '</title></head><body><main class="v-phone"><iframe title="The page on a phone, 390 px wide" src="' + src.replace(/"/g, '') + '"></iframe></main></body>';
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../../assets/review.css'; document.head.appendChild(l); var t = document.createElement('link'); t.rel = 'stylesheet'; t.href = '../../tokens/tokens.css'; document.head.appendChild(t);
-    var s = document.createElement('script'); s.src = '../../assets/states.js'; s.onload = function () { window.WL_BAR(q.get('state')); }; document.head.appendChild(s); return;
+    var s = document.createElement('script'); s.src = '../../assets/states.js'; s.onload = function () { if(q.has('review'))window.WL_BAR(q.get('state')); }; document.head.appendChild(s); return;
   }
   if (!location.hash && d.at != null) history.replaceState(null, '', location.href.split('#')[0] + '#/' + d.at);
 })();
