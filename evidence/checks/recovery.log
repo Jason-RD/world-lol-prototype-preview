@@ -1,0 +1,43 @@
+390x664-light simulated Phantom connect 0.9
+390x664-light bnb_retail bnb-bnb automatic [true,3,10098.5,62.5,10000]
+SETTLED 390x664-light bnb_retail
+390x664-light micro_degen sol-solana Spend $58 instead [true,1,5861,58,5800]
+SETTLED 390x664-light micro_degen
+390x664-light ai_gaming held:render-token:solana Take $0.01 from the RENDER instead [true,1,10105,25,10000]
+SETTLED 390x664-light ai_gaming
+390x844-light simulated Phantom connect 0.8
+390x844-light bnb_retail bnb-bnb automatic [true,3,10098.5,62.5,10000]
+SETTLED 390x844-light bnb_retail
+390x844-light micro_degen sol-solana Spend $58 instead [true,1,5861,58,5800]
+SETTLED 390x844-light micro_degen
+390x844-light ai_gaming held:render-token:solana Take $0.01 from the RENDER instead [true,1,10105,25,10000]
+SETTLED 390x844-light ai_gaming
+1440x900-light simulated Phantom connect 2.2
+1440x900-light bnb_retail bnb-bnb automatic [true,3,10098.5,62.5,10000]
+SETTLED 1440x900-light bnb_retail
+1440x900-light micro_degen sol-solana Spend $58 instead [true,1,5861,58,5800]
+SETTLED 1440x900-light micro_degen
+1440x900-light ai_gaming held:render-token:solana Take $0.01 from the RENDER instead [true,1,10105,25,10000]
+SETTLED 1440x900-light ai_gaming
+390x664-dark simulated Phantom connect 1.4
+390x664-dark bnb_retail bnb-bnb automatic [true,3,10098.5,62.5,10000]
+SETTLED 390x664-dark bnb_retail
+390x664-dark micro_degen sol-solana Spend $58 instead [true,1,5861,58,5800]
+SETTLED 390x664-dark micro_degen
+390x664-dark ai_gaming held:render-token:solana Take $0.01 from the RENDER instead [true,1,10105,25,10000]
+SETTLED 390x664-dark ai_gaming
+390x844-dark simulated Phantom connect 0.7
+390x844-dark bnb_retail bnb-bnb automatic [true,3,10098.5,62.5,10000]
+SETTLED 390x844-dark bnb_retail
+390x844-dark micro_degen sol-solana Spend $58 instead [true,1,5861,58,5800]
+SETTLED 390x844-dark micro_degen
+390x844-dark ai_gaming held:render-token:solana Take $0.01 from the RENDER instead [true,1,10105,25,10000]
+SETTLED 390x844-dark ai_gaming
+1440x900-dark simulated Phantom connect 1
+1440x900-dark bnb_retail bnb-bnb automatic [true,3,10098.5,62.5,10000]
+SETTLED 1440x900-dark bnb_retail
+1440x900-dark micro_degen sol-solana Spend $58 instead [true,1,5861,58,5800]
+SETTLED 1440x900-dark micro_degen
+1440x900-dark ai_gaming held:render-token:solana Take $0.01 from the RENDER instead [true,1,10105,25,10000]
+SETTLED 1440x900-dark ai_gaming
+exit 0

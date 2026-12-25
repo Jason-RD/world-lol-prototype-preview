@@ -12,7 +12,7 @@ export function attach(){
  const anchors=()=>all('#main .w-row[data-k], #main [data-is=pulse], #main .s-cat')
  const name=a=>a.dataset.k||a.className
  function snapshot(){
-  const a=anchors().find(n=>n.getBoundingClientRect().bottom>65)
+  const a=!['coin','ptok','wallet'].includes(S.route.name)&&anchors().find(n=>n.getBoundingClientRect().bottom>65)
   const rails={}
   for(const [i,e] of all('#main [data-slide],#main .p-picks,#main .s-home').entries())if(e.scrollWidth>e.clientWidth)rails[(e.closest('.w-row')?.dataset.k||'x'+i)]=e.scrollLeft
   return {top:port().scrollTop,anchor:a&&[name(a),a.getBoundingClientRect().top],rails,find:S.find&&{...S.find},filters:structuredClone({times:S.times,market:S.market,lens:S.lens,display:S.display,ptFilter:S.ptFilter,ptSpan:S.ptSpan})}

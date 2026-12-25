@@ -14,7 +14,8 @@ export const currency = (c) => (CUR[c.follows] ? t(CUR[c.follows]) : '');
 /** every coin stands in the same round frame. A coin without a file gets its first letters on its own paint. o.on: the chain badge at the lower right */
 export function pic(c, size = 40, o = {}) {
   const px = `width="${size}" height="${size}"`; let img; if (c.pt) return ptPic(c, size, o); if (c.fund) return pic(byId['usd-coin'], size, o);
-  if(c.id==='1inch') img=`<img src="${root('brand/1INCH_token.svg')}" ${px} alt="">`;
+  if(c.unlisted) img=`<span class="w-coin__l" title="Demo balance">${ico('wallet')}</span>`;
+  else if(c.id==='1inch') img=`<img src="${root('brand/1INCH_token.svg')}" ${px} alt="">`;
   else if (c.logo < 0) img = `<span class="w-coin__l w-paint--${c.paint}" aria-hidden="true">${esc(c.sym.slice(0, 3))}</span>`;
   else if (c.logo === 0) img = `<img src="${root('logos/' + c.id + '.webp')}" ${px} alt="" ${o.now ? '' : 'loading="lazy" '}decoding="async">`;
   else { const i = c.logo - 1, k = i % 16; img = `<img class="w-coin__s" src="${root('logos/sheet-' + ((i >> 4) + 1) + '.webp')}" alt="" loading="lazy" decoding="async" style="left:${-(k % 4) * 100}%;top:${-(k >> 2) * 100}%">`; }
@@ -66,7 +67,7 @@ export const actIsle = (id, c = '') => isle('act', id, act(id), 'div', 'w-act' +
 /** the green shield on a tile: when the last test sell went through. The time is demo data */
 export const shield = (c) => { const k = checkOf(c); return k.state === 'ok' && c.sale ? `<span class="w-tile__ok" role="img" aria-label="${esc(checkText(k) + ', ' + t('tag.demo|Demo'))}" title="${esc(checkText(k) + ' (' + t('tag.demo|Demo') + ')')}">${ico('shield')}</span>` : ''; };
 export const actSig = (id) => { const x = S.cart.find((l) => l.id === id); return x ? 'c' + x.usd : 'a' + S.amt + (S.declines?.[id] ? 'x' : S.checks[id] ? 'k' : '') + (S.checking === id ? 'b' : ''); };
-export const amounts = (on, actName, c) => `<div class="w-amounts" role="group" ${at('aria-label', 'amount.label|Amount in dollars')}>${each(AMOUNTS.filter((a) => !c || (a >= leastOf(c) && a <= Math.max(10, maxOf(c)))), (a) => `<button type="button" aria-pressed="${a === on}" ${go(actName, a)}>$${a}</button>`)}</div>`;
+export const amounts = (on, actName, c) => `<div class="w-amounts" role="group" ${at('aria-label', 'amount.label|Amount in dollars')}>${each((globalThis.P13?.amounts()||AMOUNTS).filter((a) => !c || (a >= leastOf(c) && a <= Math.max(10, maxOf(c)))), (a) => `<button type="button" aria-pressed="${a === on}" ${go(actName, a)}>$${a}</button>`)}</div>`;
 export const holdBadge = (c) => { const h = holdingOf(c.id); return h && h.usd >= 1 ? w('span', 'w-hold', 'hold.badge|You hold {n}', { n: usd(Math.round(h.usd)) }) : ''; };
 export const crumbs = (l) => `<nav class="w-crumbs" ${at('aria-label', 'crumbs.label|Where you are')}>${each(l, ([s, to, v]) => (to == null ? `<span aria-current="page">${s.includes('|') ? esc(t(s, v)) : esc(s)}</span>` : `<a href="${href(to)}">${s.includes('|') ? esc(t(s, v)) : esc(s)}</a>${ico('right')}`))}</nav>`;
 export { price, pct, big, int, share, usd, nm };

@@ -33,6 +33,7 @@ function simulate(l,key){
 function make(s,n,chain){let c=typeof s==='string'?symbol(s):s;return c?{id:c.id,usd:n,chain:chain||landOf(c)}:null}
 const cap=C.home_friction_cap*100;
 function homePacks(){
+ if(P13.active())return P13.packs(simulate,cap);
  return C.home_packs.map(([name,r])=>({name,l:r.split(' ').map((s,i)=>make(s,C.default_notional*C.split[i]/100))})).filter(p=>p.l.every(x=>x&&ok(byId[x.id])&&x.usd<=W.maxOf(byId[x.id]))&&simulate(p.l).total<=cap)
 }
 function rule(c){
@@ -53,7 +54,7 @@ function mates(c,span='d',forCart=false){
  for(const group of [order,R.fallback]){
  const set=[];
  for(const sym of group.split(' ')){
- const d=symbol(sym);if(!ok(d)||d.id===c.id||inCart(d)||out.some(x=>x.id===d.id)||!W.hasLine(d,span))continue;
+ const d=symbol(sym);if(!ok(d)||P13.owns(d)||d.id===c.id||inCart(d)||out.some(x=>x.id===d.id)||!W.hasLine(d,span))continue;
  const chain=landOf(d);
  if(!d.chains.includes(chain)||Q.NET[chain]?.gas>.25||W.roomOn(d,chain)<25)continue;
  set.push(make(d,25,chain))
@@ -64,6 +65,7 @@ function mates(c,span='d',forCart=false){
  return out.slice(0,2)
 }
 function pack(c,span='d'){
+ if(P13.owns(c))return null;
  if(c.sym==='BTC')return homePacks().find(x=>x.l[0].id===c.id)||null;
  const a=mates(c,span);if(a.length<2||W.maxOf(c)<C.split[0])return null;
  return {l:[make(c,C.split[0]),...a.map((x,i)=>({...x,usd:C.split[i+1]}))]}
@@ -121,7 +123,7 @@ let cache;
 function popular(){
  const stamp=JSON.stringify([S.who,S.wallet?.accounts,S.wallet?.money,S.declines,S.orders?.map(o=>o.status)]);
  if(cache?.stamp===stamp)return cache;
- const pool=W.breakout('home',W.coins,S.times.home??Math.max(0,['d','w','m'].indexOf(F.shelves.periods.home))).list.slice(5).filter(c=>ok(c)&&!inCart(c)&&!c.pegged&&!c.backed&&!c.oddv&&(c.line&8)&&!S.wallet?.money.some(m=>m.n>0&&m.id===c.id)&&c.dex>0&&c.buys+c.sells>0);
+ const pool=W.breakout('home',W.coins,S.times.home??Math.max(0,['d','w','m'].indexOf(F.shelves.periods.home))).list.slice(5).filter(c=>ok(c)&&!inCart(c)&&!c.pegged&&!c.backed&&!c.oddv&&(c.line&8)&&!P13.owns(c)&&c.dex>0&&c.buys+c.sells>0);
  const score=x=>x.swaps*(F.popular.rank==="swaps_pace"?globalThis.WRank9.pace(byId[x.id]):1);
  const a=pool.map(c=>({id:c.id,sym:c.sym,swaps:c.buys+c.sells,dex:c.dex,avg:c.dex/(c.buys+c.sells),pool:c.pool})).sort((a,b)=>score(b)-score(a)||b.dex-a.dex||b.pool-a.pool||a.id.localeCompare(b.id));
  const floor=a.filter(x=>x.avg>=F.popular.trade_floor).length>=F.popular.min?F.popular.trade_floor:F.popular.fallback;
@@ -131,7 +133,8 @@ const subtitle=(name,raw)=>({'A faster week':F.copy.week,'Heavy buying':'More bu
 function row(page,id){
  if(id==='ptoks'&&S.restricted)return '';
  const head=W.head(page,id,null,id==='ptoks'?{all:['perps/tokens','all9|All 9 Perp Tokens']}:{});if(id==='trios')return head+'<div class="s-home">'+homePacks().map(box).join('')+'</div>';
- if(id==='ptoks')return head+rail();
+ if(id==='ptoks')return head+P13.pitch()+rail();
+ if(id==='popular'&&P13.active())return head+P13.recs(popular().list);
  const week=id==='week',list=week?W.coins.filter(c=>ok(c)&&c.line&1&&c.x7>1).sort((a,b)=>b.x7-a.x7||b.vol-a.vol||b.pool-a.pool||a.id.localeCompare(b.id)).slice(0,F.popular.length):popular().list.map(v=>byId[v.id]),span=week?'w':'d',opts=W.deck(list,span);
  return head+W.track(list.map((c,i)=>W.tile(c,{span,...opts[i]})).join(''))
 }
@@ -157,7 +160,7 @@ const plus=(c,n=S.amt)=>{
  const u=Math.max(10,n),inBag=S.cart.find(x=>x.id===c.id);
  return `<button class="w-add p-plus ${inBag?'in-bag':''}" aria-label="${c.name} · Add ${usd(u)}" ${go('addUsd',c.id+':'+u)}><span>${ico('plus')}</span>${inBag?'<b>'+usd(inBag.usd)+'</b>':''}</button>`
 };
-const periods={d:['1D',24,'d1'],w:['7D',168,'d7'],m:['30D',720,'d30'],y:['Since Sep 30',Infinity,'since']};
+const periods={d:['24H',24,'d1'],w:['7D',168,'d7'],m:['30D',720,'d30'],y:['Since Sep 30',Infinity,'since']};
 const tabs=()=>`<div class="p-time nav-period">${Object.entries(periods).map(([s,[label]])=>`<button ${go('ptSpan',s)} aria-pressed="${(S.ptSpan||'d')===s}">${label}</button>`).join('')}</div>`;
 ACT.ptSpan=k=>{S.ptSpan=k;draw(true)};
 ACT.ptFilter=k=>{S.ptFilter=k;draw(true)};
@@ -192,7 +195,7 @@ function token(c,detail=false){
  <div class="pt-size">Vault $${(c.vaultSize/1000).toFixed(1)}K · Dec 25</div></article>`
 }
 function rail(){
- const l=ptoks.filter(c=>c.sale);
+ const l=P13.lead(ptoks.filter(c=>c.sale));
  return `<div class="s-rail">${W.track(l.map(c=>token(c)).join(''))}</div>`
 }
 function feature(){
@@ -229,16 +232,26 @@ ACT.agreePT=async id=>{
  approvedSet.add(identity(id));if(list){if(!list.some(x=>byId[x.id].pt&&!approved(byId[x.id])))close();await listConsent(list,commit)}else {close();await W.run(action,arg)}draw(true)
 };
 function hedge(){
- const v=held(byId.bitcoin);if(v<120||S.restricted)return '';
- const n=Math.round(v/60)*5;
+ const v=Math.max(held(byId.bitcoin),P13.active()?P13.plan.profile.btcUsd:0);if(v<120||S.restricted)return '';
+ const n=Math.round(v/60)*5,room=Math.max(0,W.maxOf(pt('VOL'))-(S.cart.find(x=>x.id==='pt-vol')?.usd||0));
+ if(room<10)return '';
+ if(n>room)return `<section class="s-hedge"><h3>VOL · 6× short BTC</h3><p>The half-hedge estimate of ${usd(n)} exceeds the remaining order limit of ${usd(room)}. VOL can drift and lose value even when BTC falls.</p>${button('addUsd','pt-vol:'+room,'Add '+usd(room)+' of VOL')}</section>`;
+
  return `<section class="s-hedge"><h3>Hedge your BTC for a day or two</h3><p>${usd(n)} of VOL offsets about half of your ${usd(Math.round(v))} in BTC right now.</p><p>It drifts after a day or two, and can lose even when BTC falls.</p>${button('addUsd','pt-vol:'+n,'Add '+usd(n)+' of VOL')}</section>`
 }
 function direction(c){
  const b=basket(c),k=c.lev;
  return `<div class="s-bet"><a href="${href('perps/tokens/'+c.sym)}"><b>${k}× ${c.side===1?'long':'short'}</b> · ${c.side===1?'$10 moves like $'+10*k+' of '+b+', up or down':'gains when '+b+(k===6?' falls, loses when it rises':' fall, loses when they rise')} <small>· ${c.sym}</small></a>${plus(c)}</div>`
 }
+// When the viewed coin is held, keep the pack action but switch the entire
+// recipe. Prefer eligible peers on this network over a cross-chain fallback.
+function related(c){
+ if(!P13.active()||!P13.owns(c)||!rule(c))return null;
+ const score=x=>x.l.reduce((n,l)=>n+(l.chain===c.home?2:0)+(byId[l.id].cats.some(t=>c.cats.includes(t))?1:0),0);
+ return homePacks().slice().sort((x,y)=>score(y)-score(x))[0]||null;
+}
 function bundle(id,chosen){
- const c=byId[id],span=S.look.span?.[id]||S.look.defaultTab?.[id]||'d',p=pack(c,span==='k'?'d':span),pair=routes[c.sym];
+ const c=byId[id],span=S.look.span?.[id]||S.look.defaultTab?.[id]||'d',p=pack(c,span==='k'?'d':span)||related(c),pair=routes[c.sym];
  return box(p)+(!S.restricted&&pair&&ok(c)?`<section class="s-pair"><h3>${c.sym==='BTC'?'Trade BTC with leverage':'Trade '+pair[0]+' at '+pt(pair[1]).lev+'×'}</h3>${direction(pt(pair[1]))}${(c.sym==='BTC'&&hedge())||direction(pt(pair[2]))}${c.sym==='BTC'?'<a class="s-link" href="#/perps/BTC">Trade BTC perp →</a>':''}<p>Made for days, not weeks.</p></section>`:'')
 }
 W.part('bundle',bundle);
@@ -259,9 +272,9 @@ function region(val){
  resetConsent();S.restricted=!!val;S.live=val?'Restricted region':'Open region';S.fresh=null;close();
  if(val){hidden={who:S.who,cart:S.cart.filter(x=>!hideProduct(x)),money:S.wallet?.money.filter(x=>!hideProduct(x))||[],orders:S.orders};S.cart=S.cart.filter(hideProduct);if(S.wallet)S.wallet.money=S.wallet.money.filter(hideProduct);S.orders=S.orders.filter(o=>!JSON.stringify(o).includes('pt-'));if(S.heldCart)S.heldCart=S.heldCart.filter(hideProduct);S.seenPT=false}
  else if(hidden&&hidden.who===S.who){S.cart.push(...hidden.cart.slice(0,20-S.cart.length));if(S.wallet)S.wallet.money.push(...hidden.money);S.orders=[...S.orders,...hidden.orders.filter(o=>!S.orders.some(y=>y.id===o.id))];hidden=null}
- W.save();draw(true)
+ P13.apply(false);W.save();draw(true)
 }
 ACT.region=v=>region(+v);
-globalThis.SH={listConsent,resetConsent,row,box,pack,homePacks,popular,offer,simulate,small,aisle,hedge,bundle,feature,token,tabs,ptPage,ask,approved,subtitle,flag,region};
+globalThis.SH={addAll,listConsent,resetConsent,row,box,pack,homePacks,popular,offer,simulate,small,aisle,hedge,bundle,feature,token,tabs,ptPage,ask,approved,subtitle,flag,region};
 ACT.splitPT=()=>{S.splitDraft=structuredClone({cart:S.cart,land:S.land,mode:S.beforeSplitMode||S.mode,dest:S.dest,pay:S.pay,payPlan:S.payPlan,heldCart:null});
  delete S.beforeSplitMode;S.heldCart=S.cart.filter(x=>byId[x.id].pt);S.cart=S.cart.filter(x=>!byId[x.id].pt);S.payPlan={};draw(true)};

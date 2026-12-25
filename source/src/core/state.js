@@ -13,10 +13,10 @@ export function forget() { try { localStorage.removeItem(BOX); } catch { /* noth
 export const ACT = {}, ISL = {}, VIEW = {}, OVER = {};
 /** act name before the dot or page name, and the file that holds it */
 export const FILE = { qv: 'quick', rows: 'rows', demo: 'demo', wal: 'demo', pf: 'yours', sell: 'yours', swap: 'yours', reb: 'yours', wals: 'yours', ord: 'pay', sig: 'pay', slow: 'pay', mode: 'pay', co: 'checkout', cart: 'cart', coin: 'coin', br: 'browse', lol: 'lol', more: 'more', pp: 'paper', px: 'perp', ph: 'perps', pt: 'ptok', wh: 'extra' };
-export const PAGE = {research:'research', guide:'guides',launch:'launch',ledger:'ledger', c: 'browse', row: 'browse', all: 'browse', search: 'browse', coin: 'coin', cart: 'cart', checkout: 'checkout', order: 'pay', portfolio: 'yours', sell: 'yours', swap: 'yours', rebalance: 'yours', orders: 'yours', slow: 'pay', wallets: 'yours', lol: 'lol', how: 'more', fees: 'more', safety: 'more', help: 'more', settings: 'more', perps: 'perps', perp: 'perp', ppos: 'perps', pfund: 'perps', prew: 'perps', pwhales: 'perps', ptoks: 'ptok', ptok: 'ptok' };
+export const PAGE = {wallet:'intel',research:'research', guide:'guides',launch:'launch',ledger:'ledger', c: 'browse', row: 'browse', all: 'browse', search: 'browse', coin: 'coin', cart: 'cart', checkout: 'checkout', order: 'pay', portfolio: 'yours', sell: 'yours', swap: 'yours', rebalance: 'yours', orders: 'yours', slow: 'pay', wallets: 'yours', lol: 'lol', how: 'more', fees: 'more', safety: 'more', help: 'more', settings: 'more', perps: 'perps', perp: 'perp', ppos: 'perps', pfund: 'perps', prew: 'perps', pwhales: 'perps', ptoks: 'ptok', ptok: 'ptok' };
 export const LAYER = { csv: 'yours', quick: 'quick', wallet: 'demo', people: 'demo', arrange: 'rows', build: 'rows', sheet: 'cart', sign: 'pay', tx: 'pay', approve: 'paper', pclose: 'perp', pedit: 'perp', pticket: 'perp', pmarkets: 'perp', psettings: 'perps', land: 'cart' };
 /** a file that stands on others: the money pages all share one quote, one signing window and one order; the perps pages share one paper account. Every later page needs the second style sheet */
-const DEP = { 'js/shop':['js/pay'], 'js/browse':['js/shop','js/market'], 'js/research':['js/market'], 'js/coin':['js/shop','js/guides'],  'js/checkout': ['js/shop','js/pay'], 'js/yours': ['js/shop','js/pay'], 'js/lol': ['js/pay'], 'js/cart': ['js/shop','js/pay'], 'js/more': ['js/pay'], 'js/paper': ['js/shop','js/pay', 'css/perps', 'data/perps'], 'js/perps': ['js/paper', 'data/whales'], 'js/perp': ['js/paper'], 'js/ptok': ['js/paper'] };
+const DEP = { 'js/intel':['js/shop','data/addr'], 'js/demo':['js/personal','js/market'], 'js/shop':['js/pay','js/personal'], 'js/browse':['js/shop','js/market'], 'js/research':['js/market'], 'js/coin':['js/shop','js/guides'],  'js/checkout': ['js/shop','js/pay'], 'js/yours': ['js/shop','js/pay'], 'js/lol': ['js/pay'], 'js/cart': ['js/shop','js/pay'], 'js/more': ['js/pay'], 'js/paper': ['js/shop','js/pay', 'css/perps', 'data/perps'], 'js/perps': ['js/paper', 'data/whales'], 'js/perp': ['js/paper'], 'js/ptok': ['js/paper'] };
 const got = new Map();
 /** a script, a file of data or a style sheet of the store, once: 'js/coin', 'data/lines-m', 'data/k3', 'css/later' */
 export function need(path) {
@@ -43,6 +43,7 @@ export async function run(name, arg, el, ev) {
   if(['add','addUsd','direct','pt.buy'].includes(name)&&byId[String(arg).split(':')[0]]?.pt){
  await need('js/shop');if(globalThis.SH.ask(name,arg)){draw();return}
 }
+  if(name==='who'&&!globalThis.P13)await need('js/personal');
   let f = ACT[name]; if (!f) { const file = FILE[name.split('.')[0]]; if (file) { await need('js/' + file); f = ACT[name]; } }
   if (!f) { console.error('dead control: ' + name); return; }
   if(name==='lens'&&arg==='memes')await need('js/market'); const r = f(arg, el, ev); if (r && r.then) await r; if (r !== false) { save(); draw(); }
@@ -112,7 +113,7 @@ let late = false, own = '';
 let walletKey=null;
 export function draw(hard) {
   if (!inPage) return; if ('drag' in document.documentElement.dataset) { late = late || !!hard; return; } if (late) { hard = true; late = false; } if (!!globalThis.WD.down !== !!S.down) { globalThis.WD.down = S.down ? 1 : 0; hard = true; } const o = JSON.stringify([S.who, S.land, S.wallet?.money]); if (own !== o) { hard = hard || !!own; own = o; } const v = VIEW[S.route.name], main = document.getElementById('main'); if (!main || !v) return;
-  const key=JSON.stringify([S.who,S.wallet?.accounts]),jump=S.route.name==='checkout'&&walletKey!==null&&key!==walletKey;
+  globalThis.P13?.sync();const key=JSON.stringify([S.who,S.wallet?.accounts]),jump=S.route.name==='checkout'&&walletKey!==null&&key!==walletKey;
   walletKey=key;
   globalThis.WP?.choosePay?.();
   const was = document.activeElement, home = was && was !== document.body ? was.closest('[data-is]') : null;

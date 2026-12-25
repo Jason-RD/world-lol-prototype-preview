@@ -97,7 +97,7 @@ function board(k,all){
  const page=k==='home'&&lensCat()||k;
  // A ticker search can resolve to unrelated contracts. Keep the strongest on the grid.
  const exact=k==='search'&&!S.display?l.filter(c=>!c.stock&&c.sym.toUpperCase()===(S.route.q.q||'').trim().replace(/^\$/,'').toUpperCase()):[];
- if(sort==='leaders'){
+ if(sort==='leaders'&&k==='home'&&globalThis.P13?.sniper()){const j=S.times.home??1;l=l.filter(c=>j===3||c.intra?.[j]!=null).sort((a,b)=>(j===3?b.vol-a.vol:((b[['usd_m5','usd_h1','usd_h6'][j]]||0)-(a[['usd_m5','usd_h1','usd_h6'][j]]||0)))||b.vol-a.vol||a.id.localeCompare(b.id));l=uniqueSymbols(l)}else if(sort==='leaders'){
   const pool=!a.only&&!a.net?globalThis.W.coins:l;
   const opening=breakout(page,pool,S.times[page]??(m?3:Math.max(0,['d','w','m'].indexOf(FORMULA.shelves.periods[page])))).list;
   const chainCap=CHAIN_CATS.includes(page)&&opening.slice(0,5).some(c=>c.bps===100);

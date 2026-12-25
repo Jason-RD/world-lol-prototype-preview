@@ -30,7 +30,7 @@ export const held = (id, chain) => { const m = entry(id, chain); return m ? m.n 
 export const gasLeft = (chain) => held(NET[chain].native, chain);
 /** cents that can be spent. Of a chain's own coin a little always stays, or nothing could be sold there later */
 export const free = (key) => { const p = payOf(key), h = held(p.id, p.chain); return Math.max(0, Math.floor((p.native ? h - NET[p.chain].keep : h) * 100 + 1e-6)); };
-export const payKeys = () => (S.wallet ? [...PAYS,...S.wallet.money.filter(m=>byId[m.id]?.px>0&&NET[m.chain]&&!byId[m.id].pt&&!byId[m.id].stock&&!globalThis.WRank9.blocked(byId[m.id])&&!S.declines?.[m.id]&&!PAYS.some(k=>payOf(k).id===m.id&&payOf(k).chain===m.chain)).map(m=>'held:'+m.id+':'+m.chain)].filter((k,i,a)=>a.indexOf(k)===i&&free(k)>=100) : SHOWN);
+export const payKeys = () => (S.wallet ? [...PAYS,...S.wallet.money.filter(m=>byId[m.id]?.px>0&&NET[m.chain]&&!byId[m.id].unlisted&&!byId[m.id].pt&&!byId[m.id].stock&&!globalThis.WRank9.blocked(byId[m.id])&&!S.declines?.[m.id]&&!PAYS.some(k=>payOf(k).id===m.id&&payOf(k).chain===m.chain)).map(m=>'held:'+m.id+':'+m.chain)].filter((k,i,a)=>a.indexOf(k)===i&&free(k)>=100) : SHOWN);
 export { landOf };
 // ---- where a trade goes through
 const AT = { solana: ['Raydium', 'Orca', 'Meteora', 'PumpSwap', 'MetaDAO'], ethereum: ['Uniswap', 'Curve', 'SushiSwap', 'ShibaSwap', 'PancakeSwap'], bnb: ['PancakeSwap', 'Uniswap', 'THENA'], base: ['Aerodrome', 'Uniswap', 'PancakeSwap', 'SushiSwap'], hyperevm: ['HyperSwap', 'Project X', 'Nest'], robinhood: ['Uniswap'], arbitrum: ['Uniswap', 'Camelot'] };

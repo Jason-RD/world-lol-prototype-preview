@@ -1,0 +1,438 @@
+PASS 12 dark {
+  phone: { width: 390, height: 664 },
+  desktop: { width: 1440, height: 900 }
+}
+pass  P0-1  desktop every opening coin passes the shelf rule or the narrow admin / own-chain exception, on every tab
+pass  P0-1  desktop Home allows only eligible listings or established admin-only listings
+pass  P0-1  desktop an unread coin never takes the first tile
+pass  P0-1  desktop no opening coin is down 60% in 30 days, under $25K of DEX volume, or with top-10 above 100%
+pass  P1-1  desktop opening tiles match the Pass 9 list on all 24 pages
+pass  P1-1  desktop Full Data Table and Mini-Block Rows start with the same coins
+pass  P9-1  desktop tight heading, controls and early chart on all 24 pages
+pass  P9-2  desktop no risk, fee or delivery pills, text CTAs or whale chips on cards
+pass  P9-3  desktop full link plus icon-only Add with 44px target, stocks detail only
+pass  P9-4  desktop active timeframe, price, volume, pool, relative and full-bleed graph
+pass  P9-5  desktop start cue and signed percent track the active series
+pass  P9-6  desktop one 100 bps coin at most on chain aisles, every tab
+pass  P9-7  desktop opening images decode
+pass  P9-8  desktop honeypot, failed sell and rug exclusions with injected fixtures
+pass  KEEP  desktop no sideways overflow
+pass  KEEP  desktop no internal or debug text
+pass  P0-1  phone   every opening coin passes the shelf rule or the narrow admin / own-chain exception, on every tab
+pass  P0-1  phone   Home allows only eligible listings or established admin-only listings
+pass  P0-1  phone   an unread coin never takes the first tile
+pass  P0-1  phone   no opening coin is down 60% in 30 days, under $25K of DEX volume, or with top-10 above 100%
+pass  P1-1  phone   opening tiles match the Pass 9 list on all 24 pages
+pass  P1-1  phone   Full Data Table and Mini-Block Rows start with the same coins
+pass  P9-1  phone   tight heading, controls and early chart on all 24 pages
+pass  P9-2  phone   no risk, fee or delivery pills, text CTAs or whale chips on cards
+pass  P9-3  phone   full link plus icon-only Add with 44px target, stocks detail only
+pass  P9-4  phone   active timeframe, price, volume, pool, relative and full-bleed graph
+pass  P9-5  phone   start cue and signed percent track the active series
+pass  P9-6  phone   one 100 bps coin at most on chain aisles, every tab
+pass  P9-7  phone   opening images decode
+pass  P9-8  phone   honeypot, failed sell and rug exclusions with injected fixtures
+pass  KEEP  phone   no sideways overflow
+pass  KEEP  phone   no internal or debug text
+pass  KEEP  desktop 7D and 30D preserve their volume ranking without a hero
+pass  KEEP  phone   7D and 30D preserve their volume ranking without a hero
+pass  P9-11 desktop chart settings update the plus amount and LOL reward
+pass  P9-9  desktop two additions grow one line and update its badge
+pass  P9-11 phone   chart settings update the plus amount and LOL reward
+pass  P9-10 desktop clicking the graph opens the corresponding coin
+pass  P9-9  phone   two additions grow one line and update its badge
+pass  P9-10 phone   clicking the graph opens the corresponding coin
+pass  P0-3  desktop every tile badge names the chain where Add delivers
+pass  P0-3  desktop STRK badge and detail delivery network are Solana
+pass  P0-3  phone   every tile badge names the chain where Add delivers
+pass  P0-3  phone   STRK badge and detail delivery network are Solana
+pass  P0-2  desktop no page is empty or short when every coin is 4, 6 or 10 points lower
+pass  P0-2  phone   no page is empty or short when every coin is 4, 6 or 10 points lower
+pass  P1-2  desktop Cart entry, cart and checkout show the same total
+pass  P1-3  desktop checkout chooses funded local balances and beats or equals every feasible single quote
+pass  P1-2  phone   Cart entry, cart and checkout show the same total
+pass  P1-3  phone   checkout chooses funded local balances and beats or equals every feasible single quote
+pass  P1-4  desktop a new wallet at checkout starts at the top; choosing a balance does not move the page
+pass  P1-5  desktop sell-back, pools and default chain use the pools where the coin lands
+pass  P1-4  phone   a new wallet at checkout starts at the top; choosing a balance does not move the page
+pass  P1-5  phone   sell-back, pools and default chain use the pools where the coin lands
+pass  P1-6  desktop warnings are specific and stay with the coin through checkout
+pass  P1-6  phone   warnings are specific and stay with the coin through checkout
+pass  P1-7  desktop WIF fee, BTC delivery and four admin facts at decision time
+NAV-adjusted holder delta Up $233.74 · +4.3% since you bought
+pass  P1-8  desktop the portfolio shows profit and loss, in total and per coin
+pass  P1-7  phone   WIF fee, BTC delivery and four admin facts at decision time
+pass  P2    desktop copy changes
+pass  P9-12 desktop all three practice sell outcomes live inside Demo
+pass  KEEP  desktop no console or page errors
+NAV-adjusted holder delta Up $233.74 · +4.3% since you bought
+pass  P1-8  phone   the portfolio shows profit and loss, in total and per coin
+pass  P1-9  phone   "Check out" is on screen in the cart without scrolling
+pass  P2    phone   copy changes
+pass  P2    phone   table: the chain badge does not cover the coin name
+pass  KEEP  phone   third Home tile still peeks in by about 32 px
+pass  KEEP  phone   checkout bar is opaque
+pass  P9-12 phone   all three practice sell outcomes live inside Demo
+pass  KEEP  phone   no console or page errors
+Visitor phone floor 50 top five (swaps, DEX USD, avg USD)
+┌─────────┬────────────────────┬───────────┬────────┬──────────┬────────────────────┬──────────┐
+│ (index) │ id                 │ sym       │ swaps  │ dex      │ avg                │ pool     │
+├─────────┼────────────────────┼───────────┼────────┼──────────┼────────────────────┼──────────┤
+│ 0       │ 'pump-fun'         │ 'PUMP'    │ 124885 │ 7219800  │ 57.81158665972695  │ 25048000 │
+│ 1       │ 'skyai'            │ 'SKYAI'   │ 80786  │ 30306000 │ 375.13925680192114 │ 8083000  │
+│ 2       │ 'dgrid-ai'         │ 'DGAI'    │ 65939  │ 16071000 │ 243.72526122628489 │ 2871500  │
+│ 3       │ 'venice-token'     │ 'VVV'     │ 61865  │ 13890000 │ 224.52113472884506 │ 13822000 │
+│ 4       │ 'virtual-protocol' │ 'VIRTUAL' │ 38442  │ 2304600  │ 59.950054627750895 │ 4219200  │
+└─────────┴────────────────────┴───────────┴────────┴──────────┴────────────────────┴──────────┘
+All below $50
+┌─────────┬─────────────────────────────┬────────────┬───────┬────────┬────────────────────┬──────────┐
+│ (index) │ id                          │ sym        │ swaps │ dex    │ avg                │ pool     │
+├─────────┼─────────────────────────────┼────────────┼───────┼────────┼────────────────────┼──────────┤
+│ 0       │ 'raydium'                   │ 'RAY'      │ 30247 │ 835620 │ 27.626541475187622 │ 11538000 │
+│ 1       │ 'official-trump'            │ 'TRUMP'    │ 18163 │ 763880 │ 42.05692892143368  │ 4375400  │
+│ 2       │ 'kamino'                    │ 'KMNO'     │ 16505 │ 110640 │ 6.703423205089367  │ 1288800  │
+│ 3       │ 'dogwifcoin'                │ 'WIF'      │ 9638  │ 70404  │ 7.304835028014111  │ 3323800  │
+│ 4       │ 'geodnet'                   │ 'GEOD'     │ 8493  │ 241440 │ 28.428117273048393 │ 1582600  │
+│ 5       │ 'fartcoin'                  │ 'FARTCOIN' │ 8071  │ 329390 │ 40.8115475157973   │ 4488500  │
+│ 6       │ 'pudgy-penguins'            │ 'PENGU'    │ 4805  │ 70534  │ 14.679292403746098 │ 3922900  │
+│ 7       │ 'trust-wallet-token'        │ 'TWT'      │ 2936  │ 123090 │ 41.92438692098093  │ 1042200  │
+│ 8       │ 'bnb48-club-token'          │ 'KOGE'     │ 1205  │ 26617  │ 22.088796680497925 │ 1093200  │
+│ 9       │ 'compound-governance-token' │ 'COMP'     │ 773   │ 29931  │ 38.720569210866756 │ 2042100  │
+│ 10      │ 'coco-2'                    │ 'COCO'     │ 700   │ 32001  │ 45.715714285714284 │ 2138000  │
+└─────────┴─────────────────────────────┴────────────┴───────┴────────┴────────────────────┴──────────┘
+Visitor desktop floor 50 top five (swaps, DEX USD, avg USD)
+┌─────────┬────────────────────┬───────────┬────────┬──────────┬────────────────────┬──────────┐
+│ (index) │ id                 │ sym       │ swaps  │ dex      │ avg                │ pool     │
+├─────────┼────────────────────┼───────────┼────────┼──────────┼────────────────────┼──────────┤
+│ 0       │ 'pump-fun'         │ 'PUMP'    │ 124885 │ 7219800  │ 57.81158665972695  │ 25048000 │
+│ 1       │ 'skyai'            │ 'SKYAI'   │ 80786  │ 30306000 │ 375.13925680192114 │ 8083000  │
+│ 2       │ 'dgrid-ai'         │ 'DGAI'    │ 65939  │ 16071000 │ 243.72526122628489 │ 2871500  │
+│ 3       │ 'venice-token'     │ 'VVV'     │ 61865  │ 13890000 │ 224.52113472884506 │ 13822000 │
+│ 4       │ 'virtual-protocol' │ 'VIRTUAL' │ 38442  │ 2304600  │ 59.950054627750895 │ 4219200  │
+└─────────┴────────────────────┴───────────┴────────┴──────────┴────────────────────┴──────────┘
+All below $50
+┌─────────┬─────────────────────────────┬────────────┬───────┬────────┬────────────────────┬──────────┐
+│ (index) │ id                          │ sym        │ swaps │ dex    │ avg                │ pool     │
+├─────────┼─────────────────────────────┼────────────┼───────┼────────┼────────────────────┼──────────┤
+│ 0       │ 'raydium'                   │ 'RAY'      │ 30247 │ 835620 │ 27.626541475187622 │ 11538000 │
+│ 1       │ 'official-trump'            │ 'TRUMP'    │ 18163 │ 763880 │ 42.05692892143368  │ 4375400  │
+│ 2       │ 'kamino'                    │ 'KMNO'     │ 16505 │ 110640 │ 6.703423205089367  │ 1288800  │
+│ 3       │ 'dogwifcoin'                │ 'WIF'      │ 9638  │ 70404  │ 7.304835028014111  │ 3323800  │
+│ 4       │ 'geodnet'                   │ 'GEOD'     │ 8493  │ 241440 │ 28.428117273048393 │ 1582600  │
+│ 5       │ 'fartcoin'                  │ 'FARTCOIN' │ 8071  │ 329390 │ 40.8115475157973   │ 4488500  │
+│ 6       │ 'pudgy-penguins'            │ 'PENGU'    │ 4805  │ 70534  │ 14.679292403746098 │ 3922900  │
+│ 7       │ 'trust-wallet-token'        │ 'TWT'      │ 2936  │ 123090 │ 41.92438692098093  │ 1042200  │
+│ 8       │ 'bnb48-club-token'          │ 'KOGE'     │ 1205  │ 26617  │ 22.088796680497925 │ 1093200  │
+│ 9       │ 'compound-governance-token' │ 'COMP'     │ 773   │ 29931  │ 38.720569210866756 │ 2042100  │
+│ 10      │ 'coco-2'                    │ 'COCO'     │ 700   │ 32001  │ 45.715714285714284 │ 2138000  │
+└─────────┴─────────────────────────────┴────────────┴───────┴────────┴────────────────────┴──────────┘
+Holder desktop floor 50 top five (swaps, DEX USD, avg USD)
+┌─────────┬────────────────┬───────────┬────────┬──────────┬────────────────────┬──────────┐
+│ (index) │ id             │ sym       │ swaps  │ dex      │ avg                │ pool     │
+├─────────┼────────────────┼───────────┼────────┼──────────┼────────────────────┼──────────┤
+│ 0       │ 'pump-fun'     │ 'PUMP'    │ 124885 │ 7219800  │ 57.81158665972695  │ 25048000 │
+│ 1       │ 'skyai'        │ 'SKYAI'   │ 80786  │ 30306000 │ 375.13925680192114 │ 8083000  │
+│ 2       │ 'dgrid-ai'     │ 'DGAI'    │ 65939  │ 16071000 │ 243.72526122628489 │ 2871500  │
+│ 3       │ 'venice-token' │ 'VVV'     │ 61865  │ 13890000 │ 224.52113472884506 │ 13822000 │
+│ 4       │ 'useless-3'    │ 'USELESS' │ 17874  │ 2030200  │ 113.58397672597069 │ 4108500  │
+└─────────┴────────────────┴───────────┴────────┴──────────┴────────────────────┴──────────┘
+All below $50
+┌─────────┬─────────────────────────────┬─────────┬───────┬────────┬────────────────────┬──────────┐
+│ (index) │ id                          │ sym     │ swaps │ dex    │ avg                │ pool     │
+├─────────┼─────────────────────────────┼─────────┼───────┼────────┼────────────────────┼──────────┤
+│ 0       │ 'raydium'                   │ 'RAY'   │ 30247 │ 835620 │ 27.626541475187622 │ 11538000 │
+│ 1       │ 'official-trump'            │ 'TRUMP' │ 18163 │ 763880 │ 42.05692892143368  │ 4375400  │
+│ 2       │ 'kamino'                    │ 'KMNO'  │ 16505 │ 110640 │ 6.703423205089367  │ 1288800  │
+│ 3       │ 'geodnet'                   │ 'GEOD'  │ 8493  │ 241440 │ 28.428117273048393 │ 1582600  │
+│ 4       │ 'pudgy-penguins'            │ 'PENGU' │ 4805  │ 70534  │ 14.679292403746098 │ 3922900  │
+│ 5       │ 'trust-wallet-token'        │ 'TWT'   │ 2936  │ 123090 │ 41.92438692098093  │ 1042200  │
+│ 6       │ 'bnb48-club-token'          │ 'KOGE'  │ 1205  │ 26617  │ 22.088796680497925 │ 1093200  │
+│ 7       │ 'compound-governance-token' │ 'COMP'  │ 773   │ 29931  │ 38.720569210866756 │ 2042100  │
+│ 8       │ 'coco-2'                    │ 'COCO'  │ 700   │ 32001  │ 45.715714285714284 │ 2138000  │
+└─────────┴─────────────────────────────┴─────────┴───────┴────────┴────────────────────┴──────────┘
+Holder phone floor 50 top five (swaps, DEX USD, avg USD)
+┌─────────┬────────────────┬───────────┬────────┬──────────┬────────────────────┬──────────┐
+│ (index) │ id             │ sym       │ swaps  │ dex      │ avg                │ pool     │
+├─────────┼────────────────┼───────────┼────────┼──────────┼────────────────────┼──────────┤
+│ 0       │ 'pump-fun'     │ 'PUMP'    │ 124885 │ 7219800  │ 57.81158665972695  │ 25048000 │
+│ 1       │ 'skyai'        │ 'SKYAI'   │ 80786  │ 30306000 │ 375.13925680192114 │ 8083000  │
+│ 2       │ 'dgrid-ai'     │ 'DGAI'    │ 65939  │ 16071000 │ 243.72526122628489 │ 2871500  │
+│ 3       │ 'venice-token' │ 'VVV'     │ 61865  │ 13890000 │ 224.52113472884506 │ 13822000 │
+│ 4       │ 'useless-3'    │ 'USELESS' │ 17874  │ 2030200  │ 113.58397672597069 │ 4108500  │
+└─────────┴────────────────┴───────────┴────────┴──────────┴────────────────────┴──────────┘
+All below $50
+┌─────────┬─────────────────────────────┬─────────┬───────┬────────┬────────────────────┬──────────┐
+│ (index) │ id                          │ sym     │ swaps │ dex    │ avg                │ pool     │
+├─────────┼─────────────────────────────┼─────────┼───────┼────────┼────────────────────┼──────────┤
+│ 0       │ 'raydium'                   │ 'RAY'   │ 30247 │ 835620 │ 27.626541475187622 │ 11538000 │
+│ 1       │ 'official-trump'            │ 'TRUMP' │ 18163 │ 763880 │ 42.05692892143368  │ 4375400  │
+│ 2       │ 'kamino'                    │ 'KMNO'  │ 16505 │ 110640 │ 6.703423205089367  │ 1288800  │
+│ 3       │ 'geodnet'                   │ 'GEOD'  │ 8493  │ 241440 │ 28.428117273048393 │ 1582600  │
+│ 4       │ 'pudgy-penguins'            │ 'PENGU' │ 4805  │ 70534  │ 14.679292403746098 │ 3922900  │
+│ 5       │ 'trust-wallet-token'        │ 'TWT'   │ 2936  │ 123090 │ 41.92438692098093  │ 1042200  │
+│ 6       │ 'bnb48-club-token'          │ 'KOGE'  │ 1205  │ 26617  │ 22.088796680497925 │ 1093200  │
+│ 7       │ 'compound-governance-token' │ 'COMP'  │ 773   │ 29931  │ 38.720569210866756 │ 2042100  │
+│ 8       │ 'coco-2'                    │ 'COCO'  │ 700   │ 32001  │ 45.715714285714284 │ 2138000  │
+└─────────┴─────────────────────────────┴─────────┴───────┴────────┴────────────────────┴──────────┘
+Home quotes [
+  [ 'Three majors', 10080, 25 ],
+  [ 'Solana starter', 10028, 25 ],
+  [ 'AI trio', 10072, 25 ],
+  [ 'Meme trio', 10103, 100 ]
+]
+Home quotes [
+  [ 'Three majors', 10080, 25 ],
+  [ 'Solana starter', 10028, 25 ],
+  [ 'AI trio', 10072, 25 ],
+  [ 'Meme trio', 10103, 100 ]
+]
+First chart phone Home 258
+First chart phone blue-chips 258
+First chart desktop Home 204
+First chart phone layer-1 258
+First chart desktop blue-chips 204
+First chart desktop layer-1 204
+First chart phone memes 258
+First chart desktop memes 204
+First chart phone ai 258
+First chart desktop ai 204
+First chart phone defi 258
+First chart desktop defi 204
+First chart phone rwa 258
+First chart phone stocks 258
+First chart desktop rwa 204
+First chart desktop stocks 204
+First chart phone gaming 258
+First chart phone stablecoins 206
+First chart desktop gaming 204
+First chart desktop stablecoins 204
+First chart phone infrastructure 258
+First chart phone solana-memes 258
+First chart desktop infrastructure 204
+First chart phone layer-2 258
+First chart desktop solana-memes 204
+First chart phone dex 258
+First chart desktop layer-2 204
+First chart phone perp-dexs 258
+First chart desktop dex 204
+First chart phone lending 258
+First chart desktop perp-dexs 204
+First chart phone ai-agents 258
+First chart desktop lending 204
+First chart phone depin 258
+First chart desktop ai-agents 204
+First chart desktop depin 204
+First chart phone solana 258
+First chart desktop solana 204
+First chart phone ethereum 258
+First chart desktop ethereum 204
+First chart phone bnb 258
+First chart desktop bnb 204
+First chart phone hyperevm 258
+First chart desktop hyperevm 204
+First chart phone base 258
+First chart desktop base 204
+First chart phone robinhood 258
+First chart desktop robinhood 204
+First chart phone perps 235
+First chart desktop perps 193
+First chart phone perps/tokens 259
+First chart desktop perps/tokens 192
+┌─────────┬──────────┬──────────────────────┬──────────────────────┬───────┐
+│ (index) │ sym      │ list                 │ net                  │ total │
+├─────────┼──────────┼──────────────────────┼──────────────────────┼───────┤
+│ 0       │ 'SOL'    │ 'SOL JUP RAY'        │ [ 0.01, 0.01, 0.01 ] │ 10028 │
+│ 1       │ 'BTC'    │ 'BTC ETH SOL'        │ [ 0.07, 0.07, 0.01 ] │ 10080 │
+│ 2       │ 'ETH'    │ 'ETH SOL HYPE'       │ [ 0.07, 0.01, 0.01 ] │ 10110 │
+│ 3       │ 'HYPE'   │ 'HYPE SOL JUP'       │ [ 0.01, 0.01, 0.01 ] │ 10067 │
+│ 4       │ 'WIF'    │ 'WIF BONK PENGU'     │ [ 0.01, 0.01, 0.01 ] │ 10103 │
+│ 5       │ 'VVV'    │ 'VVV VIRTUAL RENDER' │ [ 0.03, 0.03, 0.01 ] │ 10072 │
+│ 6       │ 'JUP'    │ 'JUP SOL RAY'        │ [ 0.01, 0.01, 0.01 ] │ 10028 │
+│ 7       │ 'MORPHO' │ 'MORPHO VIRTUAL VVV' │ [ 0.03, 0.03, 0.03 ] │ 10075 │
+│ 8       │ 'CAKE'   │ 'CAKE ASTER TWT'     │ [ 0.12, 0.12, 0.12 ] │ 10102 │
+│ 9       │ 'ENA'    │ 'ENA SOL JUP'        │ [ 0.07, 0.01, 0.01 ] │ 10073 │
+└─────────┴──────────┴──────────────────────┴──────────────────────┴───────┘
+┌─────────┬──────────┬──────────────────────┬──────────────────────┬───────┐
+│ (index) │ sym      │ list                 │ net                  │ total │
+├─────────┼──────────┼──────────────────────┼──────────────────────┼───────┤
+│ 0       │ 'SOL'    │ 'SOL JUP RAY'        │ [ 0.01, 0.01, 0.01 ] │ 10028 │
+│ 1       │ 'BTC'    │ 'BTC ETH SOL'        │ [ 0.07, 0.07, 0.01 ] │ 10080 │
+│ 2       │ 'ETH'    │ 'ETH SOL HYPE'       │ [ 0.07, 0.01, 0.01 ] │ 10110 │
+│ 3       │ 'HYPE'   │ 'HYPE SOL JUP'       │ [ 0.01, 0.01, 0.01 ] │ 10067 │
+│ 4       │ 'WIF'    │ 'WIF BONK PENGU'     │ [ 0.01, 0.01, 0.01 ] │ 10103 │
+│ 5       │ 'VVV'    │ 'VVV VIRTUAL RENDER' │ [ 0.03, 0.03, 0.01 ] │ 10072 │
+│ 6       │ 'JUP'    │ 'JUP SOL RAY'        │ [ 0.01, 0.01, 0.01 ] │ 10028 │
+│ 7       │ 'MORPHO' │ 'MORPHO VIRTUAL VVV' │ [ 0.03, 0.03, 0.03 ] │ 10075 │
+│ 8       │ 'CAKE'   │ 'CAKE ASTER TWT'     │ [ 0.12, 0.12, 0.12 ] │ 10102 │
+│ 9       │ 'ENA'    │ 'ENA SOL JUP'        │ [ 0.07, 0.01, 0.01 ] │ 10073 │
+└─────────┴──────────┴──────────────────────┴──────────────────────┴───────┘
+pass  A1    both    Pass 9 regression suite
+pass  A2    both    26 first-chart bounds
+pass  A3    both    Layout, first-load budget and browser health
+pass  A4    both    Basket totals and reward
+pass  A5    both    Shelf sequencing
+pass  A6    both    Owned exclusion
+pass  A7    both    Popular stays put and increments
+pass  A8    both    Trade sizes and exclusions
+pass  A9    both    SOL starter quote
+pass  A10   both    Home cost cap
+pass  A11   both    Pack visibility
+pass  A12   both    Companion matrix
+pass  A13   both    Atomic pack, merge, undo and named refusal
+pass  A14   both    Excluded products
+pass  A15   both    Distinct NAV integrity
+pass  A16   both    Exposure first
+pass  A17   both    Per-token first add and repeat
+pass  A18   both    BTC-only hedge
+pass  A19   both    Restricted suppression
+pass  A20   both    Three locked products
+pass  A21   both    Positive and capped cues
+pass  A22   both    Price paths and copy
+pass  A23   both    GRIFFAIN consistency
+pass  A24   both    Missing catalog entries
+pass  A25   both    Plain subtitles
+pass  A26   both    Small-order prompts
+pass  A27   both    Offer and checkout paths
+pass  A28   both    28-E emulated hold only · device sign-off outstanding
+Probe desktop 29 add
+Probe phone 29 add
+Chrome phone home 108 664
+Chrome desktop home 72 900
+Chrome phone cart 124 664
+Chrome desktop cart 72 900
+Chrome phone checkout 116 664
+Probe phone 30 surfaces
+Chrome desktop checkout 72 900
+Probe desktop 30 surfaces
+Chrome phone home 108 664
+Chrome desktop home 72 900
+Chrome phone all 108 664
+Chrome desktop all 72 900
+Chrome phone perps/tokens 108 664
+Chrome desktop perps/tokens 72 900
+Chrome phone coin/bitcoin 108 664
+Chrome desktop coin/bitcoin 72 900
+Chrome phone coin/ethereum 108 664
+Chrome desktop coin/ethereum 72 900
+Chrome phone coin/ethena 108 664
+Chrome desktop coin/ethena 72 900
+Chrome phone coin/solana 108 664
+Chrome desktop coin/solana 72 900
+Chrome phone coin/dogwifcoin 108 664
+Chrome desktop coin/dogwifcoin 72 900
+Chrome phone coin/venice-token 108 664
+Chrome desktop coin/venice-token 72 900
+Chrome phone coin/jupiter-exchange-solana 108 664
+Chrome desktop coin/jupiter-exchange-solana 72 900
+Chrome phone perps/tokens/iVOL 108 664
+Chrome desktop perps/tokens/iVOL 72 900
+Chrome phone perps 108 664
+Chrome desktop perps 72 900
+Chrome phone portfolio 108 664
+Probe phone 31 reload
+Chrome desktop portfolio 72 900
+Probe desktop 31 reload
+Probe desktop 32 markers
+Probe phone 32 markers
+Probe desktop 33 restore
+Probe phone 33 restore
+Probe desktop 34 gesture
+Probe phone 34 gesture
+Probe desktop 35 quick
+Probe phone 35 quick
+Probe phone 37 local amount
+Probe desktop 37 local amount
+Probe phone 37 scoped undo
+Probe phone 37 validation
+Probe desktop 37 scoped undo
+Probe desktop 37 validation
+Probe phone 37 split
+Probe desktop 37 split
+Probe phone 38 search
+Probe desktop 38 search
+Probe phone 38 formula
+Probe desktop 38 formula
+pass  A29   both    fixed chrome + confirmation (42 assertions)
+pass  A30   both    accessible purchase targets (150 assertions)
+pass  A31   both    reload / Back (4 assertions)
+pass  A32   both    sheet history (24 assertions)
+pass  A33   both    scroll / context (8 assertions)
+pass  A34   both    sheet pulls (4 assertions)
+pass  A35   both    Quick look (9 assertions)
+pass  A36   both    tap areas + Shop (19 assertions)
+pass  A37   both    transaction integrity (28 assertions)
+pass  A38   both    search + runtime formula (14 assertions)
+pass  A39   both    replacement contracts (4 assertions)
+Table phone {
+  bad: [],
+  title: '24H ↕',
+  syms: [ 'ENA', 'BTC', 'SOL', 'ONDO', 'ETH' ],
+  right: 373,
+  next: 372.984375
+}
+Table desktop {
+  bad: [],
+  title: '24H ↕',
+  syms: [ 'ENA', 'BTC', 'SOL', 'ONDO', 'ETH' ],
+  right: 1375,
+  next: 402
+}
+Table desktop {
+  bad: [],
+  title: '7D ↕',
+  syms: [ 'LDO', 'ENA', 'USELESS', 'LINK', 'VIRTUAL' ],
+  right: 1375,
+  next: 411
+}
+Table phone {
+  bad: [],
+  title: '7D ↕',
+  syms: [ 'LDO', 'ENA', 'USELESS', 'LINK', 'VIRTUAL' ],
+  right: 373,
+  next: 372.984375
+}
+Table phone {
+  bad: [],
+  title: '30D ↕',
+  syms: [ 'SOL', 'ETH', 'BTC', 'PUMP', 'LINK' ],
+  right: 373,
+  next: 372.984375
+}
+Table desktop {
+  bad: [],
+  title: '30D ↕',
+  syms: [ 'SOL', 'ETH', 'BTC', 'PUMP', 'LINK' ],
+  right: 1375,
+  next: 411
+}
+Precision phone [ '$0.0000000002127', true ]
+Precision desktop [ '$0.0000000002127', true ]
+Verified phone 40
+Verified desktop 40
+Verified phone 41
+Verified desktop 41
+Verified desktop 42
+Verified phone 42
+Verified desktop 43
+Verified phone 43
+Verified desktop 44
+Verified phone 44
+Verified desktop 45
+gzip desktop 166897
+Verified desktop 46
+Verified phone 45
+gzip phone 166897
+Verified phone 46
+Verified desktop 47
+Verified phone 47
+pass  A40   both    Table geometry and active column
+pass  A41   both    Wallet change, true holdings and title
+pass  A42   both    Matched hourly NAV, marks, sizes, dates
+pass  A43   both    Local payment and explicit override
+pass  A44   both    Two-source funding, signatures and receipt
+pass  A45   both    Order Boxes, bridge, deposit and gas reserve
+pass  A46   both    Canonical compilation, row policy and load bytes
+pass  A47   both    Eligible route and error-free handoff
+117 of 117 checks passed
+28-E emulated. 28-M physical Safari + Android PENDING.
+exit 0

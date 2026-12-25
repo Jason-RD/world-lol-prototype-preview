@@ -42,7 +42,10 @@ export function listOf(q, min = 2) {
 }
 const row = (c, i, on, o = {}) => c.pt?`<li class="w-find__row" data-coin="${c.id}"><a href="#/perps/tokens/${c.sym}">${pic(c,40)}<b>${esc(c.name)}</b></a>${o.usd?usd(o.usd):actIsle(c.id,'w-act--find')}</li>`:`<li class="w-find__row${i === on ? ' is-on' : ''} w-paint--${c.paint}" id="fr-${i}" data-k="f-${c.id}" data-coin="${c.id}"><a href="${href('coin/' + c.id)}" tabindex="-1">${pic(c, 40, { on: c.home, now: 1 })}<span class="w-find__who">${names(c)}${c.on || c.stock ? '' : `<i class="w-tr__off">${ico('warn')}<em>${esc(whyOff(c))}</em></i>`}</span><span class="w-find__chart">${spark(c, spanFor(c, 'd'), { small: 1, top: 14, bot: 82, max: 25 })}</span><span class="w-find__px"><b>${esc(price(c.px))}</b>${pill(changeOf(c, spanFor(c, 'd')), t(SPAN[spanFor(c, 'd')]))}</span></a>${o.usd ? `<b class="w-find__usd">${usd(o.usd)}</b>` : actIsle(c.id, 'w-act--find')}</li>`;
 /** what stands under the field. q '' : the coins looked at last, and the ways to use the field */
+const addressRoute=q=>{let s=q.trim();return isAddress(s)||/^demo-(sol-demo-whale|wif-demo-whale|pump-demo-insider)$/i.test(s)?'wallet/'+(/^0x/i.test(s)?'ethereum/'+s.toLowerCase():'solana/'+s):''};
 export function panel(q, on = 0) {
+  const dest=addressRoute(q);
+  if(dest)return `<a class="w-find__door" href="${href(dest)}">${ico('wallet')}<b>Open wallet · ${esc(q.trim().slice(0,9))}…${esc(q.trim().slice(-5))}</b>${ico('right')}</a><ul>${find(q).slice(0,6).map((c,i)=>row(c,i,on)).join('')}</ul>`;
   if (!q.trim()) {
     const rec = S.recent.slice(0, 4).map((i) => byId[i]).filter(Boolean), hot = allOf('hot').slice(0, rec.length ? 4 : 6);
     return `${rec.length ? w('h2', 'w-find__h', 'find.recent|You looked at') + `<ul>${each(rec, (c, i) => row(c, i, -1))}</ul>` : ''}${w('h2', 'w-find__h', 'find.hot|Most bought today')}<ul>${each(hot, (c, i) => row(c, 9 + i, -1))}</ul><p class="w-find__tip">${ico('list')}${w('span', '', 'find.tip|Type a list to add many at once: sol 100, eth, wif 25')}<button type="button" class="w-inline" ${go('find.try', 'sol 100, eth, wif 25')}>${w('span', '', 'find.try|Try it')}</button></p>`;
@@ -66,7 +69,7 @@ Object.assign(ACT, {
 export function keys(e) {
   if (!S.find) return false; const q = S.find.q, L = listOf(q), n = L ? 0 : Math.min(7, find(q).length);
   if (e.key === 'Escape') { ACT['find.close'](); return true; } if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && n) { S.find.on = ((S.find.on ?? 0) + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; e.preventDefault(); return true; }
-  if (e.key === 'Enter') { e.preventDefault(); if (L) { ACT['find.list'](); return true; } const c = find(q)[S.find.on ?? 0], to = door(q); S.find = null; e.target.blur(); if(c?.pt)visit('perps/tokens/'+c.sym);else if (to && !(c && match(c, norm(q)) >= 850)) visit(to); else if (c) visit('coin/' + c.id); else if (q.trim()) visit('search?q=' + encodeURIComponent(q)); return true; }
+  if (e.key === 'Enter') { e.preventDefault(); if(addressRoute(q)&&!find(q).length){S.find=null;e.target.blur();visit(addressRoute(q));return true} if (L) { ACT['find.list'](); return true; } const c = find(q)[S.find.on ?? 0], to = door(q); S.find = null; e.target.blur(); if(c?.pt)visit('perps/tokens/'+c.sym);else if (to && !(c && match(c, norm(q)) >= 850)) visit(to); else if (c) visit('coin/' + c.id); else if (q.trim()) visit('search?q=' + encodeURIComponent(q)); return true; }
   return false;
 }
 export { cls, chainPic, big, RULES };

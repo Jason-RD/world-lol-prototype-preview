@@ -9,3 +9,11 @@ export { open, close, sheet, PEOPLE, header, frame, look, logo } from './shell.j
 export * from './breakouts.js';
 
 export {FORMULA,logUX} from './config.js';
+
+import {need as loadIntel,draw as refresh} from './state.js';
+let requested;
+export function intelligence(id){
+ if(globalThis.Intel)return globalThis.Intel.panels(id);
+ if(!requested)requested=loadIntel('js/intel').then(()=>refresh(true),()=>{requested=null});
+ return '<div class="i-wait">Checking holder and story coverage…</div>'
+}

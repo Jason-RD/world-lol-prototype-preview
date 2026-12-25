@@ -1,0 +1,9 @@
+theme,phone_height,browser,before_px,after_px
+light,664,desktop,1318,1318
+light,664,phone,1443,1443
+light,844,desktop,1318,1318
+light,844,phone,1431,1431
+dark,664,desktop,1318,1318
+dark,664,phone,1443,1443
+dark,844,desktop,1318,1318
+dark,844,phone,1431,1431

@@ -9,7 +9,7 @@ import {catOf,lensCat} from './rules.js';
 import {fit,listingOn,shelfLand,landPool} from './money.js';
 import observations from '../../gen/pulse.json' with {type:'json'};
 coins.forEach((c,i)=>{let [x1,x7,v1,v7,v30]=observations[i]||[]; Object.assign(c,{x1,x7,v1,v7,v30})});
-export const isMeme=k=> k==='memes'||k==='solana-memes'||k==='home'&&S.lens==='memes';
+export const isMeme=k=> k==='memes'||k==='solana-memes'||k==='home'&&(S.lens==='memes'||globalThis.P13?.sniper());
 export const scope=k=>coins.filter(c=>k==='home'?c.px!=null&&c.id!=='test-3'&&!c.stock&&(!lensCat()||c.cats.includes(lensCat())):c.cats.includes(k)&&(k==='stocks'||!c.stock)&&c.px!=null&&c.id!=='test-3');
 const label=['Chart Tiles','Full Data Table','Mini-Block Rows'];
 const svg=['<path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/>','<path d="M2 4h20v3H2zm0 6h20v3H2zm0 6h20v3H2z"/>','<path d="M2 4h8v7H2zm10 0h10v7H12zM2 13h8v7H2zm10 0h10v7H12z"/>'];
@@ -21,7 +21,7 @@ export function pulse(k){
  const title=page==='home'?'Market':t(catOf(page)[0]);
  const a=page==='stablecoins'?[]:periods(k),idx=(S.times[page]??(meme?3:Math.max(0,['d','w','m'].indexOf(F.shelves.periods[page]))))%(a.length||1);
  const span=meme?['m5','h1','h6','d'][idx]:['d','w','m'][idx];
- const {list,chain,kinds}=breakout(page,coins,idx),head=list[0];
+ const {list,chain,kinds}=breakout(k==='home'&&globalThis.P13?.sniper()?'memes':page,coins,idx),head=list[0];
  const low=page==='home'&&idx===0&&!(head?.d1>=1);
  const order=page==='stablecoins'?'Liquid USD':low?'Largest today':meme&&idx===3?'Meme movers':page==='stocks'?'Not for sale yet':
   (meme||idx!==0)?(kinds[0]==='mover'?a[idx]+' volume':'24h volume leaders'):page==='home'?'Breakouts today':page==='rwa'?'Gold first':'Leaders & movers';

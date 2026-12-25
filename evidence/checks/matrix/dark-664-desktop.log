@@ -1,4 +1,4 @@
-PASS 12 dark {
+PASS 13 dark {
   phone: { width: 390, height: 664 },
   desktop: { width: 1440, height: 900 }
 }
@@ -35,11 +35,11 @@ pass  P9-8  phone   honeypot, failed sell and rug exclusions with injected fixtu
 pass  KEEP  phone   no sideways overflow
 pass  KEEP  phone   no internal or debug text
 pass  KEEP  desktop 7D and 30D preserve their volume ranking without a hero
-pass  KEEP  phone   7D and 30D preserve their volume ranking without a hero
 pass  P9-11 desktop chart settings update the plus amount and LOL reward
+pass  KEEP  phone   7D and 30D preserve their volume ranking without a hero
 pass  P9-9  desktop two additions grow one line and update its badge
-pass  P9-11 phone   chart settings update the plus amount and LOL reward
 pass  P9-10 desktop clicking the graph opens the corresponding coin
+pass  P9-11 phone   chart settings update the plus amount and LOL reward
 pass  P9-9  phone   two additions grow one line and update its badge
 pass  P9-10 phone   clicking the graph opens the corresponding coin
 pass  P0-3  desktop every tile badge names the chain where Add delivers
@@ -61,10 +61,10 @@ pass  P1-6  phone   warnings are specific and stay with the coin through checkou
 pass  P1-7  desktop WIF fee, BTC delivery and four admin facts at decision time
 NAV-adjusted holder delta Up $233.74 · +4.3% since you bought
 pass  P1-8  desktop the portfolio shows profit and loss, in total and per coin
-pass  P1-7  phone   WIF fee, BTC delivery and four admin facts at decision time
 pass  P2    desktop copy changes
 pass  P9-12 desktop all three practice sell outcomes live inside Demo
 pass  KEEP  desktop no console or page errors
+pass  P1-7  phone   WIF fee, BTC delivery and four admin facts at decision time
 NAV-adjusted holder delta Up $233.74 · +4.3% since you bought
 pass  P1-8  phone   the portfolio shows profit and loss, in total and per coin
 pass  P1-9  phone   "Check out" is on screen in the cart without scrolling
@@ -126,7 +126,7 @@ All below $50
 │ 9       │ 'compound-governance-token' │ 'COMP'     │ 773   │ 29931  │ 38.720569210866756 │ 2042100  │
 │ 10      │ 'coco-2'                    │ 'COCO'     │ 700   │ 32001  │ 45.715714285714284 │ 2138000  │
 └─────────┴─────────────────────────────┴────────────┴───────┴────────┴────────────────────┴──────────┘
-Holder desktop floor 50 top five (swaps, DEX USD, avg USD)
+Holder phone floor 50 top five (swaps, DEX USD, avg USD)
 ┌─────────┬────────────────┬───────────┬────────┬──────────┬────────────────────┬──────────┐
 │ (index) │ id             │ sym       │ swaps  │ dex      │ avg                │ pool     │
 ├─────────┼────────────────┼───────────┼────────┼──────────┼────────────────────┼──────────┤
@@ -150,7 +150,7 @@ All below $50
 │ 7       │ 'compound-governance-token' │ 'COMP'  │ 773   │ 29931  │ 38.720569210866756 │ 2042100  │
 │ 8       │ 'coco-2'                    │ 'COCO'  │ 700   │ 32001  │ 45.715714285714284 │ 2138000  │
 └─────────┴─────────────────────────────┴─────────┴───────┴────────┴────────────────────┴──────────┘
-Holder phone floor 50 top five (swaps, DEX USD, avg USD)
+Holder desktop floor 50 top five (swaps, DEX USD, avg USD)
 ┌─────────┬────────────────┬───────────┬────────┬──────────┬────────────────────┬──────────┐
 │ (index) │ id             │ sym       │ swaps  │ dex      │ avg                │ pool     │
 ├─────────┼────────────────┼───────────┼────────┼──────────┼────────────────────┼──────────┤
@@ -191,52 +191,52 @@ First chart phone blue-chips 258
 First chart desktop Home 204
 First chart phone layer-1 258
 First chart desktop blue-chips 204
-First chart desktop layer-1 204
 First chart phone memes 258
-First chart desktop memes 204
+First chart desktop layer-1 204
 First chart phone ai 258
-First chart desktop ai 204
+First chart desktop memes 204
 First chart phone defi 258
-First chart desktop defi 204
+First chart desktop ai 204
 First chart phone rwa 258
 First chart phone stocks 258
-First chart desktop rwa 204
-First chart desktop stocks 204
+First chart desktop defi 204
 First chart phone gaming 258
+First chart desktop rwa 204
 First chart phone stablecoins 206
-First chart desktop gaming 204
-First chart desktop stablecoins 204
+First chart desktop stocks 204
 First chart phone infrastructure 258
+First chart desktop gaming 204
 First chart phone solana-memes 258
-First chart desktop infrastructure 204
+First chart desktop stablecoins 204
 First chart phone layer-2 258
-First chart desktop solana-memes 204
+First chart desktop infrastructure 204
 First chart phone dex 258
-First chart desktop layer-2 204
+First chart desktop solana-memes 204
 First chart phone perp-dexs 258
-First chart desktop dex 204
+First chart desktop layer-2 204
 First chart phone lending 258
-First chart desktop perp-dexs 204
+First chart desktop dex 204
 First chart phone ai-agents 258
-First chart desktop lending 204
+First chart desktop perp-dexs 204
 First chart phone depin 258
+First chart desktop lending 204
+First chart phone solana 258
 First chart desktop ai-agents 204
 First chart desktop depin 204
-First chart phone solana 258
-First chart desktop solana 204
 First chart phone ethereum 258
-First chart desktop ethereum 204
+First chart desktop solana 204
 First chart phone bnb 258
-First chart desktop bnb 204
 First chart phone hyperevm 258
-First chart desktop hyperevm 204
+First chart desktop ethereum 204
 First chart phone base 258
-First chart desktop base 204
+First chart desktop bnb 204
 First chart phone robinhood 258
-First chart desktop robinhood 204
+First chart desktop hyperevm 204
 First chart phone perps 235
-First chart desktop perps 193
+First chart desktop base 204
 First chart phone perps/tokens 259
+First chart desktop robinhood 204
+First chart desktop perps 193
 First chart desktop perps/tokens 192
 ┌─────────┬──────────┬──────────────────────┬──────────────────────┬───────┐
 │ (index) │ sym      │ list                 │ net                  │ total │
@@ -294,8 +294,8 @@ pass  A25   both    Plain subtitles
 pass  A26   both    Small-order prompts
 pass  A27   both    Offer and checkout paths
 pass  A28   both    28-E emulated hold only · device sign-off outstanding
-Probe desktop 29 add
 Probe phone 29 add
+Probe desktop 29 add
 Chrome phone home 108 664
 Chrome desktop home 72 900
 Chrome phone cart 124 664
@@ -332,12 +332,12 @@ Chrome phone portfolio 108 664
 Probe phone 31 reload
 Chrome desktop portfolio 72 900
 Probe desktop 31 reload
-Probe desktop 32 markers
 Probe phone 32 markers
-Probe desktop 33 restore
+Probe desktop 32 markers
 Probe phone 33 restore
-Probe desktop 34 gesture
+Probe desktop 33 restore
 Probe phone 34 gesture
+Probe desktop 34 gesture
 Probe desktop 35 quick
 Probe phone 35 quick
 Probe phone 37 local amount
@@ -345,8 +345,8 @@ Probe desktop 37 local amount
 Probe phone 37 scoped undo
 Probe phone 37 validation
 Probe desktop 37 scoped undo
-Probe desktop 37 validation
 Probe phone 37 split
+Probe desktop 37 validation
 Probe desktop 37 split
 Probe phone 38 search
 Probe desktop 38 search
@@ -391,13 +391,6 @@ Table phone {
   right: 373,
   next: 372.984375
 }
-Table phone {
-  bad: [],
-  title: '30D ↕',
-  syms: [ 'SOL', 'ETH', 'BTC', 'PUMP', 'LINK' ],
-  right: 373,
-  next: 372.984375
-}
 Table desktop {
   bad: [],
   title: '30D ↕',
@@ -405,10 +398,17 @@ Table desktop {
   right: 1375,
   next: 411
 }
-Precision phone [ '$0.0000000002127', true ]
+Table phone {
+  bad: [],
+  title: '30D ↕',
+  syms: [ 'SOL', 'ETH', 'BTC', 'PUMP', 'LINK' ],
+  right: 373,
+  next: 372.984375
+}
 Precision desktop [ '$0.0000000002127', true ]
-Verified phone 40
+Precision phone [ '$0.0000000002127', true ]
 Verified desktop 40
+Verified phone 40
 Verified phone 41
 Verified desktop 41
 Verified desktop 42
@@ -418,10 +418,10 @@ Verified phone 43
 Verified desktop 44
 Verified phone 44
 Verified desktop 45
-gzip desktop 166897
+gzip desktop 167451
 Verified desktop 46
 Verified phone 45
-gzip phone 166897
+gzip phone 167451
 Verified phone 46
 Verified desktop 47
 Verified phone 47
@@ -433,6 +433,120 @@ pass  A44   both    Two-source funding, signatures and receipt
 pass  A45   both    Order Boxes, bridge, deposit and gas reserve
 pass  A46   both    Canonical compilation, row policy and load bytes
 pass  A47   both    Eligible route and error-free handoff
-117 of 117 checks passed
+Verified phone 48
+Verified desktop 48
+Verified phone 49
+Verified desktop 49
+PERSONA phone new 24h 0 popular,ptoks,trios,memes PUMP,SKYAI,DGAI null initial/median ms 0.4 0.2
+PERSONA desktop new 24h 0 popular,ptoks,trios,memes PUMP,SKYAI,DGAI null initial/median ms 0.7 0.3
+PERSONA phone returning 24h 0 popular,keep,trios,pw_starter_picks JUP,USELESS,PUMP iBEAR initial/median ms 0.6 0.2
+PERSONA desktop returning 24h 0 popular,keep,trios,pw_starter_picks JUP,USELESS,PUMP iBEAR initial/median ms 0.7 0.2
+PERSONA desktop buyer 24h 0 popular,keep,pw_top_volume,trios HYPE,LINK,PUMP iBEAR initial/median ms 0.4 0.1
+PERSONA phone buyer 24h 0 popular,keep,pw_top_volume,trios HYPE,LINK,PUMP iBEAR initial/median ms 0.3 0.2
+PERSONA desktop holder 24h 0 popular,keep,pw_lol_rewards,trios PUMP,SKYAI,DGAI iBULL initial/median ms 0.4 0.2
+PERSONA phone holder 24h 0 popular,keep,pw_lol_rewards,trios PUMP,SKYAI,DGAI iBULL initial/median ms 0.4 0.2
+PERSONA desktop trouble 24h 0 popular,pw_easy_to_pay,trios,pw_starter_picks ETH,HYPE,LINK BULL initial/median ms 1.4 0.2
+PERSONA phone trouble 24h 0 popular,pw_easy_to_pay,trios,pw_starter_picks ETH,HYPE,LINK BULL initial/median ms 0.8 0.2
+PERSONA desktop btc_hodler 30d 0 popular,ptoks,pw_blue_chips_not_owned,pw_rwa_leaders SOL,HYPE,LINK VOL initial/median ms 0.4 0.1
+PERSONA phone btc_hodler 30d 0 popular,ptoks,pw_blue_chips_not_owned,pw_rwa_leaders SOL,HYPE,LINK VOL initial/median ms 0.3 0.1
+PERSONA desktop eth_maxi 7d 0 popular,pw_defi_leaders,pw_blue_chips_not_owned,trios ENA,MORPHO,SKY BEAR initial/median ms 0.5 0.1
+PERSONA phone eth_maxi 7d 0 popular,pw_defi_leaders,pw_blue_chips_not_owned,trios ENA,MORPHO,SKY BEAR initial/median ms 0.5 0.2
+PERSONA desktop sol_meme_sniper 1h 1 popular,pw_solana_hot,pw_spikes_1h,pw_meme_board BOME,JUP,SKYAI iVOL initial/median ms 0.3 0.2
+PERSONA phone sol_meme_sniper 1h 1 popular,pw_solana_hot,pw_spikes_1h,pw_meme_board BOME,JUP,SKYAI iVOL initial/median ms 0.4 0.2
+PERSONA desktop dry_powder_whale 24h 0 popular,pw_top_volume,trios,pw_big_order_slices ORE,SKYAI,AERO iVOL initial/median ms 0.4 0.1
+PERSONA phone dry_powder_whale 24h 0 popular,pw_top_volume,trios,pw_big_order_slices ORE,SKYAI,AERO iVOL initial/median ms 0.4 0.2
+PERSONA desktop base_social 24h 1 popular,pw_base_hot,pw_meme_board,trios VIRTUAL,VVV,MORPHO iBEAR initial/median ms 0.2 0.1
+PERSONA phone base_social 24h 1 popular,pw_base_hot,pw_meme_board,trios VIRTUAL,VVV,MORPHO iBEAR initial/median ms 0.3 0.1
+PERSONA desktop bnb_retail 24h 0 popular,pw_bnb_hot,trios,pw_meme_board ASTER,CHEEMS,BROCCOLI iBEAR initial/median ms 0.3 0.1
+PERSONA phone bnb_retail 24h 0 popular,pw_bnb_hot,trios,pw_meme_board ASTER,CHEEMS,BROCCOLI iBEAR initial/median ms 0.3 0.2
+PERSONA desktop hyperevm_perps 24h 1 popular,ptoks,pw_hyperevm_coins,trios ASTER,JUP,ENA iBEAR initial/median ms 0.3 0.1
+PERSONA phone hyperevm_perps 24h 1 popular,ptoks,pw_hyperevm_coins,trios ASTER,JUP,ENA iBEAR initial/median ms 0.3 0.2
+PERSONA desktop rwa_allocator 7d 0 popular,pw_rwa_leaders,pw_blue_chips_not_owned,pw_defi_leaders ETH,HYPE,AAVE iBEAR initial/median ms 0.3 0.1
+PERSONA phone rwa_allocator 7d 0 popular,pw_rwa_leaders,pw_blue_chips_not_owned,pw_defi_leaders ETH,HYPE,AAVE iBEAR initial/median ms 0.3 0.1
+PERSONA desktop cycle_whale 30d 0 popular,ptoks,pw_big_order_slices,pw_blue_chips_not_owned HYPE,ENA,AAVE VOL initial/median ms 0.3 0.2
+PERSONA phone cycle_whale 30d 0 popular,ptoks,pw_big_order_slices,pw_blue_chips_not_owned HYPE,ENA,AAVE VOL initial/median ms 0.4 0.1
+PERSONA desktop ai_gaming 24h 0 popular,pw_ai_coins,pw_faster_week,trios VVV,SOL,PUMP iBEAR initial/median ms 0.5 0.1
+PERSONA phone ai_gaming 24h 0 popular,pw_ai_coins,pw_faster_week,trios VVV,SOL,PUMP iBEAR initial/median ms 0.4 0.1
+PERSONA desktop micro_degen 1h 1 popular,pw_spikes_1h,pw_solana_hot,pw_meme_board USELESS,BOME,JUP iVOL initial/median ms 0.3 0.1
+Verified desktop 50
+Verified desktop 51
+Verified desktop 52
+Verified desktop 53
+Verified desktop 54
+Verified desktop 55
+Verified desktop 56
+Verified desktop 57
+PERSONA phone micro_degen 1h 1 popular,pw_spikes_1h,pw_solana_hot,pw_meme_board USELESS,BOME,JUP iVOL initial/median ms 0.2 0.1
+Verified phone 50
+Verified phone 51
+Verified phone 52
+Verified phone 53
+Verified phone 54
+Verified phone 55
+Verified phone 56
+Verified phone 57
+Verified desktop 58
+Verified phone 58
+Verified desktop 59
+Verified phone 59
+Verified desktop 60
+Verified phone 60
+Verified desktop 61
+Verified phone 61
+Verified desktop 62
+Verified phone 62
+Verified desktop 63
+Verified desktop 64
+Verified desktop 65
+Verified desktop 66
+Verified phone 63
+Verified phone 64
+Verified phone 65
+Verified phone 66
+Verified desktop 67
+RESTORE desktop 1318 1318
+Verified desktop 68
+Verified desktop 69
+Verified phone 67
+RESTORE phone 1443 1443
+Verified phone 68
+Verified phone 69
+Verified desktop 70
+Verified desktop 71
+COPY ORDER desktop {"count":4,"total":10053,"lol":25,"can":true,"coins":10000}
+Verified phone 70
+Verified phone 71
+COPY ORDER phone {"count":4,"total":10053,"lol":25,"can":true,"coins":10000}
+Verified desktop 72
+Verified desktop 73
+Verified phone 72
+Verified phone 73
+pass  A48   both    Cold chart-first start, deferred intel and 170,000 byte ceiling
+pass  A49   both    Six groups, 16 tappable profiles and demo explanation
+pass  A50   both    All 16 wallets read correctly, instant switch and stable navigation
+pass  A51   both    Market, Popular and history order, shelf titles and subtitle
+pass  A52   both    Persona time windows and table or tile defaults
+pass  A53   both    Canonical ownership excluded from personalized picks and all Home packs
+pass  A54   both    Scaled quick-add amounts and whale slicing
+pass  A55   both    Three eligible, distinct 50/25/25 bundles with a $102 ceiling
+pass  A56   both    Deterministic Perp Token leads and VOL threshold
+pass  A57   both    On-device engine timing, repeatability, no API calls
+pass  A58   both    No reprofile or reorder on Add
+pass  A59   both    Restricted-region suppression for connected wallets
+pass  A60   both    Trouble checkout hints, payment source and signature map
+pass  A61   both    Perp Token 24H label and all six original series
+pass  A62   both    Three accessible panels on all seven covered pages, narrow phone collapse
+pass  A63   both    ENA and ONDO 7D/30D pulse, excluded addresses and partial coverage
+pass  A64   both    Source-linked stories and dated events
+pass  A65   both    33 matching X permalinks, attribution, summary and thin coverage
+pass  A66   both    Missing read and score states, no invented histories
+pass  A67   both    All 40 holder links resolve, including list-only wallets
+pass  A68   both    Exact token page scroll and expansion restore after visiting a wallet
+pass  A69   both    Wallet address search, mixed-case Ethereum and unknown address handling
+pass  A70   both    Six on-chain profiles, three demos, position filters and copy gating
+pass  A71   both    Other tokens quick-add leaves default intact
+pass  A72   both    Weighted fund portfolio, checkout and settled receipt
+pass  A73   both    Offline runtime, error and layout guards
+143 of 143 checks passed
 28-E emulated. 28-M physical Safari + Android PENDING.
 exit 0

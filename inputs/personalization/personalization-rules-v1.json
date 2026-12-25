@@ -1,0 +1,156 @@
+{
+  "personalization_rules": {
+    "version": "1.0",
+    "updated": "2026-12-25",
+    "status": "proposed; extends storefront-formula.json v1.0 without changing any existing key",
+    "engine": "personalization/personalization-engine.js",
+    "personas": "personalization/demo-wallet-personas.json",
+    "runs": "in the browser, on wallet connect, wallet switch and completed purchase; never on add to cart",
+    "budget_ms": 5,
+    "ai_credits_per_connect": 0,
+    "profile": {
+      "sizeBand": {
+        "empty": "no wallet or $0",
+        "micro": "under $500",
+        "retail": "$500 to $5K",
+        "active": "$5K to $50K",
+        "affluent": "$50K to $250K",
+        "whale": "$250K and up"
+      },
+      "chainProfile": "single_<chain> when the top chain holds 70% or more and the second chain holds under 15%; otherwise multi_chain; none when not connected",
+      "concentrationRisk": {
+        "dry_powder": "stablecoins 50% or more",
+        "extreme": "one non-stable coin 75% or more",
+        "high": "one non-stable coin 50% to 74%",
+        "balanced": "everything else"
+      },
+      "asset_groups": {
+        "BTC": [
+          "BTC",
+          "WBTC",
+          "CBBTC"
+        ],
+        "ETH": [
+          "ETH",
+          "WETH",
+          "STETH",
+          "WSTETH"
+        ],
+        "SOL": [
+          "SOL",
+          "JITOSOL",
+          "MSOL"
+        ]
+      },
+      "traderStyle_first_match": [
+        "newcomer: not connected, or connected with 0 swaps and not mostly stablecoins",
+        "perps_degen: 10% or more in Perp Tokens, or HyperEVM-only with 20+ swaps",
+        "dry_powder_hunter: mostly stablecoins and at least 1 swap",
+        "newcomer: 0 swaps",
+        "meme_sniper: 40% or more memes and 20+ swaps, or 25+ swaps with typical hold of 2 days or less",
+        "bluechip_hodler: 60% or more blue chips, typical hold 90+ days, 3 or fewer swaps",
+        "defi_builder: 20% or more DeFi and top coin 60% or more",
+        "active_swing: everything else"
+      ]
+    },
+    "storefront": {
+      "shelves_1_and_2_fixed": true,
+      "keep_shopping_position": 3,
+      "perp_tokens_never_above_shelf": 3,
+      "shopper_saved_order_wins": true,
+      "hero_placement": "shelf 2 subtitle (guardrails.layout.no_hero_banner_popup_or_new_nav stays true)",
+      "defaultTimeframe": {
+        "meme_sniper_hold_2d_or_less": "1h",
+        "meme_sniper_other": "24h",
+        "bluechip_hodler_whale_or_hold_365d": "30d",
+        "bluechip_hodler_other": "7d",
+        "defi_builder": "7d",
+        "rwa_hold_30d": "7d",
+        "default": "24h"
+      },
+      "defaultDisplayMode": {
+        "table": [
+          "meme_sniper",
+          "perps_degen",
+          "40+ swaps in 30 days"
+        ],
+        "tiles": "everyone else, and every newcomer"
+      },
+      "quickAddPresets": {
+        "empty": [
+          10,
+          25,
+          50
+        ],
+        "micro": [
+          10,
+          25,
+          50
+        ],
+        "retail": [
+          10,
+          25,
+          50
+        ],
+        "active": [
+          25,
+          100,
+          250
+        ],
+        "affluent": [
+          100,
+          500,
+          1000
+        ],
+        "whale": [
+          500,
+          2500,
+          10000
+        ]
+      },
+      "slice_badge_from_usd": 1000,
+      "recommendations": {
+        "count": 10,
+        "exclude_held_usd_gte": 1,
+        "held_across": "any chain, wrapped BTC counts as BTC, staked ETH counts as ETH",
+        "only_home_eligible": true
+      },
+      "packs": {
+        "count": 3,
+        "split": "formula packs.split_pct (50/25/25)",
+        "never_contains": [
+          "Perp Tokens",
+          "stablecoins",
+          "stocks"
+        ],
+        "held_coin_swapped_for_same_theme_backup": true
+      }
+    },
+    "perp_token_upsell": {
+      "region_restricted": "hide every Perp Token surface (formula region gating wins)",
+      "vol_hedge": "formula perp_tokens.vol_hedge: only wallets holding $120 or more of BTC; suggested amount = BTC value / 12, rounded to $5",
+      "concentrated_without_btc": "BEAR (2x short BTC + ETH + SOL), described as a short-term trade, not insurance",
+      "meme_sniper": "iVOL (Solana) or iBEAR (Base)",
+      "perps_degen": "first of iBEAR, iBULL, iVOL not already held",
+      "dry_powder": "iVOL for whales, iBEAR otherwise",
+      "opt_in_sheet": "always kept",
+      "counsel_required_before": "promoting or selling Perp Tokens (formula guardrails.legal)"
+    },
+    "checkout_hints": {
+      "pay_with": "stablecoin on the wallet's main chain first, then the largest stablecoin, skipping chains with too little gas",
+      "gas_note_when": "gasStatus.level = low",
+      "slice_suggestion_for": [
+        "affluent",
+        "whale"
+      ],
+      "slice_from_usd": 1000
+    },
+    "measure_fields_added": [
+      "persona_profile.sizeBand",
+      "persona_profile.chainProfile",
+      "persona_profile.concentrationRisk",
+      "persona_profile.traderStyle",
+      "personalization_plan_id"
+    ]
+  }
+}

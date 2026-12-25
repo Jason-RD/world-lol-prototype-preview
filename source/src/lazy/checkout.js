@@ -28,7 +28,7 @@ function signatureMap(q){
 function compact(q){
  const pay=S.pay==='mix'?q.by.length+' balances':payOf(S.pay).sym+' · '+CHAIN[payOf(S.pay).chain];
  return `<div class="purchase-summary">${q.legs.filter(x=>!x.k.endsWith("~2")).map(x=>`<div>${pic(x.b,32)}<span>${esc(x.b.pt?x.b.name:x.b.sym)} · ${CHAIN[x.to.chain]}<small>${esc(x.to.addr||'Demo wallet')}${x.b.bps?' · '+x.b.bps/100+'% fee':''}</small></span><b>${cents(Math.round(q.legs.filter(z=>z.b.id===x.b.id).reduce((n,z)=>n+z.usd,0)*100))}</b></div>`).join('')}</div>
- <details class="change-pay" data-k="fund"><summary><b>Pay with</b> ${esc(pay)} <u>Change</u></summary>${payWith()}</details>`
+ <details class="change-pay" data-k="fund"><summary><b>Pay with</b> ${esc(pay)} <u>Change</u></summary>${payWith()}</details>${globalThis.P13?.hints(q)||''}`
 }
 const least = () => S.cart.reduce((a, x) => a + leastOf(byId[x.id]), 0), ownAt = (k) => S.wallet?.accounts[k === 'solana' ? 'solana' : 'evm'];
 /** the same button as in the cart: the network and the address of one line, and the window that changes both */
