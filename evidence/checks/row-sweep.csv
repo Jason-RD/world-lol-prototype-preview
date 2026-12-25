@@ -86,7 +86,7 @@ viewport,theme,page,window,rows,first_signal,first_items,hydrated_first_and_last
 390x844,dark,lending,1h,28,flow,7,true,0
 390x844,dark,lending,24h,28,flow,7,true,0
 390x844,dark,lending,7d,28,flow,3,true,0
-390x844,dark,lending,30d,27,flow,2,true,0
+390x844,dark,lending,30d,27,flow,3,true,0
 390x844,dark,ai-agents,1h,28,flow,5,true,0
 390x844,dark,ai-agents,24h,28,flow,6,true,0
 390x844,dark,ai-agents,7d,28,flow,4,true,0
@@ -186,7 +186,7 @@ viewport,theme,page,window,rows,first_signal,first_items,hydrated_first_and_last
 1440x900,light,lending,1h,28,flow,7,true,0
 1440x900,light,lending,24h,28,flow,7,true,0
 1440x900,light,lending,7d,28,flow,3,true,0
-1440x900,light,lending,30d,27,flow,2,true,0
+1440x900,light,lending,30d,27,flow,3,true,0
 1440x900,light,ai-agents,1h,28,flow,5,true,0
 1440x900,light,ai-agents,24h,28,flow,6,true,0
 1440x900,light,ai-agents,7d,28,flow,4,true,0

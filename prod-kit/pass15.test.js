@@ -27,7 +27,7 @@ test('Wallet contract limits and chain passed end to end',()=>{
  const opts={resolve:(chain,id)=>({id,sym:id,sale:true,safety:{state:'passed',validUntilMs:3}}),now:1};
  assert(!m.walletModel(w,opts).pack.length);
  opts.limits=(c,k)=>{assert.equal(k,'ethereum');return legs.find(l=>l.id===c.id)};
- assert.match(m.walletPage(w,opts),/10×.*19/s)
+ assert.doesNotMatch(m.walletPage(w,opts),/data-pack/);assert.match(m.walletPage(w,opts),/Fewer than three/)
 });
 test('Paper rank changes with session fills and has valid wallet links',()=>{
  const b=m.traderBoard(m.sampleTraders,[25,10]);assert.equal(b[0].prize,25);

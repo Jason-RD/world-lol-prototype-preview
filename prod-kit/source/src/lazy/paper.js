@@ -66,7 +66,11 @@ export const lineOk = (p, k, v) => { const x = px(p.m) ?? p.entry; return k === 
 /** closes a part of a position, or all of it. After a liquidation nothing of the stake comes back in this demo */
 export function shut(p, x, part, why, T = now()) {
   const a = acc(), whole = part >= .999, k = whole ? 1 : part, liq = why === 'liq', net = liq ? -p.stake : Math.max(-p.stake, netOf(p, x)) * k, close = x * p.size * k, fee = { hl: p.feeHL * k + (liq ? 0 : close * HL.taker), us: p.feeUs * k + (liq ? 0 : close * ourRate()) };
-  if(!liq&&close>0)(a.fills15??=[]).push(close);
+  if(!liq&&close>0){
+   (a.fills15??=[]).push(close);
+   S.look.fill={m:p.m,side:p.side,p:x,stake:p.stake*k,lev:p.lev,fee:close*HL.taker+fee.us-p.feeUs*k,us:Math.max(0,fee.us-p.feeUs*k),closed:true};
+   clearTimeout(gone);gone=soon(()=>{S.look.fill=null},6000)
+  }
   a.cash += liq ? 0 : p.stake * k + net;
   note({ m: p.m, side: p.side, lev: p.lev, stake: p.stake * k, entry: p.entry, exit: x, size: p.size * k, net, hl: fee.hl, us: fee.us, fund: p.fund * k, why, open: p.at, at: T, part: k });
   if (whole) a.pos = a.pos.filter((q) => q !== p); else for (const f of ['stake', 'margin', 'size', 'value', 'feeHL', 'feeUs', 'fund']) p[f] *= 1 - k;
@@ -144,7 +148,7 @@ export function lists(on, act) {
 }
 export const listSig = (on) => { const a = acc(); return JSON.stringify([on, a.pos.map((p) => [p, px(p.m)]), a.ord.map((o) => [o.id, px(o.m)]), a.log.length, a.log[0]?.id]); };
 /** a fill, said where every eye is */
-export function fillNote() { const f = S.look.fill; if (!f) return ''; const x = market(f.m); return `<div class="w-fill is-${f.side > 0 ? 'long' : 'short'}">${pic(byId[x.c], 40)}<p><b>${esc(t(f.side > 0 ? 'fill.l|Long {m} at {p}' : 'fill.s|Short {m} at {p}', { m: tick(x), p: pp(f.p) }))}</b><span>${esc(t('fill.y|{n} at {l}x. Fees {f}, of that world.lol up to {u}', { n: usd(f.stake), l: String(f.lev), f: tiny(f.fee), u: tiny(f.us) }))}</span></p><p class="w-fill__l">${lolPic(24)}<span>${esc(t('fill.lol|+{n} LOL at most, if live', { n: lolText(Math.round(lolUp(f.us) * 100) / 100) }))}</span></p></div>`; }
+export function fillNote() { const f = S.look.fill; if (!f) return ''; const x = market(f.m); return `<div class="w-fill is-${f.side > 0 ? 'long' : 'short'}">${pic(byId[x.c], 40)}<p><b>${esc(t(f.closed?'fill.c|Closed {m} at {p}':f.side > 0 ? 'fill.l|Long {m} at {p}' : 'fill.s|Short {m} at {p}', { m: tick(x), p: pp(f.p) }))}</b><span>${esc(t('fill.y|{n} at {l}x. Fees {f}, of that world.lol up to {u}', { n: usd(f.stake), l: String(f.lev), f: tiny(f.fee), u: tiny(f.us) }))}</span></p><p class="w-fill__l">${lolPic(24)}<span>${esc(t('fill.lol|+{n} LOL preview · Demo only', { n: lolText(Math.round(lolUp(f.us) * 100) / 100) }))}</span></p></div>`; }
 part('pfill', fillNote);
 
 // ---- 1-click trading: one approval, two signatures, each said on its own

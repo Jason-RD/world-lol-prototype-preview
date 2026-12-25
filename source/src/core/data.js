@@ -78,7 +78,7 @@ export const cents = (c) => (c < 0 ? '\u2212' : '') + '$' + nf(2).format(Math.ab
 /** a fee can be a part of a cent: $0.0625. Whole cents keep their two places */
 export const exact = (c) => { const x = Math.round(c * 100) / 100; return Number.isInteger(x) ? cents(x) : '$' + (x / 100).toFixed(4).replace(/0$/, ''); };
 /** LOL with the places it needs: 25, 12.5, 56.25 */
-export const lolText = (n) => (n == null ? '- -' : new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(n));
+const rewardFormat = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});export const lolText = (n) => (n == null ? '- -' : rewardFormat.format(n));
 export const usd = (x) => (x % 1 ? cents(Math.round(x * 100)) : (x < 0 ? '\u2212' : '') + '$' + nf(0).format(Math.abs(x)));
 export function big(x, sign = '$') {
   if (x == null) return '- -';

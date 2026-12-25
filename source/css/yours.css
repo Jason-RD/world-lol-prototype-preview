@@ -1,3 +1,4 @@
+:root{--c1b1a1f:rgb(27,26,31);--cfbfaf6:rgb(251,250,246);--cf3f0ea33:rgba(243,240,234,0.2);--cf3f0ea:rgb(243,240,234);--cf3f0ea40:rgba(243,240,234,0.25098);--ccc1a36:rgb(204,26,54);--ce5203f:rgb(229,32,63);}
 /* what is yours: the value line, the spread, the coins, selling, swapping, other weights, orders, wallets */
 .w-ck--you { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: stretch; margin-top: 8px; } .w-ck--gap { align-items: start; gap: 40px; margin-top: 34px; }
 .w-youb { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; } .w-sec--s { padding-top: 34px; } .w-sec--s > .w-h2 { margin-bottom: 14px; }
@@ -58,14 +59,14 @@
 .balance-fig li+li{border-top:1px solid var(--line)}
 .balance-fig i{border-radius:50%;width:10px;height:10px}
 .balance-fig li b{overflow-wrap:anywhere}.balance-fig li strong{text-align:right}.balance-fig li span{color:var(--muted)}
-.w-ck--you .w-lolbox{display:flex;flex-direction:column;gap:20px;background:#1B1A1F;color:#FBFAF6;border:1px solid #f3f0ea33;padding:26px;position:relative;isolation:isolate;overflow:hidden}
-.w-lolbox header{justify-content:flex-start}.w-lolbox header p,.w-lolbox .rebate-amount p,.w-lolbox .rebate-details{color:#F3F0EA;font-size:14px;font-weight:500;line-height:1.45;margin:4px 0 0}
-.w-lolbox header .w-lolpic{height:52px;width:52px;box-shadow:0 0 0 2px #F3F0EA;background:#1B1A1F}
+.w-ck--you .w-lolbox{display:flex;flex-direction:column;gap:20px;background:var(--c1b1a1f);color:var(--cfbfaf6);border:1px solid var(--cf3f0ea33);padding:26px;position:relative;isolation:isolate;overflow:hidden}
+.w-lolbox header{justify-content:flex-start}.w-lolbox header p,.w-lolbox .rebate-amount p,.w-lolbox .rebate-details{color:var(--cf3f0ea);font-size:14px;font-weight:500;line-height:1.45;margin:4px 0 0}
+.w-lolbox header .w-lolpic{height:52px;width:52px;box-shadow:0 0 0 2px var(--cf3f0ea);background:var(--c1b1a1f)}
 .w-lolbox .rebate-amount{margin:auto 0}.w-lolbox .rebate-amount b{display:block;font-size:clamp(25px,2.7vw,39px);letter-spacing:-.055em;line-height:1.15;overflow-wrap:anywhere}
-.w-lolbox .rebate-details{border-top:1px solid #F3F0EA40;padding-top:15px;flex-wrap:wrap;gap:5px}
-.w-lolbox .w-btn{background:#CC1A36;border-color:#CC1A36;color:#FBFAF6;font-weight:750}
-.w-lolbox .w-btn:hover,.w-lolbox .w-btn:focus-visible{color:#1B1A1F;background:#F3F0EA;border-color:#F3F0EA}
-.w-lolbox:before{content:"";width:210px;height:210px;position:absolute;right:-110px;top:-124px;border:28px solid #E5203F;border-radius:50%;z-index:-1}
+.w-lolbox .rebate-details{border-top:1px solid var(--cf3f0ea40);padding-top:15px;flex-wrap:wrap;gap:5px}
+.w-lolbox .w-btn{background:var(--ccc1a36);border-color:var(--ccc1a36);color:var(--cfbfaf6);font-weight:750}
+.w-lolbox .w-btn:hover,.w-lolbox .w-btn:focus-visible{color:var(--c1b1a1f);background:var(--cf3f0ea);border-color:var(--cf3f0ea)}
+.w-lolbox:before{content:"";width:210px;height:210px;position:absolute;right:-110px;top:-124px;border:28px solid var(--ce5203f);border-radius:50%;z-index:-1}
 .w-youb{gap:8px}
 @container wl (max-width:719px){
  .balance-top{gap:14px}.balance-card,.w-ck--you .w-lolbox{padding:18px;border-radius:22px}

@@ -32,3 +32,15 @@ export function sizePack(legs,budget=100){
  }
  return reject(reason||'Each leg needs at least $5 and 10× order room.');
 }
+// Shared with the personalized Home offer pool. Caller also supplies route-specific blocks.
+export const homeLeg=c=>!!(c?.sale&&c.on&&c.pool>=1e6&&!c.stock&&!c.pegged&&!c.counsel&&!c.pt&&c.aisle!=='wrapped'&&(c.line&8));
+export function walletPack(candidates){
+ const legs=[],seen=new Set();
+ for(const z of candidates){
+  if(!z||seen.has(z.id)||!homeLeg(z.coin)||!(z.weight>0)||!z.chain||![z.room,z.depth,z.inCart??0].every(n=>Number.isFinite(n)&&n>=0))continue;
+  if(Math.min(z.room,z.depth)<10*((z.inCart||0)+[50,25,25][legs.length]))continue;
+  seen.add(z.id);legs.push({...z,weight:[50,25,25][legs.length]});
+  if(legs.length===3)return sizePack(legs)
+ }
+ return {lines:[],total:0,reason:'Fewer than three holdings pass the pool and order checks.'}
+}

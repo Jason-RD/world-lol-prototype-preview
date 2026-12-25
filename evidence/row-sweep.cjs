@@ -13,6 +13,7 @@ const root=path.resolve(__dirname,'..'),{chromium}=require(require.resolve('play
   await p.goto(pathToFileURL(root+'/pages/home/'+(width<720?'phone':'desktop')+'.html').href+'#/');
   await p.waitForFunction(()=>window.SH&&window.P13);
   for(const k of cats){
+   if(typeof p.requestGC==="function")await p.requestGC();
    await p.evaluate(page=>location.hash='#/'+(page==='home'?'':page==='ptoks'?'perps/tokens':'c/'+page),k);
    const s='wl-signals[data-page="'+k+'"]';
    const target=p.locator(s);
@@ -28,7 +29,7 @@ const root=path.resolve(__dirname,'..'),{chromium}=require(require.resolve('play
     },w);
     await p.waitForFunction(sel=>document.querySelector(sel+' .f-row:last-child.f-loaded .f-content article'),s);
     const extra=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
-    assert(data[0]>=20&&data[2]>=2&&extra<=1,[k,w,data,extra].join(' '));
+    assert(data[0]>=20&&data[2]>=3&&extra<=1,[k,w,data,extra].join(' '));
     rows.push([width+'x'+height,theme,k,w,...data,true,extra].join(','))
    }
   }

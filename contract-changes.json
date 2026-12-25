@@ -1,0 +1,66 @@
+[
+  {
+    "contract": "R3",
+    "field": "hourly",
+    "change": "Capture observed hourly volume, baseline and pace",
+    "type": "object",
+    "lane": "L6",
+    "untilItExists": "Hide when missing"
+  },
+  {
+    "contract": "L9 holder projection",
+    "field": "top10PctRaw",
+    "change": "Nullable percent in 0..100 with observed time and chain",
+    "type": "number|null",
+    "lane": "L9",
+    "untilItExists": "Read snapshot or omit"
+  },
+  {
+    "contract": "R11–R15",
+    "field": "steps",
+    "change": "Bind expiry, chain, approval scope and wallet action per step",
+    "type": "array",
+    "lane": "L3",
+    "untilItExists": "Demo quote only"
+  },
+  {
+    "contract": "Ensemble",
+    "field": "vaultSize",
+    "change": "Provide fresh size with observation timestamp for VOL",
+    "type": "number",
+    "lane": "L5",
+    "untilItExists": "Snapshot marked Demo, block live action"
+  },
+  {
+    "contract": "R29",
+    "field": "session",
+    "change": "Paper fills by wallet and session",
+    "type": "object",
+    "lane": "L13",
+    "untilItExists": "Local practice only"
+  },
+  {
+    "contract": "R31",
+    "field": "weekly",
+    "change": "TWR, eligibility and fee-constrained LOL allocation",
+    "type": "object",
+    "lane": "L13",
+    "untilItExists": "Sample week only"
+  },
+  {
+    "contract": "Paper execution",
+    "field": "clientOrderId",
+    "change": "Bind request and delayed fill on paper book",
+    "type": "string",
+    "lane": "L13",
+    "untilItExists": "No live submission"
+  },
+  {
+    "contract": "Token Intel",
+    "field": "summary",
+    "change": "Filter unapproved narratives, numbers and stale price text before publishing",
+    "type": "string[]",
+    "lane": "L15",
+    "untilItExists": "Omit summary"
+  }
+]

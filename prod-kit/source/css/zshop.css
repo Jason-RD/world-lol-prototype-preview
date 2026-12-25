@@ -1,3 +1,4 @@
+:root{--ccc1a36:rgb(204,26,54);}
 /* Inline shelves, order notes, dated reference assets. */
 .wl .w-tile__look,.p-card{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .wl .p-idtext>.s-caption{display:flex;gap:3px;align-items:center}
@@ -5,7 +6,7 @@
 .s-cue{flex:none}.s-cue:before{content:"· ";opacity:.65}
 .s-points{fill:currentColor}
 .wl .s-btn,.s-filter button,.s-region button,.s-top a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;background:var(--shelf);border:1px solid var(--line);border-radius:30px;font-size:14px;font-weight:680;padding:0 15px;cursor:pointer}
-.wl .s-btn.main{color:white;background:#cc1a36;border-color:transparent}
+.wl .s-btn.main{color:white;background:var(--ccc1a36);border-color:transparent}
 .s-actions,.s-region,.s-filter,.s-items,.s-items>span,.s-small,.s-bet,.s-top,.s-feature>header,.s-cat header,.s-id span,.s-offer{display:flex;align-items:center;gap:8px}
 .s-actions,.s-items,.s-region,.s-offer{flex-wrap:wrap}
 .s-btn:hover,.s-top a:hover,.s-filter button:hover{filter:brightness(.94)}

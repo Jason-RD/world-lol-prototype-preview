@@ -1,126 +1,4 @@
 {
-  "schemaVersion": "token-intel-pack@1",
-  "builtAtMt": "Dec 25, 2026 9:39 AM MT",
-  "purpose": "Real-data mockup pack for world.lol token intelligence and key-player wallet pages. Every record says where it came from.",
-  "sourceLegend": {
-    "x_api_live": "Real post read from the X API on Dec 25, 2026. Text, counts and URL are as returned.",
-    "ethplorer_public_api": "Real Ethereum holder, balance and transfer data from the public Ethplorer API.",
-    "real_onchain": "Real on-chain data.",
-    "demo_simulation": "Made-up placeholder for layout only. Never show as real.",
-    "notRead": "Could not be read. Show \"Not checked\", never a guess."
-  },
-  "counts": {
-    "tokens": 7,
-    "realXPostsInFeeds": 33,
-    "walletProfiles": 9,
-    "realWalletProfiles": 6,
-    "demoWalletProfiles": 3
-  },
-  "bubblemapsCheck": {
-    "apiRoot": {
-      "url": "https://api.bubblemaps.io/",
-      "result": "HTTP 200",
-      "body": {
-        "message": "Welcome to Bubblemaps API.",
-        "documentation": "https://docs.bubblemaps.io/"
-      }
-    },
-    "legacyEndpoint": {
-      "url": "https://api-legacy.bubblemaps.io/map-data",
-      "result": "HTTP 404 (retired)"
-    },
-    "dataEndpointsUnauthenticated": {
-      "urls": [
-        "/v0/chains",
-        "/v0/tokens/holders/sol/{mint}",
-        "/v0/tokens/map/eth/{contract}",
-        "/v0/tokens/metrics/sol/{mint}",
-        "/v0/tokens/feed?sort=trending"
-      ],
-      "result": "HTTP 402 Payment Required (x402). Accepted payment: USDC on Base or Solana. No data returned. No payment was made."
-    },
-    "apiVersion": "0.4.0 (changelog 2026-12-18)",
-    "auth": "Header X-ApiKey from pro.bubblemaps.io, or x402 pay-per-call in USDC at credit cost x $0.0034 (minimum $0.002).",
-    "endpoints": [
-      {
-        "method": "GET",
-        "path": "/v0/chains",
-        "credits": 0.01
-      },
-      {
-        "method": "GET",
-        "path": "/v0/tokens/holders/{chain}/{token_address}",
-        "credits": 1,
-        "params": "limit (80 default; 250 +10, 500 +25), timestamp (+50, history mode), refresh (+25), return_metadata (+25)",
-        "returns": "address, address_details (label, is_contract, is_cex, is_dex, is_supernode, entity_id, first_activity_date), holder_data (amount, rank, share)"
-      },
-      {
-        "method": "GET",
-        "path": "/v0/tokens/map/{chain}/{token_address}",
-        "credits": 25,
-        "params": "limit, timestamp, cutoff_transfers, refresh, use_magic_nodes, use_time_nodes, return_nodes, return_relationships, return_clusters",
-        "returns": "metadata (dt_update), metrics.supply_stats (cexs, dexs, contracts, fresh_wallets, top_10_adjusted, bundles), metrics.scores (bubblemaps_score, gini_index, herfindahl_hirschman_index, nakamoto_coefficient), nodes, relationships, clusters (share, amount, holder_count, holders)"
-      },
-      {
-        "method": "GET",
-        "path": "/v0/tokens/metrics/{chain}/{token_address}",
-        "credits": 25
-      },
-      {
-        "method": "GET",
-        "path": "/v0/tokens/screenshot/{chain}/{token_address}"
-      },
-      {
-        "method": "GET",
-        "path": "/v0/tokens/feed",
-        "note": "sort trending or new; useful for breaking-token detection"
-      },
-      {
-        "method": "GET",
-        "path": "/v0/tokens/search"
-      },
-      {
-        "method": "GET",
-        "path": "/v0/tokens/metadata/{chain}/{token_address}"
-      },
-      {
-        "method": "GET",
-        "path": "/v0/addresses/transfers/{address}",
-        "credits": 1,
-        "params": "cursor, order, direction, from_timestamp, to_timestamp"
-      },
-      {
-        "method": "POST",
-        "path": "/v0/addresses/subgraph",
-        "credits": "10 + 1 per address, +25 with context_token_key",
-        "note": "POST /v0/relationships/subgraph is deprecated and removed Feb 1, 2027"
-      },
-      {
-        "method": "GET",
-        "path": "/v0/addresses/metadata/{address}",
-        "note": "custom plans only; not available via x402"
-      }
-    ],
-    "supportedChains": [
-      "eth",
-      "base",
-      "solana",
-      "tron",
-      "bsc",
-      "sonic",
-      "ton",
-      "avalanche",
-      "polygon",
-      "monad",
-      "hyperevm",
-      "arbitrum",
-      "robinhood",
-      "arc"
-    ],
-    "iframe": "https://iframe.bubblemaps.io/map?chain=[chain_id]&address=[token_address]&partnerId=[partner_id]; partnerId=demo works only on localhost. Production needs a partner id from Bubblemaps.",
-    "worldLolStatus": "Cross Communicator said Dec 24: \"Bubblemaps addresses fixed, key not yet proven.\" L9 reads clusters from the lake snapshot GET /v1/tokens/{coinId}/bubblemap and refuses vendor hosts directly.",
-    "deltaMethod": "Call holders (or map) now and with timestamp = now - 7d and now - 30d. Compare each top holder balance to get Adding / Holding / Trimming without any AI."
-  },
   "tokens": [
     {
       "symbol": "SOL",
@@ -157,23 +35,18 @@
             "source": "https://en.wikipedia.org/wiki/Solana_(blockchain_platform)"
           },
           {
-            "date": "2022-11",
-            "text": "SOL collapsed after the FTX bankruptcy, because FTX and Alameda were large holders and backers.",
-            "source": "https://en.wikipedia.org/wiki/Solana_(blockchain_platform)"
-          },
-          {
             "date": "2023",
             "text": "The U.S. SEC alleged SOL qualifies as an unregistered security.",
             "source": "https://en.wikipedia.org/wiki/Solana_(blockchain_platform)"
           },
           {
             "date": "2026-12",
-            "text": "Treasury selling: Lookonchain reports wallets linked to Kyle Samani moved about 1.57M SOL ($98.6M) to FalconX and Wintermute since Nov 18; SOL Strategies sold 139,000 SOL in five days.",
+            "text": "Treasury selling: Lookonchain reports wallets linked to Kyle Samani moved about 1.57M SOL to FalconX and Wintermute since Nov 18; SOL Strategies sold 139,000 SOL in five days.",
             "source": "https://x.com/lookonchain/status/2136275581482492370"
           },
           {
             "date": "2026-12-23",
-            "text": "Catalyst: Solana says it will be post-quantum in February 2027; tokenized equities on Solana hit a $670M all-time high.",
+            "text": "Catalyst: Solana says it will be post-quantum in February 2027.",
             "source": "https://x.com/solana/status/2135564675127591303"
           }
         ],
@@ -272,16 +145,13 @@
         }
       ],
       "xNarrativeDraft": {
-        "label": "Draft summary written from the captured posts, not a production AI output",
         "whatXIsSaying": [
-          "Usage is strong: 32B non-vote transactions this year, up 43%, and apps out-earned other chains in 10 of 11 months.",
-          "Big holders are selling: Samani-linked wallets and SOL Strategies have been sending SOL to market makers and exchanges.",
-          "Roadmap: post-quantum target moved to February 2027."
-        ],
-        "bullCase": "Record usage, tokenized stocks at an all-time high, and a clear post-quantum plan.",
-        "bearCase": "Steady selling from treasury companies and early insiders while price sits near $61.",
-        "narrativeShift": "From \"SOL is cheap after the selloff\" toward \"watch insider and treasury supply\"."
-      }
+          "Developers discussed network use.",
+          "Wallet trackers reported transfers to exchanges and market makers.",
+          "Posts mentioned a February 2027 network upgrade."
+        ]
+      },
+      "catalogId": "solana"
     },
     {
       "symbol": "ENA",
@@ -487,7 +357,7 @@
             "rank": 8,
             "address": "0xf977814e90da44bfa03b6295a0616a897441acec",
             "sharePctOfSupply": 5.25,
-            "balanceTokens": 787759017.0,
+            "balanceTokens": 787759017,
             "valueUsd": 101001735,
             "isContract": false,
             "label": "Binance cold wallet (public label \"Binance: Cold Wallet\")",
@@ -615,7 +485,7 @@
             "rank": 14,
             "address": "0x70f58622158d7e609ae5839c4ad0d477f468863f",
             "sharePctOfSupply": 1.07,
-            "balanceTokens": 160000002.0,
+            "balanceTokens": 160000002,
             "valueUsd": 20514240,
             "isContract": false,
             "label": null,
@@ -773,12 +643,12 @@
         "dramaAndCatalysts": [
           {
             "date": "2025-10-10",
-            "text": "During the October 2025 crash, USDe traded far below $1 on Binance. Ethena said it was a Binance pricing issue, not a true depeg.",
+            "text": "During the October 2025 crash, USDe traded below its dollar peg on Binance. Ethena said it was a Binance pricing issue, not a true depeg.",
             "source": "https://beincrypto.com/binance-usde-ethena-depeg/"
           },
           {
             "date": "2026-12",
-            "text": "Lookonchain reports Arthur Hayes bought 15.5M ENA ($1.6M) since Dec 8.",
+            "text": "Lookonchain reports Arthur Hayes bought 15.5M ENA since Dec 8.",
             "source": "https://x.com/lookonchain/status/2136278320576930032"
           },
           {
@@ -882,16 +752,13 @@
         }
       ],
       "xNarrativeDraft": {
-        "label": "Draft summary written from the captured posts, not a production AI output",
         "whatXIsSaying": [
-          "Arthur Hayes has been buying ENA through December (15.5M ENA since Dec 8, per Lookonchain).",
-          "Ethena is expanding Ethena Pay with Wirex and adding tokenized funds like SAFO to USDe backing.",
-          "Supply watch: a team unlock lands Jan 5, 2027."
-        ],
-        "bullCase": "A well-known buyer is accumulating and USDe distribution keeps growing.",
-        "bearCase": "Team unlocks continue, and USDe yield depends on funding rates staying positive.",
-        "narrativeShift": "Attention moved from price to who is buying and to payments adoption."
-      }
+          "Trackers reported ENA purchases.",
+          "Posts covered Ethena Pay and Wirex.",
+          "A team unlock was scheduled for January."
+        ]
+      },
+      "catalogId": "ethena"
     },
     {
       "symbol": "ONDO",
@@ -1034,7 +901,7 @@
             "rank": 6,
             "address": "0xac7dc31d7eab8a15267a386151d851c992f14690",
             "sharePctOfSupply": 0.96,
-            "balanceTokens": 95738091.0,
+            "balanceTokens": 95738091,
             "valueUsd": 15033561,
             "isContract": false,
             "label": null,
@@ -1391,7 +1258,7 @@
           },
           {
             "date": "2026-12-18",
-            "text": "A Delaware court found his mother, Kathleen Allman, validly made herself CEO and formed the board. ONDO fell nearly 14% that Sunday. Ian De Bode stays acting CEO under a September order; trial set for January.",
+            "text": "A Delaware court found his mother, Kathleen Allman, validly made herself CEO and formed the board. Ian De Bode stays acting CEO under a September order; trial set for January.",
             "source": "https://x.com/TheBlockCo/status/2134769072076444046"
           },
           {
@@ -1495,16 +1362,13 @@
         }
       ],
       "xNarrativeDraft": {
-        "label": "Draft summary written from the captured posts, not a production AI output",
         "whatXIsSaying": [
-          "Governance drama: the court backed the founder's mother as CEO, and ONDO dropped about 14%.",
-          "Business keeps growing: Mizuho-owned Asset Management One MOU, record portfolio mints, 41.5% of tokenized ETFs.",
-          "Regulation: SEC repeal of Rule 611 seen as helpful for tokenized stocks."
-        ],
-        "bullCase": "Tokenization leaders signing institutions, plus friendlier U.S. market rules.",
-        "bearCase": "Control of the company is still in court, with a January trial and estate tax deadline in February.",
-        "narrativeShift": "From governance shock back to partnerships and regulation."
-      }
+          "Posts covered the leadership dispute.",
+          "Asset managers discussed tokenized funds.",
+          "Some accounts discussed Rule 611."
+        ]
+      },
+      "catalogId": "ondo-finance"
     },
     {
       "symbol": "WIF",
@@ -1533,22 +1397,12 @@
       ],
       "story": {
         "whatItDoes": "WIF is a Solana meme coin based on a photo of a dog wearing a pink knitted hat. It has no product or cash flows; its value is community attention.",
-        "whereItCameFrom": "Launched in November 2023. It reached an all-time high of $4.83 on March 31, 2024, about a $4.58B market cap.",
+        "whereItCameFrom": "Dogwifhat launched in November 2023.",
         "dramaAndCatalysts": [
-          {
-            "date": "2024-03",
-            "text": "Peak of the meme cycle; influencers such as Ansem championed it.",
-            "source": "https://decrypt.co/resources/what-is-dogwifhat-wif-solana-dog-meme-coin"
-          },
           {
             "date": "2026-12-07",
             "text": "The official account warned followers about fake contract-address launches using the dogwifhat name.",
             "source": "https://x.com/dogwifcoin/status/2129753818170863668"
-          },
-          {
-            "date": "2026-12",
-            "text": "Price is about $0.116, roughly 98% below the 2024 high.",
-            "source": "CoinGecko price pulled Dec 25, 2026"
           }
         ],
         "asOf": "Dec 25, 2026"
@@ -1628,17 +1482,14 @@
         }
       ],
       "xNarrativeDraft": {
-        "label": "Draft summary written from the captured posts, not a production AI output",
         "whatXIsSaying": [
-          "Very little serious analysis. The official account posts memes and holiday jokes.",
-          "The official account warned about fake dogwifhat contract launches.",
-          "One market account noted WIF and BONK up about 3-4% on Dec 17."
-        ],
-        "bullCase": "Still one of the best-known Solana memes, with an active official account.",
-        "bearCase": "Attention has moved to newer memes, and price is far below its high.",
-        "narrativeShift": "No clear shift this week; low posting volume from big accounts."
+          "The official account posted memes.",
+          "It also warned about imitation launches.",
+          "Few posts covered the project itself."
+        ]
       },
-      "xFeedNote": "Few high-signal accounts posted about WIF in December 2026. Show the feed with its real size; do not pad it."
+      "xFeedNote": "Few high-signal accounts posted about WIF in December 2026. Show the feed with its real size; do not pad it.",
+      "catalogId": "dogwifcoin"
     },
     {
       "symbol": "PUMP",
@@ -1667,7 +1518,7 @@
       ],
       "story": {
         "whatItDoes": "PUMP is the token of Pump.fun, the Solana launchpad where anyone can create a meme coin. Pump.fun uses half of its net revenue to buy back and burn PUMP.",
-        "whereItCameFrom": "Pump.fun launched in January 2024. PUMP launched in July 2025 through a token sale that raised about $1B at around a $4B fully diluted value.",
+        "whereItCameFrom": "Pump.fun launched in January 2024. The PUMP token sale followed in July 2025.",
         "dramaAndCatalysts": [
           {
             "date": "2025",
@@ -1681,12 +1532,12 @@
           },
           {
             "date": "2026-10",
-            "text": "Arkham data: pump.fun's on-chain treasury was about $2.8B, mostly its own PUMP (about 341B tokens).",
+            "text": "Arkham reported that most of the treasury consisted of PUMP.",
             "source": "https://cryptobriefing.com/pump-fun-on-chain-treasury-pump-token/"
           },
           {
             "date": "2026-12-19",
-            "text": "SolanaFloor ranks Pump.fun #2 by cumulative buybacks, $485.85M.",
+            "text": "SolanaFloor ranks Pump.fun #2 by cumulative buybacks..",
             "source": "https://x.com/SolanaFloor/status/2134333690004062556"
           }
         ],
@@ -1785,16 +1636,13 @@
         }
       ],
       "xNarrativeDraft": {
-        "label": "Draft summary written from the captured posts, not a production AI output",
         "whatXIsSaying": [
-          "Buybacks are the main story: #2 by cumulative buybacks and +46.4% price in 2026 in SolanaFloor's ranking.",
-          "Revenue: Pump.fun passed Tron in 7-day revenue.",
-          "Product: app features like wallet tracking, callout rewards and prediction markets."
-        ],
-        "bullCase": "Large buybacks funded by real revenue.",
-        "bearCase": "Insider vesting continues, the treasury is mostly its own token, and the lawsuit is open.",
-        "narrativeShift": "Conversation centers on buybacks versus unlock supply."
-      }
+          "SolanaFloor discussed buybacks.",
+          "Posts compared protocol fees.",
+          "Other posts covered wallet tracking and prediction markets."
+        ]
+      },
+      "catalogId": "pump-fun"
     },
     {
       "symbol": "BTC",
@@ -1830,18 +1678,13 @@
           },
           {
             "date": "2026-12-22",
-            "text": "Glassnode: U.S. spot Bitcoin ETFs saw about $14B of outflows since October 2025; ETF holders down about 40% on average.",
+            "text": "Glassnode reported outflows from US spot Bitcoin ETFs.",
             "source": "https://x.com/WuBlockchain/status/2135362517291737218"
           },
           {
             "date": "2026-12-24",
-            "text": "Spot ETFs took in $281.7M on Christmas Eve, turning the holiday week slightly positive, but December is still about $1.7B net outflow.",
+            "text": "US spot Bitcoin ETFs recorded inflows on Christmas Eve.",
             "source": "https://www.bitcoininsider.org/article/spot-bitcoin-etfs-281-7-million-christmas-eve-week-net-inflow-7-6-million"
-          },
-          {
-            "date": "2026-12",
-            "text": "Price about $49.4K, down about 16.5% for December.",
-            "source": "CoinGecko; Bitcoin Insider"
           }
         ],
         "asOf": "Dec 25, 2026"
@@ -1939,16 +1782,13 @@
         }
       ],
       "xNarrativeDraft": {
-        "label": "Draft summary written from the captured posts, not a production AI output",
         "whatXIsSaying": [
-          "ETF flows are the focus: 7-day flows still negative, but the latest day turned positive.",
-          "Long-term holders and treasuries: Strategy added 1,500 BTC; El Salvador keeps buying.",
-          "Quantum safety: coins exposed to quantum risk fell to an all-time low."
-        ],
-        "bullCase": "Holiday ETF inflows and steady treasury and sovereign buying.",
-        "bearCase": "December ETF outflows of about $1.7B and price down about 16.5% this month.",
-        "narrativeShift": "From steady ETF selling toward a possible pause in outflows."
-      }
+          "Posts focused on spot ETF flows.",
+          "Treasury purchases were in the news.",
+          "Some accounts discussed quantum computing."
+        ]
+      },
+      "catalogId": "bitcoin"
     },
     {
       "symbol": "iVOL",
@@ -1984,14 +1824,9 @@
       },
       "keyPlayerWallets": [],
       "story": {
-        "whatItDoes": "iVOL is a token that gives about 6x long exposure to Bitcoin. The Ensemble vault holds the leveraged BTC position on Hyperliquid plus a 45% USDC buffer, and rebalances when exposure drifts 10%. No margin account or liquidation price for the buyer.",
+        "whatItDoes": "Ensemble targets roughly six times the daily move of BTC. Rebalancing changes exposure. You can lose the entire amount.",
         "whereItCameFrom": "Issued by Ensemble on HyperEVM (chain 999). Ensemble listed six vault tokens on CoinGecko on Nov 23, 2026: BULL/iBULL, BEAR/iBEAR, VOL/iVOL.",
         "dramaAndCatalysts": [
-          {
-            "date": "2026-12-25",
-            "text": "iVOL share price is up 64.5% over 7 days but down 89.35% over 30 days, and down 99.22% since Sep 30. Leveraged tokens can lose most of their value.",
-            "source": "pass10-simulation/ptok-nav.json (Ensemble API)"
-          },
           {
             "date": "2026-12-15",
             "text": "Ensemble announced Jesse Proudman (Makara founder) as an advisor.",
@@ -1999,97 +1834,15 @@
           },
           {
             "date": "risk",
-            "text": "Rebalancing costs money in choppy markets, so the token can lose value even if BTC ends flat. Vault size is small: about $28.9K.",
+            "text": "Rebalancing costs money in choppy markets, so the token can lose value even if BTC ends flat.",
             "source": "https://hypertokens.io/"
           }
         ],
         "asOf": "Dec 25, 2026"
       },
-      "xFeed": [
-        {
-          "postId": "2135715205636300804",
-          "authorHandle": "@ensembleintern",
-          "authorDisplayName": "$BULL mode (ensemble Intern)",
-          "authorFollowers": 354,
-          "text": "Its been a while since I had a reason to post $iVOL\n\n+23.9% today\n\njust in time for christmas 🎄 https://t.co/LicFQKcL2G",
-          "likes": 4,
-          "reposts": 0,
-          "replies": 0,
-          "quotes": 0,
-          "bookmarks": 0,
-          "createdAtUtc": "2026-12-23T12:32:39.000Z",
-          "createdAtMt": "Dec 23, 2026 5:32 AM MT",
-          "url": "https://x.com/ensembleintern/status/2135715205636300804",
-          "stance": "bullish_price",
-          "whyIncluded": "Ensemble intern account on iVOL",
-          "source": "x_api_live"
-        },
-        {
-          "postId": "2130684960109674781",
-          "authorHandle": "@ensembleio",
-          "authorDisplayName": "Ensemble",
-          "authorFollowers": 1609,
-          "text": "From BTC to SpaceX and Anthropic, all five Ensemble long tokens were up over the same 24 hours. 🎶\n\n$iVOL +51.22%\n$BULL +26.92%\n$SPACEANT +18.65%\n$iBEAR +15.30%\n$eaccHYPE +14.23%\n\n24h change in vault value per share as of Dec 9, 15:15 UTC. https://t.co/NmuSyqoYW1",
-          "likes": 12,
-          "reposts": 3,
-          "replies": 1,
-          "quotes": 1,
-          "bookmarks": 0,
-          "createdAtUtc": "2026-12-09T15:24:15.000Z",
-          "createdAtMt": "Dec 9, 2026 8:24 AM MT",
-          "url": "https://x.com/ensembleio/status/2130684960109674781",
-          "stance": "bullish_price",
-          "whyIncluded": "Official daily move",
-          "source": "x_api_live"
-        },
-        {
-          "postId": "2129060799511757213",
-          "authorHandle": "@ensembleio",
-          "authorDisplayName": "Ensemble",
-          "authorFollowers": 1609,
-          "text": "Update: BTC fell 13.89% on Dec 4. $VOL gained 106.83% in vault value per share.\n\nIn a $10k portfolio, $9k in BTC would’ve lost about $1,250. The $1k in $VOL would’ve gained about $1,068.\n\nThat 10% allocation would’ve offset 85.5% of the BTC loss that day. https://t.co/E4owxSCsAO https://t.co/2j9tm9tWg8",
-          "likes": 10,
-          "reposts": 1,
-          "replies": 0,
-          "quotes": 2,
-          "bookmarks": 2,
-          "createdAtUtc": "2026-12-05T03:50:25.000Z",
-          "createdAtMt": "Dec 4, 2026 8:50 PM MT",
-          "url": "https://x.com/ensembleio/status/2129060799511757213",
-          "stance": "hedge_example",
-          "whyIncluded": "Official hedge example (VOL, the short twin)",
-          "source": "x_api_live"
-        },
-        {
-          "postId": "2132908748608000227",
-          "authorHandle": "@ensembleio",
-          "authorDisplayName": "Ensemble",
-          "authorFollowers": 1609,
-          "text": "Big news: @jesseproudman is joining Ensemble as an advisor.\n\nHe brought crypto baskets to the world with Makara (acquired by Betterment), then co-founded @VeniceAI, crypto’s biggest AI company.\n\nNow he’s advising us as we bring the most advanced baskets to all, via Hyperliquid. https://t.co/vnZ6FqPfoB",
-          "likes": 61,
-          "reposts": 13,
-          "replies": 8,
-          "quotes": 8,
-          "bookmarks": 9,
-          "createdAtUtc": "2026-12-15T18:40:47.000Z",
-          "createdAtMt": "Dec 15, 2026 11:40 AM MT",
-          "url": "https://x.com/ensembleio/status/2132908748608000227",
-          "stance": "neutral_team",
-          "whyIncluded": "Official team news",
-          "source": "x_api_live"
-        }
-      ],
-      "xNarrativeDraft": {
-        "label": "Draft summary written from the captured posts, not a production AI output",
-        "whatXIsSaying": [
-          "Almost no outside voices post about iVOL. Posts come from Ensemble and its intern account.",
-          "Ensemble frames its tokens as leveraged exposure without managing perps, and VOL as a BTC hedge."
-        ],
-        "bullCase": "Big upside on BTC rebounds: +64.5% in 7 days.",
-        "bearCase": "Down 89% in 30 days; leverage decay and small vault size.",
-        "narrativeShift": "Not enough posts to judge."
-      },
-      "xFeedNote": "Low coverage. The page should say \"Few posts from major accounts\" instead of filling with unrelated iVOL mentions (iVOL is also an options-volatility abbreviation)."
+      "xFeed": [],
+      "xFeedNote": "Low coverage. The page should say \"Few posts from major accounts\" instead of filling with unrelated iVOL mentions (iVOL is also an options-volatility abbreviation).",
+      "catalogId": "pt-ivol"
     }
   ],
   "wallets": [
@@ -2108,7 +1861,7 @@
           "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
           "balance": 1231887037.76,
           "usd": 157629999,
-          "sharePct": 100.0,
+          "sharePct": 100,
           "change7dPct": null
         }
       ],
@@ -2141,7 +1894,7 @@
           "atMt": "Jul 7 4:13 PM MT",
           "direction": "received",
           "token": "ENA",
-          "amount": 100.0,
+          "amount": 100,
           "counterparty": "0x1dc55d87c4143cc1829989d7ff8d580549ac0901",
           "txHash": "0x8da5609a4b42e9b8bd973560290497054160b9e8505c73c0fec5d4e02baa8f36",
           "explorer": "https://etherscan.io/tx/0x8da5609a4b42e9b8bd973560290497054160b9e8505c73c0fec5d4e02baa8f36"
@@ -2168,7 +1921,7 @@
           "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
           "balance": 1094980961.47,
           "usd": 140111749,
-          "sharePct": 100.0,
+          "sharePct": 100,
           "change7dPct": null
         }
       ],
@@ -2203,7 +1956,7 @@
           "atMt": "Dec 21 10:17 PM MT",
           "direction": "sent",
           "token": "ERC",
-          "amount": 10.0,
+          "amount": 10,
           "counterparty": "0x99796942d37f55281879a4f10341357c6709f0a1",
           "txHash": "0x3f3e7ee2b4d59b841413f230fe926f6ad4f933fc85aa7ee5dfa59f4b6f9c3414",
           "explorer": "https://etherscan.io/tx/0x3f3e7ee2b4d59b841413f230fe926f6ad4f933fc85aa7ee5dfa59f4b6f9c3414"
@@ -2213,7 +1966,7 @@
           "atMt": "Dec 21 2:20 PM MT",
           "direction": "sent",
           "token": "ENA",
-          "amount": 10.0,
+          "amount": 10,
           "counterparty": "0x99793ea7e665a0f61ca162fa96ca459971f0f0a1",
           "txHash": "0x7c16e189e40d583baa1af0819a9e49e9e6b759222e12c291a9daf4a01c36cd51",
           "explorer": "https://etherscan.io/tx/0x7c16e189e40d583baa1af0819a9e49e9e6b759222e12c291a9daf4a01c36cd51"
@@ -2223,7 +1976,7 @@
           "atMt": "Dec 17 5:50 PM MT",
           "direction": "sent",
           "token": "ERC",
-          "amount": 100.0,
+          "amount": 100,
           "counterparty": "0x06f80f90ff135e8f4827078b636441e3c258357c",
           "txHash": "0x59a7e18e3a26efc72f30541de28012e4cbedf36b5f499aa168df760bdb87ce8c",
           "explorer": "https://etherscan.io/tx/0x59a7e18e3a26efc72f30541de28012e4cbedf36b5f499aa168df760bdb87ce8c"
@@ -2243,7 +1996,7 @@
           "atMt": "Dec 17 12:36 PM MT",
           "direction": "sent",
           "token": "ENA",
-          "amount": 100.0,
+          "amount": 100,
           "counterparty": "0x06f8e384ea9bcb2dca083073e63e43ff070c357c",
           "txHash": "0x7ba96eccbe88fb43f2ac51fd7d9ca33a4a4f77fc13540924f7d7705aa27e9584",
           "explorer": "https://etherscan.io/tx/0x7ba96eccbe88fb43f2ac51fd7d9ca33a4a4f77fc13540924f7d7705aa27e9584"
@@ -2263,7 +2016,7 @@
           "atMt": "Dec 7 5:30 AM MT",
           "direction": "sent",
           "token": "ENA",
-          "amount": 390625.0,
+          "amount": 390625,
           "counterparty": "0xd09338f2039743094bb1d606260086727a8d31e3",
           "txHash": "0x84346016b725eb0f51dd2079fd18e2939a342e3f2d1546919abc180a55c4ce43",
           "explorer": "https://etherscan.io/tx/0x84346016b725eb0f51dd2079fd18e2939a342e3f2d1546919abc180a55c4ce43"
@@ -2273,7 +2026,7 @@
           "atMt": "Dec 7 5:24 AM MT",
           "direction": "sent",
           "token": "ENA",
-          "amount": 250000.0,
+          "amount": 250000,
           "counterparty": "0x51ec5c0916323e39edd1d3a6f5aa3ddd620af65e",
           "txHash": "0xa1cde0ab7cb58bbac8adb8bd5c9955f4a0541bf63a6410ab112aace435c12afd",
           "explorer": "https://etherscan.io/tx/0xa1cde0ab7cb58bbac8adb8bd5c9955f4a0541bf63a6410ab112aace435c12afd"
@@ -2313,7 +2066,7 @@
           "atMt": "Dec 7 5:03 AM MT",
           "direction": "sent",
           "token": "ENA",
-          "amount": 468750.0,
+          "amount": 468750,
           "counterparty": "0x0a00710245937986c45ac7fe4cc893c36fbe4559",
           "txHash": "0x1815a44e110a81239498b1df746c4262f06421f6e7ddc0771dfec123d899ad97",
           "explorer": "https://etherscan.io/tx/0x1815a44e110a81239498b1df746c4262f06421f6e7ddc0771dfec123d899ad97"
@@ -2341,7 +2094,7 @@
           "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
           "balance": 90824571.83,
           "usd": 14275027,
-          "sharePct": 100.0,
+          "sharePct": 100,
           "change7dPct": null
         }
       ],
@@ -2377,7 +2130,7 @@
           "atMt": "Dec 23 1:32 AM MT",
           "direction": "sent",
           "token": "ONDO",
-          "amount": 1600000.0,
+          "amount": 1600000,
           "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
           "txHash": "0xaceba4eb8d37b5ad5cfe9984883cb6af08fe25b031cffbc8aa7d1b8104b25646",
           "explorer": "https://etherscan.io/tx/0xaceba4eb8d37b5ad5cfe9984883cb6af08fe25b031cffbc8aa7d1b8104b25646"
@@ -2407,7 +2160,7 @@
           "atMt": "Dec 21 8:53 AM MT",
           "direction": "sent",
           "token": "ONDO",
-          "amount": 1400000.0,
+          "amount": 1400000,
           "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
           "txHash": "0x3f9ebf19cc57e3288bed59c8641ed4b7074bfc0216d3d7abfebd7e735bcb1352",
           "explorer": "https://etherscan.io/tx/0x3f9ebf19cc57e3288bed59c8641ed4b7074bfc0216d3d7abfebd7e735bcb1352"
@@ -2417,7 +2170,7 @@
           "atMt": "Dec 21 7:52 AM MT",
           "direction": "sent",
           "token": "ONDO",
-          "amount": 1800000.0,
+          "amount": 1800000,
           "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
           "txHash": "0x9fe6d95a9835dbda2e9cff94d07ca34c7ff52f3022eb45079a3faf8c0d87c91c",
           "explorer": "https://etherscan.io/tx/0x9fe6d95a9835dbda2e9cff94d07ca34c7ff52f3022eb45079a3faf8c0d87c91c"
@@ -2427,7 +2180,7 @@
           "atMt": "Dec 21 4:08 AM MT",
           "direction": "sent",
           "token": "ONDO",
-          "amount": 1700000.0,
+          "amount": 1700000,
           "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
           "txHash": "0x19bff0d5ca007667e26b0a276407456c05cad8888b8109ae95f261863d193d80",
           "explorer": "https://etherscan.io/tx/0x19bff0d5ca007667e26b0a276407456c05cad8888b8109ae95f261863d193d80"
@@ -2437,7 +2190,7 @@
           "atMt": "Dec 21 2:04 AM MT",
           "direction": "sent",
           "token": "ONDO",
-          "amount": 550000.0,
+          "amount": 550000,
           "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
           "txHash": "0x47f8a9ea28df5f17fb42ad917425797a456be4c9f5ce4443fa6dd6809b9fc5ad",
           "explorer": "https://etherscan.io/tx/0x47f8a9ea28df5f17fb42ad917425797a456be4c9f5ce4443fa6dd6809b9fc5ad"
@@ -2457,7 +2210,7 @@
           "atMt": "Dec 8 11:50 AM MT",
           "direction": "sent",
           "token": "ONDO",
-          "amount": 600000.0,
+          "amount": 600000,
           "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
           "txHash": "0x4808e69edd8d5916c8ce28ef21b334d804ee468e2ac245535de2bc207c0ce7f3",
           "explorer": "https://etherscan.io/tx/0x4808e69edd8d5916c8ce28ef21b334d804ee468e2ac245535de2bc207c0ce7f3"
@@ -2502,7 +2255,7 @@
           "name": "Cap",
           "chain": "ethereum",
           "contract": "0x99991c6aabba5a096f24f250b73580f5179b9999",
-          "balance": 232999990.0,
+          "balance": 232999990,
           "usd": 24300325,
           "sharePct": 24.5,
           "change7dPct": null
@@ -2512,7 +2265,7 @@
           "name": "Sentient",
           "chain": "ethereum",
           "contract": "0x56a3ba04e95d34268a19b2a4474dc979babdaf76",
-          "balance": 662999900.0,
+          "balance": 662999900,
           "usd": 18170596,
           "sharePct": 18.3,
           "change7dPct": null
@@ -2522,7 +2275,7 @@
           "name": "Lighter",
           "chain": "ethereum",
           "contract": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
-          "balance": 5940001.0,
+          "balance": 5940001,
           "usd": 14491303,
           "sharePct": 14.6,
           "change7dPct": null
@@ -2552,7 +2305,7 @@
           "name": "Ethena",
           "chain": "ethereum",
           "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
-          "balance": 52000002.0,
+          "balance": 52000002,
           "usd": 6655795,
           "sharePct": 6.7,
           "change7dPct": null
@@ -2582,7 +2335,7 @@
           "name": "edgeX",
           "chain": "ethereum",
           "contract": "0xb0076de78dc50581770bba1d211ddc0ad4f2a241",
-          "balance": 9999990.0,
+          "balance": 9999990,
           "usd": 2281625,
           "sharePct": 2.3,
           "change7dPct": null
@@ -2592,7 +2345,7 @@
           "name": "ApeX Token",
           "chain": "ethereum",
           "contract": "0x52a8845df664d76c69d2eea607cd793565af42b8",
-          "balance": 15000000.0,
+          "balance": 15000000,
           "usd": 1887638,
           "sharePct": 1.9,
           "change7dPct": null
@@ -2602,7 +2355,7 @@
           "name": "Beam",
           "chain": "ethereum",
           "contract": "0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce",
-          "balance": 500000000.0,
+          "balance": 500000000,
           "usd": 1649721,
           "sharePct": 1.7,
           "change7dPct": null
@@ -2612,7 +2365,7 @@
           "name": "Sky",
           "chain": "ethereum",
           "contract": "0x56072c95faa701256059aa122697b133aded9279",
-          "balance": 32500000.0,
+          "balance": 32500000,
           "usd": 1419952,
           "sharePct": 1.4,
           "change7dPct": null
@@ -2638,7 +2391,7 @@
           "atMt": "Dec 25 8:45 AM MT",
           "direction": "received",
           "token": "SKY",
-          "amount": 4500000.0,
+          "amount": 4500000,
           "counterparty": "0x260b364fe0d3d37e6fd3cda0fa50926a06c54cea",
           "txHash": "0xf11e9872c6a4dabcf4d5785b2612fdfb4a548f12a2427200c1fc524f471b4010",
           "explorer": "https://etherscan.io/tx/0xf11e9872c6a4dabcf4d5785b2612fdfb4a548f12a2427200c1fc524f471b4010"
@@ -2648,7 +2401,7 @@
           "atMt": "Dec 25 8:27 AM MT",
           "direction": "received",
           "token": "LIT",
-          "amount": 400000.0,
+          "amount": 400000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0x7af4081a719457919a6a0964515de47ef68aebd2906fcd9a961dc3a67c0a567d",
           "explorer": "https://etherscan.io/tx/0x7af4081a719457919a6a0964515de47ef68aebd2906fcd9a961dc3a67c0a567d"
@@ -2658,7 +2411,7 @@
           "atMt": "Dec 25 8:27 AM MT",
           "direction": "received",
           "token": "FET",
-          "amount": 8000000.0,
+          "amount": 8000000,
           "counterparty": "0x187c9fbf5bd0f266883c03f320260c407c7b4100",
           "txHash": "0x1d53ffcbd1da9efd65a6f58cb773637ea210b9e07d34b21cc70c6aaaa16d0eb8",
           "explorer": "https://etherscan.io/tx/0x1d53ffcbd1da9efd65a6f58cb773637ea210b9e07d34b21cc70c6aaaa16d0eb8"
@@ -2668,7 +2421,7 @@
           "atMt": "Dec 25 8:06 AM MT",
           "direction": "received",
           "token": "SENT",
-          "amount": 15000000.0,
+          "amount": 15000000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0xd11bbc2fd5d5b61898a92b66a7bf904a9e446e1ba9dcb77dbff1d9e8a9cf35ae",
           "explorer": "https://etherscan.io/tx/0xd11bbc2fd5d5b61898a92b66a7bf904a9e446e1ba9dcb77dbff1d9e8a9cf35ae"
@@ -2678,7 +2431,7 @@
           "atMt": "Dec 25 8:06 AM MT",
           "direction": "received",
           "token": "CAP",
-          "amount": 8000000.0,
+          "amount": 8000000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0x77fc95fd681535a9e9bace1a1d5c704b33d93cb0fc70f587caa367195797b08d",
           "explorer": "https://etherscan.io/tx/0x77fc95fd681535a9e9bace1a1d5c704b33d93cb0fc70f587caa367195797b08d"
@@ -2688,7 +2441,7 @@
           "atMt": "Dec 25 8:06 AM MT",
           "direction": "received",
           "token": "ONDO",
-          "amount": 20000000.0,
+          "amount": 20000000,
           "counterparty": "0xefef30bd1cca520619306c95091ab18473febc5c",
           "txHash": "0x74b3bc2c030b2439b647395a8ae72f2138ec14de8013be5195c7027f2f71896d",
           "explorer": "https://etherscan.io/tx/0x74b3bc2c030b2439b647395a8ae72f2138ec14de8013be5195c7027f2f71896d"
@@ -2698,7 +2451,7 @@
           "atMt": "Dec 25 7:28 AM MT",
           "direction": "received",
           "token": "CAP",
-          "amount": 40000000.0,
+          "amount": 40000000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0x530ec7e5df1127290ea32504216a99f8ef688fa477d2fba72d2da5ef22ea3601",
           "explorer": "https://etherscan.io/tx/0x530ec7e5df1127290ea32504216a99f8ef688fa477d2fba72d2da5ef22ea3601"
@@ -2708,7 +2461,7 @@
           "atMt": "Dec 22 10:30 AM MT",
           "direction": "received",
           "token": "CAP",
-          "amount": 25000000.0,
+          "amount": 25000000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0x3d7f2fd90da96201e8bb69f0015c9e478d9029116b01b324a79f1ba651dae2ac",
           "explorer": "https://etherscan.io/tx/0x3d7f2fd90da96201e8bb69f0015c9e478d9029116b01b324a79f1ba651dae2ac"
@@ -2718,7 +2471,7 @@
           "atMt": "Dec 22 2:20 AM MT",
           "direction": "sent",
           "token": "ZAMA",
-          "amount": 3000000.0,
+          "amount": 3000000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0x0e6e0f43d8d53b49ca0d9fe4e3e742952d65322f62c728bab2470fd24a7fc2dc",
           "explorer": "https://etherscan.io/tx/0x0e6e0f43d8d53b49ca0d9fe4e3e742952d65322f62c728bab2470fd24a7fc2dc"
@@ -2728,7 +2481,7 @@
           "atMt": "Dec 22 1:56 AM MT",
           "direction": "sent",
           "token": "ZAMA",
-          "amount": 900000.0,
+          "amount": 900000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0x32f64dd161df9c6bf8d968ee0936eaac1089ef3d07cc6040daf90bb3d535dcc9",
           "explorer": "https://etherscan.io/tx/0x32f64dd161df9c6bf8d968ee0936eaac1089ef3d07cc6040daf90bb3d535dcc9"
@@ -2738,7 +2491,7 @@
           "atMt": "Dec 21 8:21 PM MT",
           "direction": "sent",
           "token": "ZAMA",
-          "amount": 1500000.0,
+          "amount": 1500000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0x1c12c2efcd4287942a523394ae41b19bcb15b835e9f45ba86dd4c8bab7c402ec",
           "explorer": "https://etherscan.io/tx/0x1c12c2efcd4287942a523394ae41b19bcb15b835e9f45ba86dd4c8bab7c402ec"
@@ -2748,7 +2501,7 @@
           "atMt": "Dec 21 5:51 PM MT",
           "direction": "sent",
           "token": "ONDO",
-          "amount": 2500000.0,
+          "amount": 2500000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0x2b4c00feae73eebb8476ebd23496443a7375046353b4058d09ef97927031ca64",
           "explorer": "https://etherscan.io/tx/0x2b4c00feae73eebb8476ebd23496443a7375046353b4058d09ef97927031ca64"
@@ -2758,7 +2511,7 @@
           "atMt": "Dec 21 7:16 AM MT",
           "direction": "sent",
           "token": "FET",
-          "amount": 5500000.0,
+          "amount": 5500000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0xc93b918908048a4114f3a5e7080b918fcffe0d38471d2bda72296ce268abaf33",
           "explorer": "https://etherscan.io/tx/0xc93b918908048a4114f3a5e7080b918fcffe0d38471d2bda72296ce268abaf33"
@@ -2768,7 +2521,7 @@
           "atMt": "Dec 21 5:54 AM MT",
           "direction": "sent",
           "token": "ONDO",
-          "amount": 2000000.0,
+          "amount": 2000000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0xffb807b08ffd13c7dd363843d74e19bfb7508e30ab55d2be7e6dddabf2ff9964",
           "explorer": "https://etherscan.io/tx/0xffb807b08ffd13c7dd363843d74e19bfb7508e30ab55d2be7e6dddabf2ff9964"
@@ -2778,7 +2531,7 @@
           "atMt": "Dec 21 5:35 AM MT",
           "direction": "sent",
           "token": "SENT",
-          "amount": 12000000.0,
+          "amount": 12000000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0xd713c118527760929d9d04aa35323c4dc465e8652d20045aa8a62d55250107c8",
           "explorer": "https://etherscan.io/tx/0xd713c118527760929d9d04aa35323c4dc465e8652d20045aa8a62d55250107c8"
@@ -2788,7 +2541,7 @@
           "atMt": "Dec 20 5:40 PM MT",
           "direction": "sent",
           "token": "ONDO",
-          "amount": 5000000.0,
+          "amount": 5000000,
           "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
           "txHash": "0xb586ca2b0701813ccc962d21d2e928d985720b6bac53a98d19eb66e3bd28ce84",
           "explorer": "https://etherscan.io/tx/0xb586ca2b0701813ccc962d21d2e928d985720b6bac53a98d19eb66e3bd28ce84"
@@ -2848,7 +2601,7 @@
           "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
           "balance": 763188546.01,
           "usd": 120293025,
-          "sharePct": 100.0,
+          "sharePct": 100,
           "change7dPct": null
         }
       ],
@@ -3020,7 +2773,7 @@
           "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
           "balance": 5179207574.16,
           "usd": 816341584,
-          "sharePct": 100.0,
+          "sharePct": 100,
           "change7dPct": null
         }
       ],
@@ -3209,5 +2962,6 @@
         "reason": "Fewer than 3 holdings."
       }
     }
-  ]
+  ],
+  "builtAtMt": "Dec 25, 2026 9:39 AM MT"
 }

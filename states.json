@@ -1,0 +1,1192 @@
+[
+  {
+    "id": "home-new-visitor",
+    "section": "Home",
+    "name": "Home, new visitor",
+    "howToReachIt": "new visitor",
+    "shows": "One line of what this is, search, hero, the first shelf above the fold. No wallet needed.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/01-home.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "home-returning-meme-buyer",
+    "section": "Home",
+    "name": "Home, returning meme buyer",
+    "howToReachIt": "meme buyer",
+    "shows": "Your bag today, Keep shopping, cart and saved, Buy again, then the shelves in this shopper's order.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/71-sol_meme_sniper.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "home-returning-blue-chip-buyer",
+    "section": "Home",
+    "name": "Home, returning blue-chip buyer",
+    "howToReachIt": "blue-chip buyer",
+    "shows": "The same home, re-ordered by a different taste.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/71-btc_hodler.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "home-ai-coin-fan",
+    "section": "Home",
+    "name": "Home, AI-coin fan",
+    "howToReachIt": "AI-coin fan",
+    "shows": "Taste from views and holdings in the AI aisle.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "home-whale-wallet",
+    "section": "Home",
+    "name": "Home, whale wallet",
+    "howToReachIt": "blue-chip buyer, whale",
+    "shows": "Presets, pay-with and the animal change with wallet size.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/71-cycle_whale.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "home-connected-with-an-empty-wallet",
+    "section": "Home",
+    "name": "Home, connected with an empty wallet",
+    "howToReachIt": "empty wallet",
+    "shows": "The wallet is connected and empty: add money with a card or from another wallet.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "home-loading",
+    "section": "Home",
+    "name": "Home, loading",
+    "howToReachIt": "data loading",
+    "shows": "Skeleton shelves. No number is shown before it is read.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Local snapshot opens directly."
+  },
+  {
+    "id": "home-stale-prices",
+    "section": "Home",
+    "name": "Home, stale prices",
+    "howToReachIt": "data stale",
+    "shows": "The last read stays up with its age. Buy is paused.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "No real-time pricing in the offline build."
+  },
+  {
+    "id": "home-one-source-down",
+    "section": "Home",
+    "name": "Home, one source down",
+    "howToReachIt": "data error",
+    "shows": "One-source and not-read cards say so. An unread score is \"- -\".",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Source monitoring stays with operations."
+  },
+  {
+    "id": "preview-popup",
+    "section": "Home",
+    "name": "Preview popup",
+    "howToReachIt": "hover, long-press or the eye",
+    "shows": "Chart, scores, route, all-in cost, Add and Buy now.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/48-quick-view.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "add-turns-into-a-stepper",
+    "section": "Home",
+    "name": "Add turns into a stepper",
+    "howToReachIt": "press Add",
+    "shows": "Trash or minus, the dollars in the cart, plus. Presets under the amount.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Use compact add and edit quantities in Cart."
+  },
+  {
+    "id": "mini-cart-rail",
+    "section": "Home",
+    "name": "Mini-cart rail",
+    "howToReachIt": "meme buyer, after the first add",
+    "shows": "Running total, LOL to be earned, each line with its stepper.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Cart tab replaces the persistent tray."
+  },
+  {
+    "id": "shelf-options",
+    "section": "Home",
+    "name": "Shelf options",
+    "howToReachIt": "the shelf's menu",
+    "shows": "Why this shelf, change it, add the whole shelf, move it, remove it.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "why-am-i-seeing-this",
+    "section": "Home",
+    "name": "Why am I seeing this",
+    "howToReachIt": "meme buyer, a personal shelf",
+    "shows": "The rule, the reason, pause and reset.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/121-personal.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "why-this-shelf-heat",
+    "section": "Home",
+    "name": "Why this shelf: Heat",
+    "howToReachIt": "the Hottest shelf",
+    "shows": "The gates, the six weights, and what happens when a read is missing.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "change-a-shelf",
+    "section": "Home",
+    "name": "Change a shelf",
+    "howToReachIt": "shelf menu",
+    "shows": "Narrow by aisle and chain, change the sort.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "arrange-shelves",
+    "section": "Home",
+    "name": "Arrange shelves",
+    "howToReachIt": "\"Arrange all shelves\"",
+    "shows": "Reorder, hide, add your own, pause or clear history.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "search-as-you-type",
+    "section": "Home",
+    "name": "Search, as you type",
+    "howToReachIt": "type in search",
+    "shows": "Icon, chain, price, Nose score, warnings and Add in the dropdown. Slash focuses it.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "express-checkout-sheet",
+    "section": "Home",
+    "name": "Express checkout sheet",
+    "howToReachIt": "meme buyer, Buy now",
+    "shows": "The bill and one hold, without the cart page.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Unified checkout and explicit signature review."
+  },
+  {
+    "id": "all-coins",
+    "section": "Shop and search",
+    "name": "All coins",
+    "howToReachIt": "/shop",
+    "shows": "Filter by chain, aisle, market cap, age, volume and score.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/all.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "search-results",
+    "section": "Shop and search",
+    "name": "Search results",
+    "howToReachIt": "a search",
+    "shows": "The shop grid, narrowed.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "search-nothing-matches",
+    "section": "Shop and search",
+    "name": "Search, nothing matches",
+    "howToReachIt": "a search with no match",
+    "shows": "Filters only narrow; nothing is widened for you.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "search-finds-a-coin-that-is-off-the-shelves",
+    "section": "Shop and search",
+    "name": "Search finds a coin that is off the shelves",
+    "howToReachIt": "search \"hoot\"",
+    "shows": "Never on a shelf, always findable. Marked, with its warnings.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "search-an-address-pasted",
+    "section": "Shop and search",
+    "name": "Search, an address pasted",
+    "howToReachIt": "paste a contract address",
+    "shows": "Read against its rulebook, shown with its warnings, buyable after one extra tap.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "search-an-address-we-cannot-read",
+    "section": "Shop and search",
+    "name": "Search, an address we cannot read",
+    "howToReachIt": "paste an unknown address",
+    "shows": "Said plainly. Nothing is invented.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "an-aisle-memes",
+    "section": "Shop and search",
+    "name": "An aisle: Memes",
+    "howToReachIt": "aisle = memes",
+    "shows": "With its rulebook, the 7 rules.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "a-chain-ethereum",
+    "section": "Shop and search",
+    "name": "A chain: Ethereum",
+    "howToReachIt": "chain = Ethereum",
+    "shows": "Bought from a Solana wallet in the same cart.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "certified-only",
+    "section": "Shop and search",
+    "name": "Certified only",
+    "howToReachIt": "certified filter",
+    "shows": "The seal and its rule.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "No certification filter without verification."
+  },
+  {
+    "id": "watchlist",
+    "section": "Shop and search",
+    "name": "Watchlist",
+    "howToReachIt": "meme buyer",
+    "shows": "Saved coins.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Use local history for discovery."
+  },
+  {
+    "id": "watchlist-empty",
+    "section": "Shop and search",
+    "name": "Watchlist, empty",
+    "howToReachIt": "new visitor",
+    "shows": "With a way to start one.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "History hides when empty."
+  },
+  {
+    "id": "compare-why-shop-here",
+    "section": "Shop and search",
+    "name": "Compare: why shop here",
+    "howToReachIt": "/compare",
+    "shows": "Fees side by side, never \"cheapest\". The four animals.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Dedicated comparison marketing removed."
+  },
+  {
+    "id": "coin-page",
+    "section": "A coin",
+    "name": "Coin page",
+    "howToReachIt": "MOODENG",
+    "shows": "Nose score and the AI Crowd read with its inputs and age, warnings, route, all-in cost, the buy box, five tabs.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/44-bitcoin.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "a-coin-on-another-chain",
+    "section": "A coin",
+    "name": "A coin on another chain",
+    "howToReachIt": "LINK, meme buyer",
+    "shows": "Paid from Solana, lands on Ethereum: one bridge step.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "a-coin-you-hold",
+    "section": "A coin",
+    "name": "A coin you hold",
+    "howToReachIt": "WIF, meme buyer",
+    "shows": "Your position, and you can comment as a holder.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "a-coin-with-no-crowd-read",
+    "section": "A coin",
+    "name": "A coin with no Crowd read",
+    "howToReachIt": "USDC",
+    "shows": "A pegged coin, or too little history or talk, shows \"- -\", never a zero.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "a-coin-with-no-chart-yet",
+    "section": "A coin",
+    "name": "A coin with no chart yet",
+    "howToReachIt": "TOSHI",
+    "shows": "\"Chart not read yet\". The price and the changes are read; no line is drawn from prices that were not.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "a-coin-with-a-short-chart",
+    "section": "A coin",
+    "name": "A coin with a short chart",
+    "howToReachIt": "ACT",
+    "shows": "Read back 5 days so far: the 7-day and 30-day ranges stay closed until they are read.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "a-coin-read-for-its-market-only",
+    "section": "A coin",
+    "name": "A coin read for its market only",
+    "howToReachIt": "GOAT",
+    "shows": "No chart, no holder list and no posts yet. Heat comes from the reads that exist and says so.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "holders-tab-not-read-yet",
+    "section": "A coin",
+    "name": "Holders tab, not read yet",
+    "howToReachIt": "GOAT, Holders",
+    "shows": "The holder list is read for the largest coins first. Nothing is drawn until it is.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Omit missing facts."
+  },
+  {
+    "id": "holders-tab-wallet-records-not-read-yet",
+    "section": "A coin",
+    "name": "Holders tab, wallet records not read yet",
+    "howToReachIt": "PUMP, Holders",
+    "shows": "The bubble map and the list are read. Strong wallets and what holders also hold are not, and say so.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Unknown moves are separate from coverage."
+  },
+  {
+    "id": "posts-tab-not-read-yet",
+    "section": "A coin",
+    "name": "Posts tab, not read yet",
+    "howToReachIt": "GOAT, Posts",
+    "shows": "No posts are shown and none are counted. Holder comments still work.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Hide the section with no sources."
+  },
+  {
+    "id": "history-tab-short-history",
+    "section": "A coin",
+    "name": "History tab, short history",
+    "howToReachIt": "ACT, History",
+    "shows": "A range that was not read says so. Its high and low are never filled in.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "a-certified-coin",
+    "section": "A coin",
+    "name": "A certified coin",
+    "howToReachIt": "WIF",
+    "shows": "The seal and what it takes to keep it.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Avoid certification claims."
+  },
+  {
+    "id": "holders-tab-top-50-bubble-map",
+    "section": "A coin",
+    "name": "Holders tab, top 50 bubble map",
+    "howToReachIt": "MOODENG, Holders",
+    "shows": "Counted and grouped, never named.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "No fabricated clusters."
+  },
+  {
+    "id": "pools-tab",
+    "section": "A coin",
+    "name": "Pools tab",
+    "howToReachIt": "WIF, Pools",
+    "shows": "Depth and volume by venue.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "posts-and-comments-tab",
+    "section": "A coin",
+    "name": "Posts and comments tab",
+    "howToReachIt": "WIF, Posts, meme buyer",
+    "shows": "Recent X posts and comments from wallets that hold it. AI-moderated: hidden, never deleted. One comment a minute.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/74-voices.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "posts-and-comments-not-a-holder",
+    "section": "A coin",
+    "name": "Posts and comments, not a holder",
+    "howToReachIt": "FARTCOIN, Posts, blue-chip buyer",
+    "shows": "Reading is open. Only holders can comment.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "No write access to posts."
+  },
+  {
+    "id": "history-tab",
+    "section": "A coin",
+    "name": "History tab",
+    "howToReachIt": "MOODENG, History",
+    "shows": "Ranges and events.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "a-coin-with-warnings",
+    "section": "A coin",
+    "name": "A coin with warnings",
+    "howToReachIt": "PUMP",
+    "shows": "Each warning names its rule.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "off-the-shelves-a-failed-rule",
+    "section": "A coin",
+    "name": "Off the shelves: a failed rule",
+    "howToReachIt": "HOOT",
+    "shows": "The failed rule and the time, first. Still buyable, after one extra tap.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "the-i-understand-the-warnings-tap",
+    "section": "A coin",
+    "name": "The \"I understand the warnings\" tap",
+    "howToReachIt": "HOOT, press Add or Buy",
+    "shows": "One extra tap before Add or Buy on a coin that failed its checks.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Never override a blocked purchase."
+  },
+  {
+    "id": "not-checked-yet",
+    "section": "A coin",
+    "name": "Not checked yet",
+    "howToReachIt": "NIBBLE",
+    "shows": "Nothing has been read. Off the shelves, buyable after the same tap.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "a-coin-that-is-not-listed",
+    "section": "A coin",
+    "name": "A coin that is not listed",
+    "howToReachIt": "an unknown coin",
+    "shows": "The not-found page.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "cart-many-coins-on-many-chains",
+    "section": "Cart and checkout",
+    "name": "Cart, many coins on many chains",
+    "howToReachIt": "meme buyer",
+    "shows": "Lines with route, pay with, the animal and the bill. One hold.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/46-cart.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "cart-empty",
+    "section": "Cart and checkout",
+    "name": "Cart, empty",
+    "howToReachIt": "new visitor",
+    "shows": "Dot, and a way back to the shop.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "cart-not-signed-in-yet",
+    "section": "Cart and checkout",
+    "name": "Cart, not signed in yet",
+    "howToReachIt": "new visitor, with coins added",
+    "shows": "The cart works before you sign in and carries over.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "cart-pay-with-card",
+    "section": "Cart and checkout",
+    "name": "Cart, pay with card",
+    "howToReachIt": "empty wallet",
+    "shows": "Card to USDC in your own wallet, then this cart. Transak takes the card; we never see it.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Wallet funding only."
+  },
+  {
+    "id": "cart-pay-from-several-balances",
+    "section": "Cart and checkout",
+    "name": "Cart, pay from several balances",
+    "howToReachIt": "meme buyer, small",
+    "shows": "When one coin is not enough, the bill is paid from several balances in one order.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/66-split.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "cart-an-evm-only-wallet-buying-a-solana-coin",
+    "section": "Cart and checkout",
+    "name": "Cart, an EVM-only wallet buying a Solana coin",
+    "howToReachIt": "EVM-only wallet",
+    "shows": "The coin needs somewhere to land: add a Solana wallet first.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "cart-a-big-order",
+    "section": "Cart and checkout",
+    "name": "Cart, a big order",
+    "howToReachIt": "meme buyer, a large amount",
+    "shows": "No spending limit. A price-impact warning and a Turtle suggestion instead.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/68-turtle.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "cart-with-a-coin-that-is-off-the-shelves",
+    "section": "Cart and checkout",
+    "name": "Cart, with a coin that is off the shelves",
+    "howToReachIt": "meme buyer",
+    "shows": "It stays marked in the cart and on the bill.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "cart-price-moved-since-added",
+    "section": "Cart and checkout",
+    "name": "Cart, price moved since added",
+    "howToReachIt": "meme buyer",
+    "shows": "A notice on the line, with the age of the read.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "animal-cheetah-advanced-open",
+    "section": "Cart and checkout",
+    "name": "Animal: Cheetah, Advanced open",
+    "howToReachIt": "meme buyer",
+    "shows": "Level 1, no Tune, three Advanced controls.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Use instant checkout."
+  },
+  {
+    "id": "animal-rabbit-auto-picked",
+    "section": "Cart and checkout",
+    "name": "Animal: Rabbit, auto-picked",
+    "howToReachIt": "meme buyer",
+    "shows": "Picked because one fill would move the price 0.5% to 2%.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Use auto payment selection."
+  },
+  {
+    "id": "animal-turtle-auto-picked",
+    "section": "Cart and checkout",
+    "name": "Animal: Turtle, auto-picked",
+    "howToReachIt": "meme buyer, whale",
+    "shows": "Slices, duration and price protection, run from an order box. Tune and Advanced.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/68-turtle.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "animal-fox",
+    "section": "Cart and checkout",
+    "name": "Animal: Fox",
+    "howToReachIt": "meme buyer, whale",
+    "shows": "Never auto-picked. The extra cost in dollars before you sign. Run from an order box.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/68-fox.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "order-progress-cheetah",
+    "section": "Cart and checkout",
+    "name": "Order progress, Cheetah",
+    "howToReachIt": "after the hold",
+    "shows": "Signed, funded, bridging, filled. Lines succeed or fail on their own.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Use order progress."
+  },
+  {
+    "id": "order-progress-turtle-with-its-order-box",
+    "section": "Cart and checkout",
+    "name": "Order progress, Turtle, with its order box",
+    "howToReachIt": "whale, after the hold",
+    "shows": "Slices done, average so far, next slice. The box shows what is left in it; cancel returns the rest.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "order-progress-a-stuck-line",
+    "section": "Cart and checkout",
+    "name": "Order progress, a STUCK line",
+    "howToReachIt": "after the hold",
+    "shows": "One line did not land; the others filled. Two ways on.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "order-progress-a-line-that-failed",
+    "section": "Cart and checkout",
+    "name": "Order progress, a line that failed",
+    "howToReachIt": "after the hold",
+    "shows": "The money for that line came straight back the way it was paid. One tap retries it.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "receipt-with-lol-earned",
+    "section": "Cart and checkout",
+    "name": "Receipt, with LOL earned",
+    "howToReachIt": "order finished",
+    "shows": "Average price, cost split, time taken, the benchmark quote, the LOL counter and a share button.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/78-receipt.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "portfolio",
+    "section": "Yours",
+    "name": "Portfolio",
+    "howToReachIt": "meme buyer",
+    "shows": "Value across chains and wallets, LOL, alerts, holdings, open orders.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "portfolio-whale",
+    "section": "Yours",
+    "name": "Portfolio, whale",
+    "howToReachIt": "blue-chip buyer, whale",
+    "shows": "The same page at a larger size.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "portfolio-not-signed-in",
+    "section": "Yours",
+    "name": "Portfolio, not signed in",
+    "howToReachIt": "new visitor",
+    "shows": "Nothing to show until you sign in.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "portfolio-empty-wallet",
+    "section": "Yours",
+    "name": "Portfolio, empty wallet",
+    "howToReachIt": "empty wallet",
+    "shows": "A connected wallet with nothing in it: both addresses, and two ways to add money.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "sell-one-position",
+    "section": "Yours",
+    "name": "Sell one position",
+    "howToReachIt": "meme buyer, Sell",
+    "shows": "Amount, what you receive, route, the animal, one hold.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "sell-a-basket",
+    "section": "Yours",
+    "name": "Sell a basket",
+    "howToReachIt": "meme buyer, tick several",
+    "shows": "Several positions into the coin or coins you choose, in one order.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "sweep-dust",
+    "section": "Yours",
+    "name": "Sweep dust",
+    "howToReachIt": "meme buyer",
+    "shows": "Positions under $5 into one coin.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Manual sales only."
+  },
+  {
+    "id": "orders",
+    "section": "Yours",
+    "name": "Orders",
+    "howToReachIt": "meme buyer",
+    "shows": "Every order with its state.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "lol-the-era-buybacks-and-the-lock",
+    "section": "Yours",
+    "name": "LOL: the era, buybacks and the lock",
+    "howToReachIt": "meme buyer",
+    "shows": "Earned, the era meter, where every fee dollar goes, the buyback ticker.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/109-calculator.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "the-public-lock-page",
+    "section": "Yours",
+    "name": "The public lock page",
+    "howToReachIt": "/lol, The public lock",
+    "shows": "Every buyback, its amount and the day it unlocks.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "lol-not-signed-in",
+    "section": "Yours",
+    "name": "LOL, not signed in",
+    "howToReachIt": "new visitor",
+    "shows": "The rule and the ledger, with no balance.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "refer-a-friend",
+    "section": "Yours",
+    "name": "Refer a friend",
+    "howToReachIt": "meme buyer",
+    "shows": "Your link, the shoppers you referred and the LOL earned from them.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/109-calculator.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "refer-a-friend-nobody-yet",
+    "section": "Yours",
+    "name": "Refer a friend, nobody yet",
+    "howToReachIt": "AI-coin fan",
+    "shows": "The link and the rule, with nothing earned yet.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "connect-a-wallet",
+    "section": "Wallets and adding money",
+    "name": "Connect a wallet",
+    "howToReachIt": "new visitor, Connect wallet",
+    "shows": "Wallet only at launch. Any popular wallet, and the \"referred by\" line from a shared link.",
+    "verdict": "changed",
+    "picture": "screenshots/390x664-light/70-wallet-menu.png",
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "your-wallets",
+    "section": "Wallets and adding money",
+    "name": "Your wallets",
+    "howToReachIt": "meme buyer, the wallet chip",
+    "shows": "Several wallets on one profile: where buys land on each chain, the paying wallet, where LOL lands.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "no-solana-address-lol-is-waiting",
+    "section": "Wallets and adding money",
+    "name": "No Solana address: LOL is waiting",
+    "howToReachIt": "EVM-only wallet, /lol",
+    "shows": "\"Add a Solana wallet to receive LOL.\" It adds up until you do.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "your-wallets-evm-only",
+    "section": "Wallets and adding money",
+    "name": "Your wallets, EVM only",
+    "howToReachIt": "EVM-only wallet, the wallet chip",
+    "shows": "The same sheet, asking for a Solana wallet.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "pay-with-card-before-transak-opens",
+    "section": "Wallets and adding money",
+    "name": "Pay with card: before Transak opens",
+    "howToReachIt": "empty wallet, Buy with card",
+    "shows": "How much, where it lands, and whose fee it is.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Card onramp outside paper scope."
+  },
+  {
+    "id": "pay-with-card-transak-s-window",
+    "section": "Wallets and adding money",
+    "name": "Pay with card: Transak's window",
+    "howToReachIt": "\"Continue to Transak\"",
+    "shows": "Transak's widget takes the card. USDC lands in your wallet, then the order is yours to sign.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Card onramp outside paper scope."
+  },
+  {
+    "id": "add-money-to-an-empty-wallet",
+    "section": "Wallets and adding money",
+    "name": "Add money to an empty wallet",
+    "howToReachIt": "empty wallet, portfolio",
+    "shows": "With a card, or by sending coins from another wallet.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "receive-from-another-wallet",
+    "section": "Wallets and adding money",
+    "name": "Receive from another wallet",
+    "howToReachIt": "empty wallet, portfolio",
+    "shows": "Your addresses, with the chains each one takes.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "swap",
+    "section": "Swap, alerts, help and records",
+    "name": "Swap",
+    "howToReachIt": "meme buyer",
+    "shows": "One box: pay with any balance, get any coin on any chain. The same route, fee, animals and LOL as the cart.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "swap-across-chains",
+    "section": "Swap, alerts, help and records",
+    "name": "Swap across chains",
+    "howToReachIt": "meme buyer",
+    "shows": "Paid on Solana, lands on Ethereum: one bridge step, printed on the bill.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "swap-a-small-one-with-a-costly-route",
+    "section": "Swap, alerts, help and records",
+    "name": "Swap, a small one with a costly route",
+    "howToReachIt": "meme buyer",
+    "shows": "Network and bridge costs over 5% of the swap are said before you sign. The smallest swap is $5.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "swap-not-signed-in-yet",
+    "section": "Swap, alerts, help and records",
+    "name": "Swap, not signed in yet",
+    "howToReachIt": "new visitor",
+    "shows": "The bill is final first. Connecting comes last.",
+    "verdict": "kept",
+    "picture": null,
+    "reason": "Design intent retained. Use the screen coverage report for tested paths."
+  },
+  {
+    "id": "alerts",
+    "section": "Swap, alerts, help and records",
+    "name": "Alerts",
+    "howToReachIt": "meme buyer",
+    "shows": "Push, email, Telegram and SMS. Alerts only, never marketing.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "alerts-with-places-switched-on",
+    "section": "Swap, alerts, help and records",
+    "name": "Alerts, with places switched on",
+    "howToReachIt": "meme buyer",
+    "shows": "Tick what you want to be told, place by place.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "help-the-ai-helper",
+    "section": "Swap, alerts, help and records",
+    "name": "Help: the AI helper",
+    "howToReachIt": "meme buyer",
+    "shows": "It explains orders, bills, routes, scores and rules. It cannot move money.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "help-asked-for-advice",
+    "section": "Swap, alerts, help and records",
+    "name": "Help: asked for advice",
+    "howToReachIt": "meme buyer",
+    "shows": "It says no, and points at what has been read about the coin.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "help-passed-to-a-person",
+    "section": "Swap, alerts, help and records",
+    "name": "Help: passed to a person",
+    "howToReachIt": "meme buyer",
+    "shows": "A ticket, what the person can see, and what nobody will ever ask for.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "records",
+    "section": "Swap, alerts, help and records",
+    "name": "Records",
+    "howToReachIt": "meme buyer",
+    "shows": "Orders with receipts, profit and loss for each coin, LOL earned.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "records-export-a-csv",
+    "section": "Swap, alerts, help and records",
+    "name": "Records, export a CSV",
+    "howToReachIt": "meme buyer",
+    "shows": "Orders, profit and loss, and LOL each export as a file.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "records-not-signed-in",
+    "section": "Swap, alerts, help and records",
+    "name": "Records, not signed in",
+    "howToReachIt": "new visitor",
+    "shows": "Nothing to show until a wallet connects.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "buying-is-paused-home",
+    "section": "When a switch is paused",
+    "name": "Buying is paused: home",
+    "howToReachIt": "buying paused",
+    "shows": "A plain notice on every page. Add and Buy answer with the same notice.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "buying-is-paused-the-cart",
+    "section": "When a switch is paused",
+    "name": "Buying is paused: the cart",
+    "howToReachIt": "buying paused",
+    "shows": "The cart is kept and the bill still shows. The hold is off. Selling and cancelling still work.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "buying-is-paused-selling-still-works",
+    "section": "When a switch is paused",
+    "name": "Buying is paused: selling still works",
+    "howToReachIt": "buying paused, Sell",
+    "shows": "Selling is never paused, so nobody is trapped.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "turtle-and-fox-are-paused",
+    "section": "When a switch is paused",
+    "name": "Turtle and Fox are paused",
+    "howToReachIt": "slow orders paused, whale",
+    "shows": "Slow orders cannot start. Cheetah and Rabbit work, and the bill offers Rabbit.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "sending-lol-is-paused",
+    "section": "When a switch is paused",
+    "name": "Sending LOL is paused",
+    "howToReachIt": "LOL minting paused",
+    "shows": "Orders work. LOL earned is queued, never lost, and the bill says so.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "buybacks-are-paused",
+    "section": "When a switch is paused",
+    "name": "Buybacks are paused",
+    "howToReachIt": "buybacks paused, /lol",
+    "shows": "Nothing changes for shoppers. The LOL page says the buyback is paused.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "today-the-daily-routine",
+    "section": "Admin desk (staff only)",
+    "name": "Today: the daily routine",
+    "howToReachIt": "\"Admin desk\" in the top bar",
+    "shows": "Six steps, each opening the screen it needs, and the daily note written from the desk.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "stuck-orders",
+    "section": "Admin desk (staff only)",
+    "name": "STUCK orders",
+    "howToReachIt": "Stuck",
+    "shows": "The five facts for each one, \"Send to the build team\", and what to tell the shopper.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "pause-switches",
+    "section": "Admin desk (staff only)",
+    "name": "Pause switches",
+    "howToReachIt": "Switches",
+    "shows": "Four switches. Pausing is one press. There is no button to switch one back on.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "pause-switches-buying-paused",
+    "section": "Admin desk (staff only)",
+    "name": "Pause switches, buying paused",
+    "howToReachIt": "Switches, buying paused",
+    "shows": "Who paused it and when, and \"Write down what you paused and why\".",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "era-and-buyback",
+    "section": "Admin desk (staff only)",
+    "name": "Era and buyback",
+    "howToReachIt": "LOL",
+    "shows": "The era meter, the mint check with its two limits, and yesterday's buyback.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "monitor-alerts",
+    "section": "Admin desk (staff only)",
+    "name": "Monitor alerts",
+    "howToReachIt": "Alerts",
+    "shows": "What the monitor saw, with the screen each one needs.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "shelves-and-coins",
+    "section": "Admin desk (staff only)",
+    "name": "Shelves and coins",
+    "howToReachIt": "Shelves",
+    "shows": "Pin or pull a pick, pull a shelf, pull a coin from every shelf.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "escalations",
+    "section": "Admin desk (staff only)",
+    "name": "Escalations",
+    "howToReachIt": "Help",
+    "shows": "What the AI helper could not solve, with a reply to send. Money by hand is done by a person, Jason or Vanessa, and never from the desk.",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  },
+  {
+    "id": "tests",
+    "section": "Admin desk (staff only)",
+    "name": "Tests",
+    "howToReachIt": "Tests",
+    "shows": "The overnight report, the 12 human tests on three devices, and \"Record a problem\".",
+    "verdict": "removed",
+    "picture": null,
+    "reason": "Operations, support and incident states remain host responsibilities outside the public demo."
+  }
+]

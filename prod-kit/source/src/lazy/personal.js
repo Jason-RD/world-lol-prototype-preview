@@ -1,14 +1,17 @@
+import {homeLeg} from '../../../holder.js';
 // The catalog adapter and UI projections live outside the supplied pure engine.
-import {buildPersonalizedStorefront} from '../../../personalization-engine.js';
+import {buildPersonalizedStorefront,hedgeSize} from '../../../personalization-engine.js';
 import data from '../../../inputs/personalization/demo-wallet-personas.json';
 import {personalization_rules as rules,perp_tokens,packs as defaults} from '../../../ai-formula/storefront-formula.json';
 const W=globalThis.W,{S,esc,go,ico,t,usd,byId}=W;
+for(const p of data.personas)for(const key of ['tagline','name','story'])if(p[key])p[key]=p[key].replace(/Pass [0-9]+ */g,'');
 const owners=new Map(data.personas.map(p=>[p.id,p])),group=x=>Object.entries(rules.profile.asset_groups).find(([,v])=>v.includes(x.toUpperCase()))?.[0]||x.toUpperCase();
 const aliases14=new Map();
 const canonical=s=>{if(!aliases14.has(s))aliases14.set(s,group(s));return aliases14.get(s)};
 const coins=W.coins.map(c=>({...c,sale:c.sale&&!c.pegged&&!c.counsel&&!WRank9.blocked(c)&&!!(c.line&8),swaps24h:(c.buys||0)+(c.sells||0),dexVol:c.dex}));
-const viable=c=>c.sale&&c.on&&c.pool>=1e6&&!c.stock&&c.aisle!=='wrapped';
-const idx=new Map(coins.filter(viable).sort((a,b)=>a.pool-b.pool).map(c=>[c.sym,c]));
+const viable=homeLeg;
+const pool16=coins.filter(viable);
+const idx=new Map(pool16.slice().sort((a,b)=>a.pool-b.pool).map(c=>[c.sym,c]));
 const catalog={coins,perpTokens:W.ptoks.filter(c=>c.sale).map(c=>({sym:c.sym,ensembleSizeUsd:c.vaultSize}))};
 const formula={personalization_rules:rules,perp_tokens,packs:defaults};
 for(const p of owners.values()){
@@ -46,7 +49,7 @@ function apply(reset=false){
  const plan=P.plan=P.compute();
  if(plan.defaultDisplayMode==='table'&&!globalThis.WMarket)W.need('js/market').then(()=>W.draw(true));
  if(S.restricted&&plan.heroMode==='perps')plan.heroBanner.line="Frequently swapped coins outside your wallet.";
- P.version++;memo=null;stamp=fingerprint();
+ P.version++;buckets.clear();memo=null;stamp=fingerprint();
  shelves=plan.shelfOrder.slice(1).map(r=>({...r,id:aliases[r.key]||'pw_'+r.key}));
  byKey=Object.fromEntries(shelves.map(r=>[r.id,r]));
  for(const r of shelves)if(r.id.startsWith('pw_'))W.SPECIAL[r.id]={t:'pw.'+r.key+'|'+r.title,y:'pwy.'+r.key+'|'+(r.subtitle||reason(r)),html:pg=>personalRow(pg,r),sig:()=>P.version};
@@ -56,9 +59,11 @@ function apply(reset=false){
    for(const k of S.look.up)if(k.startsWith('home:'))S.look.up.delete(k);
    S.look.up.add('home:popular');
    const id=S.who;
+   const resetRails=()=>{if(id===S.who)for(const t of document.querySelectorAll('.w-row--popular .w-row__track,[class*="w-row--pw_"] .w-row__track')){t.style.scrollSnapType='none';t.scrollTo({left:0,behavior:'instant'});requestAnimationFrame(()=>{if(t.isConnected){t.scrollTo({left:0,behavior:'instant'});t.style.scrollSnapType=''}})}};
+   requestAnimationFrame(resetRails);
    requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(id!==S.who||S.route.name!=='home')return;
-    S.look.up.add('home:ptoks');S.look.up.add('home:trios');W.draw()
+    S.look.up.add('home:ptoks');S.look.up.add('home:trios');W.draw();requestAnimationFrame(resetRails)
    }));
   }
   S.lens='';S.market={};S.display=plan.defaultDisplayMode==='table'?1:0; S.times.home=({'1h':1,'24h':0,'7d':1,'30d':2})[plan.defaultTimeframe];
@@ -73,15 +78,29 @@ function order(base){
  if(!ids.includes('trios'))ids.splice(4,0,'trios');
  if(!S.restricted&&!ids.includes('ptoks'))ids.splice(5,0,'ptoks');
  const all=[...new Set([...ids,...base.on,...base.more])],n=innerWidth<720?7+Number(!!S.recent?.length):Math.max(ids.length,base.on.length);
- const on=all.filter(x=>x!=='keep'||S.recent?.length).filter(x=>x!=='ptoks'||!S.restricted).slice(0,n);
+ const on=all.filter(x=>!x.startsWith('pw_')||byKey[x]&&(byKey[x].filter.lol||enough(byKey[x]))).filter(x=>x!=='keep'||S.recent?.length).filter(x=>x!=='ptoks'||!S.restricted).slice(0,n);
  if(!on.includes('keep'))on.push('keep');
  return {on,more:all.filter(i=>!on.includes(i))}
 }
+const buckets=new Map();
 function bucket(r){
- const {filter:f}=r,blocked=c=>!c||owns(c)||S.declines[c.id]||!viable(c)||!c.line;
- let l=coins.filter(c=>!blocked(c)&&(!f.meme||c.meme)&&(!f.blueChip||c.cats.includes('blue-chips'))&&(!f.defi||c.cats.includes('defi'))&&(!f.rwa||c.cats.includes('rwa'))&&(!f.ai||c.cats.includes('ai'))&&(!f.chain||c.home===f.chain)&&(!f.poolMinUsd||c.pool>=f.poolMinUsd)&&(!f.payableFromFundedChains||P.plan.checkoutHints.fundedChains.includes(c.home))&&(!f.paceUp||c.x7>1));
+ if(buckets.has(r.id))return buckets.get(r.id);
+ const list=buildBucket(r);buckets.set(r.id,list);return list;
+}
+function enough(r){
+ if(buckets.has(r.id))return buckets.get(r.id).length>=3;
+ let n=0;
+ for(const c of pool16)if(matchRule(c,r)&&++n===3)return true;
+ return false
+}
+function matchRule(c,r){
+ const f=r.filter;
+ return !S.declines[c.id]&&!held.has(canonical(c.sym))&&(!f.meme||c.meme)&&(!f.blueChip||c.cats.includes('blue-chips'))&&(!f.defi||c.cats.includes('defi'))&&(!f.rwa||c.cats.includes('rwa'))&&(!f.ai||c.cats.includes('ai'))&&(!f.chain||c.home===f.chain)&&(!f.poolMinUsd||c.pool>=f.poolMinUsd)&&(!f.payableFromFundedChains||P.plan.checkoutHints.fundedChains.includes(c.home))&&(!f.paceUp||c.x7>1)&&(r.sort!=='pace_1h_desc'||byId[c.id].pace_h1>=1.5&&byId[c.id].usd_h1>=10000)
+}
+function buildBucket(r){
+ let l=pool16.filter(c=>matchRule(c,r)&&!owns(c));
  const by=({mcap_desc:'mcap',pool_desc:'pool',dexVol24h_desc:'dex',pace_desc:'x7',pace_1h_desc:'pace_h1',formula_meme_score:'d1'})[r.sort]||'swaps24h';
- if(by==='pace_h1')l=l.filter(c=>byId[c.id].pace_h1>0);
+
  const score=c=>byId[c.id][by]??c[by]??0;
  return [...new Map(l.sort((a,b)=>score(b)-score(a)||b.pool-a.pool||a.id.localeCompare(b.id)).map(c=>[c.sym,c.id])).values()].map(id=>byId[id]).slice(0,12)
 }
@@ -91,29 +110,40 @@ function strip(list,span){
 function personalRow(pg,r){
  const h=W.head(pg,r.id,null);
  if(r.filter.lol)return h+`<a class="persona-reward" href="#/lol">${W.lolPic(38)}${W.lolText(S.lol?.waiting||0)} LOL ready to collect ${ico('right')}</a>`;
- const l=bucket(r);if(!l.length)return h+'<p class="pw-empty">No matching activity in this snapshot.</p>';
+ const l=bucket(r);if(l.length<3)return '';
  const span=r.key==='spikes_1h'?'h1':r.key==='faster_week'?'w':({ '7d':'w','30d':'m'})[P.plan.defaultTimeframe]||'d';
  return h+strip(l,span)
 }
 function eligible(c){
  return c&&viable(c)&&!c.backed&&!c.oddv&&c.dex>0&&c.buys+c.sells>0&&c.dex/(c.buys+c.sells)>=W.FORMULA.popular.trade_floor&&!S.declines[c.id]&&!owns(c)&&!S.cart.some(x=>x.id===c.id);
 }
+const themes={sol_meme_sniper:['Solana',c=>c.home==='solana'],base_social:['Base',c=>c.home==='base'],bnb_retail:['BNB Chain',c=>c.home==='bnb'],hyperevm_perps:['HyperEVM',c=>c.home==='hyperevm'],rwa_allocator:['Real assets',c=>c.cats.includes('rwa')],ai_gaming:['AI',c=>c.cats.includes('ai')],micro_degen:['Memes',c=>c.meme],btc_hodler:['Blue chips',c=>c.cats.includes('blue-chips')],eth_maxi:['Ethereum',c=>c.home==='ethereum']};
 function subtitle(){
- const a=P.plan,first=a.recommendedTokens[0],r=memo?.[0]||a.recommendedTokens.find(x=>eligible(byId[x.id]));
- if(!first||!r)return a.heroBanner.line;
- return a.heroBanner.line.replace(new RegExp('\\b'+first.symbol.replace(/[^A-Za-z0-9]/g,'.')+'\\b','g'),()=>byId[r.id].sym)
+ const a=picks(),th=themes[S.who],n=th?a.filter(r=>th[1](byId[r.id])).length:0;
+ return (n?th[0]+' · '+n+' of '+a.length+' · ':'')+a.slice(0,3).map(r=>byId[r.id].sym).join(', ')+' and more by trading activity'
 }
-const highActivity=coins.filter(viable).sort((a,b)=>b.swaps24h-a.swaps24h);
-function recs(fallback){
+function confirmation(){
+ if(!active()||!globalThis.SH)return '';
+ const first=picks().slice(0,3).map(r=>esc(byId[r.id].sym)).join(', ');
+ return first?`<button type="button" class="picked16" ${go('why16')}>Picked for your wallet: <strong>${first}.</strong> <u>Why?</u></button>`:'';
+}
+W.ACT.why16=()=>W.open('why16');
+W.OVER.why16=()=>W.sheet('Why these picks?',`<p>${esc(subtitle())}.</p><p>We start with your wallet’s interests and trading activity from Dec 23. We skip coins you hold, including wrapped versions, and check pool depth. You decide what to add.</p>`);
+const highActivity=pool16.slice().sort((a,b)=>b.swaps24h-a.swaps24h);
+function picks(fallback){
  if(!memo){
   const used=new Set();
-  memo=[...P.plan.recommendedTokens,...fallback,...highActivity].filter(r=>{
+  const all=[...P.plan.recommendedTokens,...(fallback||globalThis.SH?.popular().list||[]),...highActivity],th=themes[S.who];
+  memo=(th?[...all.filter(x=>th[1](byId[x.id])),...all]:all).filter(r=>{
    const c=byId[r.id],key=canonical(c.sym);
    if(used.size>=W.FORMULA.popular.length||used.has(key)||!eligible(c))return false;
    used.add(key);return true
   }).slice(0,W.FORMULA.popular.length)
  }
- const rows=memo.filter(r=>!S.declines[r.id]&&!owns(byId[r.id]));
+ return memo.filter(r=>!S.declines[r.id]&&!owns(byId[r.id]));
+}
+function recs(fallback){
+ const rows=picks(fallback);
  return strip(rows.map(r=>byId[r.id]),W.homeSpan())+
  `<details class="pw-reasons" data-k="pw-reasons"><summary>Why these picks?</summary>${rows.map(r=>`<a href="#/coin/${r.id}"><b>${esc(byId[r.id].sym)}</b> ${esc(r.why||'Frequently swapped in the Dec 23 snapshot')}</a>`).join('')}</details>`
 }
@@ -156,12 +186,12 @@ function pitch(){
  const c=W.ptoks.find(x=>x.sym===u.token);
  if(!c||owns(c))return '';
  const n=u.suggestedUsd;
- const room=Math.max(0,W.maxOf(c)-(S.cart.find(x=>x.id===c.id)?.usd||0)),add=Math.min(room,n||0);
- const detail=n>room?'The half-hedge estimate of '+usd(n)+' exceeds the remaining order limit. '+(room>=10?'You can add up to '+usd(room)+'.':'This order is at its limit.'):u.why;
- return `<aside class="pw-idea"><a href="#/perps/tokens/${c.sym}">${u.mode==='btc_hedge'?'<b>Hedge half your BTC today</b>':''}<strong>${esc(u.exposure)} · ${esc(c.sym)} ›</strong><span>${esc(detail)} ${esc(u.caveat||u.riskLine)}</span></a>${add>=10?`<button ${go('addUsd',c.id+':'+add)}>+ ${usd(add)}</button>`:''}</aside>`
+ const add=u.token==='VOL'?hedgeSize(P.plan.profile.btcUsd,c.vaultSize,S.cart.find(x=>x.id===c.id)?.usd||0,W.maxOf(c)):0;
+ const detail=add&&add!==n?'This amount fits the remaining order and vault limits.':u.why;
+ return `<aside class="pw-idea"><a href="#/perps/tokens/${c.sym}">${u.mode==='btc_hedge'?'<b>Hedge your BTC for a day or two</b>':''}<strong>${esc(u.exposure)} · ${esc(c.sym)} ›</strong><span>${esc(detail)} ${esc(u.caveat||u.riskLine)}</span></a>${add>=10?`<button ${go('addUsd',c.id+':'+add)}>+ ${usd(add)}</button>`:''}</aside>`
 }
 function hints(q){
- if(!active())return '';
+ if(!active()||!globalThis.SH)return '';
  const h=P.plan.checkoutHints;
  if(h.gasNote){
   const sources=q.by.map(b=>WP.payOf(b.key));
@@ -180,5 +210,5 @@ function menu(tries){
  return `<details class="pw-why"><summary>Why this layout · ${label(p.traderStyle)}</summary><p>${label(p.sizeBand)} · ${label(p.chainProfile)} · ${label(p.concentrationRisk)}</p><p>${p.swaps30d} swaps in 30 days · ${P.plan.defaultTimeframe.toUpperCase()} · ${P.plan.defaultDisplayMode}</p><p>Quick add · ${P.plan.quickAddPresets.labels.join(' / ')}</p></details>${buttons}`
 }
 const tags=['Market','Welcome back','Multi-chain','Holdings','Low gas','BTC holder','ETH holder','SOL memes','Dry powder','Base social','BNB picks','HyperEVM','Real assets','Large caps','AI & gaming','Micro caps'];
-const P=globalThis.P13={tag:()=>active()?(S.who==='holder'?new Set(S.wallet.money.filter(x=>x.n>0).map(x=>x.id)).size+' assets':tags[data.personas.findIndex(x=>x.id===S.who)]||'Connected'):'',subtitle,active,apply,sync,owns,order,menu,views,recs,hints,pitch,packs,lead,version:0,people:data.personas,amounts:()=>active()?P.plan.quickAddPresets.amounts:null,sniper:()=>active()&&P.plan.defaultTimeframe==='1h'&&!S.lens};
+const P=globalThis.P13={tag:()=>active()?(S.who==='holder'?new Set(S.wallet.money.filter(x=>x.n>0).map(x=>x.id)).size+' assets':tags[data.personas.findIndex(x=>x.id===S.who)]||'Connected'):'',bucket,confirmation,subtitle,active,apply,sync,owns,order,menu,views,recs,hints,pitch,packs,lead,version:0,people:data.personas,amounts:()=>active()?P.plan.quickAddPresets.amounts:null,sniper:()=>active()&&P.plan.defaultTimeframe==='1h'&&!S.lens};
 apply(false);

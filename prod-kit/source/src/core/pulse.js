@@ -29,8 +29,8 @@ export function pulse(k){
   (meme||idx!==0)?(kinds[0]==='mover'?a[idx]+' volume':'24h volume leaders'):page==='home'?'Breakouts today':page==='rwa'?'Gold first':'Leaders & movers';
  const action=meme?'<a class="p-sample" href="#/launch">Launchpads →</a>':'';
  const tabs=a.length?`<div class="p-time" role="group" aria-label="Opening timeframe">${a.map((s,i)=>`<button ${go('pulse',k+':'+i)} aria-pressed="${idx===i}">${s}</button>`).join('')}</div>`:'';
- const controls=`<div class="p-top"><div class="p-brand"><h1>${esc(title)}${page==="home"&&globalThis.P13?.tag?.()?`<small class="tag15">${esc(P13.tag())}</small>`:""}</h1><span>Dec 23</span></div>${tabs}
- <button type="button" class="p-option" ${go('chartOptions',page)} aria-haspopup="dialog" aria-label="Chart settings and ranking" title="Chart settings and ranking">${ico('filter')}<span>${order}</span><b>+$${S.amt}</b></button>
+ const controls=`${page==="home"?globalThis.P13?.confirmation?.()||"":""}<div class="p-top" data-k="market-controls"><div class="p-brand"><h1>${esc(title)}${page==="home"&&globalThis.P13?.tag?.()?`<small class="tag15">${esc(P13.tag())}</small>`:""}</h1><span>Dec 23</span></div>${tabs}
+ <button type="button" class="p-option" ${go('chartOptions',page)} aria-haspopup="dialog" aria-label="Chart settings and ranking" title="Chart settings and ranking">${ico('filter')}<span>${order}</span><b>Each tap adds $${S.amt}</b></button>
  ${views()}${action}</div>`;
  const after=links();
  if(S.display)return controls+(globalThis.WMarket?globalThis.WMarket.board(k,scope(k)):'')+after;

@@ -1,5 +1,5 @@
 {
-  "note": "16 simulated world.lol customer wallets. All addresses are shortened demo placeholders marked demo_simulation. Dollar values use the Pass 12 price snapshot (Dec 23, 2026) and Ensemble Perp Token NAVs (Dec 25, 2026). Tokens missing from the Pass 12 catalog (WBTC, CBBTC, stETH, DEGEN, TOSHI, MEW, GIGA) use demo placeholder prices and carry catalogNote.",
+  "note": "16 simulated world.lol customer wallets. All addresses are shortened demo placeholders marked demo_simulation. Dollar values use the price snapshot (Dec 23, 2026) and Ensemble Perp Token NAVs (Dec 25, 2026). Tokens missing from the catalog (WBTC, CBBTC, stETH, DEGEN, TOSHI, MEW, GIGA) use demo placeholder prices and carry catalogNote.",
   "version": "1.0",
   "builtAt": "2026-12-25",
   "groups": [
@@ -76,7 +76,7 @@
       "id": "returning",
       "pass12Id": "buyer",
       "name": "Returning window shopper",
-      "tagline": "Connected the Pass 12 shopping wallet, looked at SOL and WIF, has not swapped yet.",
+      "tagline": "Connected the shopping wallet, looked at SOL and WIF, has not swapped yet.",
       "group": "Newcomer",
       "tier": "active",
       "connected": true,
@@ -183,7 +183,7 @@
           "amount": 0.3,
           "assetGroup": "BNB",
           "kind": "blue",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 2.3
         }
       ],
@@ -227,7 +227,7 @@
       ],
       "cart": [],
       "orders": null,
-      "story": "Same balances as the Pass 12 shopping wallet. Came back after viewing SOL and WIF. Keep shopping should bring those two back.",
+      "story": "Same balances as the shopping wallet. Came back after viewing SOL and WIF. Keep shopping should bring those two back.",
       "expect": {
         "sizeBand": "active",
         "chainProfile": "multi_chain",
@@ -238,7 +238,7 @@
     {
       "id": "buyer",
       "pass12Id": "buyer",
-      "name": "Shopping wallet (Pass 12)",
+      "name": "Shopping wallet",
       "tagline": "USDC and USDT ready to spend on five chains, plus a little SOL, ETH and BNB.",
       "group": "Whales & Dry Powder",
       "tier": "active",
@@ -346,7 +346,7 @@
           "amount": 0.3,
           "assetGroup": "BNB",
           "kind": "blue",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 2.3
         }
       ],
@@ -392,7 +392,7 @@
       ],
       "cart": [],
       "orders": null,
-      "story": "Pass 12 'Shopping wallet': funded and ready to check out in one go. Mostly stablecoins, so it reads as dry powder.",
+      "story": "'Shopping wallet': funded and ready to check out in one go. Mostly stablecoins, so it reads as dry powder.",
       "expect": {
         "sizeBand": "active",
         "chainProfile": "multi_chain",
@@ -403,7 +403,7 @@
     {
       "id": "holder",
       "pass12Id": "holder",
-      "name": "Existing LOL power holder (Pass 12 portfolio wallet)",
+      "name": "Existing LOL power holder (portfolio wallet)",
       "tagline": "19 balances across five chains, including two Perp Tokens, and LOL rewards waiting.",
       "group": "Perps/DeFi",
       "tier": "active",
@@ -591,7 +591,7 @@
           "amount": 0.08,
           "assetGroup": "BNB",
           "kind": "blue",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 0.6
         },
         {
@@ -659,8 +659,8 @@
         "ondo-finance"
       ],
       "cart": [],
-      "orders": "Pass 12 holder orders W-1042, W-1037, W-1029, W-1011, W-0988 and slow orders S-204 (Turtle), S-198 (Fox).",
-      "story": "Pass 12 'Portfolio wallet'. Owns a bit of everything, so the job is to show what is hot that it does not own yet.",
+      "orders": "holder orders W-1042, W-1037, W-1029, W-1011, W-0988 and slow orders S-204 (Turtle), S-198 (Fox).",
+      "story": "'Portfolio wallet'. Owns a bit of everything, so the job is to show what is hot that it does not own yet.",
       "expect": {
         "sizeBand": "active",
         "chainProfile": "multi_chain",
@@ -670,7 +670,7 @@
     {
       "id": "trouble",
       "pass12Id": "trouble",
-      "name": "Dust and low-gas trouble wallet (Pass 12 limited balance)",
+      "name": "Dust and low-gas trouble wallet (limited balance)",
       "tagline": "Money sits on Ethereum and BNB, but almost no SOL for fees, and a half-finished order.",
       "group": "Newcomer",
       "tier": "retail",
@@ -734,7 +734,7 @@
           "amount": 0.02,
           "assetGroup": "BNB",
           "kind": "blue",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 0.5
         },
         {
@@ -795,8 +795,8 @@
           "usd": 50
         }
       ],
-      "orders": "Pass 12 trouble order W-1050 (partial: AERO failed) and stuck Turtle order S-211.",
-      "story": "Pass 12 'Limited balance'. Needs the checkout to pay from the chain where the money already is and to cover missing network fees.",
+      "orders": "trouble order W-1050 (partial: AERO failed) and stuck Turtle order S-211.",
+      "story": "'Limited balance'. Needs the checkout to pay from the chain where the money already is and to cover missing network fees.",
       "expect": {
         "sizeBand": "retail",
         "traderStyle": "dry_powder_hunter"
@@ -825,7 +825,7 @@
           "amount": 1.11197,
           "assetGroup": "BTC",
           "kind": "blue",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 61.2
         },
         {
@@ -835,7 +835,7 @@
           "amount": 0.487555,
           "assetGroup": "BTC",
           "kind": "blue",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 26.8
         },
         {
@@ -936,7 +936,7 @@
           "amount": 8.46881,
           "assetGroup": "ETH",
           "kind": "defi",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 27.6
         },
         {
@@ -1117,7 +1117,7 @@
           "amount": 200000,
           "assetGroup": "MEW",
           "kind": "meme",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 4
         },
         {
@@ -1127,7 +1127,7 @@
           "amount": 71428.6,
           "assetGroup": "GIGA",
           "kind": "meme",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 3.6
         },
         {
@@ -1381,7 +1381,7 @@
           "amount": 916667,
           "assetGroup": "DEGEN",
           "kind": "meme",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 16.2
         },
         {
@@ -1401,7 +1401,7 @@
           "amount": 1904760,
           "assetGroup": "TOSHI",
           "kind": "meme",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 5.9
         },
         {
@@ -1481,7 +1481,7 @@
           "amount": 0.667839,
           "assetGroup": "BNB",
           "kind": "blue",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 44.1
         },
         {
@@ -1796,7 +1796,7 @@
           "amount": 15.8241,
           "assetGroup": "BTC",
           "kind": "blue",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 40
         },
         {
@@ -1921,7 +1921,7 @@
           "amount": 13.5052,
           "assetGroup": "TAO",
           "kind": "ai",
-          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "catalogNote": "demo placeholder price; not in the catalog",
           "sharePct": 30.6
         },
         {

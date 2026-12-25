@@ -1,0 +1,19 @@
+{
+  "lane": "L1",
+  "render": "store",
+  "actions": [
+    "Add",
+    "Open detail",
+    "Quick View"
+  ],
+  "states": [
+    "default",
+    "in cart",
+    "view only",
+    "insufficient history"
+  ],
+  "screens": [
+    "pages/home",
+    "pages/category"
+  ]
+}

@@ -3,6 +3,7 @@
 import { createRequire } from 'node:module';
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { execFileSync } from 'node:child_process';
 process.chdir(path.resolve(import.meta.dirname, '..')); const esbuild = createRequire(import.meta.url)('esbuild'), PUB = process.env.PUB || (fs.existsSync('pub') ? 'pub' : '../store');
+await import('./index16.mjs');
 const {ingest}=await import('./nav.mjs');ingest();
 const {valid}=await import('../src/core/config.js');
 const {config}=await import('./formula.mjs');const settings=config();globalThis.__wlSettings=settings;
@@ -24,12 +25,15 @@ const cfg='globalThis.__wlSettings='+JSON.stringify(settings)+';';
 if(Buffer.byteLength(cfg)>=7000)throw Error('formula.js too large');
 fs.writeFileSync(PUB+'/js/formula.js',cfg);
 await Promise.all(lazy.map((f) => esbuild.build({ ...opt, entryPoints: ['src/lazy/' + f], outfile: PUB + '/js/' + f, plugins: [useCore] })));
-const ORDER = ['tokens', 'base', 'pulse', 'paint', 'act', 'tile', 'row', 'wall', 'pack', 'whale', 'hero', 'bill', 'shell', 'find', 'tray', 'home', 'sheet','pass11'], LAST = ['perps', 'perp', 'ptok'], rest = fs.readdirSync('css').map((f) => f.replace('.css', '')).filter((f) => !ORDER.includes(f) && !LAST.includes(f)).sort();
+const ORDER = ['tokens', 'base', 'pulse', 'paint', 'act', 'tile', 'row', 'wall', 'pack', 'whale', 'bill', 'shell', 'find', 'tray', 'home', 'sheet','pass11'], LAST = ['perps', 'perp', 'ptok'], rest = fs.readdirSync('css').map((f) => f.replace('.css', '')).filter((f) => !ORDER.includes(f) && !LAST.includes(f)).sort();
 // in the source every width asks the container "wl", so that a phone can be shown in a wide window. In the store it asks the window: older browsers would pin the bars at the foot of the page to the wrong box
 export const asked = (s) => s.replace(/@container wl \(/g, '@media (').replace('container: wl / inline-size; ', '');
 // three sheets: what the first page needs, what every later page needs, and /perps/
 fs.mkdirSync(PUB + '/css', { recursive: true }); const SHEETS = [['store.css', ORDER], ['css/later.css', rest], ['css/perps.css', LAST.filter((f) => fs.existsSync(`css/${f}.css`))]];
-for (const [to, l] of SHEETS) { const min = await esbuild.transform(asked(l.map((f) => fs.readFileSync(`css/${f}.css`, 'utf8')).join('\n')), { loader: 'css', minify: true, target: ['safari16.4', 'chrome120'] }); fs.writeFileSync(PUB + '/' + to, min.code); }
+for (const [to, l] of SHEETS) { const min = await esbuild.transform(asked(l.map((f) => fs.readFileSync(`css/${f}.css`, 'utf8')).join('\n')), { loader: 'css', minify: true, target: ['safari16.4', 'chrome120'] }); fs.writeFileSync(PUB + '/' + to, min.code.replace(/#([0-9a-f]{3,8})\b/gi,(m,h)=>{
+ if(h.length<5)h=[...h].map(x=>x+x).join('');
+ const a=Buffer.from(h,'hex');return a.length===4?'rgba('+[...a.slice(0,3),+(a[3]/255).toFixed(5)].join()+')':'rgb('+[...a].join()+')'
+ })); }
 // brand marks, chain marks and fonts: from static/ when it is there
 for (const [a, b] of [['static/brand', 'brand'], ['static/chains', 'chains'], ['static/fonts', 'fonts']]) if (fs.existsSync(a)) for (const f of fs.readdirSync(a)) if (/\.(svg|png|webp|woff2|txt)$/.test(f)) { fs.mkdirSync(`${PUB}/${b}`, { recursive: true }); fs.copyFileSync(path.join(a, f), `${PUB}/${b}/${f}`); }
 if (process.argv.includes('--logos')) { fs.rmSync(PUB + '/logos', { recursive: true, force: true }); fs.mkdirSync(PUB + '/logos'); execFileSync('python3', ['tools/sheets.py'], { stdio: 'inherit' }); }

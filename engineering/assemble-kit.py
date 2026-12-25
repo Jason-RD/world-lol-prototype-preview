@@ -11,3 +11,10 @@ for f in ('inputs/personalization/demo-wallet-personas.json','inputs/token-intel
           'ai-formula/pass12-policy.json','ai-formula/storefront-formula.json','ai-formula/storefront-formula-v1.1.json','ai-formula/approved.json'):
     (kit/f).parent.mkdir(exist_ok=True,parents=True)
     shutil.copy2(base/f,kit/f)
+f=kit/'source/tools/index16.mjs'
+f.write_text(f.read_text().replace('../../prod-kit/','../../'))
+
+# Only distribute the screened editorial dataset to the kit.
+import json
+trimmed = json.loads((base/'source/gen/intel16.json').read_text())
+(kit/'inputs/token-intel/token-intel-pack.json').write_text(json.dumps({k:trimmed[k] for k in ('tokens','wallets','builtAtMt')},ensure_ascii=False,indent=2))

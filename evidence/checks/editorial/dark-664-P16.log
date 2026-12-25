@@ -1,0 +1,102 @@
+PASS 16 dark {
+  phone: { width: 390, height: 664 },
+  desktop: { width: 1440, height: 900 }
+}
+RAIL desktop returning 1856 0 0 JUP,USELESS,PUMP
+RAIL phone returning 1684 0 0 JUP,USELESS,PUMP
+RAIL desktop buyer 1856 0 0 HYPE,LINK,PUMP
+RAIL phone buyer 1684 0 0 HYPE,LINK,PUMP
+RAIL desktop holder 1856 0 0 PUMP,SKYAI,DGAI
+RAIL phone holder 1684 0 0 PUMP,SKYAI,DGAI
+RAIL desktop trouble 1856 0 0 ETH,HYPE,LINK
+RAIL phone trouble 1684 0 0 ETH,HYPE,LINK
+RAIL desktop btc_hodler 1856 0 0 SOL,HYPE,LINK
+RAIL phone btc_hodler 1684 0 0 SOL,HYPE,LINK
+RAIL desktop eth_maxi 1856 0 0 ENA,SKY,CRV
+RAIL phone eth_maxi 1684 0 0 ENA,SKY,CRV
+RAIL desktop sol_meme_sniper 1856 0 0 BOME,JUP,STONK
+RAIL phone sol_meme_sniper 1684 0 0 BOME,JUP,STONK
+RAIL desktop dry_powder_whale 1856 0 0 ORE,SKYAI,AERO
+RAIL phone dry_powder_whale 1684 0 0 ORE,SKYAI,AERO
+RAIL desktop base_social 1856 0 0 VIRTUAL,VVV,MORPHO
+RAIL phone base_social 1684 0 0 VIRTUAL,VVV,MORPHO
+RAIL desktop bnb_retail 1856 0 0 ASTER,CHEEMS,BROCCOLI
+RAIL phone bnb_retail 1684 0 0 ASTER,CHEEMS,BROCCOLI
+RAIL desktop hyperevm_perps 1856 0 0 ASTER,JUP,ENA
+RAIL phone hyperevm_perps 1684 0 0 ASTER,JUP,ENA
+RAIL desktop rwa_allocator 1856 0 0 CARDS,QNT,SYRUP
+RAIL phone rwa_allocator 1684 0 0 CARDS,QNT,SYRUP
+RAIL desktop cycle_whale 1856 0 0 HYPE,ENA,AAVE
+RAIL phone cycle_whale 1684 0 0 HYPE,ENA,AAVE
+RAIL desktop ai_gaming 1856 0 0 VVV,AIOT,UB
+RAIL phone ai_gaming 1684 0 0 VVV,AIOT,UB
+RAIL desktop micro_degen 1856 0 0 USELESS,BOME,BANANAS31
+RAIL phone micro_degen 1684 0 0 USELESS,BOME,BANANAS31
+RAIL desktop new 1856 0 0 PUMP,SKYAI,DGAI
+Verified desktop 119
+RAIL phone new 1684 0 0 PUMP,SKYAI,DGAI
+Verified phone 119
+Verified desktop 120
+Verified desktop 121
+Verified phone 120
+Verified phone 121
+Verified desktop 122
+Verified desktop 123
+Verified phone 122
+Verified phone 123
+Verified desktop 124
+Verified phone 124
+Verified desktop 125
+Verified phone 125
+Verified desktop 126
+Verified desktop 127
+Verified phone 126
+Verified phone 127
+Verified desktop 128
+Verified phone 128
+Verified desktop 129
+Verified phone 129
+Verified desktop 130
+Verified phone 130
+Verified desktop 131
+Verified phone 131
+Verified desktop 132
+Verified phone 132
+Verified desktop 133
+Verified phone 133
+WCAG desktop [
+  15.955033177181278,
+  15.955033177181278,
+  15.955033177181278,
+  6.391365060570891
+]
+Verified desktop 134
+Verified desktop 135
+WCAG phone [
+  15.955033177181278,
+  15.955033177181278,
+  15.955033177181278,
+  6.391365060570891
+]
+Verified phone 134
+Verified phone 135
+pass  A119  both    All 16 switches reset the actual rail
+pass  A120  both    Aligned first three and Why action
+pass  A121  both    Evidence-gated Perp Token ideas and caps
+pass  A122  both    No sparse themed shelves or under-floor spikes
+pass  A123  both    Phone table scroll and amount label
+pass  A124  both    Guest Buy Box amounts
+pass  A125  both    Six Perp Token pages free of issuer feeds, Buy visible
+pass  A126  both    Clean watch summaries and dated events
+pass  A127  both    All 433 sellable catalog entries, explicit missing set
+pass  A128  both    Five-holder fold and ONDO origin
+pass  A129  both    Wallet top three and repeated tap
+pass  A130  both    32 pixel assets clear ten add controls
+pass  A131  both    Search hedge opens VOL
+pass  A132  both    Weekly board methodology and links
+pass  A133  both    Quick BTC open, flip, flat, fees and preview
+pass  A134  both    Contrast surfaces in current theme
+pass  A135  both    Clean offline run
+17 of 17 checks passed
+28-E emulated. 28-M physical Safari + Android PENDING.
+exit 0

@@ -34,7 +34,7 @@ function result(a){
  <svg role="img" aria-label="${c.sym} NAV · ${points.length} hourly observations" viewBox="0 0 540 106" preserveAspectRatio="none"><path d="${line}" fill="none" stroke="currentColor" stroke-width="2.6" vector-effect="non-scaling-stroke"/></svg>
  <div class="sim-value"><span>${day(w.baselineIso)} · $${w.baselineNavPerShareUsd.toFixed(4)}</span><span>${day(w.endIso)} · $${w.endNavPerShareUsd.toFixed(4)}</span></div>
  <dl>${[['Starting amount',money(r.principal)],['Dec 25 mark',money(r.marked)],['BTC exposure',money(r.btc)],[a.basis==='btc'?'Net BTC exposure':'Total exposure',money(r.offset??r.notional)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
- <p>${c.side===1?'Long adds BTC exposure.':'Short offsets some BTC exposure.'} BTC is ${Math.round(r.weight*100)}% of this basket. ${r.weight!==1?'Other assets can move differently.':''} Exposure uses the starting target. Daily resets can erode value even if prices recover. This can go to zero.</p>
+ <p>${r.capped?'This example stops at 10% of the Dec 25 Ensemble vault, rounded down to $10. ':''}${c.side===1?'Long adds BTC exposure.':'Short offsets some BTC exposure.'} BTC is ${Math.round(r.weight*100)}% of this basket. ${r.weight!==1?'Other assets can move differently.':''} Exposure uses the starting target. Daily resets can erode value even if prices recover. This can go to zero.</p>
  <small>Hourly NAV · gaps left open. Historical marks exclude entry, exit and routing costs. ${r.principal<10?'Below the $10 deposit minimum.':''}</small>
  <a href="#/perps/tokens/${c.sym}">${S.route.args?.[0]===c.sym?'Back to '+c.sym+' details':'View '+c.sym+' details'} ›</a>`
 }

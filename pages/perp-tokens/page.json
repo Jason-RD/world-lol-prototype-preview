@@ -1,0 +1,18 @@
+{
+  "id": "perp-tokens",
+  "route": "#/perps/tokens",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "owner": "L1",
+  "mode": "Demo"
+}

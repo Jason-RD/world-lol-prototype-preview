@@ -1,0 +1,114 @@
+{
+  "default": {
+    "version": "12.9712c383396b",
+    "home": [
+      "ENA",
+      "BTC",
+      "SOL",
+      "ONDO",
+      "ETH"
+    ],
+    "ai": [
+      "VVV",
+      "RENDER",
+      "VIRTUAL",
+      "AIOZ",
+      "VELVET"
+    ],
+    "packs": [
+      "Three majors",
+      "Solana starter",
+      "AI trio",
+      "Meme trio"
+    ],
+    "rows": {
+      "blue-chips": 22,
+      "layer-1": 22,
+      "memes": 22,
+      "ai": 22,
+      "defi": 22,
+      "rwa": 22,
+      "stocks": 22,
+      "gaming": 22,
+      "solana": 22,
+      "base": 22,
+      "stablecoins": 22,
+      "infrastructure": 22,
+      "ethereum": 22,
+      "bnb": 22,
+      "hyperevm": 22,
+      "robinhood": 22,
+      "solana-memes": 22,
+      "layer-2": 22,
+      "dex": 22,
+      "perp-dexs": 22,
+      "lending": 22,
+      "ai-agents": 22,
+      "depin": 22
+    },
+    "longest": 22,
+    "trading": 123,
+    "first": [
+      "pulse1",
+      "pulse2",
+      "pulse20"
+    ],
+    "coins": 732
+  },
+  "probe": {
+    "version": "12.e19fef8c25ad",
+    "home": [
+      "BTC",
+      "SOL",
+      "ENA",
+      "ETH",
+      "PUMP"
+    ],
+    "ai": [
+      "VVV",
+      "RENDER",
+      "VIRTUAL",
+      "AIOZ",
+      "VELVET"
+    ],
+    "packs": [
+      "Three majors",
+      "Meme trio",
+      "AI trio",
+      "Solana starter"
+    ],
+    "rows": {
+      "blue-chips": 12,
+      "layer-1": 12,
+      "memes": 12,
+      "ai": 12,
+      "defi": 12,
+      "rwa": 12,
+      "stocks": 12,
+      "gaming": 12,
+      "solana": 12,
+      "base": 12,
+      "stablecoins": 12,
+      "infrastructure": 12,
+      "ethereum": 12,
+      "bnb": 12,
+      "hyperevm": 12,
+      "robinhood": 12,
+      "solana-memes": 12,
+      "layer-2": 12,
+      "dex": 12,
+      "perp-dexs": 12,
+      "lending": 12,
+      "ai-agents": 12,
+      "depin": 12
+    },
+    "longest": 12,
+    "trading": 3,
+    "first": [
+      "pulse7",
+      "pulse10",
+      "pulse11"
+    ],
+    "coins": 732
+  }
+}

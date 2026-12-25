@@ -16,9 +16,9 @@
       },
       {
         "file": "store/store.css",
-        "raw": 88253,
-        "gzip6": 18513,
-        "gzip9": 18392
+        "raw": 89754,
+        "gzip6": 19098,
+        "gzip9": 18983
       },
       {
         "file": "store/data/coins.js",
@@ -47,14 +47,14 @@
       {
         "file": "store/js/formula.js",
         "raw": 2179,
-        "gzip6": 1114,
-        "gzip9": 1114
+        "gzip6": 1113,
+        "gzip9": 1113
       },
       {
         "file": "store/js/core.js",
-        "raw": 175966,
-        "gzip6": 69562,
-        "gzip9": 69532
+        "raw": 176172,
+        "gzip6": 69651,
+        "gzip9": 69620
       },
       {
         "file": "assets/review.css",
@@ -64,9 +64,9 @@
       }
     ],
     "totals": {
-      "raw": 511242,
-      "gzip6": 168920,
-      "gzip9": 168264
+      "raw": 512949,
+      "gzip6": 169593,
+      "gzip9": 168942
     }
   },
   {
@@ -86,9 +86,9 @@
       },
       {
         "file": "store/store.css",
-        "raw": 88253,
-        "gzip6": 18513,
-        "gzip9": 18392
+        "raw": 89754,
+        "gzip6": 19098,
+        "gzip9": 18983
       },
       {
         "file": "store/data/coins.js",
@@ -117,14 +117,14 @@
       {
         "file": "store/js/formula.js",
         "raw": 2179,
-        "gzip6": 1114,
-        "gzip9": 1114
+        "gzip6": 1113,
+        "gzip9": 1113
       },
       {
         "file": "store/js/core.js",
-        "raw": 175966,
-        "gzip6": 69562,
-        "gzip9": 69532
+        "raw": 176172,
+        "gzip6": 69651,
+        "gzip9": 69620
       },
       {
         "file": "assets/review.css",
@@ -134,9 +134,9 @@
       }
     ],
     "totals": {
-      "raw": 511244,
-      "gzip6": 168920,
-      "gzip9": 168263
+      "raw": 512951,
+      "gzip6": 169593,
+      "gzip9": 168941
     }
   },
   {
@@ -150,9 +150,9 @@
       },
       {
         "file": "store/store.css",
-        "raw": 88253,
-        "gzip6": 18513,
-        "gzip9": 18392
+        "raw": 89754,
+        "gzip6": 19098,
+        "gzip9": 18983
       },
       {
         "file": "store/data/coins.js",
@@ -181,20 +181,20 @@
       {
         "file": "store/js/formula.js",
         "raw": 2179,
-        "gzip6": 1114,
-        "gzip9": 1114
+        "gzip6": 1113,
+        "gzip9": 1113
       },
       {
         "file": "store/js/core.js",
-        "raw": 175966,
-        "gzip6": 69562,
-        "gzip9": 69532
+        "raw": 176172,
+        "gzip6": 69651,
+        "gzip9": 69620
       }
     ],
     "totals": {
-      "raw": 502147,
-      "gzip6": 165573,
-      "gzip9": 164918
+      "raw": 503854,
+      "gzip6": 166246,
+      "gzip9": 165596
     }
   }
 ]

@@ -2,261 +2,465 @@ TAP version 13
 # Subtest: Local stable preferred
 ok 1 - Local stable preferred
   ---
-  duration_ms: 2.536569
+  duration_ms: 1.857264
   type: 'test'
   ...
 # Subtest: Explicit override never silently substituted
 ok 2 - Explicit override never silently substituted
   ---
-  duration_ms: 0.229847
+  duration_ms: 0.292972
   type: 'test'
   ...
 # Subtest: Two-source fallback
 ok 3 - Two-source fallback
   ---
-  duration_ms: 0.268255
+  duration_ms: 0.273793
   type: 'test'
   ...
 # Subtest: Counts actual prompts
 ok 4 - Counts actual prompts
   ---
-  duration_ms: 17.416288
+  duration_ms: 16.243373
   type: 'test'
   ...
 # Subtest: Decline stale
 ok 5 - Decline stale
   ---
-  duration_ms: 0.177327
+  duration_ms: 0.204659
   type: 'test'
   ...
 # Subtest: Decline version
 ok 6 - Decline version
   ---
-  duration_ms: 0.077578
+  duration_ms: 0.067021
   type: 'test'
   ...
 # Subtest: Decline amount
 ok 7 - Decline amount
   ---
-  duration_ms: 0.085689
+  duration_ms: 0.085119
   type: 'test'
   ...
 # Subtest: Decline negative
 ok 8 - Decline negative
   ---
-  duration_ms: 0.095264
+  duration_ms: 0.089645
   type: 'test'
   ...
 # Subtest: Decline unsafe
 ok 9 - Decline unsafe
   ---
-  duration_ms: 0.162215
+  duration_ms: 0.09912
   type: 'test'
   ...
 # Subtest: Decline prompt
 ok 10 - Decline prompt
   ---
-  duration_ms: 0.252481
+  duration_ms: 0.14582
   type: 'test'
   ...
 # Subtest: Decline delivery
 ok 11 - Decline delivery
   ---
-  duration_ms: 0.107072
+  duration_ms: 0.068914
   type: 'test'
   ...
 # Subtest: Decline slippage
 ok 12 - Decline slippage
   ---
-  duration_ms: 0.072809
+  duration_ms: 0.05306
   type: 'test'
   ...
 # Subtest: Decline route
 ok 13 - Decline route
   ---
-  duration_ms: 0.04648
+  duration_ms: 0.088944
   type: 'test'
   ...
 # Subtest: Decline destination
 ok 14 - Decline destination
   ---
-  duration_ms: 0.038198
+  duration_ms: 0.042985
   type: 'test'
   ...
 # Subtest: Decline dupe
 ok 15 - Decline dupe
   ---
-  duration_ms: 0.027241
+  duration_ms: 0.036886
   type: 'test'
   ...
 # Subtest: No chart across missing intervals
 ok 16 - No chart across missing intervals
   ---
-  duration_ms: 0.19231
+  duration_ms: 0.189707
   type: 'test'
   ...
 # Subtest: Safe output, no buy on unknown or expired safety
 ok 17 - Safe output, no buy on unknown or expired safety
   ---
-  duration_ms: 0.799157
+  duration_ms: 0.747759
   type: 'test'
   ...
 # Subtest: No legal hold bypass
 ok 18 - No legal hold bypass
   ---
-  duration_ms: 0.063095
+  duration_ms: 0.077247
   type: 'test'
   ...
 # Subtest: Holder pulse requires coverage
 ok 19 - Holder pulse requires coverage
   ---
-  duration_ms: 0.103927
+  duration_ms: 0.126561
   type: 'test'
   ...
 # Subtest: Untrusted feed URLs blocked
 ok 20 - Untrusted feed URLs blocked
   ---
-  duration_ms: 0.264579
+  duration_ms: 0.288275
   type: 'test'
   ...
 # Subtest: Cannot form pack from one repeated contract
 ok 21 - Cannot form pack from one repeated contract
   ---
-  duration_ms: 0.965808
+  duration_ms: 0.757724
   type: 'test'
   ...
 # Subtest: Exposure uses basket weights and direction
 ok 22 - Exposure uses basket weights and direction
   ---
-  duration_ms: 0.231279
+  duration_ms: 0.274535
   type: 'test'
   ...
 # Subtest: Missing NAV yields no projection
 ok 23 - Missing NAV yields no projection
   ---
-  duration_ms: 0.14626
+  duration_ms: 0.168845
   type: 'test'
   ...
 # Subtest: Filtering and order
 ok 24 - Filtering and order
   ---
-  duration_ms: 2.014471
+  duration_ms: 1.963924
   type: 'test'
   ...
 # Subtest: Default cold state
 ok 25 - Default cold state
   ---
-  duration_ms: 0.535418
+  duration_ms: 0.472293
   type: 'test'
   ...
 # Subtest: Unmapped positions suppress recommendations
 ok 26 - Unmapped positions suppress recommendations
   ---
-  duration_ms: 0.252792
+  duration_ms: 0.258269
   type: 'test'
   ...
 # Subtest: Known addresses are grouped before candidate ranking
 ok 27 - Known addresses are grouped before candidate ranking
   ---
-  duration_ms: 1.926718
+  duration_ms: 1.864604
   type: 'test'
   ...
 # Subtest: No output promises when NAV unavailable
 ok 28 - No output promises when NAV unavailable
   ---
-  duration_ms: 0.131188
+  duration_ms: 0.122555
   type: 'test'
   ...
 # Subtest: Incomplete metadata suppresses the position model
 ok 29 - Incomplete metadata suppresses the position model
   ---
-  duration_ms: 0.28486
+  duration_ms: 0.919468
   type: 'test'
   ...
 # Subtest: Top ten · detail > catalog, missing is distinct from 0
 ok 30 - Top ten · detail > catalog, missing is distinct from 0
   ---
-  duration_ms: 1.021482
+  duration_ms: 1.113671
   type: 'test'
   ...
 # Subtest: Top ten · thresholds, inclusive upper band
 ok 31 - Top ten · thresholds, inclusive upper band
   ---
-  duration_ms: 0.511723
+  duration_ms: 0.544071
   type: 'test'
   ...
 # Subtest: 10× both room and depth, each leg ≥ $5
 ok 32 - 10× both room and depth, each leg ≥ $5
   ---
-  duration_ms: 1.249666
+  duration_ms: 0.521077
   type: 'test'
   ...
 # Subtest: Pack fail-closed when stale, duplicated, zero or unquoted
 ok 33 - Pack fail-closed when stale, duplicated, zero or unquoted
   ---
-  duration_ms: 0.295436
+  duration_ms: 0.334555
   type: 'test'
   ...
 # Subtest: Wallet contract limits and chain passed end to end
 ok 34 - Wallet contract limits and chain passed end to end
   ---
-  duration_ms: 11.988195
+  duration_ms: 16.182831
   type: 'test'
   ...
 # Subtest: Paper rank changes with session fills and has valid wallet links
 ok 35 - Paper rank changes with session fills and has valid wallet links
   ---
-  duration_ms: 1.153992
+  duration_ms: 1.001822
   type: 'test'
   ...
 # Subtest: Whale pressure uses dollars, no invented shares
 ok 36 - Whale pressure uses dollars, no invented shares
   ---
-  duration_ms: 0.442528
+  duration_ms: 0.467475
   type: 'test'
   ...
 # Subtest: Margin presets and leverage respect cap
 ok 37 - Margin presets and leverage respect cap
   ---
-  duration_ms: 0.15905
+  duration_ms: 0.197068
   type: 'test'
   ...
 # Subtest: Paper preview costs reconcile and liquidation is directional
 ok 38 - Paper preview costs reconcile and liquidation is directional
   ---
-  duration_ms: 0.336488
+  duration_ms: 0.304069
   type: 'test'
   ...
 # Subtest: Reject stale, unsupported, out-of-band and invalid controls
 ok 39 - Reject stale, unsupported, out-of-band and invalid controls
   ---
-  duration_ms: 0.327575
+  duration_ms: 0.297379
   type: 'test'
   ...
 # Subtest: D25 · mixed volume, 56.25 LOL exact, 10% friends separate
 ok 40 - D25 · mixed volume, 56.25 LOL exact, 10% friends separate
   ---
-  duration_ms: 0.413004
+  duration_ms: 0.414175
   type: 'test'
   ...
 # Subtest: D49 · cross era, shared referral cap
 ok 41 - D49 · cross era, shared referral cap
   ---
-  duration_ms: 0.122926
+  duration_ms: 0.132951
   type: 'test'
   ...
 # Subtest: No invalid financial inputs or HTML injection
 ok 42 - No invalid financial inputs or HTML injection
   ---
-  duration_ms: 0.60313
+  duration_ms: 0.698956
   type: 'test'
   ...
-1..42
-# tests 42
+# Subtest: Publication gate rejects +64.5% in 7 days
+ok 43 - Publication gate rejects +64.5% in 7 days
+  ---
+  duration_ms: 2.140472
+  type: 'test'
+  ...
+# Subtest: Publication gate rejects up 33 percent
+ok 44 - Publication gate rejects up 33 percent
+  ---
+  duration_ms: 0.563651
+  type: 'test'
+  ...
+# Subtest: Publication gate rejects up ４％
+ok 45 - Publication gate rejects up ４％
+  ---
+  duration_ms: 0.180793
+  type: 'test'
+  ...
+# Subtest: Publication gate rejects 2x last week
+ok 46 - Publication gate rejects 2x last week
+  ---
+  duration_ms: 0.114884
+  type: 'test'
+  ...
+# Subtest: Publication gate rejects Earn 18%
+ok 47 - Publication gate rejects Earn 18%
+  ---
+  duration_ms: 0.13885
+  type: 'test'
+  ...
+# Subtest: Publication gate rejects 50 APY
+ok 48 - Publication gate rejects 50 APY
+  ---
+  duration_ms: 0.136396
+  type: 'test'
+  ...
+# Subtest: Publication gate rejects LOL price target
+ok 49 - Publication gate rejects LOL price target
+  ---
+  duration_ms: 0.116997
+  type: 'test'
+  ...
+# Subtest: Publication gate rejects risk-free
+ok 50 - Publication gate rejects risk-free
+  ---
+  duration_ms: 0.115234
+  type: 'test'
+  ...
+# Subtest: Publication gate rejects LOL = $5
+ok 51 - Publication gate rejects LOL = $5
+  ---
+  duration_ms: 0.20537
+  type: 'test'
+  ...
+# Subtest: Publication gate rejects BTC traded at $49K
+ok 52 - Publication gate rejects BTC traded at $49K
+  ---
+  duration_ms: 0.235816
+  type: 'test'
+  ...
+# Subtest: Fee tiers allowed as facts
+ok 53 - Fee tiers allowed as facts
+  ---
+  duration_ms: 0.189176
+  type: 'test'
+  ...
+# Subtest: All active Ensemble feeds suppressed
+ok 54 - All active Ensemble feeds suppressed
+  ---
+  duration_ms: 1.156056
+  type: 'test'
+  ...
+# Subtest: Indexer across catalog and shared addresses
+ok 55 - Indexer across catalog and shared addresses
+  ---
+  duration_ms: 22.968104
+  type: 'test'
+  ...
+# Subtest: Hedge size respects updated capacity and cart
+ok 56 - Hedge size respects updated capacity and cart
+  ---
+  duration_ms: 0.203667
+  type: 'test'
+  ...
+# Subtest: Wallet copy uses shared Home filters then 10x route check
+ok 57 - Wallet copy uses shared Home filters then 10x route check
+  ---
+  duration_ms: 1.206792
+  type: 'test'
+  ...
+# Subtest: GodCandle entry 20x and margin
+ok 58 - GodCandle entry 20x and margin
+  ---
+  duration_ms: 0.295326
+  type: 'test'
+  ...
+# Subtest: Mid-mark guard, delayed first tick, stale recovery
+ok 59 - Mid-mark guard, delayed first tick, stale recovery
+  ---
+  duration_ms: 0.818776
+  type: 'test'
+  ...
+# Subtest: Single journal flip, order replay and rate limit
+ok 60 - Single journal flip, order replay and rate limit
+  ---
+  duration_ms: 1.366003
+  type: 'test'
+  ...
+# Subtest: Stop executes at first valid tick after delay
+ok 61 - Stop executes at first valid tick after delay
+  ---
+  duration_ms: 2.816943
+  type: 'test'
+  ...
+# Subtest: Gap cannot leave negative cash
+ok 62 - Gap cannot leave negative cash
+  ---
+  duration_ms: 0.295756
+  type: 'test'
+  ...
+# Subtest: Only paying side pays higher funding, at UTC boundary once
+ok 63 - Only paying side pays higher funding, at UTC boundary once
+  ---
+  duration_ms: 0.745776
+  type: 'test'
+  ...
+# Subtest: Daily limit blocks reopen, never close
+ok 64 - Daily limit blocks reopen, never close
+  ---
+  duration_ms: 0.268275
+  type: 'test'
+  ...
+# Subtest: Capacity rejects net increasing exposure
+ok 65 - Capacity rejects net increasing exposure
+  ---
+  duration_ms: 0.182435
+  type: 'test'
+  ...
+# Subtest: Eligibility, UTC Monday, duplicates and boundary
+ok 66 - Eligibility, UTC Monday, duplicates and boundary
+  ---
+  duration_ms: 3.255715
+  type: 'test'
+  ...
+# Subtest: Weekly splits, caps, dust and carry
+ok 67 - Weekly splits, caps, dust and carry
+  ---
+  duration_ms: 0.400124
+  type: 'test'
+  ...
+# Subtest: Time weighting excludes deposit jumps
+ok 68 - Time weighting excludes deposit jumps
+  ---
+  duration_ms: 0.095054
+  type: 'test'
+  ...
+# Subtest: Paper HTTP handler, event subscriber and live denial
+ok 69 - Paper HTTP handler, event subscriber and live denial
+  ---
+  duration_ms: 5.277893
+  type: 'test'
+  ...
+# Subtest: Injected L3 gateway fans out across all requested DEX and bridge names
+ok 70 - Injected L3 gateway fans out across all requested DEX and bridge names
+  ---
+  duration_ms: 2.261664
+  type: 'test'
+  ...
+# Subtest: turtle conserves cents, reconciles replay and releases only unspent slices
+ok 71 - turtle conserves cents, reconciles replay and releases only unspent slices
+  ---
+  duration_ms: 0.771314
+  type: 'test'
+  ...
+# Subtest: fox conserves cents, reconciles replay and releases only unspent slices
+ok 72 - fox conserves cents, reconciles replay and releases only unspent slices
+  ---
+  duration_ms: 0.264319
+  type: 'test'
+  ...
+# Subtest: Calculator caps BTC-based VOL example without altering cash replay
+ok 73 - Calculator caps BTC-based VOL example without altering cash replay
+  ---
+  duration_ms: 0.244218
+  type: 'test'
+  ...
+# Subtest: Weekly HTTP read returns the same eligible addresses, ranks and capped awards as the calculator
+ok 74 - Weekly HTTP read returns the same eligible addresses, ranks and capped awards as the calculator
+  ---
+  duration_ms: 1.339833
+  type: 'test'
+  ...
+# Subtest: Unavailable or malformed leaderboard never becomes a fictitious empty distribution
+ok 75 - Unavailable or malformed leaderboard never becomes a fictitious empty distribution
+  ---
+  duration_ms: 1.957385
+  type: 'test'
+  ...
+# Subtest: Versioned paper routes only and atomic closed weeks with no eligible winners
+ok 76 - Versioned paper routes only and atomic closed weeks with no eligible winners
+  ---
+  duration_ms: 1.296628
+  type: 'test'
+  ...
+1..76
+# tests 76
 # suites 0
-# pass 42
+# pass 76
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 230.128184
+# duration_ms 270.141819

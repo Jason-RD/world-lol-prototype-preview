@@ -917,7 +917,7 @@
       "never_against_btc_only_in_cart": true,
       "never_for_other_coins": true,
       "copy": [
-        "Hedge half your BTC today",
+        "Hedge your BTC for a day or two",
         "$100 of VOL offsets about half of your $1,200 in BTC right now.",
         "It drifts after a day or two, and can lose even when BTC falls.",
         "[Add $100 of VOL]"

@@ -1,0 +1,155 @@
+[
+  {
+    "key": "amt.label",
+    "en": "Each tap adds",
+    "variants": []
+  },
+  {
+    "key": "amt.n",
+    "en": "$10",
+    "variants": [
+      "$25",
+      "$50"
+    ]
+  },
+  {
+    "key": "wallet.connect",
+    "en": "Connect wallet",
+    "variants": []
+  },
+  {
+    "key": "cartbtn.word",
+    "en": "Cart",
+    "variants": []
+  },
+  {
+    "key": "nav.all",
+    "en": "All coins",
+    "variants": []
+  },
+  {
+    "key": "nav.perps",
+    "en": "Perps",
+    "variants": []
+  },
+  {
+    "key": "cat.blue-chips",
+    "en": "Blue chips",
+    "variants": []
+  },
+  {
+    "key": "cat.layer-1",
+    "en": "Layer 1",
+    "variants": []
+  },
+  {
+    "key": "cat.memes",
+    "en": "Memes",
+    "variants": []
+  },
+  {
+    "key": "cat.ai",
+    "en": "AI",
+    "variants": []
+  },
+  {
+    "key": "cat.defi",
+    "en": "DeFi",
+    "variants": []
+  },
+  {
+    "key": "nav.rwa",
+    "en": "Real assets",
+    "variants": []
+  },
+  {
+    "key": "nav.stocks",
+    "en": "Stocks",
+    "variants": []
+  },
+  {
+    "key": "nav.gaming",
+    "en": "Gaming",
+    "variants": []
+  },
+  {
+    "key": "chain.solana",
+    "en": "Solana",
+    "variants": []
+  },
+  {
+    "key": "chain.base",
+    "en": "Base",
+    "variants": []
+  },
+  {
+    "key": "cat.stablecoins",
+    "en": "Stablecoins",
+    "variants": []
+  },
+  {
+    "key": "nav.infra",
+    "en": "Infra",
+    "variants": []
+  },
+  {
+    "key": "chain.ethereum",
+    "en": "Ethereum",
+    "variants": []
+  },
+  {
+    "key": "nav.bnb",
+    "en": "BNB",
+    "variants": []
+  },
+  {
+    "key": "chain.hyperevm",
+    "en": "HyperEVM",
+    "variants": []
+  },
+  {
+    "key": "nav.robinhood",
+    "en": "Robinhood",
+    "variants": []
+  },
+  {
+    "key": "foot.look.a",
+    "en": "Like my device",
+    "variants": []
+  },
+  {
+    "key": "foot.look.b",
+    "en": "Light",
+    "variants": []
+  },
+  {
+    "key": "foot.look.c",
+    "en": "Dark",
+    "variants": []
+  },
+  {
+    "key": "foot.risk",
+    "en": "We check whether each coin can be sold, and we say when we could not. We can’t stop a price from falling.",
+    "variants": []
+  },
+  {
+    "key": "foot.company",
+    "en": "The name and address of the company stand here before the store opens.",
+    "variants": []
+  },
+  {
+    "key": "tab.home",
+    "en": "Home",
+    "variants": []
+  },
+  {
+    "key": "tab.shop",
+    "en": "Shop",
+    "variants": []
+  },
+  {
+    "key": "tab.you",
+    "en": "Your coins",
+    "variants": []
+  }
+]

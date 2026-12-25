@@ -1,0 +1,25 @@
+390 buyer {
+  p: 'You hold ETH. BEAR targets short exposure to BTC, ETH and SOL together. The basket can move differently from your ETH.',
+  packs: [
+    'Starter 3-Pack',
+    'Stablecoin Starter 3-Pack',
+    'Solana Momentum 3-Pack'
+  ]
+} [ 'Three coins, one order' ] false
+390 holder {
+  p: 'You already hold a Perp Token. iBEAR targets about twice the basket move. Its exposure resets.',
+  packs: [ 'Multi-Chain 3-Pack', 'Meme Mix 3-Pack', 'Solana DeFi 3-Pack' ]
+} [ 'Three coins, one order' ] true
+1440 buyer {
+  p: 'You hold ETH. BEAR targets short exposure to BTC, ETH and SOL together. The basket can move differently from your ETH.',
+  packs: [
+    'Starter 3-Pack',
+    'Stablecoin Starter 3-Pack',
+    'Solana Momentum 3-Pack'
+  ]
+} [ 'Three coins, one order' ] false
+1440 holder {
+  p: 'You already hold a Perp Token. iBEAR targets about twice the basket move. Its exposure resets.',
+  packs: [ 'Multi-Chain 3-Pack', 'Meme Mix 3-Pack', 'Solana DeFi 3-Pack' ]
+} [ 'Three coins, one order' ] true
+exit 0

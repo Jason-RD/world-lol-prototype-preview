@@ -1,3 +1,4 @@
+:root{--c1b1a1f:rgb(27,26,31);--cfbfaf6:rgb(251,250,246);--cfbfaf65c:rgba(251,250,246,0.36078);}
 /* the red header, the categories, the tabs of a phone, the footer */
 .w-head { position: sticky; top: 0; z-index: 30; background: var(--rail); color: var(--rail-ink); --ring: var(--rail-plate); } .w-head__in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto auto; align-items: center; gap: 12px; max-width: calc(var(--page) + 128px); margin: 0 auto; padding: 12px var(--pad); }
 .w-logo { display: inline-flex; align-items: center; height: 48px; padding: 0 16px; border-radius: 14px; background: var(--rail-plate); } .w-logo img { width: 110px; height: 23px; }
@@ -29,15 +30,15 @@
 @container wl (max-width: 339px) { .w-search { gap: 7px; padding: 0 6px 0 12px; } .w-logo img { width: 78px; } .w-lolchip.is-on { gap: 20px 3px; padding: 10px 6px 0; } .w-lolchip.is-on .w-lolpic { width: 20px; height: 20px; margin: 2px 0; } .w-lolchip.is-on b { font-size: .875rem; } .w-lolchip.is-long b { font-size: .75rem; } }
 
 .store-brand{display:flex;align-items:center;gap:8px;min-width:0}
-.wallet-choice{min-height:40px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;background:#1B1A1F;color:#FBFAF6;border:0;border-radius:13px;font-weight:700;font-size:13px}
+.wallet-choice{min-height:40px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;background:var(--c1b1a1f);color:var(--cfbfaf6);border:0;border-radius:13px;font-weight:700;font-size:13px}
 .wallet-choice .w-i{width:13px;height:13px}
-.wallet-choice:hover,.wallet-choice:focus-visible{background:#FBFAF6;color:#1B1A1F}
+.wallet-choice:hover,.wallet-choice:focus-visible{background:var(--cfbfaf6);color:var(--c1b1a1f)}
 @container wl (max-width:719px){
-.store-brand{gap:0;justify-self:start;padding:0 2px;background:#1B1A1F;border-radius:14px}
+.store-brand{gap:0;justify-self:start;padding:0 2px;background:var(--c1b1a1f);border-radius:14px}
 .store-brand .w-logo{padding:0 7px}
 .store-brand .w-logo img{width:94px;height:auto}
 .wallet-choice{font-size:12px;min-height:42px;padding:0 6px;border-radius:11px}
-.wallet-choice::before{content:"";height:15px;width:1px;background:#fbfaf65c;transform:translateX(-5px)}
+.wallet-choice::before{content:"";height:15px;width:1px;background:var(--cfbfaf65c);transform:translateX(-5px)}
 .w-head__in{gap:6px}
 .w-head__lol .w-lolchip,.w-head__cart .w-cartbtn{padding-left:8px;padding-right:8px}
 .w-lolchip:not(.is-on){gap:4px}

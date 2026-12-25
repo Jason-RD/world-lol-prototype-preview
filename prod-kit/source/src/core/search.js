@@ -18,7 +18,8 @@ export function match(c, q) {
 }
 /** the exact match first, then what is for sale, then size. Weak matches go when three good ones are there */
 export function find(raw) {
-  const q = norm(raw); if(!S.restricted&&q){
+  const q = norm(raw); if(q==='hedge')return ptoks.filter(c=>c.sym==='VOL'&&c.sale&&!S.restricted);
+ if(!S.restricted&&q){
  const l=ptoks.filter(c=>c.sale&&(norm(c.sym)===q||norm(c.name).includes(q)&&q.length>=4&&/long|short|×/.test(q)));
  if(l.length)return l
  }

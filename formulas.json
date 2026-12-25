@@ -1,0 +1,472 @@
+[
+  {
+    "id": "weighted",
+    "inputs": [
+      "rank0",
+      "volume",
+      "move",
+      "affinity"
+    ],
+    "steps": [
+      "Use finite signals, 45% breadth with a three-card minimum. Deduplicate identifiers before ranking.",
+      "0.53 × (1 − rank0/max(1,n−1)) + 0.24 × min(1,ln(1+volume)/24) + 0.17 × impact + 0.06 × affinity. For change use min(1,ln(1+abs(move))/4). Other metrics use 65% of that plus 35% for positive direction.",
+      "Break ties by volume, depth and ID."
+    ],
+    "rounding": "Keep full precision",
+    "whenMissing": "Prefer same window. Label any fallback.",
+    "gates": "Eligibility before sort. See prod-kit/formula-engine.js.",
+    "lane": "L6",
+    "examples": [
+      {
+        "metric": "change",
+        "rank0": 0,
+        "n": 6,
+        "volume": 12000,
+        "move": -10,
+        "affinity": 0.0,
+        "score": 0.7258380016802451
+      },
+      {
+        "metric": "change",
+        "rank0": 1,
+        "n": 6,
+        "volume": 24000,
+        "move": -8,
+        "affinity": 0.4,
+        "score": 0.6422405522880765
+      },
+      {
+        "metric": "change",
+        "rank0": 2,
+        "n": 6,
+        "volume": 36000,
+        "move": -6,
+        "affinity": 0.0,
+        "score": 0.5056142012831532
+      },
+      {
+        "metric": "change",
+        "rank0": 3,
+        "n": 6,
+        "volume": 48000,
+        "move": -4,
+        "affinity": 0.4,
+        "score": 0.4121908825085128
+      },
+      {
+        "metric": "change",
+        "rank0": 4,
+        "n": 6,
+        "volume": 60000,
+        "move": -2,
+        "affinity": 0.0,
+        "score": 0.26271218734571483
+      },
+      {
+        "metric": "change",
+        "rank0": 5,
+        "n": 6,
+        "volume": 72000,
+        "move": 0,
+        "affinity": 0.4,
+        "score": 0.1358443528679063
+      },
+      {
+        "metric": "change",
+        "rank0": 0,
+        "n": 6,
+        "volume": 84000,
+        "move": 2,
+        "affinity": 0.0,
+        "score": 0.6900768620935596
+      },
+      {
+        "metric": "change",
+        "rank0": 1,
+        "n": 6,
+        "volume": 96000,
+        "move": 4,
+        "affinity": 0.4,
+        "score": 0.6311222501490732
+      },
+      {
+        "metric": "change",
+        "rank0": 2,
+        "n": 6,
+        "volume": 108000,
+        "move": 6,
+        "affinity": 0.0,
+        "score": 0.5166001389880783
+      },
+      {
+        "metric": "change",
+        "rank0": 3,
+        "n": 6,
+        "volume": 120000,
+        "move": 8,
+        "affinity": 0.4,
+        "score": 0.4463345980874173
+      },
+      {
+        "metric": "change",
+        "rank0": 4,
+        "n": 6,
+        "volume": 132000,
+        "move": 10,
+        "affinity": 0.0,
+        "score": 0.3258161968669046
+      },
+      {
+        "metric": "change",
+        "rank0": 5,
+        "n": 6,
+        "volume": 144000,
+        "move": 12,
+        "affinity": 0.4,
+        "score": 0.2517861029219
+      }
+    ]
+  },
+  {
+    "id": "nav",
+    "inputs": [
+      "below",
+      "size",
+      "move",
+      "preferred"
+    ],
+    "steps": [
+      "0.64 × below/n + 0.20 × impact(move) + 0.10 × strength(size) + 0.06 × preferred. Same log scaling as weighted.",
+      "Lag offset uses at most 14 days per step."
+    ],
+    "rounding": "No score rounding",
+    "whenMissing": "Skip missing intervals",
+    "gates": "Dated Ensemble NAV observations only",
+    "lane": "L6",
+    "examples": [
+      {
+        "below": 0,
+        "n": 6,
+        "vaultSize": 12000,
+        "move": -10,
+        "preferred": 1,
+        "score": 0.21903120221754954
+      },
+      {
+        "below": 1,
+        "n": 6,
+        "vaultSize": 24000,
+        "move": -8,
+        "preferred": 0,
+        "score": 0.2585522737631807
+      },
+      {
+        "below": 2,
+        "n": 6,
+        "vaultSize": 36000,
+        "move": -6,
+        "preferred": 0,
+        "score": 0.3543425990978916
+      },
+      {
+        "below": 3,
+        "n": 6,
+        "vaultSize": 48000,
+        "move": -4,
+        "preferred": 0,
+        "score": 0.44538430030089815
+      },
+      {
+        "below": 4,
+        "n": 6,
+        "vaultSize": 60000,
+        "move": -2,
+        "preferred": 0,
+        "score": 0.5274394332156223
+      },
+      {
+        "below": 5,
+        "n": 6,
+        "vaultSize": 72000,
+        "move": 0,
+        "preferred": 0,
+        "score": 0.5799351470282943
+      },
+      {
+        "below": 0,
+        "n": 6,
+        "vaultSize": 84000,
+        "move": 2,
+        "preferred": 0,
+        "score": 0.10217471436055754
+      },
+      {
+        "below": 1,
+        "n": 6,
+        "vaultSize": 96000,
+        "move": 4,
+        "preferred": 0,
+        "score": 0.23493903681779832
+      },
+      {
+        "below": 2,
+        "n": 6,
+        "vaultSize": 108000,
+        "move": 6,
+        "preferred": 0,
+        "score": 0.35892007314161045
+      },
+      {
+        "below": 3,
+        "n": 6,
+        "vaultSize": 120000,
+        "move": 8,
+        "preferred": 0,
+        "score": 0.478591459512906
+      },
+      {
+        "below": 4,
+        "n": 6,
+        "vaultSize": 132000,
+        "move": 10,
+        "preferred": 0,
+        "score": 0.5956887835453243
+      },
+      {
+        "below": 5,
+        "n": 6,
+        "vaultSize": 144000,
+        "move": 12,
+        "preferred": 0,
+        "score": 0.7110706992188205
+      }
+    ]
+  },
+  {
+    "id": "hourly",
+    "inputs": [
+      "pace",
+      "usd"
+    ],
+    "steps": [
+      "Both pace ≥ 1.5 and hourly USD ≥ 10000."
+    ],
+    "rounding": "No threshold rounding",
+    "whenMissing": "Exclude",
+    "gates": "No other time window",
+    "lane": "L6",
+    "examples": [
+      {
+        "pace": 1,
+        "usd": 9999,
+        "show": false
+      },
+      {
+        "pace": 1,
+        "usd": 10000,
+        "show": false
+      },
+      {
+        "pace": 1,
+        "usd": 10001,
+        "show": false
+      },
+      {
+        "pace": 1.49,
+        "usd": 9999,
+        "show": false
+      },
+      {
+        "pace": 1.49,
+        "usd": 10000,
+        "show": false
+      },
+      {
+        "pace": 1.49,
+        "usd": 10001,
+        "show": false
+      },
+      {
+        "pace": 1.5,
+        "usd": 9999,
+        "show": false
+      },
+      {
+        "pace": 1.5,
+        "usd": 10000,
+        "show": true
+      },
+      {
+        "pace": 1.5,
+        "usd": 10001,
+        "show": true
+      },
+      {
+        "pace": 2,
+        "usd": 9999,
+        "show": false
+      },
+      {
+        "pace": 2,
+        "usd": 10000,
+        "show": true
+      },
+      {
+        "pace": 2,
+        "usd": 10001,
+        "show": true
+      }
+    ]
+  },
+  {
+    "id": "share",
+    "inputs": [
+      "raw top10 pct"
+    ],
+    "steps": [
+      "Below 30 spread out. Below 50 somewhat concentrated. Otherwise concentrated."
+    ],
+    "rounding": "Two decimals for display only",
+    "whenMissing": "Use holder count independently",
+    "gates": "Never infer insider identity from share",
+    "lane": "L9",
+    "examples": [
+      {
+        "coin": "USDT",
+        "pct": 60.24,
+        "label": "Concentrated"
+      },
+      {
+        "coin": "BTC",
+        "pct": 55.09,
+        "label": "Concentrated"
+      },
+      {
+        "coin": "USDC",
+        "pct": 25.59,
+        "label": "Spread out"
+      },
+      {
+        "coin": "ETH",
+        "pct": 60.25,
+        "label": "Concentrated"
+      },
+      {
+        "coin": "USD1",
+        "pct": 93.54,
+        "label": "Concentrated"
+      },
+      {
+        "coin": "RLUSD",
+        "pct": 75.89,
+        "label": "Concentrated"
+      },
+      {
+        "coin": "ENA",
+        "pct": 58.35,
+        "label": "Concentrated"
+      },
+      {
+        "coin": "U",
+        "pct": 98.17,
+        "label": "Concentrated"
+      },
+      {
+        "coin": "PEPE",
+        "pct": 38.54,
+        "label": "Somewhat concentrated"
+      },
+      {
+        "coin": "USDG",
+        "pct": 67.4,
+        "label": "Concentrated"
+      },
+      {
+        "coin": "STRK",
+        "pct": 59.22,
+        "label": "Concentrated"
+      },
+      {
+        "coin": "USDS",
+        "pct": 90.87,
+        "label": "Concentrated"
+      }
+    ]
+  },
+  {
+    "id": "vol-limit",
+    "inputs": [
+      "size",
+      "requested"
+    ],
+    "steps": [
+      "min(requested,10 × floor(size / 100))"
+    ],
+    "rounding": "USD ceiling rounded down to tens",
+    "whenMissing": "Hide",
+    "gates": "Only an eligible BTC idea with known snapshot",
+    "lane": "L1",
+    "examples": [
+      {
+        "size": 100,
+        "requested": 25,
+        "maximum": 10
+      },
+      {
+        "size": 100,
+        "requested": 6235,
+        "maximum": 10
+      },
+      {
+        "size": 100,
+        "requested": 12000,
+        "maximum": 10
+      },
+      {
+        "size": 1010,
+        "requested": 25,
+        "maximum": 25
+      },
+      {
+        "size": 1010,
+        "requested": 6235,
+        "maximum": 100
+      },
+      {
+        "size": 1010,
+        "requested": 12000,
+        "maximum": 100
+      },
+      {
+        "size": 7500,
+        "requested": 25,
+        "maximum": 25
+      },
+      {
+        "size": 7500,
+        "requested": 6235,
+        "maximum": 750
+      },
+      {
+        "size": 7500,
+        "requested": 12000,
+        "maximum": 750
+      },
+      {
+        "size": 76437.24,
+        "requested": 25,
+        "maximum": 25
+      },
+      {
+        "size": 76437.24,
+        "requested": 6235,
+        "maximum": 6235
+      },
+      {
+        "size": 76437.24,
+        "requested": 12000,
+        "maximum": 7640.0
+      }
+    ]
+  }
+]

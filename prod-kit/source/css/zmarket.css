@@ -1,3 +1,4 @@
+:root{--cb31635:rgb(179,22,53);}
 .m-controls{margin-top:18px;display:grid;gap:10px;min-width:0}.m-rail,.m-tabs,.m-filters,.m-links{display:flex;align-items:center;gap:7px;overflow:auto;scrollbar-width:none;padding:2px 0;max-width:100%;white-space:nowrap}.m-rail{font-size:13px}.m-rail>*,.m-tabs>*,.m-links>*{flex:none}.m-rail b{margin-left:auto;color:var(--muted)}
 .m-rail button,.m-rail a,.m-outline,.m-tabs a,.m-primary,.m-links a,.m-rail select,.m-source select,.m-pick,.m-info button,.m-gate button,.m-numeric,.m-query{border:1px solid var(--line);color:var(--ink);background:var(--surface);padding:10px 14px;font:730 14px/1.25 Figtree,sans-serif;border-radius:12px;max-width:100%}
 .m-rail button[aria-pressed=true],.m-tabs a[aria-current=page],.m-rail button:hover,.m-rail a:hover,.m-outline:hover,.m-links a:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
@@ -30,7 +31,7 @@
 
 .m-table .m-name{gap:8px}.m-name a:has(.p-risk){overflow:visible;white-space:normal}
 
-.w-cl__n .line-risk,.w-cs .line-risk{font-size:13px;font-weight:650;color:var(--down,#b31635);display:flex;gap:5px;align-items:flex-start;line-height:1.3;margin:4px 0;white-space:normal}
+.w-cl__n .line-risk,.w-cs .line-risk{font-size:13px;font-weight:650;color:var(--down,var(--cb31635));display:flex;gap:5px;align-items:flex-start;line-height:1.3;margin:4px 0;white-space:normal}
 .line-risk .w-i{width:16px;height:16px;flex:none}
 .line-risk>span{white-space:normal;overflow-wrap:anywhere}
 .pf-change,.w-own__v .pf-change{display:block;font-weight:650;font-size:13px;line-height:1.35;margin-top:4px;font-variant-numeric:tabular-nums}

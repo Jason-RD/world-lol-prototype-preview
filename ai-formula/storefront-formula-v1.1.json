@@ -3,7 +3,7 @@
  "extends":"storefront-formula.json",
  "windows":{"1h":["h1","usd_h1","pace_h1",1],"24h":["d1","dex","x1",24],"7d":["d7","v7","x7",168],"30d":["d30","v30",null,720]},
  "score":{"signal":0.53,"volume":0.24,"momentum":0.17,"affinity":0.06},
- "cap":10, "minimum":2, "breadth":0.45, "paceCap":4,
+ "cap":10, "minimum":3, "breadth":0.45, "paceCap":4,
  "filters":[
  ["flow","Volume leaders","volume","high"],
  ["up","Biggest rises","change","high"],

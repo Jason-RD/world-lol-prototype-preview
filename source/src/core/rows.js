@@ -50,7 +50,7 @@ export const SPECIAL = {
   packs: { t: 'row.packs|Baskets by rule', y: 'row.packs.y|Each basket is a rule, not a pick of ours. Take out what you don’t want', html: (page) => packRow(page) },
   winners: { t: 'row.winners|Winners, by kind of trader', y: 'row.winners.y|The best tenth over 30 days: what they hold now against everybody', late: 1 },
   perps: { t: 'row.perps|Trade perps', y: 'row.perps.y|Go long or short with leverage. Practice with $10,000 of play money first', late: 1 },
-  ...Object.fromEntries([['popular',F.copy.popular,'Across the pools we track · Dec 23'],['ptoks','Perp Tokens','Several times the move, up or down. By Ensemble.'],['trios',F.copy.packs,'Three coins, one tap'],['week','A faster week','Trading more this week than in the month before']].map(([id,name,sub])=>[id,{t:'s.'+id+'|'+name,y:'y.'+id+'|'+sub,html:p=>globalThis.SH?.row(p,id)??bones()}])),
+  ...Object.fromEntries([['popular',F.copy.popular,'Across the pools we track · Dec 23'],['ptoks','Perp Tokens','Several times the move, up or down. By Ensemble.'],['trios',F.copy.packs,'Three coins, one order'],['week','A faster week','Trading more this week than in the month before']].map(([id,name,sub])=>[id,{t:'s.'+id+'|'+name,y:'y.'+id+'|'+sub,html:p=>globalThis.SH?.row(p,id)??bones()}])),
 };
 for (const k of ['winners', 'perps']) SPECIAL[k].html = () => { if (inPage) need('js/extra').then(() => draw(true)); return bones(); };
 const ownsAssets=()=>S.wallet?.money?.some(m=>m.n>0);
@@ -77,7 +77,7 @@ export function row(k) {
   if(LOOK.light&&!LOOK.up.has(k))return '<header class="w-row__head"><h2 class="w-h2">'+esc(titleOf(page,id))+'</h2></header><div class="pending14"></div>';
   if (!LOOK.all && !LOOK.up.has(k)) return `${id === 'keep' ? '' : `<header class="w-row__head"><div class="w-row__txt"><h2 class="w-h2">${esc(titleOf(page, id))}</h2></div></header>`}${bones()}`;
   if (SPECIAL[id]) return SPECIAL[id].html(page, cfg);
-  const x = rowOf(page, id, cfg, ownOf(id)), l = x.list.filter(c=>page!=="home"||c.line).sort((a,b)=>!!b.line-!!a.line).slice(0, MAX),opts=deck(l,x.span); if (id === 'year') lines('y');
+  const x = rowOf(page, id, cfg, ownOf(id)), l = x.list.filter(c=>page!=="home"||c.line).sort((a,b)=>!!b.line-!!a.line).slice(0, MAX),opts=deck(l,x.span); if(l.length<3&&!ownOf(id)&&!cfg?.filter)return ''; if (id === 'year') lines('y');
   return `${head(page, id, x)}${x.list.length ? track(`${each(l, (c,i) => tile(c, { ...opts[i],opening:x.R.lead?page:null, span: x.span, hook: x.R.h(c, spanFor(c, x.span)), bar: x.R.bar }))}${x.list.length > MAX ? `<a class="w-tile w-tile--all" href="${href('row/' + id + (x.cat && !ownOf(id) ? '/' + x.cat : ''))}">${pile(x.list.slice(MAX, MAX + 4), 40)}${w('b', '', 'row.more|{n} more', { n: int(x.list.length - MAX) })}${w('span', '', 'row.more.t|See them all')}</a>` : ''}${id === 'fresh' ? tooNew() : ''}`) : `<div class="w-none">${w('p', '', 'row.none|No coin passes these filters today.')}${btn('line', 'row.none.clear|Clear the filters', go('filter.clear', k))}</div>`}`;
 }
 /** new coins that may not stand on a shelf are said, not hidden */

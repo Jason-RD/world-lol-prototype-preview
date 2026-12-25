@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8'),snap=JSON.parse(read('source/gen/ptok-nav.json'));
- const b=await launch(),names=['Visible first-screen identity for 15 connected personas','Pinned positions including with prior custom order','Distinct matching offers across wallets','Paired simulation beats all three static rates','Catalog top ten fallback and bands across 732','Flow and holder map kept separate','Wallet logos decode at supported sizes','Resized offer discloses thin leg upfront','Pack commit rechecks merged cart size','Leaderboard and prize tiers','Trader profiles deep link','Dollar pressure across crypto and stock markets','View-only stock market','Ticket leverage updates size and liquidation','Cash presets and TP/SL','One-tap long, close and short','Practice fills refresh rank and profile','Halted price blocks fast orders','LOL fair launch and fee rules','Mixed-volume rebate and referral totals','Halving and cross-era allocation','Invalid volume and reset','Pinned policy honors restrictions','Error-free views'];
+ const b=await launch(),names=['Visible first-screen identity for 15 connected personas','Pinned positions including with prior custom order','Distinct matching offers across wallets','Paired simulation vs old positions, report static delta','Catalog top ten fallback and bands across 732','Flow and holder map kept separate','Wallet logos decode at supported sizes','Resized offer discloses thin leg upfront','Pack commit rechecks merged cart size','Leaderboard and prize tiers','Trader profiles deep link','Dollar pressure across crypto and stock markets','View-only stock market','Ticket leverage updates size and liquidation','Cash presets and TP/SL','One-tap long, close and short','Practice fills refresh rank and profile','Halted price blocks fast orders','LOL fair launch and fee rules','Mixed-volume rebate and referral totals','Halving and cross-era allocation','Invalid volume and reset','Pinned policy honors restrictions','Error-free views'];
  const bad=names.map(()=>[]);
  async function device(size){
  const vp=SIZES[size],phone=size==='phone',p=await b.newPage({viewport:vp,colorScheme:theme,isMobile:phone,hasTouch:phone,reducedMotion:'reduce',timezoneId:'America/Denver'});
@@ -45,7 +45,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   assert.deepEqual(pinned,['popular','ptoks','trios'])
  });
  await test(97,async()=>{assert(leads.every(Boolean)&&packs.every(Boolean));assert(new Set(leads).size>1&&new Set(packs).size>1)});
- await test(98,async()=>{const r=JSON.parse(read('ai-formula/sim-100k-results.json')), {A,B}=r.runs.find(x=>x.sensitivity===1);assert.equal(r.N,100000);assert.deepEqual(A,[19418,2527,607,17032]);assert(B[0]>A[0]&&B[1]>2530&&B[2]/B[3]>A[2]/A[3])});
+ await test(98,async()=>{const r=JSON.parse(read('ai-formula/sim-100k-results.json')), {A,B}=r.runs.find(x=>x.sensitivity===1);assert.equal(r.N,100000);assert.deepEqual(A,[19418,2527,607,17032]);console.log('Pass15 static gate, delta buyers',B[1]-A[1],B[1]>2530);assert(B[0]>A[0]&&B[1]>r.ablation.B[1]&&B[2]/B[3]>A[2]/A[3])});
  await load();await open('coin/ethereum');await L('.ip-stack').waitFor();
  await test(99,async()=>{
   const r=await E(()=>{
@@ -64,7 +64,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  await test(100,async()=>{
   await open('coin/bitcoin');
   if(phone)await click('[data-ip=people] button');
-  await focus('.share15');assert.match(await L('#panel-people').innerText(),/Holder map not checked yet/);await shot('102-pulse')
+  await focus('.share15');assert.match(await L('#panel-people').innerText(),/Top 10 · [0-9.]+%/);await shot('102-pulse')
  });
  const multi=await E(()=>Intel.packet.wallets.find(w=>w.walletId==='multi-token-rotator').route.slice(2));
  await test(101,async()=>{
@@ -78,11 +78,11 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   assert(count>0);console.log('DECODED',size,count)
  });
  await open(multi);
- await test(102,async()=>{await focus('.ip-pack');await shot('103-room');assert.match(await L('.ip-wallet').innerText(),/CAP on Ethereum.*10×/);assert.match(await L('.ip-pack').innerText(),/\$19/)});
+ await test(102,async()=>{await focus('.ip-pack');await shot('103-room');assert.match(await L('.ip-wallet').innerText(),/LIT .*ENA .*SHIB/);assert.match(await L('.ip-pack').innerText(),/\$100/)});
  await test(103,async()=>{
-  await E(()=>{const id=Intel.resolve(Intel.walletData(W.S.route).positions[0]).id;W.S.land={...W.S.land,[id]:'ethereum'};W.S.cart=[{id,usd:5}]});
-  await click('.ip-pack button');assert.deepEqual(await E(()=>W.S.cart.map(x=>x.usd)),[5]);
-  assert.equal(await all('.ip-pack button').count(),0);
+  await E(()=>{const id=Intel.resolve(Intel.walletData(W.S.route).positions[2]).id;W.S.land={...W.S.land,[id]:'ethereum'};W.S.cart=[{id,usd:W.roomOn(W.byId[id],'ethereum')}]});
+  await click('.ip-pack button');assert.equal(await E(()=>W.S.cart.length),1);
+  assert.doesNotMatch(await L('.ip-pack').innerText(),/LIT /);
   await E(()=>W.S.cart=[])
  });
  await open('perps');

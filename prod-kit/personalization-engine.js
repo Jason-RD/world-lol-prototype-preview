@@ -250,7 +250,7 @@ const SHELVES = {
   most_swapped: { title: "Most swapped in 24 hours", filter: { eligible: true }, sort: "swaps24h_desc", excludeHeld: false },
   keep_shopping: { title: "Keep shopping", filter: { recentlyViewed: true }, sort: "recent_first", excludeHeld: false },
   perp_tokens: { title: "Perp Tokens", subtitle: "Several times the move, up or down. By Ensemble.", filter: { perpTokens: true }, sort: "personalized_perp_first", excludeHeld: true },
-  packs: { title: "Buy 3 as a pack", subtitle: "Three coins, one tap", filter: { packs: true }, sort: "personalized_packs_first" },
+  packs: { title: "Buy 3 as a pack", subtitle: "Three coins, one order", filter: { packs: true }, sort: "personalized_packs_first" },
   meme_board: { title: "The meme board", filter: { meme: true }, sort: "formula_meme_score", excludeHeld: true },
   moving_both_ways: { title: "Moving both ways", filter: { eligible: true }, sort: "abs_change_desc" },
   faster_week: { title: "A faster week", subtitle: "Trading more this week than in the month before", filter: { paceUp: true }, sort: "pace_desc", excludeHeld: true },
@@ -410,8 +410,8 @@ const PACK_LIBRARY = {
   small_meme: { name: "Small Meme 3-Pack", coins: ["PENGU", "POPCAT", "FARTCOIN"], backups: ["USELESS", "TRUMP", "WIF", "BOME", "MOODENG"], line: "Three meme coins, small amounts welcome." },
   blue_chip: { name: "Blue-Chip 3-Pack", coins: ["BTC", "SOL", "HYPE"], backups: ["ETH", "LINK", "ENA", "AAVE"], line: "Three large coins in one order." },
   blue_chip_eth: { name: "Majors 3-Pack", coins: ["ETH", "SOL", "LINK"], backups: ["HYPE", "BTC", "ENA", "UNI"], line: "Three large coins in one order." },
-  starter: { name: "Starter 3-Pack", coins: ["SOL", "JUP", "RAY"], backups: ["ETH", "HYPE", "LINK", "BTC"], line: "A simple first order: three Solana coins, one tap." },
-  starter_majors: { name: "Big Names 3-Pack", coins: ["SOL", "HYPE", "LINK"], backups: ["ETH", "BTC", "ENA", "JUP"], line: "Three well-known coins, one tap." },
+  starter: { name: "Starter 3-Pack", coins: ["SOL", "JUP", "RAY"], backups: ["ETH", "HYPE", "LINK", "BTC"], line: "A simple first order: three Solana coins, one order." },
+  starter_majors: { name: "Big Names 3-Pack", coins: ["SOL", "HYPE", "LINK"], backups: ["ETH", "BTC", "ENA", "JUP"], line: "Three well-known coins, one order." },
   defi: { name: "DeFi Builders 3-Pack", coins: ["ENA", "AAVE", "UNI"], backups: ["SKY", "MORPHO", "JUP", "RAY", "CRV"], line: "Three established DeFi coins in one order." },
   defi_sol: { name: "Solana DeFi 3-Pack", coins: ["JUP", "RAY", "PUMP"], backups: ["SOL", "KMNO", "JUP"], line: "Three Solana DeFi coins in one order." },
   base: { name: "Base 3-Pack", coins: ["AERO", "VIRTUAL", "VVV"], backups: ["MORPHO", "BRETT", "GEN"], line: "Three Base coins in one order." },
@@ -419,7 +419,7 @@ const PACK_LIBRARY = {
   bnb: { name: "BNB Chain 3-Pack", coins: ["CAKE", "ASTER", "TWT"], backups: ["CHEEMS", "BROCCOLI", "MUBARAK", "SKYAI"], line: "Three BNB Chain coins in one order." },
   ai: { name: "AI 3-Pack", coins: ["VVV", "VIRTUAL", "GEN"], backups: ["GRIFFAIN", "WLD", "VELVET"], line: "Three AI coins in one order." },
   rwa_blue: { name: "Gold + Blue-Chip 3-Pack", coins: ["PAXG", "ETH", "LINK"], backups: ["BTC", "SOL", "HYPE", "ENA", "XAUT"], line: "A gold-backed coin plus two large coins." },
-  idle: { name: "Put Idle USDC to Work 3-Pack", coins: ["BTC", "SOL", "HYPE"], backups: ["ETH", "LINK", "ENA", "AAVE"], line: "Three large coins, paid from your stablecoins." },
+  idle: { name: "Stablecoin Starter 3-Pack", coins: ["BTC", "SOL", "HYPE"], backups: ["ETH", "LINK", "ENA", "AAVE"], line: "Three large coins, paid from your stablecoins." },
   perps_native: { name: "Perps-Scene 3-Pack", coins: ["HYPE", "ASTER", "JUP"], backups: ["ENA", "PUMP", "SKY", "SOL"], line: "Three coins tied to perps trading." },
   multi: { name: "Multi-Chain 3-Pack", coins: ["SOL", "AERO", "ENA"], backups: ["HYPE", "VVV", "ASTER", "CAKE", "LINK"], line: "Three coins on different chains, one order." },
 };
@@ -493,39 +493,26 @@ function perpUpsell(profile, idx, region, minBtc) {
 
   // VOL hedge: only for wallets holding at least the formula minimum of BTC (formula perp_tokens.vol_hedge).
   if (profile.btcUsd >= minBtc && !held.has("VOL")) {
-    const amount = Math.max(10, Math.round(profile.btcUsd / 12 / 5) * 5);
+    const amount = hedgeSize(profile.btcUsd,ensembleSize('VOL'));
+    if(!amount)return {show:false,token:null,mode:'browse'};
     return {
       ...base, token: "VOL", mode: "btc_hedge", exposure: PERP_INFO.VOL.exposure,
-      headline: "Hedge half your BTC today",
-      why: usd(amount) + " of VOL offsets about half of your " + usd(profile.btcUsd) + " in BTC right now.",
+      headline: "Hedge your BTC for a day or two",
+      why: usd(amount) + " of VOL targets short exposure against part of your BTC. Limited to a tenth of the Ensemble vault.",
       caveat: "It drifts after a day or two, and can lose even when BTC falls.",
       suggestedUsd: amount, btcHeldUsd: profile.btcUsd, ensembleSizeUsd: ensembleSize("VOL"),
     };
   }
-  const pick = (order) => order.find((s) => !held.has(s)) || order[0];
-  if (profile.traderStyle === "perps_degen") {
-    const t = pick(["iBEAR", "iBULL", "iVOL"]);
-    return { ...base, token: t, mode: "leveraged", exposure: PERP_INFO[t].exposure, headline: PERP_INFO[t].exposure + " · " + t, why: "You already use leverage. " + t + " is a Perp Token you don't hold yet.", ensembleSizeUsd: ensembleSize(t) };
+  if(profile.ethUsd>=120&&!held.has('BEAR')&&ensembleSize('BEAR')){
+    return {...base,token:'BEAR',mode:'short_basket',exposure:PERP_INFO.BEAR.exposure,headline:'A short basket including ETH',why:'You hold ETH. BEAR targets short exposure to BTC, ETH and SOL together. The basket can move differently from your ETH.',ensembleSizeUsd:ensembleSize('BEAR')};
   }
-  if (profile.traderStyle === "meme_sniper") {
-    const t = profile.chainProfile === "single_base" ? pick(["iBEAR", "iVOL", "iBULL"]) : pick(["iVOL", "iBEAR", "iBULL"]);
-    return { ...base, token: t, mode: "leveraged", exposure: PERP_INFO[t].exposure, headline: PERP_INFO[t].exposure + " · " + t, why: "For fast traders: " + t + " moves several times as much as " + (t === "iVOL" ? "BTC" : "BTC, ETH and SOL") + ", up or down.", ensembleSizeUsd: ensembleSize(t) };
-  }
-  if (profile.concentrationRisk === "extreme" || profile.concentrationRisk === "high") {
-    const t = pick(["BEAR", "iBULL"]);
-    return { ...base, token: t, mode: "short_basket", exposure: PERP_INFO[t].exposure, headline: PERP_INFO[t].exposure + " · " + t, why: "Most of your wallet is in " + profile.topNonStableSymbol + ". " + t + " goes up when BTC, ETH and SOL go down. It is a short-term trade, not insurance.", ensembleSizeUsd: ensembleSize(t) };
-  }
-  if (profile.id === "trouble") {
-    const t = pick(["BULL", "iBEAR"]);
-    return { ...base, token: t, mode: "leveraged", exposure: PERP_INFO[t].exposure, headline: PERP_INFO[t].exposure + " · " + t, why: t + " can be paid from the USDC or USDT you already hold, from $10.", ensembleSizeUsd: ensembleSize(t) };
-  }
-  if (profile.traderStyle === "dry_powder_hunter") {
-    const big = profile.sizeBand === "whale" || profile.sizeBand === "affluent";
-    const t = big ? pick(["iVOL", "iBEAR"]) : pick(["iBEAR", "BULL"]);
-    return { ...base, token: t, mode: "leveraged", exposure: PERP_INFO[t].exposure, headline: PERP_INFO[t].exposure + " · " + t, why: "Most of your wallet is in stablecoins. " + t + " is a small, short-term way to take a leveraged view.", ensembleSizeUsd: ensembleSize(t) };
-  }
-  const t = profile.lolWaiting > 0 ? pick(["iBULL", "iBEAR", "iVOL"]) : pick(["iBEAR", "iVOL", "BULL"]);
-  return { ...base, token: t, mode: "leveraged", exposure: PERP_INFO[t].exposure, headline: PERP_INFO[t].exposure + " · " + t, why: t + " moves several times as much as its coins, up or down.", ensembleSizeUsd: ensembleSize(t) };
+  if(held.size&&!held.has('iBEAR')&&ensembleSize('iBEAR'))return {...base,token:'iBEAR',mode:'leveraged',exposure:PERP_INFO.iBEAR.exposure,headline:'Your other Perp Tokens',why:'You already hold a Perp Token. iBEAR targets about twice the basket move. Its exposure resets.',ensembleSizeUsd:ensembleSize('iBEAR')};
+  return {show:false,token:null,mode:'browse'};
+}
+export function hedgeSize(btc,vault,inCart=0,room=Infinity){
+ if(!Number.isFinite(btc)||btc<120||!Number.isFinite(vault)||!Number.isFinite(inCart)||inCart<0)return 0;
+ const amount=Math.min(Math.round(btc/60)*5,Math.floor(vault/100)*10,Math.floor(room))-inCart;
+ return amount>=10?amount:0;
 }
 
 function checkoutHints(profile, wallet) {
@@ -567,7 +554,7 @@ function heroFor(profile, recs, perp) {
   else if (profile.id === "returning") { mode = "welcome_back"; line = "Welcome back. The coins you looked at are in Keep shopping, and " + topSym + " is busy today too."; }
   else if (profile.id === "trouble" || profile.gasLevel === "low") { mode = "payment_help"; line = "The money already in your wallet can pay for coins on any chain, even if one chain is short on network fees."; }
   else if (profile.traderStyle === "meme_sniper" && profile.chainProfile === "single_base") { mode = "base_movers"; line = "Base movers you don't own yet, starting with " + topSym + "."; }
-  else if (profile.traderStyle === "meme_sniper" && profile.defaultTimeframe === "1h") { mode = "solana_movers_1h"; line = "Solana movers you don't own yet, starting with " + topSym + ". The 1-hour view is on."; }
+  else if (profile.traderStyle === "meme_sniper" && profile.defaultTimeframe === "1h") { mode = "solana_movers_1h"; line = "Solana movers you don't own yet, starting with " + topSym + "."; }
   else if (profile.traderStyle === "meme_sniper") { mode = "solana_movers"; line = "Movers you don't own yet, starting with " + topSym + "."; }
   else if (profile.traderStyle === "perps_degen") { mode = "perps"; line = "Perp Tokens you don't hold yet" + (perp && perp.token ? ", starting with " + perp.exposure + " · " + perp.token : "") + "."; }
   else if (perp && perp.mode === "btc_hedge" && profile.sizeBand === "whale") { mode = "btc_hedge_slices"; line = "You hold " + usd(profile.btcUsd) + " of BTC. VOL can offset part of a BTC drop for a day or two, and big orders can be bought in slices."; }

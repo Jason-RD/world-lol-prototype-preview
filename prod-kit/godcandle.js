@@ -15,11 +15,11 @@ export function traderBoard(peers,tiers){
   return {...p,href:'#/wallet/'+key,volume:p.fills.reduce((a,b)=>a+b,0)}
  }).sort((a,b)=>b.volume-a.volume||a.href.localeCompare(b.href)).map((p,i)=>({...p,rank:i+1,prize:p.volume?(tiers[i]??0):0}))
 }
-export function rankPanel(fills,peers=sampleTraders,tiers=[1000,500,250]){
+export function rankPanel(fills,peers=sampleTraders,tiers=[]){
  const board=traderBoard([...peers,{name:'You',mine:true,address:'demo-paper',chain:'solana',fills}],tiers);
- return `<section class="rank15"><header><small>DEMO · PAPER FILLS</small><h1>Trader leaderboard</h1>
+ return `<section class="rank15"><header><small>DEMO · PAPER FILLS</small><h2>Paper activity</h2>
  <p>Ranked by filled dollar volume, including closes. Your rank updates with each practice fill. Other profiles are samples.</p>
- <div class="prizes15">${tiers.map((x,i)=>`<div>#${i+1}<b>${fmt(x)} LOL</b></div>`).join('')}</div><small>Illustrative prizes only. No payout.</small></header>
+ <div class="practiceTiers">${tiers.map((x,i)=>`<div>#${i+1}<b>${fmt(x)} LOL</b></div>`).join('')}</div><small>No payout. Paper volume never enters the weekly contest.</small></header>
  <ol aria-live="polite">${board.map(p=>`<li><a href="${p.href}" ${p.mine?'data-mine15':''}><strong>${p.volume?p.rank:'–'}</strong><span>${e(p.name)} ↗<small>${p.fills.length} fill${p.fills.length===1?'':'s'}</small></span><span>$${fmt(p.volume)}<small>${p.prize?fmt(p.prize)+' LOL':'Outside tiers'}</small></span></a></li>`).join('')}</ol><a class="trade15" href="#/perps/BTC">Practice on BTC →</a></section>`
 }
 export function pressure(long,short){

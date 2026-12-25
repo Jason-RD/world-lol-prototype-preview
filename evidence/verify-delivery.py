@@ -24,12 +24,12 @@ for th in ['light','dark']:
  z=[x for x in r if x['theme']==th]
  assert len(set(i['tag'] for i in z))==16
  assert len(set(i['shelf_4_lead'] for i in z))==16
- assert len(set(i['shelf_3_lead'] for i in z))==6
+ assert len(set(i['shelf_3_lead'] for i in z))==4
  assert next(i for i in z if i['id']=='holder')['tag']=='18 assets'
 print('Unique tags, shelf leads and header cap verified')
 x=csvrows(base/'row-sweep.csv')
 assert len(x)==200 and all(int(v['rows'])>=20 and int(v['overflow'])==0 for v in x)
-assert '# pass 42' in (base/'prod-kit.tap').read_text()
+assert '# pass 76' in (base/'prod-kit.tap').read_text()
 assert all(i['totals']['gzip6']<170000 for i in data(base/'initial-bytes.json'))
 for item in P('store').rglob('*'):
  if item.is_file():assert digest(item)==digest('prod-kit'/item)
@@ -37,11 +37,16 @@ print('Complete store and kit runtime equivalent')
 
 for t in ['light','dark']:
  for h in (664,844):
-  text=(base/f'matrix/{t}-{h}-desktop.log').read_text()
-  assert '188 of 188 checks passed' in text and text.strip().endswith('exit 0')
+  text=(base/f'cert/{t}-{h}-desktop.log').read_text()
+  assert '205 of 205 checks passed' in text and text.strip().endswith('exit 0')
  cases=[json.loads(l) for l in (base/f'switch-{t}.jsonl').read_text().splitlines()]
  assert len({x['id'] for x in cases})==16 and all(x['ms']<50 and x['kept'] and x['picks']==12 for x in cases)
 print('Matrix, saved timings, row sweep and byte gates verified')
+assert len(list((base/"editorial").glob("*.log")))==12
+assert (base/"copy-sweep.log").read_text().strip().endswith("exit 0")
+assert len((base/"holder-sweep.log").read_text().strip().splitlines())==4
+for log in (base/'editorial').glob('*.log'):
+ assert 'checks passed' in log.read_text() and log.read_text().strip().endswith('exit 0'),log
 lines=P('SHA256SUMS.txt').read_text().splitlines()
 for l in lines:
  expected,member=l.split('  ',1)

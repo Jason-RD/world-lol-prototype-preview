@@ -87,7 +87,7 @@ const replication=Array.from({length:40},(_,i)=>{
 const wins=j=>replication.filter(x=>x[j]>0).length;
 const mean=j=>replication.reduce((a,x)=>a+x[j],0)/replication.length;
 writeFileSync(file('seed-check.csv'),['seed,static_ensemble_buyers,personalized_ensemble_buyers,delta_buyers,delta_fills,delta_pack_attach_fraction',...replication.map(r=>r.join(','))].join('\n')+'\n');
-const report=`# Pass 15 · 100,000 paired synthetic visits
+const report=`# Pass 16 · 100,000 paired synthetic visits
 
 **Scenario test only.** No observed shopper behavior, executed orders or evidence of causal lift. Each of the 100,000 virtual visitors sees both arms with the same random draws. There are 200,000 evaluations per scenario. Sixteen supplied personas contribute exactly 6,250 pairs apiece. This equal mix is a stress test.
 

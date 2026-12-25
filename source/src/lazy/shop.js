@@ -1,3 +1,4 @@
+import {hedgeSize} from '../../../prod-kit/personalization-engine.js';
 // Dec 25 snapshot. Load after the storefront, sharing checkout's quote and cart state.
 const W=globalThis.W,Q=globalThis.WP,{ACT,OVER,S,byId,ptoks,href,go,esc,ico,pic,usd,cents,open,close,draw,sheet,fresh,landOf}=W;
 const F=W.FORMULA,C=F.packs,R=C.companions;
@@ -233,11 +234,9 @@ ACT.agreePT=async id=>{
 };
 function hedge(){
  const v=Math.max(held(byId.bitcoin),P13.active()?P13.plan.profile.btcUsd:0);if(v<120||S.restricted)return '';
- const n=Math.round(v/60)*5,room=Math.max(0,W.maxOf(pt('VOL'))-(S.cart.find(x=>x.id==='pt-vol')?.usd||0));
- if(room<10)return '';
- if(n>room)return `<section class="s-hedge"><h3>VOL · 6× short BTC</h3><p>The half-hedge estimate of ${usd(n)} exceeds the remaining order limit of ${usd(room)}. VOL can drift and lose value even when BTC falls.</p>${button('addUsd','pt-vol:'+room,'Add '+usd(room)+' of VOL')}</section>`;
-
- return `<section class="s-hedge"><h3>Hedge your BTC for a day or two</h3><p>${usd(n)} of VOL offsets about half of your ${usd(Math.round(v))} in BTC right now.</p><p>It drifts after a day or two, and can lose even when BTC falls.</p>${button('addUsd','pt-vol:'+n,'Add '+usd(n)+' of VOL')}</section>`
+ const n=hedgeSize(v,pt('VOL').vaultSize,S.cart.find(x=>x.id==='pt-vol')?.usd||0,W.maxOf(pt('VOL')));
+ if(!n||P13.owns(pt('VOL')))return '';
+ return `<section class="s-hedge"><h3>Hedge your BTC for a day or two</h3><p>${usd(n)} of VOL targets short exposure against part of your BTC. It can drift and lose value even when BTC falls.</p>${button('addUsd','pt-vol:'+n,'Add '+usd(n)+' of VOL')}</section>`
 }
 function direction(c){
  const b=basket(c),k=c.lev;

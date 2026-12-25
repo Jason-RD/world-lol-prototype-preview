@@ -122,7 +122,7 @@
         "USELESS"
       ]
     ],
-    "lead": "iBEAR",
+    "lead": "BEAR",
     "discovery": [
       {
         "id": "flow",
@@ -197,7 +197,7 @@
         "RAY"
       ]
     ],
-    "lead": "iBEAR",
+    "lead": "BEAR",
     "discovery": [
       {
         "id": "flow",
@@ -272,7 +272,7 @@
         "PUMP"
       ]
     ],
-    "lead": "iBULL",
+    "lead": "iBEAR",
     "discovery": [
       {
         "id": "flow",
@@ -346,7 +346,7 @@
         "UNI"
       ]
     ],
-    "lead": "BULL",
+    "lead": "iVOL",
     "discovery": [
       {
         "id": "flow",
@@ -396,12 +396,12 @@
       "ethena",
       "uniswap",
       "aave",
-      "jupiter-exchange-solana",
       "morpho",
       "venice-token",
-      "stonk-3",
-      "virtual-protocol",
-      "okzoo"
+      "aster-2",
+      "sky",
+      "jupiter-exchange-solana",
+      "stonk-3"
     ],
     "packs": [
       [
@@ -465,17 +465,17 @@
     ],
     "recs": [
       "ethena",
-      "morpho",
       "sky",
-      "jupiter-exchange-solana",
       "curve-dao-token",
       "ether-fi",
-      "solana",
-      "hyperliquid",
       "chainlink",
-      "pump-fun",
-      "venice-token",
-      "stonk-3"
+      "aioz-network",
+      "vision-3",
+      "lighter",
+      "non-playable-coin",
+      "frax-share",
+      "quant-network",
+      "mog-coin"
     ],
     "packs": [
       [
@@ -533,23 +533,23 @@
       "ptoks",
       "trios",
       "pw_solana_hot",
-      "pw_spikes_1h",
       "pw_meme_board",
-      "pw_faster_week"
+      "pw_faster_week",
+      "bubbles"
     ],
     "recs": [
       "book-of-meme",
       "jupiter-exchange-solana",
-      "skyai",
-      "dgrid-ai",
-      "ethereum",
-      "venice-token",
-      "aero",
       "stonk-3",
-      "okzoo",
-      "pancakeswap-token",
-      "derive",
-      "aster-2"
+      "collector-crypt",
+      "meteora",
+      "ore",
+      "jelly-my-jelly",
+      "debridge",
+      "meta-2-2",
+      "comedian",
+      "vine",
+      "bc-token"
     ],
     "packs": [
       [
@@ -642,7 +642,7 @@
         "TRUMP"
       ]
     ],
-    "lead": "iVOL",
+    "lead": "BEAR",
     "discovery": [
       {
         "id": "flow",
@@ -689,15 +689,15 @@
       "virtual-protocol",
       "venice-token",
       "morpho",
+      "doppler-finance",
+      "derive",
+      "zencash",
+      "diem",
+      "mag7-ssi",
       "useless-3",
       "solana",
       "pump-fun",
-      "skyai",
-      "dgrid-ai",
-      "jupiter-exchange-solana",
-      "aave",
-      "chainlink",
-      "pancakeswap-token"
+      "skyai"
     ],
     "packs": [
       [
@@ -716,7 +716,7 @@
         "XDP"
       ]
     ],
-    "lead": "iBEAR",
+    "lead": "BEAR",
     "discovery": [
       {
         "id": "flow",
@@ -765,13 +765,13 @@
       "czs-dog",
       "mubarak",
       "baby-doge-coin",
-      "solana",
-      "pump-fun",
       "skyai",
       "dgrid-ai",
-      "venice-token",
-      "virtual-protocol",
-      "jupiter-exchange-solana"
+      "meet48",
+      "okzoo",
+      "unibase",
+      "tagger",
+      "quack-ai"
     ],
     "packs": [
       [
@@ -790,7 +790,7 @@
         "DGAI"
       ]
     ],
-    "lead": "iBEAR",
+    "lead": "iVOL",
     "discovery": [
       {
         "id": "flow",
@@ -828,10 +828,10 @@
       "popular",
       "ptoks",
       "trios",
-      "pw_hyperevm_coins",
       "pw_top_volume",
       "pw_faster_week",
-      "bubbles"
+      "bubbles",
+      "pw_blue_chips"
     ],
     "recs": [
       "aster-2",
@@ -908,6 +908,9 @@
       "pw_faster_week"
     ],
     "recs": [
+      "collector-crypt",
+      "quant-network",
+      "syrup",
       "ethereum",
       "hyperliquid",
       "aave",
@@ -916,10 +919,7 @@
       "sky",
       "morpho",
       "pump-fun",
-      "venice-token",
-      "stonk-3",
-      "okzoo",
-      "pancakeswap-token"
+      "venice-token"
     ],
     "packs": [
       [
@@ -938,7 +938,7 @@
         "UNI"
       ]
     ],
-    "lead": "iBEAR",
+    "lead": "iVOL",
     "discovery": [
       {
         "id": "flow",
@@ -1057,17 +1057,17 @@
     ],
     "recs": [
       "venice-token",
+      "okzoo",
+      "unibase",
+      "tagger",
+      "quack-ai",
+      "chainopera-ai",
+      "aioz-network",
+      "diem",
       "solana",
       "pump-fun",
       "skyai",
-      "dgrid-ai",
-      "ethereum",
-      "aero",
-      "meet48",
-      "stonk-3",
-      "doppler-finance",
-      "jupiter-exchange-solana",
-      "aave"
+      "dgrid-ai"
     ],
     "packs": [
       [
@@ -1086,7 +1086,7 @@
         "PUMP"
       ]
     ],
-    "lead": "iBEAR",
+    "lead": "iVOL",
     "discovery": [
       {
         "id": "flow",
@@ -1124,24 +1124,24 @@
       "popular",
       "ptoks",
       "trios",
-      "pw_spikes_1h",
       "pw_solana_hot",
       "pw_meme_board",
-      "bubbles"
+      "bubbles",
+      "pw_faster_week"
     ],
     "recs": [
       "useless-3",
       "book-of-meme",
-      "jupiter-exchange-solana",
-      "pump-fun",
-      "ethereum",
-      "venice-token",
-      "stonk-3",
-      "okzoo",
-      "pancakeswap-token",
-      "derive",
-      "aster-2",
-      "morpho"
+      "banana-for-scale-2",
+      "build-on",
+      "non-playable-coin",
+      "czs-dog",
+      "mubarak",
+      "baby-doge-coin",
+      "cheems-token",
+      "comedian",
+      "mog-coin",
+      "vine"
     ],
     "packs": [
       [
