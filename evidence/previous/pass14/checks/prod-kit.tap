@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: Local stable preferred
+ok 1 - Local stable preferred
+  ---
+  duration_ms: 2.083374
+  type: 'test'
+  ...
+# Subtest: Explicit override never silently substituted
+ok 2 - Explicit override never silently substituted
+  ---
+  duration_ms: 0.36442
+  type: 'test'
+  ...
+# Subtest: Two-source fallback
+ok 3 - Two-source fallback
+  ---
+  duration_ms: 0.288315
+  type: 'test'
+  ...
+# Subtest: Counts actual prompts
+ok 4 - Counts actual prompts
+  ---
+  duration_ms: 23.103572
+  type: 'test'
+  ...
+# Subtest: Decline stale
+ok 5 - Decline stale
+  ---
+  duration_ms: 2.712884
+  type: 'test'
+  ...
+# Subtest: Decline version
+ok 6 - Decline version
+  ---
+  duration_ms: 0.117738
+  type: 'test'
+  ...
+# Subtest: Decline amount
+ok 7 - Decline amount
+  ---
+  duration_ms: 0.15936
+  type: 'test'
+  ...
+# Subtest: Decline negative
+ok 8 - Decline negative
+  ---
+  duration_ms: 0.105209
+  type: 'test'
+  ...
+# Subtest: Decline unsafe
+ok 9 - Decline unsafe
+  ---
+  duration_ms: 2.256255
+  type: 'test'
+  ...
+# Subtest: Decline prompt
+ok 10 - Decline prompt
+  ---
+  duration_ms: 0.17888
+  type: 'test'
+  ...
+# Subtest: Decline delivery
+ok 11 - Decline delivery
+  ---
+  duration_ms: 0.07942
+  type: 'test'
+  ...
+# Subtest: Decline slippage
+ok 12 - Decline slippage
+  ---
+  duration_ms: 0.055404
+  type: 'test'
+  ...
+# Subtest: Decline route
+ok 13 - Decline route
+  ---
+  duration_ms: 0.047952
+  type: 'test'
+  ...
+# Subtest: Decline destination
+ok 14 - Decline destination
+  ---
+  duration_ms: 0.03973
+  type: 'test'
+  ...
+# Subtest: Decline dupe
+ok 15 - Decline dupe
+  ---
+  duration_ms: 0.036545
+  type: 'test'
+  ...
+# Subtest: No chart across missing intervals
+ok 16 - No chart across missing intervals
+  ---
+  duration_ms: 0.247183
+  type: 'test'
+  ...
+# Subtest: Safe output, no buy on unknown or expired safety
+ok 17 - Safe output, no buy on unknown or expired safety
+  ---
+  duration_ms: 1.253051
+  type: 'test'
+  ...
+# Subtest: No legal hold bypass
+ok 18 - No legal hold bypass
+  ---
+  duration_ms: 0.106691
+  type: 'test'
+  ...
+# Subtest: Holder pulse requires coverage
+ok 19 - Holder pulse requires coverage
+  ---
+  duration_ms: 0.125639
+  type: 'test'
+  ...
+# Subtest: Untrusted feed URLs blocked
+ok 20 - Untrusted feed URLs blocked
+  ---
+  duration_ms: 0.199982
+  type: 'test'
+  ...
+# Subtest: Cannot form pack from one repeated contract
+ok 21 - Cannot form pack from one repeated contract
+  ---
+  duration_ms: 0.526735
+  type: 'test'
+  ...
+# Subtest: Exposure uses basket weights and direction
+ok 22 - Exposure uses basket weights and direction
+  ---
+  duration_ms: 0.190668
+  type: 'test'
+  ...
+# Subtest: Missing NAV yields no projection
+ok 23 - Missing NAV yields no projection
+  ---
+  duration_ms: 0.120161
+  type: 'test'
+  ...
+# Subtest: Filtering and order
+ok 24 - Filtering and order
+  ---
+  duration_ms: 2.357247
+  type: 'test'
+  ...
+# Subtest: Default cold state
+ok 25 - Default cold state
+  ---
+  duration_ms: 0.425102
+  type: 'test'
+  ...
+# Subtest: Unmapped positions suppress recommendations
+ok 26 - Unmapped positions suppress recommendations
+  ---
+  duration_ms: 0.194904
+  type: 'test'
+  ...
+# Subtest: Known addresses are grouped before candidate ranking
+ok 27 - Known addresses are grouped before candidate ranking
+  ---
+  duration_ms: 1.673966
+  type: 'test'
+  ...
+# Subtest: No output promises when NAV unavailable
+ok 28 - No output promises when NAV unavailable
+  ---
+  duration_ms: 0.076445
+  type: 'test'
+  ...
+# Subtest: Incomplete metadata suppresses the position model
+ok 29 - Incomplete metadata suppresses the position model
+  ---
+  duration_ms: 0.217859
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 351.041716

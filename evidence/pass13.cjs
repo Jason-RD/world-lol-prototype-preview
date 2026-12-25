@@ -86,7 +86,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   for(const [i,x] of summaries.entries()){const p=personas[i];assert.equal(x.id,p.id);assert.equal(x.seen,p.connected);assert.equal(x.origin,initial);for(const [k,v] of Object.entries(p.expect))assert.equal(x.profile[k],v,p.id+' '+k)}
  });
  const all=fn=>()=>{assert.equal(summaries.length,16);summaries.forEach((r,i)=>{try{fn(r,i)}catch(e){e.message=r.id+' '+e.message;throw e}})};
- await test(51,all((r,i)=>{assert.deepEqual(r.rows.slice(0,2),['popular',starts[i]]);assert.match(r.headline,i?/not in your wallet yet/:/Most swapped/i);assert(r.sub);assert(r.over<=1)}));
+ await test(51,all((r,i)=>{assert.deepEqual(r.rows.slice(0,3),['popular','ptoks','trios']);assert.match(r.headline,i?/not in your wallet yet/:/Most swapped/i);assert(r.sub);assert(r.over<=1)}));
  await test(52,all((r,i)=>{assert.equal(r.tf,defaults[i]);assert.equal(r.view,+[7,9,11,15].includes(i));assert.equal(r.time,{'1h':1,'24h':0,'7d':1,'30d':2}[r.tf]);if(r.view)assert.match(r.th,new RegExp(r.tf,'i'))}));
  await test(53,all((r,i)=>{const held=new Set(personas[i].holdings.map(h=>canon(h.symbol)));assert.equal(r.picks.length,12);assert.equal(r.recs.length,10);for(let s of [...r.recs,...r.picks,...r.packs.flatMap(x=>x.syms)])assert(!held.has(canon(s)),r.id+' owns '+s)}));
  await test(54,all((r,i)=>{if(i){const a=[8,13].includes(i)?[500,2500,10000]:i===5?[100,500,1000]:[4,7,10,15].includes(i)?[10,25,50]:[25,100,250];assert.deepEqual(r.presets,a);assert(a.includes(r.add));if(a[2]>=1000)assert(r.slices.includes(a[2]))}}));
@@ -215,10 +215,10 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  });
  await test(72,async()=>{
   await tap('[data-act="intel.copy3"]');
-  assert.deepEqual(await E(()=>W.S.cart.map(c=>[W.byId[c.id].sym,c.usd])),[['CAP',43],['SENT',32],['LIT',25]]);
+  assert.deepEqual(await E(()=>W.S.cart.map(c=>[W.byId[c.id].sym,c.usd])),[['CAP',8],['SENT',6],['LIT',5]]);
   await go('checkout');await L('.tx-map').waitFor();
   const q=await E(()=>{let x=WP.order();return{count:x.sigs.length,total:x.total,lol:x.lol,can:WP.canPay(W.S.pay,x),coins:x.coins}});
-  console.log('COPY ORDER',size,JSON.stringify(q));assert(q.can&&q.count>=1&&q.coins===10000);
+  console.log('COPY ORDER',size,JSON.stringify(q));assert(q.can&&q.count>=1&&q.coins===1900);
   await tap((phone?'.w-cobar ':'.w-slip ')+'[data-act="co.sign"]');await tap('[data-act="sig.next"]');
   for(let i=0;i<q.count;i++){await p.waitForFunction(i=>W.S.over?.step==='ask'&&W.S.over.i===i,i);await tap('[data-act="sig.yes"]')}
   await p.waitForFunction(()=>W.S.route.name==='order');await E(()=>{for(let x of W.S.orders[0].legs)x.t0-=120000;WP.step();W.draw(true)});

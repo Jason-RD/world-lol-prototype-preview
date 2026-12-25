@@ -26,21 +26,21 @@ src/core/pulse.js,42,control,display,L1 L2
 src/core/pulse.js,43,control,pulse,L1 L2
 src/core/pulse.js,44,control,direct,L1 L2
 src/core/pulse.js,45,control,resumeCart,L1 L2
-src/core/rows.js,58,control,rows.nudge,L1 L2 L11
-src/core/rows.js,59,control,filter,L1 L2 L11
-src/core/rows.js,59,control,row.menu,L1 L2 L11
-src/core/rows.js,66,control,filter.clear,L1 L2 L11
-src/core/rows.js,67,control,slide,L1 L2 L11
-src/core/rows.js,76,control,filter.clear,L1 L2 L11
-src/core/rows.js,84,control,keep.clear,L1 L2 L11
-src/core/rows.js,97,control,qv.open,L1 L2 L11
-src/core/rows.js,120,control,qv.open,L1 L2 L11
-src/core/rows.js,133,control,pack,L1 L2 L11
-src/core/rows.js,139,control,rows.arrange,L1 L2 L11
-src/core/rows.js,139,control,rows.build,L1 L2 L11
-src/core/rows.js,143,control,lens,L1 L2 L11
-src/core/rows.js,143,control,rows.arrange,L1 L2 L11
-src/core/rows.js,147,control,row.menu,L1 L2 L11
+src/core/rows.js,63,control,rows.nudge,L1 L2 L11
+src/core/rows.js,64,control,filter,L1 L2 L11
+src/core/rows.js,64,control,row.menu,L1 L2 L11
+src/core/rows.js,71,control,filter.clear,L1 L2 L11
+src/core/rows.js,72,control,slide,L1 L2 L11
+src/core/rows.js,81,control,filter.clear,L1 L2 L11
+src/core/rows.js,89,control,keep.clear,L1 L2 L11
+src/core/rows.js,102,control,qv.open,L1 L2 L11
+src/core/rows.js,125,control,qv.open,L1 L2 L11
+src/core/rows.js,138,control,pack,L1 L2 L11
+src/core/rows.js,144,control,rows.arrange,L1 L2 L11
+src/core/rows.js,144,control,rows.build,L1 L2 L11
+src/core/rows.js,148,control,lens,L1 L2 L11
+src/core/rows.js,148,control,rows.arrange,L1 L2 L11
+src/core/rows.js,152,control,row.menu,L1 L2 L11
 src/core/search.js,51,control,find.try,L1 L2 L9
 src/core/search.js,55,control,find.list,L1 L2 L9
 src/core/search.js,61,control,find.clear,L1 L2 L9
@@ -146,17 +146,17 @@ src/lazy/extra.js,5,control,wh.kind,L1 L5 L13
 src/lazy/guides.js,11,view,guide,L1 L10
 src/lazy/guides.js,14,control,guide.filter,L1 L10
 src/lazy/guides.js,16,control,guide.filter,L1 L10
-src/lazy/intel.js,43,control,intel.period,L1 L9 L10 L15
-src/lazy/intel.js,72,control,intel.expand,L1 L9 L10 L15
-src/lazy/intel.js,74,control,intel.expand,L1 L9 L10 L15
-src/lazy/intel.js,75,control,intel.period,L1 L9 L10 L15
-src/lazy/intel.js,98,control,intel.copy3,L1 L9 L10 L15
-src/lazy/intel.js,99,control,intel.address,L1 L9 L10 L15
-src/lazy/intel.js,109,control,focusBack,L1 L9 L10 L15
+src/lazy/intel.js,47,control,intel.period,L1 L9 L10 L15
+src/lazy/intel.js,76,control,intel.expand,L1 L9 L10 L15
+src/lazy/intel.js,78,control,intel.expand,L1 L9 L10 L15
+src/lazy/intel.js,79,control,intel.period,L1 L9 L10 L15
+src/lazy/intel.js,106,control,intel.copy3,L1 L9 L10 L15
 src/lazy/intel.js,111,control,intel.address,L1 L9 L10 L15
-src/lazy/intel.js,119,control,intel.copy3,L1 L9 L10 L15
-src/lazy/intel.js,122,control,add,L1 L9 L10 L15
-src/lazy/intel.js,124,view,wallet,L1 L9 L10 L15
+src/lazy/intel.js,125,control,focusBack,L1 L9 L10 L15
+src/lazy/intel.js,127,control,intel.address,L1 L9 L10 L15
+src/lazy/intel.js,135,control,intel.copy3,L1 L9 L10 L15
+src/lazy/intel.js,138,control,add,L1 L9 L10 L15
+src/lazy/intel.js,140,view,wallet,L1 L9 L10 L15
 src/lazy/launch.js,9,control,launch.,L1 L7
 src/lazy/launch.js,12,control,launch.watch,L1 L7
 src/lazy/launch.js,14,view,launch,L1 L7
@@ -168,14 +168,14 @@ src/lazy/ledger.js,21,control,ledger.day,L1 L8 L17 L18
 src/lazy/ledger.js,21,control,ledger.era,L1 L8 L17 L18
 src/lazy/ledger.js,21,control,ledger.invite,L1 L8 L17 L18
 src/lazy/ledger.js,21,control,ledger.pause,L1 L8 L17 L18
-src/lazy/lol.js,10,control,lol.amt,L1 L17 L18
-src/lazy/lol.js,10,control,lol.list,L1 L17 L18
-src/lazy/lol.js,15,control,lol.all,L1 L17 L18
-src/lazy/lol.js,18,view,lol,L1 L17 L18
-src/lazy/lol.js,21,control,lol.collect,L1 L17 L18
-src/lazy/lol.js,21,control,wal.open,L1 L17 L18
-src/lazy/lol.js,22,control,lol.try,L1 L17 L18
-src/lazy/lol.js,27,control,lol.ref,L1 L17 L18
+src/lazy/lol.js,13,control,lol.amt,L1 L17 L18
+src/lazy/lol.js,13,control,lol.list,L1 L17 L18
+src/lazy/lol.js,18,control,lol.all,L1 L17 L18
+src/lazy/lol.js,21,view,lol,L1 L17 L18
+src/lazy/lol.js,24,control,lol.collect,L1 L17 L18
+src/lazy/lol.js,24,control,wal.open,L1 L17 L18
+src/lazy/lol.js,25,control,lol.try,L1 L17 L18
+src/lazy/lol.js,30,control,lol.ref,L1 L17 L18
 src/lazy/market.js,90,control,qv.open,L1 L2 L5 L6
 src/lazy/market.js,92,control,direct,L1 L2 L5 L6
 src/lazy/market.js,93,control,mx,L1 L2 L5 L6
@@ -196,19 +196,19 @@ src/lazy/more.js,28,control,more.rows,L1 L2
 src/lazy/more.js,28,control,ph.settings,L1 L2
 src/lazy/more.js,28,control,wal.open,L1 L2
 src/lazy/more.js,35,view,lost,L1 L2
-src/lazy/paper.js,110,control,ph.settings,L1 L13
-src/lazy/paper.js,115,control,pp.again,L1 L13
-src/lazy/paper.js,115,control,pp.cut,L1 L13
-src/lazy/paper.js,115,control,pp.run,L1 L13
-src/lazy/paper.js,115,control,pp.speed,L1 L13
-src/lazy/paper.js,135,control,px.close,L1 L13
-src/lazy/paper.js,135,control,px.edit,L1 L13
-src/lazy/paper.js,135,control,px.flip,L1 L13
-src/lazy/paper.js,135,control,px.part,L1 L13
-src/lazy/paper.js,136,control,px.cancel,L1 L13
-src/lazy/paper.js,153,control,close,L1 L13
-src/lazy/paper.js,154,control,pp.sign,L1 L13
-src/lazy/paper.js,154,control,wal.open,L1 L13
+src/lazy/paper.js,112,control,ph.settings,L1 L13
+src/lazy/paper.js,117,control,pp.again,L1 L13
+src/lazy/paper.js,117,control,pp.cut,L1 L13
+src/lazy/paper.js,117,control,pp.run,L1 L13
+src/lazy/paper.js,117,control,pp.speed,L1 L13
+src/lazy/paper.js,137,control,px.close,L1 L13
+src/lazy/paper.js,137,control,px.edit,L1 L13
+src/lazy/paper.js,137,control,px.flip,L1 L13
+src/lazy/paper.js,137,control,px.part,L1 L13
+src/lazy/paper.js,138,control,px.cancel,L1 L13
+src/lazy/paper.js,155,control,close,L1 L13
+src/lazy/paper.js,156,control,pp.sign,L1 L13
+src/lazy/paper.js,156,control,wal.open,L1 L13
 src/lazy/pay.js,46,control,mode.set,L1 L3 L8 L16 L17
 src/lazy/pay.js,89,control,sig.next,L1 L3 L8 L16 L17
 src/lazy/pay.js,92,control,sig.no,L1 L3 L8 L16 L17
@@ -229,76 +229,76 @@ src/lazy/pay.js,198,control,slow.tx,L1 L3 L8 L16 L17
 src/lazy/pay.js,199,control,slow.cancel,L1 L3 L8 L16 L17
 src/lazy/pay.js,199,control,slow.pause,L1 L3 L8 L16 L17
 src/lazy/pay.js,199,control,slow.skip,L1 L3 L8 L16 L17
-src/lazy/perp.js,32,control,px.markets,L1 L13
-src/lazy/perp.js,38,control,px.markets,L1 L13
-src/lazy/perp.js,75,control,px.big,L1 L13
-src/lazy/perp.js,79,control,px.now,L1 L13
-src/lazy/perp.js,79,control,px.pan,L1 L13
-src/lazy/perp.js,79,control,px.zoom,L1 L13
-src/lazy/perp.js,82,control,px.my,L1 L13
-src/lazy/perp.js,82,control,px.myoff,L1 L13
-src/lazy/perp.js,86,control,px.,L1 L13
-src/lazy/perp.js,90,control,px.side,L1 L13
-src/lazy/perp.js,94,control,px.go,L1 L13
-src/lazy/perp.js,96,control,px.limpc,L1 L13
-src/lazy/perp.js,97,control,px.stake,L1 L13
-src/lazy/perp.js,98,control,px.lev,L1 L13
-src/lazy/perp.js,106,control,pp.approve,L1 L13
-src/lazy/perp.js,106,control,pp.live,L1 L13
-src/lazy/perp.js,112,control,px.again,L1 L13
-src/lazy/perp.js,112,control,px.seen,L1 L13
-src/lazy/perp.js,113,control,px.clear,L1 L13
-src/lazy/perp.js,113,control,px.edit,L1 L13
-src/lazy/perp.js,115,control,px.close,L1 L13
-src/lazy/perp.js,143,control,px.ind,L1 L13
-src/lazy/perp.js,147,control,px.close,L1 L13
-src/lazy/perp.js,147,control,px.sheet,L1 L13
-src/lazy/perp.js,147,control,px.side,L1 L13
-src/lazy/perp.js,152,view,perp,L1 L13
-src/lazy/perp.js,163,control,px.doPart,L1 L13
-src/lazy/perp.js,163,control,px.partof,L1 L13
-src/lazy/perp.js,166,control,px.set,L1 L13
-src/lazy/perp.js,167,control,close,L1 L13
-src/lazy/perp.js,167,control,px.addm,L1 L13
-src/lazy/perp.js,167,control,px.mg,L1 L13
-src/lazy/perp.js,171,control,px.sec,L1 L13
-src/lazy/perps.js,21,control,ph.face,L1 L13 L5
-src/lazy/perps.js,30,control,ph.more,L1 L13 L5
-src/lazy/perps.js,30,control,ph.sec,L1 L13 L5
-src/lazy/perps.js,39,control,pp.approve,L1 L13 L5
-src/lazy/perps.js,40,view,perps,L1 L13 L5
-src/lazy/perps.js,65,control,ph.reset,L1 L13 L5
-src/lazy/perps.js,65,view,ppos,L1 L13 L5
-src/lazy/perps.js,94,control,ph.to,L1 L13 L5
-src/lazy/perps.js,95,control,ph.chain,L1 L13 L5
-src/lazy/perps.js,95,control,ph.from,L1 L13 L5
-src/lazy/perps.js,96,control,ph.usd,L1 L13 L5
-src/lazy/perps.js,97,control,ph.cart,L1 L13 L5
-src/lazy/perps.js,97,control,ph.send,L1 L13 L5
-src/lazy/perps.js,97,control,wal.open,L1 L13 L5
-src/lazy/perps.js,103,control,ph.form,L1 L13 L5
-src/lazy/perps.js,104,control,ph.form,L1 L13 L5
-src/lazy/perps.js,105,control,ph.fix,L1 L13 L5
-src/lazy/perps.js,106,control,ph.fix,L1 L13 L5
-src/lazy/perps.js,106,control,ph.form,L1 L13 L5
-src/lazy/perps.js,107,control,ph.fix,L1 L13 L5
-src/lazy/perps.js,108,control,ph.fix,L1 L13 L5
-src/lazy/perps.js,108,control,ph.refund,L1 L13 L5
-src/lazy/perps.js,109,control,ph.fix,L1 L13 L5
-src/lazy/perps.js,109,control,ph.refund,L1 L13 L5
+src/lazy/perp.js,33,control,px.markets,L1 L13
+src/lazy/perp.js,39,control,px.markets,L1 L13
+src/lazy/perp.js,76,control,px.big,L1 L13
+src/lazy/perp.js,80,control,px.now,L1 L13
+src/lazy/perp.js,80,control,px.pan,L1 L13
+src/lazy/perp.js,80,control,px.zoom,L1 L13
+src/lazy/perp.js,83,control,px.my,L1 L13
+src/lazy/perp.js,83,control,px.myoff,L1 L13
+src/lazy/perp.js,87,control,px.,L1 L13
+src/lazy/perp.js,91,control,px.side,L1 L13
+src/lazy/perp.js,95,control,px.go,L1 L13
+src/lazy/perp.js,99,control,px.limpc,L1 L13
+src/lazy/perp.js,100,control,px.stake,L1 L13
+src/lazy/perp.js,101,control,px.lev,L1 L13
+src/lazy/perp.js,109,control,pp.approve,L1 L13
+src/lazy/perp.js,109,control,pp.live,L1 L13
+src/lazy/perp.js,115,control,px.again,L1 L13
+src/lazy/perp.js,115,control,px.seen,L1 L13
+src/lazy/perp.js,116,control,px.clear,L1 L13
+src/lazy/perp.js,116,control,px.edit,L1 L13
+src/lazy/perp.js,118,control,px.close,L1 L13
+src/lazy/perp.js,146,control,px.ind,L1 L13
+src/lazy/perp.js,150,control,px.close,L1 L13
+src/lazy/perp.js,150,control,px.sheet,L1 L13
+src/lazy/perp.js,150,control,px.side,L1 L13
+src/lazy/perp.js,155,view,perp,L1 L13
+src/lazy/perp.js,166,control,px.doPart,L1 L13
+src/lazy/perp.js,166,control,px.partof,L1 L13
+src/lazy/perp.js,169,control,px.set,L1 L13
+src/lazy/perp.js,170,control,close,L1 L13
+src/lazy/perp.js,170,control,px.addm,L1 L13
+src/lazy/perp.js,170,control,px.mg,L1 L13
+src/lazy/perp.js,174,control,px.sec,L1 L13
+src/lazy/perps.js,22,control,ph.face,L1 L13 L5
+src/lazy/perps.js,31,control,ph.more,L1 L13 L5
+src/lazy/perps.js,31,control,ph.sec,L1 L13 L5
+src/lazy/perps.js,40,control,pp.approve,L1 L13 L5
+src/lazy/perps.js,44,view,perps,L1 L13 L5
+src/lazy/perps.js,71,control,ph.reset,L1 L13 L5
+src/lazy/perps.js,71,view,ppos,L1 L13 L5
+src/lazy/perps.js,100,control,ph.to,L1 L13 L5
+src/lazy/perps.js,101,control,ph.chain,L1 L13 L5
+src/lazy/perps.js,101,control,ph.from,L1 L13 L5
+src/lazy/perps.js,102,control,ph.usd,L1 L13 L5
+src/lazy/perps.js,103,control,ph.cart,L1 L13 L5
+src/lazy/perps.js,103,control,ph.send,L1 L13 L5
+src/lazy/perps.js,103,control,wal.open,L1 L13 L5
+src/lazy/perps.js,109,control,ph.form,L1 L13 L5
 src/lazy/perps.js,110,control,ph.form,L1 L13 L5
-src/lazy/perps.js,111,control,ph.sign,L1 L13 L5
-src/lazy/perps.js,115,control,ph.kase,L1 L13 L5
-src/lazy/perps.js,117,view,pfund,L1 L13 L5
-src/lazy/perps.js,130,control,ph.settings,L1 L13 L5
-src/lazy/perps.js,130,view,prew,L1 L13 L5
-src/lazy/perps.js,149,control,ph.wmore,L1 L13 L5
-src/lazy/perps.js,157,control,ph.wallet,L1 L13 L5
-src/lazy/perps.js,158,control,ph.wallet,L1 L13 L5
-src/lazy/perps.js,161,view,pwhales,L1 L13 L5
-src/lazy/perps.js,173,control,pp.revoke,L1 L13 L5
-src/lazy/perps.js,174,control,ph.reset,L1 L13 L5
-src/lazy/perps.js,174,control,pp.approve,L1 L13 L5
+src/lazy/perps.js,111,control,ph.fix,L1 L13 L5
+src/lazy/perps.js,112,control,ph.fix,L1 L13 L5
+src/lazy/perps.js,112,control,ph.form,L1 L13 L5
+src/lazy/perps.js,113,control,ph.fix,L1 L13 L5
+src/lazy/perps.js,114,control,ph.fix,L1 L13 L5
+src/lazy/perps.js,114,control,ph.refund,L1 L13 L5
+src/lazy/perps.js,115,control,ph.fix,L1 L13 L5
+src/lazy/perps.js,115,control,ph.refund,L1 L13 L5
+src/lazy/perps.js,116,control,ph.form,L1 L13 L5
+src/lazy/perps.js,117,control,ph.sign,L1 L13 L5
+src/lazy/perps.js,121,control,ph.kase,L1 L13 L5
+src/lazy/perps.js,123,view,pfund,L1 L13 L5
+src/lazy/perps.js,136,control,ph.settings,L1 L13 L5
+src/lazy/perps.js,136,view,prew,L1 L13 L5
+src/lazy/perps.js,155,control,ph.wmore,L1 L13 L5
+src/lazy/perps.js,163,control,ph.wallet,L1 L13 L5
+src/lazy/perps.js,164,control,ph.wallet,L1 L13 L5
+src/lazy/perps.js,167,view,pwhales,L1 L13 L5
+src/lazy/perps.js,179,control,pp.revoke,L1 L13 L5
+src/lazy/perps.js,180,control,ph.reset,L1 L13 L5
+src/lazy/perps.js,180,control,pp.approve,L1 L13 L5
 src/lazy/personal.js,161,control,addUsd,L1 L9 L11
 src/lazy/personal.js,178,control,demo.try,L1 L9 L11
 src/lazy/personal.js,178,control,who,L1 L9 L11
@@ -395,3 +395,8 @@ src/lazy/yours.js,176,control,wals.ex,L1 L9 L3 L8
 src/lazy/yours.js,193,control,pf.split,L1 L9 L3 L8
 src/lazy/yours.js,198,control,pf.fund,L1 L9 L3 L8
 src/shared/perp.js,50,control,pt.buy,L1 L13
+../prod-kit/godcandle.js,45,control,px.fast,L1 L13 L17
+../prod-kit/godcandle.js,43,control,px.percent,L1 L13
+../prod-kit/godcandle.js,42,control,px.lev,L1 L13
+../prod-kit/lol.js,50,control,data-amount15,L1 L17
+../prod-kit/lol.js,51,control,data-reset15,L1 L17

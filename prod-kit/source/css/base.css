@@ -1,0 +1,66 @@
+/* world.lol design v3: base. Type, buttons, coin frames, chips, notices. Everything sits inside .wl */
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: Figtree; src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; scroll-padding: 96px 0 130px; } html:has(.w-tray.is-fresh) { scroll-padding-bottom: 230px; }
+body { margin: 0; }
+.wl, .wl *, .wl *::before, .wl *::after { box-sizing: border-box; }
+.wl { container: wl / inline-size; position: relative; min-height: 100vh; background: var(--paper); color: var(--ink); font: 400 var(--t-16)/1.45 var(--font-body); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+/* the side margin of the page, in one place */
+.wl > * { --pad: 64px; } @container wl (max-width: 1179px) { .wl > * { --pad: 44px; } } @container wl (max-width: 899px) { .wl > * { --pad: 32px; } } @container wl (max-width: 719px) { .wl > * { --pad: 16px; } }
+.wl p, .wl dd, .wl small { text-wrap: pretty; } .wl [hidden] { display: none !important; }
+:where(.wl) :where(h1, h2, h3, p, ul, ol, dl, dd, dt, fieldset, legend, figure) { margin: 0; padding: 0; border: 0; font-size: inherit; font-weight: inherit; }
+:where(.wl) :where(ul, ol) { list-style: none; } :where(.wl) :where(a) { color: inherit; text-decoration: none; } :where(.wl) :where(img) { display: block; max-width: none; }
+:where(.wl) :where(button, input, select) { font: inherit; color: inherit; } :where(.wl) :where(button) { cursor: pointer; }
+.wl :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 8px; } .w-main:focus { outline: 0; }
+.w-sprite { position: absolute; width: 0; height: 0; overflow: hidden; } .w-i { width: 20px; height: 20px; flex: none; }
+.w-sr, .w-skip:not(:focus) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.w-skip:focus { position: absolute; z-index: 60; top: 8px; left: 8px; padding: 12px 16px; background: var(--surface); color: var(--ink); border-radius: var(--r-1); }
+.w-main { max-width: calc(var(--page) + 128px); margin: 0 auto; padding: 0 var(--pad) 72px; min-height: 60vh; }
+.w-h1, .w-h2, .w-h3 { font-family: var(--font-display) !important; font-weight: 700 !important; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+.w-h1 { font-size: var(--t-44) !important; letter-spacing: -.03em; line-height: 1.02; font-weight: 800 !important; } .w-h2 { font-size: 1.625rem !important; } .w-h3 { font-size: var(--t-18) !important; letter-spacing: -.01em; }
+.w-lead { font-size: var(--t-18); color: var(--muted); max-width: 56ch; } .w-num { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
+.w-sec { padding-top: 64px; } .w-sec__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+/* buttons */
+.w-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 2px solid transparent; border-radius: var(--r-pill); font-weight: 650; line-height: 1.2; text-align: center; transition: background-color .12s, border-color .12s, transform .12s; } .w-btn:active { transform: scale(.98); }
+.w-btn--main, a.w-btn--main { background: var(--action); color: var(--action-ink); } .w-btn--main:hover { background: var(--action-press); }
+.w-btn--line, a.w-btn--line { border-color: var(--edge); background: transparent; } .w-btn--line:hover { border-color: var(--ink); background: var(--shelf); }
+.w-btn--ink, a.w-btn--ink { background: var(--flip); color: var(--flip-ink); } .w-btn--ink:hover { background: var(--action); color: var(--action-ink); }
+.w-btn--light, a.w-btn--light { background: var(--plate); color: var(--plate-ink); } .w-btn--light:hover { background: var(--highlight); color: var(--highlight-ink); }
+.w-btn--ghost, a.w-btn--ghost { border-color: var(--night-soft); color: var(--night-ink); background: transparent; } .w-btn--ghost:hover { background: var(--night-2); }
+.w-btn--full { width: 100%; } .w-btn[disabled] { background: var(--shelf-2); color: var(--muted); cursor: default; border-color: transparent; transform: none; } .w-btn--s { min-height: 44px; padding: 0 16px; font-size: 15px; }
+.w-txtbtn { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 10px; margin-right: -10px; border: 0; border-radius: var(--r-1); background: transparent; font-weight: 600; font-size: 15px; white-space: nowrap; } .w-txtbtn .w-i { width: 16px; height: 16px; } .w-txtbtn:hover { background: var(--shelf); }
+.w-inline { position: relative; display: inline; padding: 0; border: 0; background: transparent; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; } .w-inline::after { content: ""; position: absolute; inset: -13px -6px; }
+/* a coin: always the same round frame. The white ring keeps it apart from its paint, the hairline from the paper. Nothing is ever stretched */
+.w-coin { position: relative; display: block; flex: none; width: var(--cs); height: var(--cs); } .w-coin--24 { --cs: 24px; } .w-coin--32 { --cs: 32px; } .w-coin--40 { --cs: 40px; } .w-coin--48 { --cs: 48px; } .w-coin--56 { --cs: 56px; } .w-coin--72 { --cs: 72px; } .w-coin--96 { --cs: 96px; }
+.w-coin__f { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--plate); box-shadow: 0 0 0 1px var(--coin-line, var(--line)); } .w-coin__f::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--coin-in); pointer-events: none; }
+.w-coin__f img { width: 100%; height: 100%; object-fit: cover; } .w-coin__f .w-coin__s { position: absolute; width: 400%; height: 400%; object-fit: fill; } .w-coin__l { display: grid; place-items: center; width: 100%; height: 100%; background: linear-gradient(165deg, var(--p1), var(--p2)); color: var(--pi); font: 800 calc(var(--cs) * .34)/1 var(--font-display); letter-spacing: -.03em; }
+.w-net { width: 20px; height: 20px; border-radius: 6px; } .w-coin > .w-net.w-coin__on { position: absolute; right: -5px; bottom: -4px; width: calc(var(--cs) * .42); height: calc(var(--cs) * .42); min-width: 14px; min-height: 14px; border-radius: 28%; box-shadow: 0 0 0 2px var(--coin-gap, var(--surface)); }
+.w-pile { display: inline-flex; align-items: center; } .w-pile > * + * { margin-left: -10px; } .w-pile .w-coin__f, .w-pile__n { box-shadow: 0 0 0 2px var(--pile-ring, var(--surface)); } .w-pile__n { display: grid; place-items: center; width: var(--cs); height: var(--cs); border-radius: 50%; background: var(--shelf-2); color: var(--ink); font-size: var(--t-13); font-weight: 700; }
+.w-chain { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: var(--t-14); } .w-lolpic { flex: none; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--lol-ring); } .w-tray, .w-lolchip, .w-lolband__in, .w-lolh { --lol-ring: var(--lol-ring-night); } .w-tile, .w-slip, .w-lolw, .w-lolbox { --lol-ring: transparent; }
+/* change: sign, shape and color, never color alone */
+.w-chg { display: inline-flex; align-items: center; gap: 4px; font-weight: 650; white-space: nowrap; } .w-chg .w-i { width: 10px; height: 10px; } .w-chg--up { color: var(--up); } .w-chg--down { color: var(--down); } .w-chg--flat { color: var(--muted); }
+.w-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 7px; border-radius: var(--r-pill); background: var(--plate); color: var(--plate-soft); font-size: var(--t-13); font-weight: 500; line-height: 1.35; white-space: nowrap; } .w-pill .w-i { width: 9px; height: 9px; } .w-pill b { font-weight: 700; color: var(--plate-ink); } .w-pill--up b, .w-pill--up .w-i { color: var(--plate-up); } .w-pill--down b, .w-pill--down .w-i { color: var(--plate-down); }
+/* small tags */
+.w-sample { display: inline-block; padding: 1px 7px; border: 1px dashed currentColor; border-radius: 6px; font-size: .75rem; font-weight: 600; line-height: 1.4; color: var(--muted); white-space: nowrap; }
+.w-tag { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 10px; border-radius: 8px; background: var(--shelf-2); font-size: var(--t-14); font-weight: 600; } .w-tag .w-i { width: 16px; height: 16px; } .w-tag--good { background: var(--up-wash); color: var(--up); } .w-tag--warn { background: var(--warn-wash); color: var(--warn); } .w-tag--bad { background: var(--down-wash); color: var(--down); }
+/* a switch of two to five */
+.w-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--r-pill); background: var(--shelf-2); } .w-seg button { min-height: 44px; min-width: 44px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: transparent; font-weight: 600; font-size: 15px; white-space: nowrap; } .w-seg button[aria-pressed="true"] { background: var(--seg); color: var(--seg-ink); box-shadow: 0 1px 3px var(--pop-shadow-color); }
+.w-seg--s button { min-height: 38px; padding: 0 12px; font-size: var(--t-14); }
+/* a list that looks like a chip */
+.w-pick { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 14px; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--t-14); font-weight: 600; white-space: nowrap; } .w-pick > span { color: var(--muted); font-weight: 500; } .w-pick select { appearance: none; border: 0; background: transparent; font-weight: 650; padding: 0; outline: 0; cursor: pointer; field-sizing: content; max-width: 170px; } .w-pick select::before { content: ""; } .w-pick > .w-i { width: 12px; height: 12px; pointer-events: none; } .w-pick select { position: relative; } .w-pick:focus-within { outline: 3px solid var(--ring); outline-offset: 1px; } .w-pick option { background: var(--surface); color: var(--ink); }
+.w-pick.is-on { background: var(--flip); color: var(--flip-ink); box-shadow: none; } .w-pick.is-on > span { color: var(--flip-soft); }
+/* what may be read before a price can be acted on */
+.w-note { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--r-2); background: var(--shelf); } .w-note > .w-i { margin-top: 1px; } .w-note b { font-weight: 700; } .w-note--warn { background: var(--warn-wash); box-shadow: inset 0 0 0 1px var(--warn-edge); } .w-note--warn > .w-i { color: var(--warn); } .w-note--bad { background: var(--down-wash); box-shadow: inset 0 0 0 1px var(--down); } .w-note--bad > .w-i { color: var(--down); } .w-note--good { background: var(--up-wash); } .w-note--good > .w-i { color: var(--up); } .w-note > div { flex: 1; min-width: 0; }
+.w-meter { display: block; height: 8px; border-radius: 4px; background: var(--shelf-2); overflow: hidden; } .w-meter i { display: block; height: 100%; border-radius: 4px; background: var(--ink); } .w-meter--warn i { background: var(--warn-edge); }
+.w-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 44px; padding-top: 14px; color: var(--muted); font-size: var(--t-14); font-weight: 500; } .w-crumbs .w-i { width: 12px; height: 12px; } .w-crumbs a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; } .w-crumbs span { color: var(--ink); font-weight: 600; }
+.w-head2 { padding: 8px 0 22px; } .w-head2 p { margin-top: 6px; color: var(--muted); max-width: 70ch; }
+.wl[data-frame="phone"] { max-width: 390px; margin-inline: auto; }
+@container wl (max-width: 719px) { .w-main { padding: 0 16px 40px; } .w-h1 { font-size: 2rem !important; } .w-h2 { font-size: 1.375rem !important; } .w-sec { padding-top: 44px; } .w-lead { font-size: var(--t-16); } }
+@media (prefers-reduced-motion: reduce) { .wl *, .wl *::before, .wl *::after { transition: none !important; animation: none !important; } }
+@container wl (max-width: 359px) { .w-none__p .w-coin { --cs: 56px; } }
+
+/* a sideways scroller is the frame of its own hidden texts, or they would make the page wider */
+.w-sorts, .w-subs, .w-kchips, .w-build__i, .w-pstrip__in, .w-pmk__f, .w-phc__s, .x-kase, .w-fu__c, .w-ptgrid, .w-row__track, .w-row__filters, .w-aisles__in, .w-lens__in { position: relative; }
+
+/* a link straight to another page: the start page, which is in the file, is not shown for a moment first */
+[data-away] #main { visibility: hidden; }

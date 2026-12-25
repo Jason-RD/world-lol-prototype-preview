@@ -53,6 +53,7 @@ const note = (l) => { acc().log.unshift({ id: 'T' + acc().seq++, ...l }); acc().
 /** opens a position, adds to one of the same side, or closes the other side first */
 export function enter(o, p, T, maker) {
   const a = acc(), was = posOf(o.m), n = { ...sizeUp(o.m, o.side, o.stake, o.lev, p, maker), at: T, win: o.win || 0, stop: o.stop || 0 };
+  if(n.value>0)(a.fills15??=[]).push(n.value);
   if (was && was.side !== o.side) shut(was, p, 1, 'flip', T);
   if (was && was.side === o.side) { const size = was.size + n.size; Object.assign(was, { lev: +((was.lev * was.stake + n.lev * n.stake) / (was.stake + n.stake)).toFixed(1), entry: (was.entry * was.size + n.entry * n.size) / size, size, value: was.value + n.value, margin: was.margin + n.margin, stake: was.stake + n.stake, feeHL: was.feeHL + n.feeHL, feeUs: was.feeUs + n.feeUs, win: n.win || was.win, stop: n.stop || was.stop }); keepLines(was); }
   else { a.pos.unshift({ id: 'P' + a.seq++, ...n }); keepLines(a.pos[0]); }
@@ -65,6 +66,7 @@ export const lineOk = (p, k, v) => { const x = px(p.m) ?? p.entry; return k === 
 /** closes a part of a position, or all of it. After a liquidation nothing of the stake comes back in this demo */
 export function shut(p, x, part, why, T = now()) {
   const a = acc(), whole = part >= .999, k = whole ? 1 : part, liq = why === 'liq', net = liq ? -p.stake : Math.max(-p.stake, netOf(p, x)) * k, close = x * p.size * k, fee = { hl: p.feeHL * k + (liq ? 0 : close * HL.taker), us: p.feeUs * k + (liq ? 0 : close * ourRate()) };
+  if(!liq&&close>0)(a.fills15??=[]).push(close);
   a.cash += liq ? 0 : p.stake * k + net;
   note({ m: p.m, side: p.side, lev: p.lev, stake: p.stake * k, entry: p.entry, exit: x, size: p.size * k, net, hl: fee.hl, us: fee.us, fund: p.fund * k, why, open: p.at, at: T, part: k });
   if (whole) a.pos = a.pos.filter((q) => q !== p); else for (const f of ['stake', 'margin', 'size', 'value', 'feeHL', 'feeUs', 'fund']) p[f] *= 1 - k;

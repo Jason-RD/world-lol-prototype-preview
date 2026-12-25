@@ -1,0 +1,2123 @@
+{
+  "note": "16 simulated world.lol customer wallets. All addresses are shortened demo placeholders marked demo_simulation. Dollar values use the Pass 12 price snapshot (Dec 23, 2026) and Ensemble Perp Token NAVs (Dec 25, 2026). Tokens missing from the Pass 12 catalog (WBTC, CBBTC, stETH, DEGEN, TOSHI, MEW, GIGA) use demo placeholder prices and carry catalogNote.",
+  "version": "1.0",
+  "builtAt": "2026-12-25",
+  "groups": [
+    "Newcomer",
+    "Meme Traders",
+    "Blue-Chip HODLers",
+    "Whales & Dry Powder",
+    "Chain-Specific",
+    "Perps/DeFi"
+  ],
+  "supportedChains": [
+    "solana",
+    "ethereum",
+    "bnb",
+    "hyperevm",
+    "base",
+    "robinhood"
+  ],
+  "personas": [
+    {
+      "id": "new",
+      "pass12Id": "new",
+      "name": "Fresh first-time visitor",
+      "tagline": "No wallet connected. Looking around before deciding.",
+      "group": "Newcomer",
+      "tier": "none",
+      "connected": false,
+      "totalUsd": 0,
+      "chains": [],
+      "chainMixPct": {},
+      "holdings": [],
+      "activity30d": {
+        "swapCount": 0,
+        "avgTradeUsd": 0,
+        "medianHoldDays": null,
+        "preferredTimeframe": null,
+        "lastSwapHoursAgo": null
+      },
+      "concentration": {
+        "topAssetSymbol": null,
+        "topAssetSharePct": 0,
+        "topNonStableSymbol": null,
+        "topNonStableSharePct": 0,
+        "stablecoinSharePct": 0,
+        "memeSharePct": 0,
+        "blueChipSharePct": 0,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 0
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "unknown",
+        "note": "No wallet connected yet."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Lands on Home from a link. Wants to see what is popular and how buying works before connecting anything.",
+      "expect": {
+        "sizeBand": "empty",
+        "chainProfile": "none",
+        "traderStyle": "newcomer"
+      }
+    },
+    {
+      "id": "returning",
+      "pass12Id": "buyer",
+      "name": "Returning window shopper",
+      "tagline": "Connected the Pass 12 shopping wallet, looked at SOL and WIF, has not swapped yet.",
+      "group": "Newcomer",
+      "tier": "active",
+      "connected": true,
+      "totalUsd": 5864.59,
+      "chains": [
+        "solana",
+        "base",
+        "ethereum",
+        "arbitrum",
+        "bnb"
+      ],
+      "chainMixPct": {
+        "ethereum": 37.9,
+        "solana": 27.3,
+        "base": 21,
+        "arbitrum": 11.5,
+        "bnb": 2.3
+      },
+      "holdings": [
+        {
+          "symbol": "USDC",
+          "chain": "solana",
+          "usd": 1239.37,
+          "amount": 1240,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 21.1
+        },
+        {
+          "symbol": "SOL",
+          "chain": "solana",
+          "usd": 363.13,
+          "amount": 6.2,
+          "assetGroup": "SOL",
+          "kind": "blue",
+          "catalogId": "solana",
+          "sharePct": 6.2
+        },
+        {
+          "symbol": "ETH",
+          "chain": "base",
+          "usd": 629.84,
+          "amount": 0.42,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 10.7
+        },
+        {
+          "symbol": "USDC",
+          "chain": "base",
+          "usd": 599.69,
+          "amount": 600,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 10.2
+        },
+        {
+          "symbol": "USDT",
+          "chain": "ethereum",
+          "usd": 1998.1,
+          "amount": 2000,
+          "assetGroup": "USDT",
+          "kind": "stable",
+          "catalogId": "tether",
+          "sharePct": 34.1
+        },
+        {
+          "symbol": "ETH",
+          "chain": "ethereum",
+          "usd": 224.94,
+          "amount": 0.15,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 3.8
+        },
+        {
+          "symbol": "ETH",
+          "chain": "arbitrum",
+          "usd": 374.91,
+          "amount": 0.25,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 6.4
+        },
+        {
+          "symbol": "USDC",
+          "chain": "arbitrum",
+          "usd": 299.85,
+          "amount": 300,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 5.1
+        },
+        {
+          "symbol": "BNB",
+          "chain": "bnb",
+          "usd": 134.76,
+          "amount": 0.3,
+          "assetGroup": "BNB",
+          "kind": "blue",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 2.3
+        }
+      ],
+      "activity30d": {
+        "swapCount": 0,
+        "avgTradeUsd": 0,
+        "medianHoldDays": null,
+        "preferredTimeframe": "24h",
+        "lastSwapHoursAgo": null
+      },
+      "concentration": {
+        "topAssetSymbol": "USDC",
+        "topAssetSharePct": 36.5,
+        "topNonStableSymbol": "ETH",
+        "topNonStableSharePct": 21,
+        "stablecoinSharePct": 70.5,
+        "memeSharePct": 0,
+        "blueChipSharePct": 29.5,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 3
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has SOL, ETH and BNB for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "solana": "7xKq…9fDz",
+        "evm": "0x4c1E…a07B"
+      },
+      "recentViews": [
+        "solana",
+        "dogwifcoin"
+      ],
+      "cart": [],
+      "orders": null,
+      "story": "Same balances as the Pass 12 shopping wallet. Came back after viewing SOL and WIF. Keep shopping should bring those two back.",
+      "expect": {
+        "sizeBand": "active",
+        "chainProfile": "multi_chain",
+        "concentrationRisk": "dry_powder",
+        "traderStyle": "newcomer"
+      }
+    },
+    {
+      "id": "buyer",
+      "pass12Id": "buyer",
+      "name": "Shopping wallet (Pass 12)",
+      "tagline": "USDC and USDT ready to spend on five chains, plus a little SOL, ETH and BNB.",
+      "group": "Whales & Dry Powder",
+      "tier": "active",
+      "connected": true,
+      "totalUsd": 5864.59,
+      "chains": [
+        "solana",
+        "base",
+        "ethereum",
+        "arbitrum",
+        "bnb"
+      ],
+      "chainMixPct": {
+        "ethereum": 37.9,
+        "solana": 27.3,
+        "base": 21,
+        "arbitrum": 11.5,
+        "bnb": 2.3
+      },
+      "holdings": [
+        {
+          "symbol": "USDC",
+          "chain": "solana",
+          "usd": 1239.37,
+          "amount": 1240,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 21.1
+        },
+        {
+          "symbol": "SOL",
+          "chain": "solana",
+          "usd": 363.13,
+          "amount": 6.2,
+          "assetGroup": "SOL",
+          "kind": "blue",
+          "catalogId": "solana",
+          "sharePct": 6.2
+        },
+        {
+          "symbol": "ETH",
+          "chain": "base",
+          "usd": 629.84,
+          "amount": 0.42,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 10.7
+        },
+        {
+          "symbol": "USDC",
+          "chain": "base",
+          "usd": 599.69,
+          "amount": 600,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 10.2
+        },
+        {
+          "symbol": "USDT",
+          "chain": "ethereum",
+          "usd": 1998.1,
+          "amount": 2000,
+          "assetGroup": "USDT",
+          "kind": "stable",
+          "catalogId": "tether",
+          "sharePct": 34.1
+        },
+        {
+          "symbol": "ETH",
+          "chain": "ethereum",
+          "usd": 224.94,
+          "amount": 0.15,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 3.8
+        },
+        {
+          "symbol": "ETH",
+          "chain": "arbitrum",
+          "usd": 374.91,
+          "amount": 0.25,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 6.4
+        },
+        {
+          "symbol": "USDC",
+          "chain": "arbitrum",
+          "usd": 299.85,
+          "amount": 300,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 5.1
+        },
+        {
+          "symbol": "BNB",
+          "chain": "bnb",
+          "usd": 134.76,
+          "amount": 0.3,
+          "assetGroup": "BNB",
+          "kind": "blue",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 2.3
+        }
+      ],
+      "activity30d": {
+        "swapCount": 3,
+        "avgTradeUsd": 120,
+        "medianHoldDays": 20,
+        "preferredTimeframe": "24h",
+        "lastSwapHoursAgo": 96
+      },
+      "concentration": {
+        "topAssetSymbol": "USDC",
+        "topAssetSharePct": 36.5,
+        "topNonStableSymbol": "ETH",
+        "topNonStableSharePct": 21,
+        "stablecoinSharePct": 70.5,
+        "memeSharePct": 0,
+        "blueChipSharePct": 29.5,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 3
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has SOL, ETH and BNB for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "solana": "7xKq…9fDz",
+        "evm": "0x4c1E…a07B"
+      },
+      "recentViews": [
+        "aave",
+        "virtual-protocol",
+        "dogwifcoin",
+        "chainlink"
+      ],
+      "cart": [],
+      "orders": null,
+      "story": "Pass 12 'Shopping wallet': funded and ready to check out in one go. Mostly stablecoins, so it reads as dry powder.",
+      "expect": {
+        "sizeBand": "active",
+        "chainProfile": "multi_chain",
+        "concentrationRisk": "dry_powder",
+        "traderStyle": "dry_powder_hunter"
+      }
+    },
+    {
+      "id": "holder",
+      "pass12Id": "holder",
+      "name": "Existing LOL power holder (Pass 12 portfolio wallet)",
+      "tagline": "19 balances across five chains, including two Perp Tokens, and LOL rewards waiting.",
+      "group": "Perps/DeFi",
+      "tier": "active",
+      "connected": true,
+      "totalUsd": 5983.62,
+      "chains": [
+        "solana",
+        "ethereum",
+        "base",
+        "hyperevm",
+        "bnb"
+      ],
+      "chainMixPct": {
+        "ethereum": 35.9,
+        "solana": 30.5,
+        "base": 16.1,
+        "hyperevm": 13.4,
+        "bnb": 4
+      },
+      "holdings": [
+        {
+          "symbol": "USDC",
+          "chain": "solana",
+          "usd": 310.24,
+          "amount": 310.4,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 5.2
+        },
+        {
+          "symbol": "SOL",
+          "chain": "solana",
+          "usd": 491.99,
+          "amount": 8.4,
+          "assetGroup": "SOL",
+          "kind": "blue",
+          "catalogId": "solana",
+          "sharePct": 8.2
+        },
+        {
+          "symbol": "WIF",
+          "chain": "solana",
+          "usd": 459.17,
+          "amount": 4200,
+          "assetGroup": "WIF",
+          "kind": "meme",
+          "catalogId": "dogwifcoin",
+          "sharePct": 7.7
+        },
+        {
+          "symbol": "BONK",
+          "chain": "solana",
+          "usd": 228,
+          "amount": 120000000,
+          "assetGroup": "BONK",
+          "kind": "meme",
+          "catalogId": "bonk",
+          "sharePct": 3.8
+        },
+        {
+          "symbol": "JUP",
+          "chain": "solana",
+          "usd": 169.99,
+          "amount": 900,
+          "assetGroup": "JUP",
+          "kind": "defi",
+          "catalogId": "jupiter-exchange-solana",
+          "sharePct": 2.8
+        },
+        {
+          "symbol": "FARTCOIN",
+          "chain": "solana",
+          "usd": 166.62,
+          "amount": 2600,
+          "assetGroup": "FARTCOIN",
+          "kind": "meme",
+          "catalogId": "fartcoin",
+          "sharePct": 2.8
+        },
+        {
+          "symbol": "ETH",
+          "chain": "ethereum",
+          "usd": 899.77,
+          "amount": 0.6,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 15
+        },
+        {
+          "symbol": "PEPE",
+          "chain": "ethereum",
+          "usd": 356.04,
+          "amount": 92000000,
+          "assetGroup": "PEPE",
+          "kind": "meme",
+          "catalogId": "pepe",
+          "sharePct": 6
+        },
+        {
+          "symbol": "UNI",
+          "chain": "ethereum",
+          "usd": 264.74,
+          "amount": 62,
+          "assetGroup": "UNI",
+          "kind": "blue",
+          "catalogId": "uniswap",
+          "sharePct": 4.4
+        },
+        {
+          "symbol": "LINK",
+          "chain": "ethereum",
+          "usd": 343.35,
+          "amount": 45,
+          "assetGroup": "LINK",
+          "kind": "blue",
+          "catalogId": "chainlink",
+          "sharePct": 5.7
+        },
+        {
+          "symbol": "AAVE",
+          "chain": "ethereum",
+          "usd": 286.91,
+          "amount": 3.2,
+          "assetGroup": "AAVE",
+          "kind": "blue",
+          "catalogId": "aave",
+          "sharePct": 4.8
+        },
+        {
+          "symbol": "ETH",
+          "chain": "base",
+          "usd": 164.96,
+          "amount": 0.11,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 2.8
+        },
+        {
+          "symbol": "AERO",
+          "chain": "base",
+          "usd": 559.86,
+          "amount": 1500,
+          "assetGroup": "AERO",
+          "kind": "defi",
+          "catalogId": "aero",
+          "sharePct": 9.4
+        },
+        {
+          "symbol": "VIRTUAL",
+          "chain": "base",
+          "usd": 240.75,
+          "amount": 800,
+          "assetGroup": "VIRTUAL",
+          "kind": "ai",
+          "catalogId": "virtual-protocol",
+          "sharePct": 4
+        },
+        {
+          "symbol": "HYPE",
+          "chain": "hyperevm",
+          "usd": 600.03,
+          "amount": 9,
+          "assetGroup": "HYPE",
+          "kind": "blue",
+          "catalogId": "hyperliquid",
+          "sharePct": 10
+        },
+        {
+          "symbol": "CAKE",
+          "chain": "bnb",
+          "usd": 201.6,
+          "amount": 140,
+          "assetGroup": "CAKE",
+          "kind": "defi",
+          "catalogId": "pancakeswap-token",
+          "sharePct": 3.4
+        },
+        {
+          "symbol": "BNB",
+          "chain": "bnb",
+          "usd": 35.94,
+          "amount": 0.08,
+          "assetGroup": "BNB",
+          "kind": "blue",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 0.6
+        },
+        {
+          "symbol": "BULL",
+          "chain": "hyperevm",
+          "usd": 121.5,
+          "amount": 180,
+          "assetGroup": "BULL",
+          "kind": "perp",
+          "catalogId": "pt-bull",
+          "sharePct": 2
+        },
+        {
+          "symbol": "BEAR",
+          "chain": "hyperevm",
+          "usd": 82.16,
+          "amount": 12,
+          "assetGroup": "BEAR",
+          "kind": "perp",
+          "catalogId": "pt-bear",
+          "sharePct": 1.4
+        }
+      ],
+      "activity30d": {
+        "swapCount": 14,
+        "avgTradeUsd": 110,
+        "medianHoldDays": 12,
+        "preferredTimeframe": "24h",
+        "lastSwapHoursAgo": 5
+      },
+      "concentration": {
+        "topAssetSymbol": "ETH",
+        "topAssetSharePct": 17.8,
+        "topNonStableSymbol": "ETH",
+        "topNonStableSharePct": 17.8,
+        "stablecoinSharePct": 5.2,
+        "memeSharePct": 20.2,
+        "blueChipSharePct": 51.6,
+        "defiSharePct": 15.6,
+        "aiGamingSharePct": 4,
+        "perpSharePct": 3.4,
+        "distinctCoins": 17
+      },
+      "lolBalance": {
+        "waiting": 498.75,
+        "collected": 225
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has SOL and ETH for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "solana": "H4rv…3mPk",
+        "evm": "0x91b7…D2e4"
+      },
+      "recentViews": [
+        "pepe",
+        "aero",
+        "hyperliquid",
+        "jupiter-exchange-solana",
+        "fartcoin",
+        "uniswap",
+        "ondo-finance"
+      ],
+      "cart": [],
+      "orders": "Pass 12 holder orders W-1042, W-1037, W-1029, W-1011, W-0988 and slow orders S-204 (Turtle), S-198 (Fox).",
+      "story": "Pass 12 'Portfolio wallet'. Owns a bit of everything, so the job is to show what is hot that it does not own yet.",
+      "expect": {
+        "sizeBand": "active",
+        "chainProfile": "multi_chain",
+        "traderStyle": "active_swing"
+      }
+    },
+    {
+      "id": "trouble",
+      "pass12Id": "trouble",
+      "name": "Dust and low-gas trouble wallet (Pass 12 limited balance)",
+      "tagline": "Money sits on Ethereum and BNB, but almost no SOL for fees, and a half-finished order.",
+      "group": "Newcomer",
+      "tier": "retail",
+      "connected": true,
+      "totalUsd": 1634.48,
+      "chains": [
+        "solana",
+        "ethereum",
+        "bnb"
+      ],
+      "chainMixPct": {
+        "ethereum": 55,
+        "bnb": 39.7,
+        "solana": 5.3
+      },
+      "holdings": [
+        {
+          "symbol": "USDC",
+          "chain": "solana",
+          "usd": 37.98,
+          "amount": 38,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 2.3
+        },
+        {
+          "symbol": "SOL",
+          "chain": "solana",
+          "usd": 0.12,
+          "amount": 0.0021,
+          "assetGroup": "SOL",
+          "kind": "blue",
+          "catalogId": "solana",
+          "sharePct": 0
+        },
+        {
+          "symbol": "USDC",
+          "chain": "ethereum",
+          "usd": 899.54,
+          "amount": 900,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 55
+        },
+        {
+          "symbol": "USDT",
+          "chain": "bnb",
+          "usd": 639.39,
+          "amount": 640,
+          "assetGroup": "USDT",
+          "kind": "stable",
+          "catalogId": "tether",
+          "sharePct": 39.1
+        },
+        {
+          "symbol": "BNB",
+          "chain": "bnb",
+          "usd": 8.98,
+          "amount": 0.02,
+          "assetGroup": "BNB",
+          "kind": "blue",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 0.5
+        },
+        {
+          "symbol": "POPCAT",
+          "chain": "solana",
+          "usd": 48.47,
+          "amount": 2100,
+          "assetGroup": "POPCAT",
+          "kind": "meme",
+          "catalogId": "popcat",
+          "sharePct": 3
+        }
+      ],
+      "activity30d": {
+        "swapCount": 2,
+        "avgTradeUsd": 50,
+        "medianHoldDays": 6,
+        "preferredTimeframe": "24h",
+        "lastSwapHoursAgo": 72
+      },
+      "concentration": {
+        "topAssetSymbol": "USDC",
+        "topAssetSharePct": 57.4,
+        "topNonStableSymbol": "POPCAT",
+        "topNonStableSharePct": 3,
+        "stablecoinSharePct": 96.5,
+        "memeSharePct": 3,
+        "blueChipSharePct": 0.6,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 3
+      },
+      "lolBalance": {
+        "waiting": 110,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "low",
+        "lowOn": [
+          "solana"
+        ],
+        "note": "Only 0.0021 SOL, about $0.12, for Solana network fees. USDC on Ethereum and USDT on BNB are fine to spend."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "solana": "9Qd2…Lw5e",
+        "evm": "0x7e05…41Fc"
+      },
+      "recentViews": [],
+      "cart": [
+        {
+          "id": "popcat",
+          "usd": 50
+        },
+        {
+          "id": "aero",
+          "usd": 50
+        }
+      ],
+      "orders": "Pass 12 trouble order W-1050 (partial: AERO failed) and stuck Turtle order S-211.",
+      "story": "Pass 12 'Limited balance'. Needs the checkout to pay from the chain where the money already is and to cover missing network fees.",
+      "expect": {
+        "sizeBand": "retail",
+        "traderStyle": "dry_powder_hunter"
+      }
+    },
+    {
+      "id": "btc_hodler",
+      "pass12Id": null,
+      "name": "Concentrated BTC holder",
+      "tagline": "$85K, 88% in BTC and wrapped BTC on Ethereum. Buys rarely and holds for years.",
+      "group": "Blue-Chip HODLers",
+      "tier": "affluent",
+      "connected": true,
+      "totalUsd": 85000,
+      "chains": [
+        "ethereum"
+      ],
+      "chainMixPct": {
+        "ethereum": 100
+      },
+      "holdings": [
+        {
+          "symbol": "WBTC",
+          "chain": "ethereum",
+          "usd": 52000,
+          "amount": 1.11197,
+          "assetGroup": "BTC",
+          "kind": "blue",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 61.2
+        },
+        {
+          "symbol": "CBBTC",
+          "chain": "ethereum",
+          "usd": 22800,
+          "amount": 0.487555,
+          "assetGroup": "BTC",
+          "kind": "blue",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 26.8
+        },
+        {
+          "symbol": "ETH",
+          "chain": "ethereum",
+          "usd": 6000,
+          "amount": 4.00101,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 7.1
+        },
+        {
+          "symbol": "USDC",
+          "chain": "ethereum",
+          "usd": 4200,
+          "amount": 4202.15,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 4.9
+        }
+      ],
+      "activity30d": {
+        "swapCount": 1,
+        "avgTradeUsd": 2500,
+        "medianHoldDays": 420,
+        "preferredTimeframe": "30d",
+        "lastSwapHoursAgo": 530
+      },
+      "concentration": {
+        "topAssetSymbol": "BTC",
+        "topAssetSharePct": 88,
+        "topNonStableSymbol": "BTC",
+        "topNonStableSharePct": 88,
+        "stablecoinSharePct": 4.9,
+        "memeSharePct": 0,
+        "blueChipSharePct": 95.1,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 2
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has ETH for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "evm": "0xB7c4…19aE"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Long-time BTC holder. Almost everything rides on one coin, so a short-BTC Perp Token is the relevant hedge to show, with its real results.",
+      "expect": {
+        "sizeBand": "affluent",
+        "chainProfile": "single_ethereum",
+        "concentrationRisk": "extreme",
+        "traderStyle": "bluechip_hodler"
+      }
+    },
+    {
+      "id": "eth_maxi",
+      "pass12Id": null,
+      "name": "Concentrated ETH DeFi maxi",
+      "tagline": "$46K, mostly ETH and staked ETH, plus AAVE and UNI.",
+      "group": "Blue-Chip HODLers",
+      "tier": "active",
+      "connected": true,
+      "totalUsd": 46000,
+      "chains": [
+        "ethereum"
+      ],
+      "chainMixPct": {
+        "ethereum": 100
+      },
+      "holdings": [
+        {
+          "symbol": "ETH",
+          "chain": "ethereum",
+          "usd": 25000,
+          "amount": 16.6709,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 54.3
+        },
+        {
+          "symbol": "STETH",
+          "chain": "ethereum",
+          "usd": 12700,
+          "amount": 8.46881,
+          "assetGroup": "ETH",
+          "kind": "defi",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 27.6
+        },
+        {
+          "symbol": "AAVE",
+          "chain": "ethereum",
+          "usd": 3600,
+          "amount": 40.1517,
+          "assetGroup": "AAVE",
+          "kind": "blue",
+          "catalogId": "aave",
+          "sharePct": 7.8
+        },
+        {
+          "symbol": "UNI",
+          "chain": "ethereum",
+          "usd": 2900,
+          "amount": 679.157,
+          "assetGroup": "UNI",
+          "kind": "blue",
+          "catalogId": "uniswap",
+          "sharePct": 6.3
+        },
+        {
+          "symbol": "USDC",
+          "chain": "ethereum",
+          "usd": 1800,
+          "amount": 1800.92,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 3.9
+        }
+      ],
+      "activity30d": {
+        "swapCount": 6,
+        "avgTradeUsd": 900,
+        "medianHoldDays": 95,
+        "preferredTimeframe": "7d",
+        "lastSwapHoursAgo": 70
+      },
+      "concentration": {
+        "topAssetSymbol": "ETH",
+        "topAssetSharePct": 82,
+        "topNonStableSymbol": "ETH",
+        "topNonStableSharePct": 82,
+        "stablecoinSharePct": 3.9,
+        "memeSharePct": 0,
+        "blueChipSharePct": 68.5,
+        "defiSharePct": 27.6,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 3
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has ETH for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "evm": "0x3E9a…77C0"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Ethereum loyalist who uses DeFi. Mostly one coin. Holds no BTC, so the BTC-only VOL hedge does not apply.",
+      "expect": {
+        "sizeBand": "active",
+        "chainProfile": "single_ethereum",
+        "concentrationRisk": "extreme",
+        "traderStyle": "defi_builder"
+      }
+    },
+    {
+      "id": "sol_meme_sniper",
+      "pass12Id": null,
+      "name": "Pure Solana meme sniper",
+      "tagline": "$4.2K spread over 14 small Solana meme bags. 60+ swaps a month.",
+      "group": "Meme Traders",
+      "tier": "retail",
+      "connected": true,
+      "totalUsd": 4200,
+      "chains": [
+        "solana"
+      ],
+      "chainMixPct": {
+        "solana": 100
+      },
+      "holdings": [
+        {
+          "symbol": "SOL",
+          "chain": "solana",
+          "usd": 900,
+          "amount": 15.3662,
+          "assetGroup": "SOL",
+          "kind": "blue",
+          "catalogId": "solana",
+          "sharePct": 21.4
+        },
+        {
+          "symbol": "WIF",
+          "chain": "solana",
+          "usd": 520,
+          "amount": 4756.42,
+          "assetGroup": "WIF",
+          "kind": "meme",
+          "catalogId": "dogwifcoin",
+          "sharePct": 12.4
+        },
+        {
+          "symbol": "BONK",
+          "chain": "solana",
+          "usd": 410,
+          "amount": 215789000,
+          "assetGroup": "BONK",
+          "kind": "meme",
+          "catalogId": "bonk",
+          "sharePct": 9.8
+        },
+        {
+          "symbol": "PUMP",
+          "chain": "solana",
+          "usd": 380,
+          "amount": 147308,
+          "assetGroup": "PUMP",
+          "kind": "defi",
+          "catalogId": "pump-fun",
+          "sharePct": 9
+        },
+        {
+          "symbol": "POPCAT",
+          "chain": "solana",
+          "usd": 300,
+          "amount": 12997.1,
+          "assetGroup": "POPCAT",
+          "kind": "meme",
+          "catalogId": "popcat",
+          "sharePct": 7.1
+        },
+        {
+          "symbol": "FARTCOIN",
+          "chain": "solana",
+          "usd": 260,
+          "amount": 4057.05,
+          "assetGroup": "FARTCOIN",
+          "kind": "meme",
+          "catalogId": "fartcoin",
+          "sharePct": 6.2
+        },
+        {
+          "symbol": "PNUT",
+          "chain": "solana",
+          "usd": 210,
+          "amount": 22494,
+          "assetGroup": "PNUT",
+          "kind": "meme",
+          "catalogId": "peanut-the-squirrel",
+          "sharePct": 5
+        },
+        {
+          "symbol": "MOODENG",
+          "chain": "solana",
+          "usd": 190,
+          "amount": 8050.04,
+          "assetGroup": "MOODENG",
+          "kind": "meme",
+          "catalogId": "moo-deng",
+          "sharePct": 4.5
+        },
+        {
+          "symbol": "MEW",
+          "chain": "solana",
+          "usd": 170,
+          "amount": 200000,
+          "assetGroup": "MEW",
+          "kind": "meme",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 4
+        },
+        {
+          "symbol": "GIGA",
+          "chain": "solana",
+          "usd": 150,
+          "amount": 71428.6,
+          "assetGroup": "GIGA",
+          "kind": "meme",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 3.6
+        },
+        {
+          "symbol": "CHILLGUY",
+          "chain": "solana",
+          "usd": 140,
+          "amount": 19934,
+          "assetGroup": "CHILLGUY",
+          "kind": "meme",
+          "catalogId": "chill-guy",
+          "sharePct": 3.3
+        },
+        {
+          "symbol": "USELESS",
+          "chain": "solana",
+          "usd": 130,
+          "amount": 1188.59,
+          "assetGroup": "USELESS",
+          "kind": "meme",
+          "catalogId": "useless-3",
+          "sharePct": 3.1
+        },
+        {
+          "symbol": "GRIFFAIN",
+          "chain": "solana",
+          "usd": 120,
+          "amount": 13998.5,
+          "assetGroup": "GRIFFAIN",
+          "kind": "meme",
+          "catalogId": "griffain",
+          "sharePct": 2.9
+        },
+        {
+          "symbol": "TRUMP",
+          "chain": "solana",
+          "usd": 110,
+          "amount": 146.209,
+          "assetGroup": "TRUMP",
+          "kind": "meme",
+          "catalogId": "official-trump",
+          "sharePct": 2.6
+        },
+        {
+          "symbol": "USDC",
+          "chain": "solana",
+          "usd": 210,
+          "amount": 210.108,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 5
+        }
+      ],
+      "activity30d": {
+        "swapCount": 68,
+        "avgTradeUsd": 85,
+        "medianHoldDays": 1.5,
+        "preferredTimeframe": "1h",
+        "lastSwapHoursAgo": 1
+      },
+      "concentration": {
+        "topAssetSymbol": "SOL",
+        "topAssetSharePct": 21.4,
+        "topNonStableSymbol": "SOL",
+        "topNonStableSharePct": 21.4,
+        "stablecoinSharePct": 5,
+        "memeSharePct": 64.5,
+        "blueChipSharePct": 21.4,
+        "defiSharePct": 9,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 14
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has SOL for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "solana": "5NqR…kT2v"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Watches 1-hour moves and rotates fast. Wants the dense table, small quick-add amounts, and the newest Solana movers it does not hold.",
+      "expect": {
+        "sizeBand": "retail",
+        "chainProfile": "single_solana",
+        "traderStyle": "meme_sniper"
+      }
+    },
+    {
+      "id": "dry_powder_whale",
+      "pass12Id": null,
+      "name": "Dry-powder stablecoin whale",
+      "tagline": "$620K in USDC and USDT across Ethereum and Solana, waiting for momentum.",
+      "group": "Whales & Dry Powder",
+      "tier": "whale",
+      "connected": true,
+      "totalUsd": 620000,
+      "chains": [
+        "ethereum",
+        "solana"
+      ],
+      "chainMixPct": {
+        "ethereum": 78.2,
+        "solana": 21.8
+      },
+      "holdings": [
+        {
+          "symbol": "USDC",
+          "chain": "ethereum",
+          "usd": 310000,
+          "amount": 310159,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 50
+        },
+        {
+          "symbol": "USDT",
+          "chain": "ethereum",
+          "usd": 150000,
+          "amount": 150143,
+          "assetGroup": "USDT",
+          "kind": "stable",
+          "catalogId": "tether",
+          "sharePct": 24.2
+        },
+        {
+          "symbol": "USDC",
+          "chain": "solana",
+          "usd": 120000,
+          "amount": 120061,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 19.4
+        },
+        {
+          "symbol": "ETH",
+          "chain": "ethereum",
+          "usd": 25000,
+          "amount": 16.6709,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 4
+        },
+        {
+          "symbol": "SOL",
+          "chain": "solana",
+          "usd": 15000,
+          "amount": 256.104,
+          "assetGroup": "SOL",
+          "kind": "blue",
+          "catalogId": "solana",
+          "sharePct": 2.4
+        }
+      ],
+      "activity30d": {
+        "swapCount": 2,
+        "avgTradeUsd": 40000,
+        "medianHoldDays": 60,
+        "preferredTimeframe": "24h",
+        "lastSwapHoursAgo": 310
+      },
+      "concentration": {
+        "topAssetSymbol": "USDC",
+        "topAssetSharePct": 69.4,
+        "topNonStableSymbol": "ETH",
+        "topNonStableSharePct": 4,
+        "stablecoinSharePct": 93.5,
+        "memeSharePct": 0,
+        "blueChipSharePct": 6.5,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 2
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has ETH and SOL for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "solana": "8vLp…Q3rm",
+        "evm": "0xD41f…08Bb"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Big balance parked in dollars. Ready to buy when something moves. Large orders should be offered as Turtle or Fox slices.",
+      "expect": {
+        "sizeBand": "whale",
+        "chainProfile": "multi_chain",
+        "concentrationRisk": "dry_powder",
+        "traderStyle": "dry_powder_hunter"
+      }
+    },
+    {
+      "id": "base_social",
+      "pass12Id": null,
+      "name": "Base social-meme trader",
+      "tagline": "$6.8K on Base: BRETT, DEGEN, AERO and ETH.",
+      "group": "Chain-Specific",
+      "tier": "active",
+      "connected": true,
+      "totalUsd": 6800,
+      "chains": [
+        "base"
+      ],
+      "chainMixPct": {
+        "base": 100
+      },
+      "holdings": [
+        {
+          "symbol": "ETH",
+          "chain": "base",
+          "usd": 2400,
+          "amount": 1.60041,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 35.3
+        },
+        {
+          "symbol": "BRETT",
+          "chain": "base",
+          "usd": 1500,
+          "amount": 579356,
+          "assetGroup": "BRETT",
+          "kind": "meme",
+          "catalogId": "based-brett",
+          "sharePct": 22.1
+        },
+        {
+          "symbol": "DEGEN",
+          "chain": "base",
+          "usd": 1100,
+          "amount": 916667,
+          "assetGroup": "DEGEN",
+          "kind": "meme",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 16.2
+        },
+        {
+          "symbol": "AERO",
+          "chain": "base",
+          "usd": 900,
+          "amount": 2411.31,
+          "assetGroup": "AERO",
+          "kind": "defi",
+          "catalogId": "aero",
+          "sharePct": 13.2
+        },
+        {
+          "symbol": "TOSHI",
+          "chain": "base",
+          "usd": 400,
+          "amount": 1904760,
+          "assetGroup": "TOSHI",
+          "kind": "meme",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 5.9
+        },
+        {
+          "symbol": "USDC",
+          "chain": "base",
+          "usd": 500,
+          "amount": 500.256,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 7.4
+        }
+      ],
+      "activity30d": {
+        "swapCount": 22,
+        "avgTradeUsd": 140,
+        "medianHoldDays": 4,
+        "preferredTimeframe": "24h",
+        "lastSwapHoursAgo": 9
+      },
+      "concentration": {
+        "topAssetSymbol": "ETH",
+        "topAssetSharePct": 35.3,
+        "topNonStableSymbol": "ETH",
+        "topNonStableSharePct": 35.3,
+        "stablecoinSharePct": 7.4,
+        "memeSharePct": 44.1,
+        "blueChipSharePct": 35.3,
+        "defiSharePct": 13.2,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 5
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has ETH on Base for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "evm": "0x6aB2…E5d1"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Trades Base memes and social coins. Show Base movers it does not own, then the wider meme board.",
+      "expect": {
+        "sizeBand": "active",
+        "chainProfile": "single_base",
+        "traderStyle": "meme_sniper"
+      }
+    },
+    {
+      "id": "bnb_retail",
+      "pass12Id": null,
+      "name": "BNB Chain retail trader",
+      "tagline": "$680 on BNB Chain: BNB, CAKE, FLOKI and USDT.",
+      "group": "Chain-Specific",
+      "tier": "retail",
+      "connected": true,
+      "totalUsd": 680,
+      "chains": [
+        "bnb"
+      ],
+      "chainMixPct": {
+        "bnb": 100
+      },
+      "holdings": [
+        {
+          "symbol": "BNB",
+          "chain": "bnb",
+          "usd": 300,
+          "amount": 0.667839,
+          "assetGroup": "BNB",
+          "kind": "blue",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 44.1
+        },
+        {
+          "symbol": "CAKE",
+          "chain": "bnb",
+          "usd": 160,
+          "amount": 111.111,
+          "assetGroup": "CAKE",
+          "kind": "defi",
+          "catalogId": "pancakeswap-token",
+          "sharePct": 23.5
+        },
+        {
+          "symbol": "FLOKI",
+          "chain": "bnb",
+          "usd": 120,
+          "amount": 7926020,
+          "assetGroup": "FLOKI",
+          "kind": "meme",
+          "catalogId": "floki",
+          "sharePct": 17.6
+        },
+        {
+          "symbol": "USDT",
+          "chain": "bnb",
+          "usd": 100,
+          "amount": 100.095,
+          "assetGroup": "USDT",
+          "kind": "stable",
+          "catalogId": "tether",
+          "sharePct": 14.7
+        }
+      ],
+      "activity30d": {
+        "swapCount": 9,
+        "avgTradeUsd": 45,
+        "medianHoldDays": 9,
+        "preferredTimeframe": "24h",
+        "lastSwapHoursAgo": 30
+      },
+      "concentration": {
+        "topAssetSymbol": "BNB",
+        "topAssetSharePct": 44.1,
+        "topNonStableSymbol": "BNB",
+        "topNonStableSharePct": 44.1,
+        "stablecoinSharePct": 14.7,
+        "memeSharePct": 17.6,
+        "blueChipSharePct": 44.1,
+        "defiSharePct": 23.5,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 3
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has BNB for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "evm": "0x9F03…2cA7"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Small BNB wallet. Keep amounts small and lead with BNB Chain coins it does not own.",
+      "expect": {
+        "sizeBand": "retail",
+        "chainProfile": "single_bnb",
+        "traderStyle": "active_swing"
+      }
+    },
+    {
+      "id": "hyperevm_perps",
+      "pass12Id": null,
+      "name": "HyperEVM perps power user",
+      "tagline": "$18.5K on HyperEVM: HYPE, USDC and two Perp Tokens. Already uses leverage.",
+      "group": "Perps/DeFi",
+      "tier": "active",
+      "connected": true,
+      "totalUsd": 18500,
+      "chains": [
+        "hyperevm"
+      ],
+      "chainMixPct": {
+        "hyperevm": 100
+      },
+      "holdings": [
+        {
+          "symbol": "HYPE",
+          "chain": "hyperevm",
+          "usd": 9200,
+          "amount": 137.993,
+          "assetGroup": "HYPE",
+          "kind": "blue",
+          "catalogId": "hyperliquid",
+          "sharePct": 49.7
+        },
+        {
+          "symbol": "USDC",
+          "chain": "hyperevm",
+          "usd": 4800,
+          "amount": 4802.46,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 25.9
+        },
+        {
+          "symbol": "iVOL",
+          "chain": "hyperevm",
+          "usd": 2500,
+          "amount": 111269,
+          "assetGroup": "iVOL",
+          "kind": "perp",
+          "catalogId": "pt-ivol",
+          "sharePct": 13.5
+        },
+        {
+          "symbol": "BULL",
+          "chain": "hyperevm",
+          "usd": 2000,
+          "amount": 2962.98,
+          "assetGroup": "BULL",
+          "kind": "perp",
+          "catalogId": "pt-bull",
+          "sharePct": 10.8
+        }
+      ],
+      "activity30d": {
+        "swapCount": 41,
+        "avgTradeUsd": 650,
+        "medianHoldDays": 2,
+        "preferredTimeframe": "24h",
+        "lastSwapHoursAgo": 3
+      },
+      "concentration": {
+        "topAssetSymbol": "HYPE",
+        "topAssetSharePct": 49.7,
+        "topNonStableSymbol": "HYPE",
+        "topNonStableSharePct": 49.7,
+        "stablecoinSharePct": 25.9,
+        "memeSharePct": 0,
+        "blueChipSharePct": 49.7,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 24.3,
+        "distinctCoins": 3
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has HYPE for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "evm": "0x1C77…9bF4"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Knows leverage. Prime for the leveraged long Perp Tokens it does not hold yet, shown with the opt-in sheet and real results.",
+      "expect": {
+        "sizeBand": "active",
+        "chainProfile": "single_hyperevm",
+        "traderStyle": "perps_degen"
+      }
+    },
+    {
+      "id": "rwa_allocator",
+      "pass12Id": null,
+      "name": "RWA and blue-chip allocator",
+      "tagline": "$12.6K in ONDO, ENA, LINK, SOL and USDC. Careful swing trader.",
+      "group": "Blue-Chip HODLers",
+      "tier": "active",
+      "connected": true,
+      "totalUsd": 12600,
+      "chains": [
+        "ethereum",
+        "solana"
+      ],
+      "chainMixPct": {
+        "ethereum": 82.5,
+        "solana": 17.5
+      },
+      "holdings": [
+        {
+          "symbol": "ONDO",
+          "chain": "ethereum",
+          "usd": 3200,
+          "amount": 20765.7,
+          "assetGroup": "ONDO",
+          "kind": "rwa",
+          "catalogId": "ondo-finance",
+          "sharePct": 25.4
+        },
+        {
+          "symbol": "ENA",
+          "chain": "ethereum",
+          "usd": 2600,
+          "amount": 21234,
+          "assetGroup": "ENA",
+          "kind": "blue",
+          "catalogId": "ethena",
+          "sharePct": 20.6
+        },
+        {
+          "symbol": "LINK",
+          "chain": "ethereum",
+          "usd": 2400,
+          "amount": 314.548,
+          "assetGroup": "LINK",
+          "kind": "blue",
+          "catalogId": "chainlink",
+          "sharePct": 19
+        },
+        {
+          "symbol": "SOL",
+          "chain": "solana",
+          "usd": 2200,
+          "amount": 37.5619,
+          "assetGroup": "SOL",
+          "kind": "blue",
+          "catalogId": "solana",
+          "sharePct": 17.5
+        },
+        {
+          "symbol": "USDC",
+          "chain": "ethereum",
+          "usd": 2200,
+          "amount": 2201.13,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 17.5
+        }
+      ],
+      "activity30d": {
+        "swapCount": 5,
+        "avgTradeUsd": 700,
+        "medianHoldDays": 35,
+        "preferredTimeframe": "7d",
+        "lastSwapHoursAgo": 120
+      },
+      "concentration": {
+        "topAssetSymbol": "ONDO",
+        "topAssetSharePct": 25.4,
+        "topNonStableSymbol": "ONDO",
+        "topNonStableSharePct": 25.4,
+        "stablecoinSharePct": 17.5,
+        "memeSharePct": 0,
+        "blueChipSharePct": 57.1,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 4
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has ETH and SOL for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "solana": "3kFt…mW8p",
+        "evm": "0xA20c…64D9"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Likes real-world-asset and established DeFi coins. Prefers 7-day charts and blue chips it does not own.",
+      "expect": {
+        "sizeBand": "active",
+        "chainProfile": "multi_chain",
+        "traderStyle": "active_swing"
+      }
+    },
+    {
+      "id": "cycle_whale",
+      "pass12Id": null,
+      "name": "Long-term multi-cycle whale",
+      "tagline": "$1.85M across BTC, ETH, SOL, LINK and USDC. Fewer than 2 swaps a month.",
+      "group": "Whales & Dry Powder",
+      "tier": "whale",
+      "connected": true,
+      "totalUsd": 1850000,
+      "chains": [
+        "ethereum",
+        "solana"
+      ],
+      "chainMixPct": {
+        "ethereum": 80,
+        "solana": 20
+      },
+      "holdings": [
+        {
+          "symbol": "WBTC",
+          "chain": "ethereum",
+          "usd": 740000,
+          "amount": 15.8241,
+          "assetGroup": "BTC",
+          "kind": "blue",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 40
+        },
+        {
+          "symbol": "ETH",
+          "chain": "ethereum",
+          "usd": 462500,
+          "amount": 308.411,
+          "assetGroup": "ETH",
+          "kind": "blue",
+          "catalogId": "ethereum",
+          "sharePct": 25
+        },
+        {
+          "symbol": "SOL",
+          "chain": "solana",
+          "usd": 277500,
+          "amount": 4737.92,
+          "assetGroup": "SOL",
+          "kind": "blue",
+          "catalogId": "solana",
+          "sharePct": 15
+        },
+        {
+          "symbol": "LINK",
+          "chain": "ethereum",
+          "usd": 92500,
+          "amount": 12123.2,
+          "assetGroup": "LINK",
+          "kind": "blue",
+          "catalogId": "chainlink",
+          "sharePct": 5
+        },
+        {
+          "symbol": "USDC",
+          "chain": "ethereum",
+          "usd": 185000,
+          "amount": 185095,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 10
+        },
+        {
+          "symbol": "USDC",
+          "chain": "solana",
+          "usd": 92500,
+          "amount": 92547.4,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 5
+        }
+      ],
+      "activity30d": {
+        "swapCount": 1,
+        "avgTradeUsd": 60000,
+        "medianHoldDays": 600,
+        "preferredTimeframe": "30d",
+        "lastSwapHoursAgo": 700
+      },
+      "concentration": {
+        "topAssetSymbol": "BTC",
+        "topAssetSharePct": 40,
+        "topNonStableSymbol": "BTC",
+        "topNonStableSharePct": 40,
+        "stablecoinSharePct": 15,
+        "memeSharePct": 0,
+        "blueChipSharePct": 85,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 4
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has ETH and SOL for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "solana": "6pDw…Xt4n",
+        "evm": "0xF08b…3E72"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Holds through cycles. Large orders should be sliced with Turtle or Fox. BTC is a big slice, so the VOL hedge applies.",
+      "expect": {
+        "sizeBand": "whale",
+        "chainProfile": "multi_chain",
+        "traderStyle": "bluechip_hodler"
+      }
+    },
+    {
+      "id": "ai_gaming",
+      "pass12Id": null,
+      "name": "High-beta AI and gaming speculator",
+      "tagline": "$7.2K in TAO, RENDER, FET, VIRTUAL and IMX.",
+      "group": "Perps/DeFi",
+      "tier": "active",
+      "connected": true,
+      "totalUsd": 7200,
+      "chains": [
+        "ethereum",
+        "solana",
+        "base"
+      ],
+      "chainMixPct": {
+        "ethereum": 63.9,
+        "solana": 20.8,
+        "base": 15.3
+      },
+      "holdings": [
+        {
+          "symbol": "TAO",
+          "chain": "ethereum",
+          "usd": 2200,
+          "amount": 13.5052,
+          "assetGroup": "TAO",
+          "kind": "ai",
+          "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+          "sharePct": 30.6
+        },
+        {
+          "symbol": "RENDER",
+          "chain": "solana",
+          "usd": 1500,
+          "amount": 1491.05,
+          "assetGroup": "RENDER",
+          "kind": "ai",
+          "catalogId": "render-token",
+          "sharePct": 20.8
+        },
+        {
+          "symbol": "FET",
+          "chain": "ethereum",
+          "usd": 1200,
+          "amount": 15159.7,
+          "assetGroup": "FET",
+          "kind": "ai",
+          "catalogId": "fetch-ai",
+          "sharePct": 16.7
+        },
+        {
+          "symbol": "VIRTUAL",
+          "chain": "base",
+          "usd": 1100,
+          "amount": 3655.31,
+          "assetGroup": "VIRTUAL",
+          "kind": "ai",
+          "catalogId": "virtual-protocol",
+          "sharePct": 15.3
+        },
+        {
+          "symbol": "IMX",
+          "chain": "ethereum",
+          "usd": 600,
+          "amount": 9101.25,
+          "assetGroup": "IMX",
+          "kind": "gaming",
+          "catalogId": "immutable-x",
+          "sharePct": 8.3
+        },
+        {
+          "symbol": "USDC",
+          "chain": "ethereum",
+          "usd": 600,
+          "amount": 600.307,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 8.3
+        }
+      ],
+      "activity30d": {
+        "swapCount": 11,
+        "avgTradeUsd": 300,
+        "medianHoldDays": 10,
+        "preferredTimeframe": "24h",
+        "lastSwapHoursAgo": 26
+      },
+      "concentration": {
+        "topAssetSymbol": "TAO",
+        "topAssetSharePct": 30.6,
+        "topNonStableSymbol": "TAO",
+        "topNonStableSharePct": 30.6,
+        "stablecoinSharePct": 8.3,
+        "memeSharePct": 0,
+        "blueChipSharePct": 0,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 91.7,
+        "perpSharePct": 0,
+        "distinctCoins": 5
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has ETH and SOL for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "solana": "9tKc…Vn1q",
+        "evm": "0x7D5e…A6c8"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Follows AI and gaming coins. Lead with AI coins it does not own, like VVV.",
+      "expect": {
+        "sizeBand": "active",
+        "chainProfile": "multi_chain",
+        "traderStyle": "active_swing"
+      }
+    },
+    {
+      "id": "micro_degen",
+      "pass12Id": null,
+      "name": "Micro-cap degen starter",
+      "tagline": "$145 on Solana, chasing 1-hour volume spikes.",
+      "group": "Meme Traders",
+      "tier": "micro",
+      "connected": true,
+      "totalUsd": 145,
+      "chains": [
+        "solana"
+      ],
+      "chainMixPct": {
+        "solana": 100
+      },
+      "holdings": [
+        {
+          "symbol": "SOL",
+          "chain": "solana",
+          "usd": 60,
+          "amount": 1.02442,
+          "assetGroup": "SOL",
+          "kind": "blue",
+          "catalogId": "solana",
+          "sharePct": 41.4
+        },
+        {
+          "symbol": "BONK",
+          "chain": "solana",
+          "usd": 35,
+          "amount": 18421100,
+          "assetGroup": "BONK",
+          "kind": "meme",
+          "catalogId": "bonk",
+          "sharePct": 24.1
+        },
+        {
+          "symbol": "POPCAT",
+          "chain": "solana",
+          "usd": 25,
+          "amount": 1083.09,
+          "assetGroup": "POPCAT",
+          "kind": "meme",
+          "catalogId": "popcat",
+          "sharePct": 17.2
+        },
+        {
+          "symbol": "USDC",
+          "chain": "solana",
+          "usd": 25,
+          "amount": 25.0128,
+          "assetGroup": "USDC",
+          "kind": "stable",
+          "catalogId": "usd-coin",
+          "sharePct": 17.2
+        }
+      ],
+      "activity30d": {
+        "swapCount": 27,
+        "avgTradeUsd": 12,
+        "medianHoldDays": 0.8,
+        "preferredTimeframe": "1h",
+        "lastSwapHoursAgo": 2
+      },
+      "concentration": {
+        "topAssetSymbol": "SOL",
+        "topAssetSharePct": 41.4,
+        "topNonStableSymbol": "SOL",
+        "topNonStableSharePct": 41.4,
+        "stablecoinSharePct": 17.2,
+        "memeSharePct": 41.4,
+        "blueChipSharePct": 41.4,
+        "defiSharePct": 0,
+        "aiGamingSharePct": 0,
+        "perpSharePct": 0,
+        "distinctCoins": 3
+      },
+      "lolBalance": {
+        "waiting": 0,
+        "collected": 0
+      },
+      "gasStatus": {
+        "level": "ok",
+        "lowOn": [],
+        "note": "Has a little SOL for network fees."
+      },
+      "sampleAddress": {
+        "label": "demo_simulation",
+        "solana": "4bZq…Hs9w"
+      },
+      "recentViews": [],
+      "cart": [],
+      "orders": null,
+      "story": "Small wallet, fast trades. Tiny quick-add amounts, 1-hour view, Solana meme spikes it does not hold.",
+      "expect": {
+        "sizeBand": "micro",
+        "chainProfile": "single_solana",
+        "traderStyle": "meme_sniper"
+      }
+    }
+  ]
+}

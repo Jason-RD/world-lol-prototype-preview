@@ -1,0 +1,27 @@
+/* The scrollport ends above the dock. Nothing scrolls behind its rounded corners. */
+html:not([data-shot=full]) body[data-docked] .wl{
+ min-height:0;height:calc(100dvh - var(--dock));overflow-y:auto;scroll-padding-block:78px 16px
+}
+body[data-docked]{background:var(--paper)}
+body[data-docked] .w-tabs{position:fixed;left:0;right:0}
+body[data-docked] .w-foot::after{display:none!important}
+@container wl (max-width:719px){
+ body[data-docked] .balance-card,body[data-docked] .w-ck--you .w-lolbox{padding:14px}
+ body[data-docked] .balance-fig li{padding-block:3px}
+ body[data-docked] .balance-fig{margin-top:6px}
+ body[data-docked] .balance-number{margin-top:4px}
+ body[data-docked] .w-ck--you .w-lolbox{gap:8px}
+ body[data-docked] .w-lolbox .rebate-details{padding-top:6px}
+ body[data-docked][data-page=portfolio] .w-crumbs{display:none}
+ body[data-docked][data-page=portfolio] #main{padding-top:14px}
+}
+body[data-docked] .w-tray{animation:none}
+@container wl (max-width:719px){
+ body[data-docked][data-page=portfolio] .w-youb{margin-top:clamp(18px,6vh,54px)}
+}
+/* A scroll container cannot query its own inline size. Keep focus navigation
+   clear of the phone purchase bar as well as reserving the end of the bill. */
+@media(max-width:719px){
+ html:not([data-shot=full]) body[data-docked]:is([data-page=cart],[data-page=checkout]) .wl{scroll-padding-bottom:156px}
+ body[data-docked][data-page=cart]:has(.w-tray--note) .wl{scroll-padding-bottom:210px}
+}

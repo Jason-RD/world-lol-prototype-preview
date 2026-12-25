@@ -1,4 +1,5 @@
 // The only import of the source packet. Bundled as a file-safe deferred module.
+import {concentration,sizePack} from '../../../prod-kit/holder.js';
 import packet from '../../../inputs/token-intel/token-intel-pack.json';
 const {S,go,esc:e,VIEW,ACT,draw,byId,coins,ico,usd,pic,big,amt,href,visit}=W;
 const symbols={solana:'SOL',ethena:'ENA','ondo-finance':'ONDO',dogwifcoin:'WIF','pump-fun':'PUMP',bitcoin:'BTC','pt-ivol':'iVOL'};
@@ -27,21 +28,24 @@ const resolve=pos=>{
 const coinLink=c=>href('coin/'+c.id);
 const visible=w=>(w?.portfolio||[]).filter(p=>!p.spam&&!p.airdrop&&!w.hiddenSpamOrDustTokens?.includes(p.token)&&(p.usd>=1000||demo(w)&&p.sharePct>0)).sort((a,b)=>(b.usd??b.sharePct)-(a.usd??a.sharePct));
 const positionName=x=>x.isNewPosition===true||x.isNewPosition==='demo'?'New this week':'Received this week';
-function addresses(t,d){
+function addresses(t,d,id){
+ const top=concentration(t?.holders?.top10SharePct,byId[id]?.top10);
+ const metric=top?.text||'Top-10 share unavailable';
+ const band=top?`<p class="share15" data-top10="${top.pct}"><strong>${metric}</strong><small>${top.source==='detail'?'Dec 25':'Dec 23'} · Includes contract and exchange addresses</small></p>`:'';
  const all=holders(t),scored=all.filter(h=>!excluded(h));
  const counts=['Adding','Holding','Trimming','Not checked'].map(s=>scored.filter(h=>status(h,d)===s).length);
  const known=counts.slice(0,3).reduce((a,b)=>a+b,0);
  const summary=all.length?counts.map((n,i)=>n+' '+['adding','holding','trimming','not checked'][i]).join(' · '):'Holder map not checked yet';
  const profilesFor=(t?.keyPlayerWallets||[]).map(k=>packet.wallets.find(w=>w.walletId===k||'demo-'+w.walletId===k)).filter(Boolean);
- if(!all.length)return [summary,blank('Holder map not checked yet')+blank('Top-20 balances and flows · Not checked')+profilesFor.map(w=>`<a class="ip-profile" href="${e(w.route)}">${chip('Demo data')} ${e(w.archetype.replace(/^Demo:\s*/,'').replace('high-win-rate ',''))} ${ico('right')}</a>`).join('')];
+ if(!all.length)return [metric,band+blank('Holder map not checked yet')+blank('Top-20 balances and flows · Not checked')+profilesFor.map(w=>`<a class="ip-profile" href="${e(w.route)}">${chip('Demo data')} ${e(w.archetype.replace(/^Demo:\s*/,'').replace('high-win-rate ',''))} ${ico('right')}</a>`).join('')];
  const issuer=all.find(h=>h.walletClass.startsWith('issuer'));
  const spread=all.slice(0,10).map(h=>`<i style="width:${h.sharePctOfSupply}%" title="${h.sharePctOfSupply}%"></i>`).join('');
  const rows=all.map(h=>{
   const w=profiles.get(h.address),others=visible(w).filter(x=>x.token!==t.symbol).slice(0,3),fresh=w?.newPositions7d?.some(x=>positionName(x)==='New this week')||value(h,7)?.before===0;
   return `<li data-hold="${h.rank}"><a class="ip-row" href="${e(h.walletPage)}"><small>${h.rank}</small><span class="ip-ident"><strong>${short(h.address)}</strong>${label(h)?`<small>${e(label(h))}</small>`:''}</span><span class="ip-usd"><b>${h.sharePctOfSupply}%</b><small>${big(h.valueUsd)}</small></span>${chip(status(h,d))}${ico('right')}</a>${others.length||fresh?`<div class="ip-others">${fresh?chip('New this week'):''}${others.map(x=>{const c=resolve(x);return `<a href="${c?coinLink(c):h.walletPage}">${e(x.token)} ↗</a>`}).join('')}</div>`:''}</li>`
  }).join('');
- return [summary,`<div class="ip-scope"><div><b>${t.holders.top10SharePct.toFixed(2)}%</b> held by the top 10</div><div role="group" aria-label="Holder activity period">${[7,30].map(n=>`<button ${go('intel.period',t.symbol+':'+n)} aria-pressed="${n===d}">${n}D</button>`).join('')}</div></div><div class="ip-meter">${spread}</div>
- <p class="ip-caption">${issuer?'Includes '+e(label(issuer))+' at '+issuer.sharePctOfSupply+'%. ':''}Share of supply · Concentration score not checked.</p>
+ return [metric,band+`<div class="ip-scope"><div>${summary}</div><div role="group" aria-label="Holder activity period">${[7,30].map(n=>`<button ${go('intel.period',t.symbol+':'+n)} aria-pressed="${n===d}">${n}D</button>`).join('')}</div></div><div class="ip-meter">${spread}</div>
+ <p class="ip-caption">${issuer?'Includes '+e(label(issuer))+' at '+issuer.sharePctOfSupply+'%. ':''}Activity excludes identified issuers and exchanges.</p>
  ${blank('Holder map not checked yet')}
  <p><b>Top holders · ${d} days</b><br>${summary}</p>
  <div class="ip-caption">${known<10?chip('Partial check'):''} ${known} of ${scored.length} wallets checked. Excludes ${all.length-scored.length} exchange or contract addresses. Transfers alone do not show trading intent.</div>
@@ -66,10 +70,10 @@ function feed(t){
 }
 const expanded=new Map(),period=new Map();
 function panels(id){
- const sym=symbols[id],t=assets.get(sym),d=period.get(sym)||7,[intro,pulse]=addresses(t,d);
+ const sym=symbols[id],t=assets.get(sym),d=period.get(sym)||7,[intro,pulse]=addresses(t,d,id);
  return `<div class="ip-stack" data-intel="${e(id)}">${[['Insider &amp; Top-Holder Pulse',intro,pulse,'people'],['The Story &amp; Drama',t?'Origins · '+t.story.dramaAndCatalysts.length+' events and sources':'Story not checked',story(t),'book'],['Live X Top-Voices Feed',t?t.xFeed.length+' posts · Dec 25 snapshot · AI summary':'Coverage not checked',feed(t),'x']].map(([h,sub,body,kind])=>{
  const key=id+':'+kind,on=expanded.get(key)??(innerWidth>=720);
- return `<section class="ip-panel" data-ip="${kind}"><h2><button ${go('intel.expand',key)} aria-expanded="${on}" aria-controls="panel-${kind}"><span><b>${h}</b><small>${e(sub)}</small></span>${ico('dn')}</button></h2><div class="ip-body" id="panel-${kind}" ${on?'':'hidden'}>${body}</div></section>`}).join('')}</div>`
+ return `<section class="ip-panel" data-ip="${kind}"><h2><button ${go('intel.expand',key)} aria-expanded="${on}" aria-controls="panel-${kind}"><span><b>${h}</b><small>${kind==='people'&&on?'Supply share and wallet activity':e(sub)}</small></span>${ico('dn')}</button></h2><div class="ip-body" id="panel-${kind}" ${on?'':'hidden'}>${body}</div></section>`}).join('')}</div>`
 }
 ACT['intel.expand']=key=>{expanded.set(key,!(expanded.get(key)??innerWidth>=720));draw(true)};
 ACT['intel.period']=key=>{let [s,n]=key.split(':');period.set(s,+n);draw(true)};
@@ -90,21 +94,33 @@ function whyPack({w,positions,h}){
  return ''
 }
 const can=c=>c?.sale&&!c.stock&&!c.counsel&&!S.declines[c.id]&&!WRank9.blocked(c);
-function lines(d){
- const p=d.positions.slice(0,3),sum=p.reduce((n,x)=>n+(x.usd??x.sharePct),0);
- let rest=100;
- return p.map((x,i)=>{const c=resolve(x),n=i===2?rest:Math.round(100*(x.usd??x.sharePct)/sum);rest-=n;return {id:c.id,usd:n,chain:S.land?.[c.id]||x.chain}})
+function review(d){
+ const reason=whyPack(d);
+ if(reason)return {reason,lines:[]};
+ const legs=d.positions.slice(0,3).map(x=>{
+  const c=resolve(x),prev=S.cart.find(a=>a.id===c.id),chain=prev?W.landOf(c):S.land?.[c.id]||x.chain;
+  return {id:c.id,sym:c.sym,chain,inCart:prev?.usd??0,weight:x.usd??x.sharePct,room:c.chains.includes(chain)?W.roomOn(c,chain):null,depth:W.landPool(c,chain)}
+ });
+ return sizePack(legs)
 }
-ACT['intel.copy3']=()=>{const d=walletData(S.route);if(!whyPack(d))SH.addAll(lines(d))};
+ACT['intel.copy3']=key=>{
+ const q=review(walletData(S.route));
+ if(!q.lines.length||key!==JSON.stringify(q.lines)){W.fresh({note:'Liquidity changed. Check the pack again.'});draw(true);return}
+ SH.addAll(q.lines)
+};
 ACT['intel.address']=async()=>{const a=walletData(S.route).address;try{await navigator.clipboard.writeText(a);W.fresh({note:'Address copied'})}catch{W.open('ipAddress',a)}};
 W.OVER.ipAddress=()=>W.sheet('Wallet address',`<input class="ip-address" readonly aria-label="Select this address" value="${e(walletData(S.route).address)}" onclick="this.select()">`);
 function wallet(r){
+ if(r.args[0]==='solana'&&r.args[1]==='demo-paper'){
+  const a=S.perp||{},fills=a.fills15||[];
+  return `<article class="ip-wallet"><a class="ip-back" href="#/perps?tab=leaders">‹ Trader leaderboard</a><section class="ip-profile-head"><small>Demo · Practice session</small><h1>Your paper wallet</h1><p>${fills.length} fills · ${money(fills.reduce((a,b)=>a+b,0))} in volume</p><p>${money(a.cash??10000)} available</p></section><section class="ip-section ip-panel"><h2>Positions</h2>${(a.pos||[]).map(p=>`<p><a href="#/perps/${encodeURIComponent(p.m)}">${e(p.m)} · ${p.side===1?'Long':'Short'} · ${p.lev}× ↗</a></p>`).join('')||'No open positions'}<p><a href="#/perps/positions">Open activity →</a></p></section></article>`
+ }
  const d=walletData(r),{h,t,address,network,w,positions}=d,real=!!h||w?.source==='real_onchain',sym=t?.symbol||w?.holdsTokens[0];
  const title=w?.archetype?.replace('high-win-rate ','')||label(h||{})||'Wallet address',items=positions.length?positions:h?[{token:t.symbol,usd:h.valueUsd,chain:network}]:[];
  const notes=w?.newPositions7d||[],moves=(w?.recentMoves||[]).filter(x=>Date.parse(x.atUtc)>=Date.parse('2026-11-25T16:39:00Z')&&x.amount>=1).sort((a,b)=>b.atUtc.localeCompare(a.atUtc));
  let at=0;const colors=['#CC1A36','#4f66d5','#23937c','#8256bc','#438cbb','#c04e88','#74939b'];
  const chart=positions.map((x,i)=>{let from=at;at+=x.sharePct;return colors[i%colors.length]+' '+from+'% '+at+'%'}).join(',');
- const reason=whyPack(d);
+ const {reason,lines:ready,total}=review(d);
  return `<article class="ip-wallet">
  <button class="ip-back" ${go('focusBack')}>‹ Back</button>
  <section class="ip-profile-head"><small>${e(chain(network))} · ${chip(real?'Real on-chain data':demo(w)?'Demo data':'Not checked')}</small>
@@ -115,11 +131,11 @@ function wallet(r){
  <section class="ip-panel ip-section"><h2>Portfolio</h2>${positions.length?`<p>${w.portfolioTotalUsdShown?money(w.portfolioTotalUsdShown)+' shown · ':''}${e(w.portfolioNote||'Portfolio shares · Demo data')}</p>`:blank('Full portfolio · Not checked'+(h?'. Only the observed holding is shown.':''))}
  <div class="ip-breakdown">${chart?`<div class="ip-pie" style="background:conic-gradient(${chart})"><strong>${positions.length}<small>positions</small></strong></div>`:''}<div>${items.map((x,i)=>{const c=resolve(x);return `<div class="ip-asset" style="--ip:${colors[i%colors.length]};--pct:${x.sharePct||0}%">
  ${c?`<a href="${coinLink(c)}">${pic(c,32)} ${e(x.token)}</a>`:`<span>${e(x.token)} · Not on world.lol yet</span>`}<b>${money(x.usd)}</b>
- <small>${e(chain(x.chain))} · ${x.change7dPct==null?'7D change not read':x.change7dPct+'% 7D'}</small><small>${x.sharePct!=null?x.sharePct+'%':'Share not checked'}</small></div>`}).join('')}</div></div>
- ${reason?blank(reason):`<div class="ip-pack"><b>Copy their top 3 as a pack</b><p>${lines(d).map(x=>e(byId[x.id].sym)+' '+usd(x.usd)).join(' · ')} · Rounded to whole dollars</p><button ${go('intel.copy3')}>Copy their top 3 as a pack · $100</button></div>`}</section>
+ <small>${e(chain(x.chain))} · ${x.change7dPct==null?'7D change unavailable':x.change7dPct+'% 7D'}</small><small>${x.sharePct!=null?x.sharePct+'%':'Share not checked'}</small></div>`}).join('')}</div></div>
+ ${reason?blank(e(reason.replace('on ethereum ·','on Ethereum ·'))):''}${!ready.length?'':`<div class="ip-pack"><b>Copy their top 3 as a pack</b><p>${ready.map(x=>e(byId[x.id].sym)+' '+usd(x.usd)).join(' · ')} · Rounded to whole dollars</p><button ${go('intel.copy3',JSON.stringify(ready))}>Copy their top 3 as a pack · ${usd(total)}</button></div>`}</section>
  <section class="ip-panel ip-section"><h2>New positions this week</h2>${notes.length?notes.map(x=>`<p>${chip(positionName(x))} ${e(x.note||x.token)}</p>`).join(''):blank('New positions · Not checked')}</section>
  <section class="ip-panel ip-section"><h2>30-day moves</h2>${moves.length?`<ol class="ip-events">${moves.map(x=>`<li><time>${e(x.atMt)}</time><b>${x.direction==='received'?'Received':'Sent'} ${fmt(x.amount)} ${e(x.token)}</b><small>USD at transfer · ${money(x.usdAtTime)}</small>${link(x.explorer,'Transaction')}</li>`).join('')}</ol>`:blank(w?.flow?.detail?e(w.flow.detail):'Transfer history · Not checked')}</section>
- <section class="ip-panel ip-section"><h2>Other tokens they hold</h2>${items.length>1?`<div class="ip-related">${items.filter(x=>x.token!==sym).map(x=>{const c=resolve(x);return c?`<div><a href="${coinLink(c)}">${pic(c,34)}${e(c.sym)}</a>${can(c)?`<button aria-label="Add ${e(c.sym)} for ${usd(S.amt)}" ${go('add',c.id)}>+</button>`:'View only'}</div>`:`<span>${e(x.token)} · Not on world.lol yet</span>`}).join('')}</div>`:blank('Other holdings · Not checked')}</section></article>`
+ <section class="ip-panel ip-section"><h2>Other tokens they hold</h2>${items.length>1?`<div class="ip-related">${items.filter(x=>x.token!==sym).map(x=>{const c=resolve(x);return c?`<div><a href="${coinLink(c)}">${pic(c,32)}${e(c.sym)}</a>${can(c)?`<button aria-label="Add ${e(c.sym)} for ${usd(S.amt)}" ${go('add',c.id)}>+</button>`:'View only'}</div>`:`<span>${e(x.token)} · Not on world.lol yet</span>`}).join('')}</div>`:blank('Other holdings · Not checked')}</section></article>`
 }
 VIEW.wallet={title:r=>'Wallet · '+short(r.args[1]||''),html:wallet};
 globalThis.Intel={panels,walletData,visible,value,status,resolve,packet};

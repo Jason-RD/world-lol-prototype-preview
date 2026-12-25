@@ -5,3 +5,7 @@ export * from './position.js';
 export * from './storefront.js';
 export * from './intel.js';
 export * from './profile.js';
+export * from './godcandle.js';
+export * from './holder.js';
+export * from './lol.js';
+export * from './terminal.js';

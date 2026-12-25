@@ -1,16 +1,24 @@
 # Integration kit · ES modules
 
-Use the files directly with a modern browser or Node 22+. No runtime installation. Run **node --test** here. The browser prototype still owns the large interactive flows and its file-safe module loader. These modules expose the smaller boundaries that can ship separately after the host connects them to its approved data and transaction services.
+**Cross Communicator · Pass 15.** Copy this entire folder. Open [store/index.html](store/index.html) immediately for the working phone and desktop demo. Open [paper markets](store/index.html#/perps), [leaderboard](store/index.html#/perps?tab=leaders), [token intelligence](store/index.html#/coin/bitcoin) or [LOL](store/index.html#/lol). No network, keys, deposit or paid service is required.
+
+**Source**. The source/src directory contains the application’s real event handlers, screens and state machines. It includes code for all demo paths, with the same shared module imports as the candidate, rebased to this kit. Source, CSS, data, presets and offline runtime are included. The main JS entry lives under source/src/core. The terminal uses lazy/perp.js with lazy/paper.js and the hub uses lazy/perps.js. Source and store remain siblings so the bundler can regenerate the app. Keep the supplied data and logo files in store. From this directory run `node --test`. To rebuild the compiled assets, in source use `npm install` and `npm run build`. The build needs esbuild, while runtime ES modules have zero third-party dependencies. Use a real bundler or a static server for individual modules. Use the included classic-script build for folder-open mode.
+
+**Production boundary**. This is application and integration code with a paper broker and offline inputs. The deployment host must supply approved transport, authorization, real signed quotes and receipts, live market and holder evidence and legal gates. No private keys belong in these modules. Never send synthetic fills, snapshots or calculator output to an authoritative order or rewards ledger.
 
 | Import | What to supply | Where it belongs |
 |---|---|---|
 | storefront.js | Scoped root, approved asset lookup, add callback, windowed points with maximum permitted time gap | L1 storefront. Copy micro-animations.css. Serve trusted local images under logos/. |
 | profile.js | A resolver of chain plus contract to a stable asset group, validated safety facts, region and snapshot clock | Use profilePlan to gate the engine and withhold recommendations when a held contract lacks a verified group. |
-| personalization-engine.js | A normalized wallet and a catalog already gated for device, region, sale and ownership | L1 and L11. The same pure module as the supplied engine. Normalize wrapped equivalents before suggesting a pack. |
+| personalization-engine.js | A normalized wallet and a catalog already gated for device, region, sale and ownership | L1 and L11. The supplied engine with fixed positions for Popular, Perp Tokens and packs, subject to region controls. Normalize wrapped equivalents before suggesting a pack. |
 | formula-engine.js and storefront-formula-v1.1.json | Filtered coin and NAV snapshots, stable IDs, wallet profile and saved order | L2 or L1. The same ranking source used by the candidate and benchmark. |
 | position.js | One Ensemble instrument, window marks, amount and exposure basis | L1 calculator. A missing price yields no model. Initial exposure uses the signed target and the BTC share. |
 | intel.js | One approved intelligence record or wallet snapshot, a chain and contract resolver, an ownership predicate | L15, L9 and L1. The renderer escapes text and only links to HTTPS or a local hash. Verify sources before passing them in. |
 | checkout.js | Authoritative quote candidates and current cart, spendable funds and region state | L2, L3 and L1. Reject expired or inconsistent quotes. Map prompts by ID. No key handling, signing or fee calculation. |
+| holder.js | Fresh top-10 percentage, verified portfolio weights, chain-specific available order room, depth and in-cart dollars | L9 and L15 display. Rerun sizePack at commit and route review. |
+| godcandle.js | Array of paper trader profiles with eligible fill values and an explicit award schedule, pressure by long and short USD | L13. The local peers and tiers are sample inputs. Never publish them as real people or entitlements. |
+| terminal.js | Current quote with clock, validity, margin/fees, paper cash and simulated fill sink | L13 paper ticket. For advanced orders and the time-series replay see source/src/lazy/perp.js and paper.js. |
+| lol.js | USD volume strings, era index, DOM root | L17. Returns immutable-unit arithmetic using BigInt. Serialize micro amounts as decimal strings. |
 
 ## Mounting discovery
 
@@ -52,6 +60,47 @@ For the dated example set now to the supplied fixture time in tests. Only L3 sup
 
 For a wallet page bind quick actions to the same cart handler. For a pack, resolve the IDs again against current ownership and eligibility, preview the lines, then submit one version-checked cart mutation. Never copy an address or an amount from untrusted markup. The module exposes no write method.
 
-## Reuse boundaries
+## Standalone paper ticket, rankings and referral calculator
 
-The prototype imports position.js directly and bundles the same engine sources as this folder. Rich demo views remain in source/src. The extracted renderers and checkout adapter use smaller interfaces. They do not embed fixture pricing, the demo wallet switcher, signing logic or the offline router. The production host owns authentication, access policy, validation of signed payloads, disclosure, expiry, preference persistence, error monitoring and settlement. See the lane spec for the required contract work.
+Use scoped empty elements with the IDs ticket, board and earn. Bring source/css/zzzzz15.css and the host theme variables for the small stand-alone components. The full app already wires these controls, including hash navigation, auth simulation and replay. The small paper adapter below shows how to connect a host-provided display clock to a separate frontend.
+
+~~~js
+import {mountPaperTicket, rankPanel, flywheel, bindFlywheel, example15} from './index.js'
+
+export function demo(root) {
+  const ticket = root.querySelector('#ticket')
+  const board = root.querySelector('#board')
+  const earn = root.querySelector('#earn')
+  const fills = []
+  let cash = 10000
+  const observedAt = Date.now()
+  const market = {symbol:'BTC', mark:46000, observedAt, validUntil:observedAt+60000,
+    allowed:true, cap:40, maintenance:0.0125, venueRate:0.00045, builderRate:0.001}
+  const paint = () => { board.innerHTML = rankPanel(fills) }
+  paint()
+  const control = mountPaperTicket(ticket, {
+    readMarket: () => market, readCash: () => cash,
+    onPaperFill(fill) { cash -= fill.stake; fills.push(fill.value); paint() }
+  })
+  const model = {...example15}
+  earn.innerHTML = flywheel(model)
+  const release = bindFlywheel(earn, () => model)
+  return {refresh:control.refresh, dispose() { control.destroy(); release() }}
+}
+~~~
+
+The example price is a fixture. Reject stale, revoked and out-of-order ticks. Update the market object from a validated feed, then call refresh. Reset paper sessions explicitly. Do not count button presses as fills. The component limits builder fees to 0.1% and shows the Era 1 ceiling. Production rates, volume tiers, referral eligibility, claims and any prizes require server authority.
+
+## Wallet safety example
+
+~~~js
+import {concentration, sizePack} from './index.js'
+const share = concentration(null, 38.54)
+const legs = ['CAP','SENT','LIT'].map((sym,i) => ({
+  sym, id:sym, chain:'ethereum', weight:[43,32,25][i],
+  room:[82,160,10477][i], depth:[8200,16000,1047700][i], inCart:0
+}))
+const {lines,total,reason} = sizePack(legs)
+~~~
+
+These are example IDs and the demo depth proxy. Supply chain plus verified contract identity and independent evidence in deployment. In the example the original amount fails. Show reason and an explicit $19 option. With no valid triple the returned array is empty. Recheck the cart, revision, evidence and selected recipients before submitting any change.

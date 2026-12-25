@@ -1,0 +1,33 @@
+theme,id,tag,visible_y,header_px,header_pct,shelf_3_lead,shelf_4_lead
+light,new,Guest,0,102,15.36,iVOL,BTC ETH SOL
+light,returning,Welcome back,172,102,15.36,iBEAR,PUMP JUP RAY
+light,buyer,Multi-chain,172,102,15.36,iBEAR,HYPE JUP RAY
+light,holder,18 assets,161,102,15.36,iBULL,VVV ASTER ENA
+light,trouble,Low gas,161,102,15.36,BULL,ETH JUP RAY
+light,btc_hodler,BTC holder,172,102,15.36,VOL,HYPE SOL LINK
+light,eth_maxi,ETH holder,172,102,15.36,BEAR,ENA SKY MORPHO
+light,sol_meme_sniper,SOL memes,172,102,15.36,iVOL,PENGU JUP RAY
+light,dry_powder_whale,Dry powder,172,102,15.36,iVOL,BTC LINK HYPE
+light,base_social,Base social,172,102,15.36,iBEAR,MORPHO VIRTUAL VVV
+light,bnb_retail,BNB picks,161,102,15.36,iBEAR,CHEEMS ASTER TWT
+light,hyperevm_perps,HyperEVM,161,102,15.36,iBEAR,BTC SOL ETH
+light,rwa_allocator,Real assets,172,102,15.36,iBEAR,PAXG ETH BTC
+light,cycle_whale,Large caps,172,102,15.36,VOL,HYPE ENA UNI
+light,ai_gaming,AI & gaming,172,102,15.36,iBEAR,AERO MORPHO VVV
+light,micro_degen,Micro caps,172,102,15.36,iVOL,PENGU USELESS FARTCOIN
+dark,new,Guest,0,102,15.36,iVOL,BTC ETH SOL
+dark,returning,Welcome back,172,102,15.36,iBEAR,PUMP JUP RAY
+dark,buyer,Multi-chain,172,102,15.36,iBEAR,HYPE JUP RAY
+dark,holder,18 assets,161,102,15.36,iBULL,VVV ASTER ENA
+dark,trouble,Low gas,161,102,15.36,BULL,ETH JUP RAY
+dark,btc_hodler,BTC holder,172,102,15.36,VOL,HYPE SOL LINK
+dark,eth_maxi,ETH holder,172,102,15.36,BEAR,ENA SKY MORPHO
+dark,sol_meme_sniper,SOL memes,172,102,15.36,iVOL,PENGU JUP RAY
+dark,dry_powder_whale,Dry powder,172,102,15.36,iVOL,BTC LINK HYPE
+dark,base_social,Base social,172,102,15.36,iBEAR,MORPHO VIRTUAL VVV
+dark,bnb_retail,BNB picks,161,102,15.36,iBEAR,CHEEMS ASTER TWT
+dark,hyperevm_perps,HyperEVM,161,102,15.36,iBEAR,BTC SOL ETH
+dark,rwa_allocator,Real assets,172,102,15.36,iBEAR,PAXG ETH BTC
+dark,cycle_whale,Large caps,172,102,15.36,VOL,HYPE ENA UNI
+dark,ai_gaming,AI & gaming,172,102,15.36,iBEAR,AERO MORPHO VVV
+dark,micro_degen,Micro caps,172,102,15.36,iVOL,PENGU USELESS FARTCOIN

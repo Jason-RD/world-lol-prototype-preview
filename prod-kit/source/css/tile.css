@@ -1,0 +1,86 @@
+/* the coin tile: the chart fills all of it. Words lie on two soft fields of the same paint, so they are read at 4.5 to 1 or better on all fourteen */
+.w-tile { position: relative; isolation: isolate; display: flex; flex-direction: column; flex: 0 0 auto; width: 216px; height: 348px; border-radius: 24px; overflow: hidden; background: linear-gradient(165deg, var(--p1), var(--p2)); color: var(--pi); --coin-line: var(--plate); --coin-gap: var(--plate); box-shadow: 0 1px 2px var(--card-shadow), 0 8px 22px var(--card-shadow); transition: transform .18s, box-shadow .18s; }
+.w-tile::before { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(to bottom, var(--p1) 12%, transparent 34%), linear-gradient(to top, var(--p2) 44%, transparent 66%); opacity: .94; pointer-events: none; } .w-tile > .w-spark { z-index: 0; }
+.w-tile__look { position: absolute; z-index: 1; inset: 0; border: 0; padding: 0; background: transparent; cursor: zoom-in; } .wl .w-tile__look:focus-visible { outline: 0; } .w-tile:has(.w-tile__look:focus-visible) { outline: 3px solid var(--ring); outline-offset: 2px; }
+.w-tile__top { position: relative; z-index: 2; display: flex; gap: 11px; padding: 12px 10px 0 12px; pointer-events: none; } .w-tile__who { flex: 1; min-width: 0; padding-top: 1px; line-height: 1.18; } .w-tile__who h3 { font: 800 1.0625rem/1.2 var(--font-display); letter-spacing: -.015em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .w-tile__who h3.is-long { font-size: .9375rem; } .w-tile__who span { display: block; overflow: hidden; font-size: var(--t-13); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; } .w-tile .w-coin { --cs: 40px; } .w-tile .w-coin__f { box-shadow: 0 0 0 2px var(--plate), 0 4px 10px var(--lift-1); }
+/* what whales hold in its perps, on the category pages: under the name, so the chart stays free */
+.w-tile__lean { display: inline-flex; align-items: center; gap: 4px; width: max-content; margin-top: 4px; padding: 1px 7px 1px 5px; border-radius: var(--r-pill); background: var(--plate); color: var(--plate-soft); font-size: .75rem; font-style: normal; font-weight: 700; line-height: 1.35; } .w-tile__lean .w-i { width: 14px; height: 14px; } .w-tile__lean.is-long { color: var(--plate-up); } .w-tile__lean.is-short { color: var(--plate-down); } .w-tile:has(.w-tile__lean) .w-hold { top: 78px; }
+.w-tile__ok { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--plate); color: var(--plate-up); pointer-events: auto; } .w-tile__ok .w-i { width: 16px; height: 16px; }
+.w-hold { position: absolute; z-index: 2; top: 60px; left: 12px; padding: 3px 9px; border-radius: var(--r-pill); background: var(--plate-ink); color: var(--plate); font-size: var(--t-13); font-weight: 650; pointer-events: none; }
+.w-tile__foot { position: relative; z-index: 2; margin-top: auto; padding: 0 10px; pointer-events: none; } .w-tile__foot :is(button, a) { pointer-events: auto; }
+.w-tile__px { padding: 0 2px; font-family: var(--font-display); line-height: 1.1; } .w-tile__px b { font-size: 1.625rem; font-weight: 800; letter-spacing: -.035em; } .w-tile__px.is-long b { font-size: 1.3125rem; } .w-tile__px.is-xl b { font-size: 1.125rem; }
+.w-tile__sig { display: flex; align-items: center; justify-content: space-between; gap: 7px; height: 26px; margin: 5px 0 0; padding: 0 1px; } .w-tile__sig .w-pill { flex: none; }
+/* why the coin stands in this row: on a line of its own, so that it is never cut off */
+.w-tile__why { display: flex; align-items: center; gap: 8px; height: 17px; margin: 6px 0 0; padding: 0 2px; } .w-tile__hook { min-width: 0; overflow: hidden; font-size: var(--t-13); font-weight: 650; line-height: 17px; white-space: nowrap; text-overflow: ellipsis; }
+.w-flow { display: flex; gap: 2px; height: 6px; margin: 7px 2px 0; } .w-flow i { display: block; border-radius: 3px; background: var(--flow-buy); } .w-flow i + i { background: var(--flow-sell); }
+.w-tile .w-flow { flex: 1; min-width: 44px; margin: 0; } .w-tile .w-act { margin-top: 9px; }
+.w-tile__more { display: flex; align-items: center; justify-content: center; gap: 3px; height: 44px; font-size: var(--t-14); font-weight: 650; } .w-tile__more span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .w-tile__more .w-i { width: 13px; height: 13px; } .w-tile__more:hover span { text-decoration-thickness: 2px; }
+/* the last tile of a row, and a tile that only says something */
+.w-tile--all, .w-tile--note { align-items: center; justify-content: center; gap: 10px; padding: 16px; background: var(--shelf); color: var(--ink); text-align: center; box-shadow: inset 0 0 0 1px var(--line); --pile-ring: var(--shelf); } .w-tile--all::before, .w-tile--note::before { content: none; } .w-tile--all b { font: 700 var(--t-22)/1.1 var(--font-display); } .w-tile--all > span:last-child { text-decoration: underline; text-underline-offset: 3px; } .w-tile--all .w-coin__f { box-shadow: 0 0 0 2px var(--shelf); }
+.w-tile--note { align-items: stretch; text-align: left; background: var(--warn-wash); box-shadow: inset 0 0 0 1px var(--warn-edge); } .w-tile--note b { font-weight: 700; line-height: 1.3; } .w-tile__ico { color: var(--warn); } .w-tile--note a { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--t-14); font-weight: 600; } .w-tile--note a span { flex: 1; min-width: 0; line-height: 1.2; } .w-tile--note a > .w-coin { flex: none; overflow: visible; } .w-tile--note .w-coin { --cs: 24px; } .w-tile--note .w-i { width: 14px; height: 14px; } .w-tile__ico .w-i { width: 26px; height: 26px; }
+.w-bones { display: flex; gap: 14px; overflow: hidden; } .w-bones i { flex: 0 0 216px; height: 348px; border-radius: 24px; background: var(--shelf); }
+@media (hover: hover) and (pointer: fine) { .w-tile:not(.w-tile--all, .w-tile--note):hover { transform: translateY(-3px); box-shadow: 0 2px 4px var(--card-shadow), 0 18px 36px var(--pop-shadow-color); } }
+.w-tile .w-odd { display: block; max-width: 100%; line-height: 1.05; white-space: normal; text-align:center; text-decoration:none; background:var(--paper); color:var(--ink); padding:2px 5px; border-radius:8px; }
+@container wl (max-width: 719px) {
+  .w-tile { width: 172px; height: 320px; border-radius: 22px; } .w-tile__top { gap: 10px; padding: 10px 8px 0 10px; } .w-tile__ok { position: absolute; top: 32px; right: 8px; width: 24px; height: 24px; } .w-tile__who h3 { font-size: 1rem; } .w-tile__who span { display: -webkit-box; padding-right: 28px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.12; } .w-tile--bar .w-tile__hook { font-size: .75rem; } .w-tile .w-flow { min-width: 28px; }
+ .w-tile__sig:has(.w-odd) { gap:4px; }
+ .w-tile__sig .w-odd { font-size:11px; padding:1px 4px; } .w-tile__foot { padding: 0 8px; } .w-tile__px b { font-size: 1.4375rem; } .w-tile__px.is-long b { font-size: 1.125rem; } .w-tile__px.is-xl b { font-size: .9375rem; } .w-tile__hook { letter-spacing: -.01em; } .w-tile__why { gap: 7px; } .w-hold { left: 10px; top: 56px; } .w-tile__lean { gap: 3px; margin-top: 8px; padding: 1px 6px 1px 4px; letter-spacing: -.01em; } .w-tile__lean .w-i { width: 12px; height: 12px; } .w-tile:has(.w-tile__lean) .w-hold { top: 87px; }
+  .w-bones { gap: 10px; } .w-bones i { flex-basis: 172px; height: 320px; border-radius: 22px; }
+}
+@container wl (max-width: 379px) { .w-grid .w-add__lol .w-lolpic { display: none; } .w-grid .w-add { gap: 4px; padding: 0 8px; font-size: var(--t-14); } .w-grid .w-add__lol { font-size: .75rem; } }
+@container wl (max-width: 379px) { .w-tile__lean { margin-top: 11px; } } @container wl (max-width: 345px) { .w-grid .w-tile__sig { flex-wrap: wrap; gap: 3px; height: auto; min-height: 26px; } .w-grid .w-odd { flex-basis: 100%; } .w-grid .w-tile__px.is-long b { font-size: .9375rem; } .w-grid .w-tile__px.is-xl b { font-size: .8125rem; } .w-grid .w-add--no { font-size: var(--t-13); letter-spacing: -.01em; } .w-grid .w-add--no > .w-i { display: none; } .w-grid .w-add { flex-direction: column; justify-content: center; gap: 0; line-height: 1.2; } .w-grid .w-add__lol { margin: 0; } }
+/* Chart canvas, a single identity line, two price cues and the three readings. */
+.w-tile.p-card{height:300px;border-radius:21px;position:relative;box-shadow:inset 0 0 0 1px #1b1a1f0b;--inset:14px;--plate-tone:var(--pi)}
+:is(.p-picks,.p-activity) .w-tile.p-card{height:318px}
+.w-tile.p-card::before{opacity:.16;background:repeating-linear-gradient(to bottom,currentColor 0 1px,transparent 1px 33.3%);inset:38% 0 22%;mask-image:linear-gradient(to right,transparent,black 24%,black 76%,transparent)}
+.w-tile.p-card::after{content:'';position:absolute;inset:71% 0 0;background:linear-gradient(transparent,var(--p2) 59%);pointer-events:none}
+.p-card .w-tile__look{cursor:pointer;z-index:2}
+.p-card .w-spark__l{stroke-width:2.75px;opacity:1}
+.p-card .w-spark__a{opacity:.22}
+.p-card .w-spark__e{stroke-width:8px}
+
+.p-card .w-new{padding:0;place-content:center;top:14%}
+.p-id,.p-quote,.p-window,.p-stats{position:relative;z-index:1;display:flex;align-items:center;pointer-events:none;margin:0 var(--inset)}
+.p-id{gap:11px;margin-top:13px;margin-right:52px;min-height:36px}
+.p-idtext{min-width:0;line-height:1.14}
+.p-id h3,.p-idtext>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.p-id h3{font:800 17px/1.14 var(--font-display);letter-spacing:-.03em}
+.p-id h3.small{font-size:13px}
+.p-idtext>span{display:block;font-size:12px;font-weight:550;margin-top:2px}
+.p-buy{position:absolute;z-index:3;top:9px;right:8px}
+.wl .p-buy button.p-plus{display:grid;place-items:center;position:relative;width:44px;height:44px;padding:0;margin:0;border-radius:50%;border:0;box-shadow:none;background:none;line-height:1;gap:0;transition:transform .14s}
+.p-plus>span{width:33px;height:33px;display:grid;place-items:center;color:#1b1a1f;border-radius:50%;background:#fffffff2;box-shadow:0 1px 5px #16111f15}
+.wl .p-buy .p-plus svg{width:19px;height:19px;stroke-width:2.55;margin:0}
+.p-plus:hover>span,.p-plus.in-bag>span{background:#cc1a36;color:white}
+.wl .p-buy button:active{transform:scale(.92)}
+.wl .p-buy button.p-plus b{font:750 10px/15px var(--font-body);letter-spacing:0;position:absolute;bottom:-1px;right:2px;border-radius:8px;min-width:26px;padding:0 4px;background:#1b1a1f;color:#fff}
+.p-quote{gap:6px;justify-content:space-between;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.p-price{font:800 24px/1.1 var(--font-display);letter-spacing:-.046em}
+.p-price[data-digits=m]{font-size:21px}.p-price[data-digits=l]{font-size:17px}.p-price[data-digits=xl]{font-size:14px}
+.p-change{font-size:15px;font-weight:800;letter-spacing:-.025em}
+.p-change.up{color:var(--lu)}.p-change.down{color:var(--ld)}
+.p-window{gap:7px;font-size:12px;line-height:1.25;margin-top:4px;white-space:nowrap}
+.p-window span{font-weight:780}
+.p-window small,.p-window i{font:inherit;font-weight:500}
+.p-window i{margin-left:auto;font-size:10px}
+.p-stats{margin-top:auto;padding:10px 0 13px;display:flex;justify-content:space-between;align-items:flex-end;gap:2px}
+.p-stats dt{font-size:11px;font-weight:570;letter-spacing:0}
+.p-stats dd{margin:2px 0 0;font:750 14px/1.18 var(--font-display);letter-spacing:-.035em;white-space:nowrap}
+.p-stats dd.tight{font-size:12px}
+.p-stats>div:last-child{text-align:right}
+@media(max-width:719px){
+ .w-tile.p-card,:is(.p-picks,.p-activity) .w-tile.p-card{height:271px;--inset:10px;border-radius:18px}
+ .p-id{margin-top:9px;gap:8px;margin-right:41px;min-height:31px}
+ .p-id .w-coin{--cs:26px}
+ .p-id h3{font-size:14px}.p-id h3.small{font-size:11px}
+ .p-idtext>span{font-size:10px}
+ .p-buy{top:3px;right:1px}
+ .p-plus>span{width:30px;height:30px}
+ .p-quote{margin-top:11px;gap:2px}
+ .p-price{font-size:19px}.p-price[data-digits=m]{font-size:16px}.p-price[data-digits=l]{font-size:13px}.p-price[data-digits=xl]{font-size:11px}
+ .p-change{font-size:12px}
+ .p-window{font-size:10.5px;gap:5px}
+ .p-window i{font-size:9px}
+ .p-stats{padding-bottom:12px}.p-stats dt{font-size:10px}.p-stats dd{font-size:11.5px}.p-stats dd.tight{font-size:10px}
+}
+.p-card .w-tile__look{-webkit-touch-callout:none}

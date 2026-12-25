@@ -83,11 +83,11 @@
     "window": "24h",
     "rows": [
       "popular",
-      "keep",
+      "ptoks",
       "trios",
+      "keep",
       "pw_starter_picks",
       "pw_blue_chips",
-      "ptoks",
       "pw_meme_board",
       "pw_faster_week"
     ],
@@ -158,11 +158,11 @@
     "window": "24h",
     "rows": [
       "popular",
+      "ptoks",
+      "trios",
       "keep",
       "pw_top_volume",
-      "trios",
       "pw_starter_picks",
-      "ptoks",
       "pw_blue_chips",
       "pw_meme_board"
     ],
@@ -233,10 +233,10 @@
     "window": "24h",
     "rows": [
       "popular",
+      "ptoks",
+      "trios",
       "keep",
       "pw_lol_rewards",
-      "trios",
-      "ptoks",
       "pw_faster_week",
       "pw_meme_board",
       "pw_blue_chips"
@@ -308,12 +308,12 @@
     "window": "24h",
     "rows": [
       "popular",
-      "pw_easy_to_pay",
+      "ptoks",
       "trios",
+      "pw_easy_to_pay",
       "pw_starter_picks",
       "pw_meme_board",
-      "pw_faster_week",
-      "ptoks"
+      "pw_faster_week"
     ],
     "recs": [
       "ethereum",
@@ -383,9 +383,9 @@
     "rows": [
       "popular",
       "ptoks",
+      "trios",
       "pw_blue_chips_not_owned",
       "pw_rwa_leaders",
-      "trios",
       "whale",
       "pw_defi_leaders"
     ],
@@ -456,10 +456,10 @@
     "window": "7d",
     "rows": [
       "popular",
+      "ptoks",
+      "trios",
       "pw_defi_leaders",
       "pw_blue_chips_not_owned",
-      "trios",
-      "ptoks",
       "pw_faster_week",
       "whale"
     ],
@@ -530,11 +530,11 @@
     "window": "1h",
     "rows": [
       "popular",
+      "ptoks",
+      "trios",
       "pw_solana_hot",
       "pw_spikes_1h",
       "pw_meme_board",
-      "trios",
-      "ptoks",
       "pw_faster_week"
     ],
     "recs": [
@@ -604,10 +604,10 @@
     "window": "24h",
     "rows": [
       "popular",
-      "pw_top_volume",
-      "trios",
-      "pw_big_order_slices",
       "ptoks",
+      "trios",
+      "pw_top_volume",
+      "pw_big_order_slices",
       "pw_blue_chips",
       "pw_faster_week"
     ],
@@ -678,10 +678,10 @@
     "window": "24h",
     "rows": [
       "popular",
+      "ptoks",
+      "trios",
       "pw_base_hot",
       "pw_meme_board",
-      "trios",
-      "ptoks",
       "pw_faster_week",
       "bubbles"
     ],
@@ -752,12 +752,12 @@
     "window": "24h",
     "rows": [
       "popular",
-      "pw_bnb_hot",
+      "ptoks",
       "trios",
+      "pw_bnb_hot",
       "pw_meme_board",
       "pw_blue_chips",
-      "pw_faster_week",
-      "ptoks"
+      "pw_faster_week"
     ],
     "recs": [
       "aster-2",
@@ -827,8 +827,8 @@
     "rows": [
       "popular",
       "ptoks",
-      "pw_hyperevm_coins",
       "trios",
+      "pw_hyperevm_coins",
       "pw_top_volume",
       "pw_faster_week",
       "bubbles"
@@ -900,12 +900,12 @@
     "window": "7d",
     "rows": [
       "popular",
+      "ptoks",
+      "trios",
       "pw_rwa_leaders",
       "pw_blue_chips_not_owned",
       "pw_defi_leaders",
-      "trios",
-      "pw_faster_week",
-      "ptoks"
+      "pw_faster_week"
     ],
     "recs": [
       "ethereum",
@@ -975,10 +975,10 @@
     "rows": [
       "popular",
       "ptoks",
+      "trios",
       "pw_big_order_slices",
       "pw_blue_chips_not_owned",
       "whale",
-      "trios",
       "pw_rwa_leaders"
     ],
     "recs": [
@@ -1048,10 +1048,10 @@
     "window": "24h",
     "rows": [
       "popular",
+      "ptoks",
+      "trios",
       "pw_ai_coins",
       "pw_faster_week",
-      "trios",
-      "ptoks",
       "pw_top_volume",
       "pw_blue_chips"
     ],
@@ -1122,11 +1122,11 @@
     "window": "1h",
     "rows": [
       "popular",
+      "ptoks",
+      "trios",
       "pw_spikes_1h",
       "pw_solana_hot",
       "pw_meme_board",
-      "trios",
-      "ptoks",
       "bubbles"
     ],
     "recs": [

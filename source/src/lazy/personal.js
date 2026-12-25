@@ -1,5 +1,5 @@
 // The catalog adapter and UI projections live outside the supplied pure engine.
-import {buildPersonalizedStorefront} from '../../../inputs/personalization/personalization-engine.js';
+import {buildPersonalizedStorefront} from '../../../prod-kit/personalization-engine.js';
 import data from '../../../inputs/personalization/demo-wallet-personas.json';
 import {personalization_rules as rules,perp_tokens,packs as defaults} from '../../../ai-formula/storefront-formula.json';
 const W=globalThis.W,{S,esc,go,ico,t,usd,byId}=W;
@@ -69,7 +69,7 @@ function apply(reset=false){
 function reason(r){return r.key==='spikes_1h'?'Trading pace over the last hour':r.key==='lol_rewards'?'Fee rebates from your orders':r.sort==='mcap_desc'?'By market cap · Dec 23':r.sort==='pool_desc'?'By pool size · Dec 23':'By swaps in 24H · Dec 23'}
 function order(base){
  if(!active())return;
- const ids=['popular','keep',...shelves.map(s=>s.id).filter(id=>!['popular','keep'].includes(id))];
+ const ids=['popular','ptoks','trios','keep',...shelves.map(s=>s.id).filter(id=>!['popular','keep'].includes(id))];
  if(!ids.includes('trios'))ids.splice(4,0,'trios');
  if(!S.restricted&&!ids.includes('ptoks'))ids.splice(5,0,'ptoks');
  const all=[...new Set([...ids,...base.on,...base.more])],n=innerWidth<720?7+Number(!!S.recent?.length):Math.max(ids.length,base.on.length);
@@ -179,5 +179,6 @@ function menu(tries){
  }).join('')}</section>`).join('');
  return `<details class="pw-why"><summary>Why this layout · ${label(p.traderStyle)}</summary><p>${label(p.sizeBand)} · ${label(p.chainProfile)} · ${label(p.concentrationRisk)}</p><p>${p.swaps30d} swaps in 30 days · ${P.plan.defaultTimeframe.toUpperCase()} · ${P.plan.defaultDisplayMode}</p><p>Quick add · ${P.plan.quickAddPresets.labels.join(' / ')}</p></details>${buttons}`
 }
-const P=globalThis.P13={subtitle,active,apply,sync,owns,order,menu,views,recs,hints,pitch,packs,lead,version:0,people:data.personas,amounts:()=>active()?P.plan.quickAddPresets.amounts:null,sniper:()=>active()&&P.plan.defaultTimeframe==='1h'&&!S.lens};
+const tags=['Market','Welcome back','Multi-chain','Holdings','Low gas','BTC holder','ETH holder','SOL memes','Dry powder','Base social','BNB picks','HyperEVM','Real assets','Large caps','AI & gaming','Micro caps'];
+const P=globalThis.P13={tag:()=>active()?(S.who==='holder'?new Set(S.wallet.money.filter(x=>x.n>0).map(x=>x.id)).size+' assets':tags[data.personas.findIndex(x=>x.id===S.who)]||'Connected'):'',subtitle,active,apply,sync,owns,order,menu,views,recs,hints,pitch,packs,lead,version:0,people:data.personas,amounts:()=>active()?P.plan.quickAddPresets.amounts:null,sniper:()=>active()&&P.plan.defaultTimeframe==='1h'&&!S.lens};
 apply(false);

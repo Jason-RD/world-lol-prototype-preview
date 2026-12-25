@@ -1,0 +1,25 @@
+/* the fourteen paints of the coins, and the line that is drawn on them */
+.w-paint--grape { --p1: var(--grape-1); --p2: var(--grape-2); } .w-paint--indigo { --p1: var(--indigo-1); --p2: var(--indigo-2); } .w-paint--cobalt { --p1: var(--cobalt-1); --p2: var(--cobalt-2); } .w-paint--teal { --p1: var(--teal-1); --p2: var(--teal-2); } .w-paint--leaf { --p1: var(--leaf-1); --p2: var(--leaf-2); } .w-paint--plum { --p1: var(--plum-1); --p2: var(--plum-2); } .w-paint--graphite { --p1: var(--graphite-1); --p2: var(--graphite-2); }
+.w-paint--sun { --p1: var(--sun-1); --p2: var(--sun-2); } .w-paint--mint { --p1: var(--mint-1); --p2: var(--mint-2); } .w-paint--lime { --p1: var(--lime-1); --p2: var(--lime-2); } .w-paint--sky { --p1: var(--sky-1); --p2: var(--sky-2); } .w-paint--lilac { --p1: var(--lilac-1); --p2: var(--lilac-2); } .w-paint--blush { --p1: var(--blush-1); --p2: var(--blush-2); } .w-paint--sand { --p1: var(--sand-1); --p2: var(--sand-2); }
+[class*="w-paint--"] { --pi: var(--plate-ink); --pane: var(--glass); --lu: var(--line-up-light); --ld: var(--line-down-light); --area: .17; --flow-buy: var(--plate-ink); --flow-sell: var(--flow-rest-ink); } .w-paint--grape, .w-paint--indigo, .w-paint--cobalt, .w-paint--teal, .w-paint--leaf, .w-paint--plum, .w-paint--graphite { --pi: var(--plate); --pane: var(--glass-dark); --lu: var(--line-up-dark); --ld: var(--line-down-dark); --area: .24; --flow-buy: var(--plate); --flow-sell: var(--flow-rest-white); }
+.w-spark { position: absolute; inset: 0; display: block; width: 100%; height: 100%; color: var(--pi, var(--ink)); overflow: visible; pointer-events: none; } .w-spark.is-up { color: var(--lu, var(--up)); } .w-spark.is-down { color: var(--ld, var(--down)); }
+.w-spark path { vector-effect: non-scaling-stroke; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; } .w-spark .w-spark__a { fill: currentColor; stroke: none; opacity: var(--area, .14); } .w-spark .w-spark__l { stroke-width: 2.75; } .w-spark .w-spark__e { stroke-width: 9; }
+/* a coin without one recorded price is drawn, not left empty */
+.w-new { position: absolute; inset: 0; display: grid; align-content: start; justify-items: center; gap: 1px; padding: 24% 10px 0; color: var(--pi, var(--ink)); text-align: center; pointer-events: none; }   .w-new b, .w-new span { position: relative; padding: 0 8px; border-radius: 8px; background: var(--p1, var(--surface)); font-size: var(--t-14); line-height: 1.35; } .w-new b { font-weight: 750; } .w-new span { font-weight: 550; }
+.w-new--s { place-content: center; padding: 0; }  .w-new--s b { padding: 0 5px; font-size: .75rem; line-height: 1.3; white-space: nowrap; } .w-new--s span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* on a tile the words begin under the logo, however narrow the tile is */
+.w-pk > .w-new[data-history] {inset:72px 0 134px;}
+/* a line that is still on its way */
+.w-wait { position: absolute; inset: 24% 6% 58%; border-radius: 10px; background: currentColor; opacity: .1; } @media (prefers-reduced-motion: no-preference) { .w-wait { animation: w-wait 1.1s ease-in-out infinite alternate; } @keyframes w-wait { to { opacity: .2; } } }
+/* the note beside a change that two sources see differently */
+.w-odd { overflow: hidden; font-size: .75rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; text-decoration: underline dotted; text-underline-offset: 3px; }
+.w-new[data-history]{align-content:center;justify-content:center;padding:0 8px;inset:0;line-height:1.3;gap:2px;background:none}
+.w-new[data-history] b,.w-new[data-history] span{color:inherit;background:none;padding:0}
+.w-new[data-history] b{font-weight:750;font-size:16px}.w-new[data-history] span{font-size:13px}
+.w-tile>.w-new[data-history]{inset:50px 0 156px}.w-tile>.w-new[data-history] b{font-size:14px}
+.w-new--s[data-history]{padding:0 1px}.w-new--s[data-history] b{font-size:11px}
+.w-cl__pic:has(.w-new[data-history]){padding:0 0 15px;justify-content:center}
+.w-cl__pic .w-new[data-history]{inset:auto 0 2px;line-height:1.1;padding:0}
+.w-cl__pic .w-new[data-history] b{font-size:11px}
+.w-cl__pic .w-new[data-history] span,.w-tap .w-new[data-history] span,.w-wall .w-new[data-history] span{display:none}
+.w-tap .w-new[data-history] b,.w-wall .w-new[data-history] b{font-size:11px}

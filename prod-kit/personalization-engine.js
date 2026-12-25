@@ -302,6 +302,8 @@ function shelfPlan(profile, region) {
     keys = keys.filter((k) => k !== "keep_shopping");
     keys.splice(1, 0, "keep_shopping"); // right under shelf 2
   }
+  const front = [keys[0], "perp_tokens", "packs"];
+  keys = [...new Set([...front,...keys])];
   if (region === "restricted") keys = keys.filter((k) => k !== "perp_tokens");
   const market = { key: "market", title: "Market", filter: SHELVES.market.filter, sort: SHELVES.market.sort, excludeHeld: false, fixed: true };
   const rest = keys.map((k, i) => {
@@ -309,7 +311,7 @@ function shelfPlan(profile, region) {
     const shelf = { key: k, title: def.title, filter: def.filter, sort: def.sort, excludeHeld: !!def.excludeHeld && profile.connected };
     if (def.subtitle) shelf.subtitle = def.subtitle;
     if (k === "keep_shopping") shelf.coins = profile.recentViews.slice();
-    if (i === 0) shelf.fixed = true; // shelf 2 is fixed too
+    if (i === 0 || k === "packs" || k === "perp_tokens") shelf.fixed = true;
     return shelf;
   });
   return [market, ...rest].map((s, i) => ({ position: i + 1, ...s }));

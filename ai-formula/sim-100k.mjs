@@ -39,8 +39,8 @@ const actual=e=>({
 });
 const models=personas.map(options);
 const N=100000,seed=20261225;
-function simulate(sensitivity,variant="captured"){
- let seedNow=seed;
+function simulate(sensitivity,variant="captured",initial=seed){
+ let seedNow=initial;
  const draw=()=>((seedNow=(Math.imul(seedNow,1664525)+1013904223)>>>0)/4294967296);
  const pairs=personas.map(p=>({id:p.id,A:[0,0,0,0],B:[0,0,0,0]}));
  for(let i=0;i<N;i++){
@@ -65,7 +65,12 @@ function simulate(sensitivity,variant="captured"){
  return {sensitivity,A:sum('A'),B:sum('B'),pairs}
 }
 const capture=personas.map(p=>[actual(exposures[0]),actual(exposures.find(e=>e.id===p.id))]);
-const fixed=capture.map(([a,b])=>[a,{...b,pt:3,pack:4}]);
+const prior=read('./pass14-exposures.json');
+const fixed=capture.map(([a,b],i)=>{
+ assert.equal(b.pt,3);assert.equal(b.pack,4);
+ const old=actual(prior.find(e=>e.id===personas[i].id));
+ return [a,{...b,pt:old.pt,pack:old.pack}];
+});
 for(const [x,y] of capture){for(const z of [x,y])assert(z.picks.length&&z.deep.length&&z.pt>=3&&z.pack>=3)}
 const runs=[0,.5,1].map(x=>simulate(x));
 const planner=simulate(1,'planner'),ablation=simulate(1,'fixed');
@@ -75,7 +80,14 @@ function row(label,a,n){return '| '+label+' | '+a[3]+' | '+a[0]+' | '+f(a[0]/n,5
 const head='| Arm | Orders | Fills | Fills / visitor | Ensemble buyers | Conversion | Packs | Attach |\n|---|---:|---:|---:|---:|---:|---:|---:|';
 const main=runs.at(-1),tables=[row('A · static',main.A,N),row('B · personalized',main.B,N)].join('\n');
 const delta=main.B.map((v,i)=>v-main.A[i]);
-const report=`# Pass 14 · 100,000 paired synthetic visits
+const replication=Array.from({length:40},(_,i)=>{
+ const seed2=seed+i+1,{A,B}=simulate(1,'captured',seed2);
+ return [seed2,A[1],B[1],B[1]-A[1],B[0]-A[0],B[2]/B[3]-A[2]/A[3]]
+});
+const wins=j=>replication.filter(x=>x[j]>0).length;
+const mean=j=>replication.reduce((a,x)=>a+x[j],0)/replication.length;
+writeFileSync(file('seed-check.csv'),['seed,static_ensemble_buyers,personalized_ensemble_buyers,delta_buyers,delta_fills,delta_pack_attach_fraction',...replication.map(r=>r.join(','))].join('\n')+'\n');
+const report=`# Pass 15 · 100,000 paired synthetic visits
 
 **Scenario test only.** No observed shopper behavior, executed orders or evidence of causal lift. Each of the 100,000 virtual visitors sees both arms with the same random draws. There are 200,000 evaluations per scenario. Sixteen supplied personas contribute exactly 6,250 pairs apiece. This equal mix is a stress test.
 
@@ -89,10 +101,10 @@ The model changes filled lines by ${delta[0]}, Ensemble buyers by ${delta[1]} an
 ## What happens if only shelf positions change?
 
 ${head}
-${row('B · captured',main.B,N)}
-${row('B · positions 3 and 4',ablation.B,N)}
+${row('B · current positions 3 and 4',main.B,N)}
+${row('B · earlier Pass 14 positions',ablation.B,N)}
 
-Here the personalized picks stay fixed. Only the token and pack shelves move to third and fourth. This isolates the modeled effect of early reach. No such change has been made in the UI. ${exposures.filter(x=>x.rows.indexOf('ptoks')>1).length} of 16 phone layouts show Perp Tokens later than position 3. In this scenario, shelf reach matters more than product matching. Product eligibility, evidence and disclosures must remain constant in any experiment.
+Here the personalized picks stay fixed. Only the token and pack shelves move to third and fourth. This isolates the modeled effect of early reach. The current layout pins both slots. The second row replays prior positions, holding all other inputs fixed. The narrow margin of 29 Ensemble buyers over static is simulation noise-sensitive, and warrants a controlled live test. ${exposures.filter(x=>x.rows.indexOf('ptoks')>1).length} of 16 phone layouts show Perp Tokens later than position 3. In this scenario, shelf reach matters more than product matching. Product eligibility, evidence and disclosures must remain constant in any experiment.
 
 ## Sensitivity to assumptions
 
@@ -100,6 +112,18 @@ ${head}
 ${runs.flatMap(r=>['A','B'].map(k=>row(k+' · '+pct(r.sensitivity)+' response',r[k],N))).join('\n')}
 
 The null control asserts identical results when the layout response is zero. The sign of a difference is conditional on shopper intent, scroll depth and the assumed penalty for held assets. Do not optimize product defaults using the model alone.
+
+## Does the small Ensemble edge persist?
+
+We kept the primary seed and ran the same model for 40 additional paired cohorts of 100,000 visitors using the next 40 consecutive seeds. [Seed results](seed-check.csv) show every run.
+
+| Metric | Personalized ahead | Mean difference |
+|---|---:|---:|
+| Fills per visitor | ${wins(4)}/40 | ${f(mean(4)/N,5)} |
+| Ensemble buyers per 100,000 | ${wins(3)}/40 | ${f(mean(3),2)} |
+| Attached packs per 100 orders | ${wins(5)}/40 | ${f(mean(5)*100,3)} |
+
+Pinning restores the opportunity to see Perp Tokens. The benchmark draws a desired product uniformly from six choices, independent of wallet identity. A guest lead and a wallet-specific lead both match that draw one time in six in expectation. Equal shelf positions therefore remove the systematic reach penalty. The primary seed's 29-buyer advantage does not establish a preference effect. Measure wallet affinity in a randomized content test with the same position and disclosures.
 
 ## Independent planner run
 

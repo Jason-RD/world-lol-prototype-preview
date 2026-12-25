@@ -1,6 +1,43 @@
-# Pass 14 · Integration and delta spec
+# Pass 15 · Integration and delta spec
 
-**Build boundary** · This package changes the offline Pass 13 design candidate. The project owner reported Pass 13 on preview. No preview or production service was deployed, queried or changed here. A contract is evidence of a documented interface. Its deployment, feature flags, credentials, custody controls and source rights require separate verification.
+**Build boundary** · This package extends the checksum-verified offline Pass 14 candidate. The project owner reported Pass 13 on preview. No preview or production service was deployed, queried or changed here. A contract is evidence of a documented interface. Its deployment, feature flags, credentials, custody controls and source rights require separate verification.
+
+## Pass 15 handoff for Cross Communicator
+
+Copy **prod-kit/** as a unit. Open **store/index.html** in that copy for the working offline application. For unminified code, use **source/src/** inside the kit. Its shared imports target the adjacent ES modules. The verified build includes data, styles, fonts and deferred chunks. The root **source/** is the authoring tree. From the candidate root run `python engineering/assemble-kit.py` to refresh the standalone directory. Keep the matching module snapshot and build together. Run `node --test` in prod-kit and `node evidence/kit-browser.cjs` in the candidate. The adapter, fixture and event formats below are proposals for integration. No real order transport is enabled.
+
+| New behavior | Working implementation | Ownership and evidence |
+|---|---|---|
+| Connected identity and pinned Home | source/src/core/pulse.js, rows.js, lazy/rows.js, lazy/personal.js, personalization-engine.js | L1/L11 reserve Market, Popular, Perp Tokens, Buy 3 as a pack. L9 supplies profile. Region gate supersedes merchandising. A95–98, A117 |
+| Holder concentration | holder.js, intel.js, source/src/lazy/intel.js | L5/L9/L15 provide contract-specific holder evidence. L10 reviews the labels. A99–101 |
+| Wallet pack | sizePack in holder.js plus lazy/intel.js and lazy/shop.js | L2/L3/L7/L9 revalidate identity, sales eligibility, order room and reserves. A70–72 and A102–103 |
+| Perps hub and ranking | godcandle.js, source/src/lazy/perps.js, paper.js and intel.js | L5/L13 supply market and paper records. L8 validates unique fills. L9 resolves profile links. L17 keeps awards separate from rebates. A104–107, A111 |
+| Perps ticket | terminal.js, godcandle.js, source/src/lazy/perp.js and paper.js | L13 owns paper replay, L3 verifies venue inputs, L17 computes a fee-only estimate. L4 tests stop, liquidation and feed halt. A108–112 |
+| LOL | lol.js, source/src/lazy/lol.js, ledger.js | L17 owns D25/D46/D49/D53. L18 owns D50–51, L8 reconciles. A113–116 |
+
+### Versioned requirements for these changes
+
+Use [pass15-deltas.json](pass15-deltas.json) for request and response examples. The previously proposed R1–28 remain below. New fields must be explicitly versioned before rollout.
+
+1. **Shelf precedence**. Hard product and availability gates run before layout. Ignore a saved request to move or hide any of Home’s first four sections. Returning users get Keep shopping after that prefix. The saved order applies to other rows. Rank eligible products *inside* the two pinned shelves. Never auto-add, preselect leverage, imply an effective hedge, or bypass an acknowledgement. Track exposure with R23 after the shelf enters the viewport, separate from an API response. L6 compares unique eligible impressions, explicit selections, abandonments, completed lines, incidents and reversals.
+2. **Concentration**. Validate a finite 0–100 percentage, including zero. Use the newer matched detail record first. The two detail overrides are ENA and ONDO. In production match address, chain, denominator, timestamp and representation. Never silently combine wrapped supply across chains. The three display bands are a proposed convention aligned with the existing under-30% shelf and under-50% filter. Below 30 means Spread out, 30 to under 50 means Somewhat concentrated, and 50 or more means Concentrated. Raw shares include exchanges and contracts. Exclude labeled entities from behavioral counts. No percentage establishes beneficial ownership or a cluster. A missing share, missing graph and incomplete flows are three independent states.
+3. **Copy packs**. Use verified weights for exactly three qualifying positions. Start at $100. Round the first two shares to dollars, allocate the remainder to the third and enforce $5 minimum per leg. Use actual delivery network, including the current cart destination if already present. Require both remaining room and pool depth to be at least 10 times the merged line. The offline depth proxy is 100 times the chain’s supplied room. Production must pass independent trusted evidence and reject stale snapshots. When constrained, try descending whole-dollar totals through $15. Label the reason and offer the largest valid pack for explicit confirmation. No substitution. If any amount, destination or eligibility changes at click time, stop and refresh. R25 must atomically enforce cart revision and rerun this check. Repeat at R11 quote and R12 order.
+4. **Perps**. Use the recorded paper clock, only tradable instruments with prices, $10 minimum paper margin, current available cash and market cap on leverage. The order value is margin input times leverage divided by one plus leverage times the sum of exchange and builder rates. Compute isolated liquidation from remaining margin per unit and the current maintenance band. Recalculate after fill or parameter change. Real liquidation would also need venue risk tiers, maintenance offsets and account mode. One tap only applies to simulated markets. Disable on halted or expired price and on real-mode previews. Preserve reduce, close, flip, slide, limit and explicit approvals. Never submit an order on reconnect. The example 0.1% builder ceiling is a maximum. Show actual approved fees once available.
+5. **Ranking**. R29 orders by filled USD notional, both openings and non-liquidation closes. Count each unique execution once, including partial sizes. Exclude pending, rejected and cancelled orders. Tie-break by stable public identity. Only consented pseudonyms go public. Do not expose a connected address via a guessed profile. Do not use returned data to settle prizes. Prize tiers of 1,000 / 500 / 250 LOL and the three peers are demonstration fixtures only. L0, counsel and L17 must define eligibility, manipulation controls, budget, tie policy, timing and source of funds before any competition launch. Pressure bars show all-whale long dollars divided by long plus short dollars. Unknown or empty coverage gets no fabricated 50/50 bar. Crypto and equity markets stay separate. Equity markets are read-only.
+6. **LOL**. Use Solana SPL with six decimals. D46 gives the initial locked pool 1,000,000 LOL without fees. No personal preallocation. D25 uses 100 bps for meme volume, 25 bps for other eligible spot volume. The volume model uses integer USD cents times bps as microdollars of fee. D49 starts at 100 LOL per $1 of fee, halving every 100 million LOL issued, with D53 adding a lifetime 10% of the referred shopper’s LOL while that shopper retains all of theirs. Both count against the same era room. Floor to micro-LOL, split at the boundary and resume on the next rate. The volume example uses a full starting era and settles personal volume before referred volume. It never writes to pending balances. The program must reconcile actual fees by settled event and event order. D50–51 use 40% for a one-year buyback lock, 40% permanent liquidity and 20% company. Half of unlocked tokens enter liquidity and the remainder enters the company sale program. This more specific split supersedes any shorthand that describes the whole 80% as buybacks.
+
+## Apply the delta to a second Pass 14 checkout
+
+An optional [source patch](pass15-source.patch) targets the extracted Pass 14 archive with SHA-256 `9c2223a792798fb57fe468bc67e9c99438fcff5b10f3df0c667073f0888cce96`. Use the complete ZIP as delivered for normal review. The patch is for a separate clean copy. It covers changes to source, shared modules, benchmark inputs and checks. Do not apply twice. Keep this candidate’s complete kit, updated documentation and new evidence for handoff.
+
+~~~sh
+git apply --check /path/to/pass15-source.patch
+git apply /path/to/pass15-source.patch
+(cd source && npm install && npm run build)
+(cd prod-kit && node --test)
+~~~
+
+A clean extraction, patch application and rebuild reproduced the same 614 store files and pages. The [build log](../evidence/checks/patch-build.log) records the check. Rebuild the capture, simulator and timing inputs using the test report before running the matrix in a patched checkout.
 
 ## How to use this handoff
 
@@ -23,8 +60,8 @@
 | L8 | world-lol-programs / db/ledger | Append immutable debit, delivery, fee, failed-leg and refund events. Unique order plus leg plus event ID. Reconcile invoice, LOL and partial refund in R14–R15 and R18. A retry cannot settle the same leg twice. |
 | L9 | world-lol-wallet-intel | Validate chain-specific addresses. Add R5–R7 history coverage, 7D/30D opening and closing balances, actor classification, portfolio spendable after reserve, dust filter and consent-scoped profile. Canonicalize wrapped assets by verified registry, never by ticker alone in production. |
 | L10 | world-lol-knowledge | Source, date and review stories, origin and drama under R8. Keep rumors and reports distinct. Require attribution and correction support. Gate every external URL. |
-| L11 | world-lol-page-studio | Supply layout version, allowed row IDs and copy tokens. L1 runs the deterministic personalization rules locally. User overrides outrank computed order. Keep the documented Home scaffold and explorer independently reorderable. |
-| L12 | Merchandise, parked in the kit | No product surface in Pass 14. No new entitlement, checkout line or deploy dependency. |
+| L11 | world-lol-page-studio | Supply layout version, allowed row IDs and copy tokens. L1 runs the deterministic personalization rules locally. The fixed Home prefix outranks saved order. Honor saved order among the remaining shelves. Keep the documented Home scaffold and explorer independently reorderable. |
+| L12 | Merchandise, parked in the kit | No product surface in Pass 15. No new entitlement, checkout line or deploy dependency. |
 | L13 | Perpetual futures, originally parked | Jason's later direction opens a **paper prototype**. Candidate owner for R10, R20–21 and R27–28 with L3 and L5. Real Hyperliquid routing, builder approval, rate, address and market eligibility remain gated. No house book. |
 | L14 | Strategy, parked in the kit | No automated trading strategy or server route. Share the benchmark for review only. Strategy notes stay read-only. |
 | L15 | world-lol-knowledge | Assemble R9 from L5 observations, L9 holders and L10 text. Attach coverage by section. Token and key-player pages alone fetch this package. Sample X drafts remain dated and labeled. |

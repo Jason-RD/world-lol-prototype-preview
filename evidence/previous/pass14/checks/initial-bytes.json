@@ -1,0 +1,200 @@
+[
+  {
+    "file": "pages/home/phone.html",
+    "rows": [
+      {
+        "file": "pages/home/phone.html",
+        "raw": 25547,
+        "gzip6": 5274,
+        "gzip9": 5224
+      },
+      {
+        "file": "assets/frame.js",
+        "raw": 3602,
+        "gzip6": 1563,
+        "gzip9": 1563
+      },
+      {
+        "file": "store/store.css",
+        "raw": 88253,
+        "gzip6": 18513,
+        "gzip9": 18392
+      },
+      {
+        "file": "store/data/coins.js",
+        "raw": 186978,
+        "gzip6": 59540,
+        "gzip9": 59122
+      },
+      {
+        "file": "store/data/lines-0.js",
+        "raw": 8741,
+        "gzip6": 5779,
+        "gzip9": 5779
+      },
+      {
+        "file": "store/data/facts.js",
+        "raw": 8303,
+        "gzip6": 2711,
+        "gzip9": 2676
+      },
+      {
+        "file": "store/data/rooms.js",
+        "raw": 6801,
+        "gzip6": 3293,
+        "gzip9": 3293
+      },
+      {
+        "file": "store/js/formula.js",
+        "raw": 2179,
+        "gzip6": 1114,
+        "gzip9": 1114
+      },
+      {
+        "file": "store/js/core.js",
+        "raw": 175586,
+        "gzip6": 69423,
+        "gzip9": 69393
+      },
+      {
+        "file": "assets/review.css",
+        "raw": 4872,
+        "gzip6": 1571,
+        "gzip9": 1569
+      }
+    ],
+    "totals": {
+      "raw": 510862,
+      "gzip6": 168781,
+      "gzip9": 168125
+    }
+  },
+  {
+    "file": "pages/home/desktop.html",
+    "rows": [
+      {
+        "file": "pages/home/desktop.html",
+        "raw": 25549,
+        "gzip6": 5274,
+        "gzip9": 5223
+      },
+      {
+        "file": "assets/frame.js",
+        "raw": 3602,
+        "gzip6": 1563,
+        "gzip9": 1563
+      },
+      {
+        "file": "store/store.css",
+        "raw": 88253,
+        "gzip6": 18513,
+        "gzip9": 18392
+      },
+      {
+        "file": "store/data/coins.js",
+        "raw": 186978,
+        "gzip6": 59540,
+        "gzip9": 59122
+      },
+      {
+        "file": "store/data/lines-0.js",
+        "raw": 8741,
+        "gzip6": 5779,
+        "gzip9": 5779
+      },
+      {
+        "file": "store/data/facts.js",
+        "raw": 8303,
+        "gzip6": 2711,
+        "gzip9": 2676
+      },
+      {
+        "file": "store/data/rooms.js",
+        "raw": 6801,
+        "gzip6": 3293,
+        "gzip9": 3293
+      },
+      {
+        "file": "store/js/formula.js",
+        "raw": 2179,
+        "gzip6": 1114,
+        "gzip9": 1114
+      },
+      {
+        "file": "store/js/core.js",
+        "raw": 175586,
+        "gzip6": 69423,
+        "gzip9": 69393
+      },
+      {
+        "file": "assets/review.css",
+        "raw": 4872,
+        "gzip6": 1571,
+        "gzip9": 1569
+      }
+    ],
+    "totals": {
+      "raw": 510864,
+      "gzip6": 168781,
+      "gzip9": 168124
+    }
+  },
+  {
+    "file": "store/index.html",
+    "rows": [
+      {
+        "file": "store/index.html",
+        "raw": 24926,
+        "gzip6": 5061,
+        "gzip9": 5010
+      },
+      {
+        "file": "store/store.css",
+        "raw": 88253,
+        "gzip6": 18513,
+        "gzip9": 18392
+      },
+      {
+        "file": "store/data/coins.js",
+        "raw": 186978,
+        "gzip6": 59540,
+        "gzip9": 59122
+      },
+      {
+        "file": "store/data/lines-0.js",
+        "raw": 8741,
+        "gzip6": 5779,
+        "gzip9": 5779
+      },
+      {
+        "file": "store/data/facts.js",
+        "raw": 8303,
+        "gzip6": 2711,
+        "gzip9": 2676
+      },
+      {
+        "file": "store/data/rooms.js",
+        "raw": 6801,
+        "gzip6": 3293,
+        "gzip9": 3293
+      },
+      {
+        "file": "store/js/formula.js",
+        "raw": 2179,
+        "gzip6": 1114,
+        "gzip9": 1114
+      },
+      {
+        "file": "store/js/core.js",
+        "raw": 175586,
+        "gzip6": 69423,
+        "gzip9": 69393
+      }
+    ],
+    "totals": {
+      "raw": 501767,
+      "gzip6": 165434,
+      "gzip9": 164779
+    }
+  }
+]
