@@ -1,0 +1,110 @@
+{
+  "symbol": "VOL",
+  "current": {
+    "vaultSizeUsd": 76437.24,
+    "navPerShareUsd": 8.13605868,
+    "shareSupply": 9393.995603,
+    "asOfSec": 1798210588,
+    "asOfIso": "2026-12-25T14:56:28Z",
+    "asOfMt": "2026-12-25 07:56:28 AM MT",
+    "source": "onchain",
+    "ageSecondsAtResponse": 0
+  },
+  "windows": {
+    "1D": {
+      "windowStartSec": 1798124188,
+      "windowStartIso": "2026-12-24T14:56:28Z",
+      "baselineIso": "2026-12-24T14:56:26Z",
+      "baselineNavPerShareUsd": 8.77054771,
+      "baselineNote": "last clean snapshot at or before window start",
+      "endIso": "2026-12-25T14:56:28Z",
+      "endNavPerShareUsd": 8.13605868,
+      "changePct": -7.23,
+      "hourlyPoints": 25,
+      "hourlyObserved": 25,
+      "dailyPoints": 2
+    },
+    "7D": {
+      "windowStartSec": 1797605788,
+      "windowStartIso": "2026-12-18T14:56:28Z",
+      "baselineIso": "2026-12-18T14:56:22Z",
+      "baselineNavPerShareUsd": 17.29288319,
+      "baselineNote": "last clean snapshot at or before window start",
+      "endIso": "2026-12-25T14:56:28Z",
+      "endNavPerShareUsd": 8.13605868,
+      "changePct": -52.95,
+      "hourlyPoints": 169,
+      "hourlyObserved": 169,
+      "dailyPoints": 8
+    },
+    "30D": {
+      "windowStartSec": 1795618588,
+      "windowStartIso": "2026-11-25T14:56:28Z",
+      "baselineIso": "2026-11-25T14:55:23Z",
+      "baselineNavPerShareUsd": 9.52728691,
+      "baselineNote": "last clean snapshot at or before window start",
+      "endIso": "2026-12-25T14:56:28Z",
+      "endNavPerShareUsd": 8.13605868,
+      "changePct": -14.6,
+      "hourlyPoints": 721,
+      "hourlyObserved": 717,
+      "dailyPoints": 31
+    },
+    "sinceSep30": {
+      "windowStartSec": 1790726400,
+      "windowStartIso": "2026-09-30T00:00:00Z",
+      "baselineIso": "2026-09-30T04:26:46Z",
+      "baselineNavPerShareUsd": 2.898232,
+      "baselineNote": "first clean snapshot after window start (history begins later)",
+      "endIso": "2026-12-25T14:56:28Z",
+      "endNavPerShareUsd": 8.13605868,
+      "changePct": 180.72,
+      "hourlyPoints": 2075,
+      "hourlyObserved": 1961,
+      "dailyPoints": 87
+    }
+  },
+  "sources": {
+    "navHistory": "https://api.ensemble.io/vaults/VOL/nav-history?fromSec=1790726400",
+    "metrics": "https://api.ensemble.io/vaults/VOL/metrics",
+    "performance": "https://api.ensemble.io/vaults/VOL/performance?fromSec=1790726400"
+  },
+  "hourly": [
+    {
+      "hourStartSec": 1798200000,
+      "hourStartIso": "2026-12-25T12:00:00Z",
+      "observed": true,
+      "open": 7.45120252,
+      "high": 7.54253197,
+      "low": 7.36724812,
+      "close": 7.44571219,
+      "closeIso": "2026-12-25T12:56:25Z",
+      "closeVaultUsd": 70472.91,
+      "snapshots": 12
+    },
+    {
+      "hourStartSec": 1798203600,
+      "hourStartIso": "2026-12-25T13:00:00Z",
+      "observed": true,
+      "open": 7.9060444,
+      "high": 8.24441201,
+      "low": 7.76823087,
+      "close": 7.93712898,
+      "closeIso": "2026-12-25T13:55:26Z",
+      "closeVaultUsd": 74612.44,
+      "snapshots": 38
+    },
+    {
+      "hourStartSec": 1798207200,
+      "hourStartIso": "2026-12-25T14:00:00Z",
+      "observed": true,
+      "open": 7.91945948,
+      "high": 8.27110114,
+      "low": 7.83227756,
+      "close": 8.12925693,
+      "closeIso": "2026-12-25T14:54:27Z",
+      "closeVaultUsd": 76373.33,
+      "snapshots": 22
+    }
+  ]
+}

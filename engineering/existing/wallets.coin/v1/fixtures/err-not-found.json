@@ -1,0 +1,15 @@
+{
+  "route": "get",
+  "status": 404,
+  "request": {
+    "method": "GET",
+    "path": "/v1/wallets/coins/solana/NotAMint"
+  },
+  "body": {
+    "error": {
+      "code": "NOT_FOUND",
+      "message": "no holders indexed",
+      "retryable": false
+    }
+  }
+}

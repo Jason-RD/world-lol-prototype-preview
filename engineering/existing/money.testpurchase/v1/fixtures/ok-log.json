@@ -1,0 +1,24 @@
+{
+  "route": "log",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/test-purchase/log?runId=walk-00000000-0000",
+    "headers": {
+      "x-world-simulation": "1"
+    }
+  },
+  "body": {
+    "schemaVersion": "money.testpurchase@1",
+    "runId": "walk-00000000-0000",
+    "calls": [
+      {
+        "orderId": "order-fixture-0001",
+        "nonce": "0123456789abcdef0123456789abcdef",
+        "result": "accepted",
+        "at": "2026-12-17T12:00:40Z"
+      }
+    ],
+    "realRouterCalls": 0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "route": "wrb",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/wrb?week=2027-W05"
+  },
+  "body": {
+    "schemaVersion": "events.wrb@1",
+    "week": "2027-W05",
+    "definition": "wrb@1: distinct signed-in profiles, filled buy >= $20 net in the ISO week and >= 1 such buy in the 4 weeks before; round trips inside 24h excluded",
+    "readAt": "2026-12-17T12:00:00Z",
+    "wrb": {
+      "state": "read",
+      "value": {
+        "count": 9,
+        "splits": {
+          "meme": 6,
+          "notMeme": 3,
+          "solanaWallet": 7,
+          "evmOnly": 2
+        }
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "L2 WRB job"
+    },
+    "standIn": {
+      "state": "read",
+      "value": {
+        "count": 21
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "merch event log"
+    }
+  }
+}

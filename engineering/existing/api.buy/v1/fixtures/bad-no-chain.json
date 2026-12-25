@@ -1,0 +1,90 @@
+{
+  "mustFail": "no chain field (L0-P2-01): copy of ok-get-filled with every chain removed",
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/buy/orders/buy-fixture-0001",
+    "headers": {
+      "x-device-id": "dev-fixture-0001"
+    }
+  },
+  "body": {
+    "schemaVersion": "api.buy@1",
+    "order": {
+      "orderId": "buy-fixture-0001",
+      "quoteId": "quote-fixture-0001",
+      "kind": "buy",
+      "state": "FILLED",
+      "payer": {
+        "address": "FixturePayer11111111111111111111111111111111"
+      },
+      "total": {
+        "minor": 502,
+        "currency": "USD"
+      },
+      "idempotencyKey": "buy-00000000-0000",
+      "createdAt": "2026-12-17T12:00:20Z",
+      "signedAt": "2026-12-17T12:00:40Z"
+    },
+    "events": [
+      {
+        "state": "QUOTED",
+        "at": "2026-12-17T12:00:20Z"
+      },
+      {
+        "state": "SIGNED",
+        "at": "2026-12-17T12:00:40Z"
+      },
+      {
+        "state": "FUNDED",
+        "at": "2026-12-17T12:00:44Z"
+      },
+      {
+        "state": "WORKING",
+        "at": "2026-12-17T12:00:45Z"
+      },
+      {
+        "state": "FILLED",
+        "at": "2026-12-17T12:00:50Z"
+      }
+    ],
+    "receipt": {
+      "orderId": "buy-fixture-0001",
+      "total": {
+        "minor": 502,
+        "currency": "USD"
+      },
+      "fee": {
+        "minor": 1,
+        "currency": "USD"
+      },
+      "networkCost": {
+        "minor": 1,
+        "currency": "USD"
+      },
+      "filled": {
+        "coin": {
+          "address": "So11111111111111111111111111111111111111112",
+          "symbol": "SOL"
+        },
+        "amount": "35000000",
+        "decimals": 9
+      },
+      "transactionIds": [
+        "FixtureTransaction111111111111111111111111111111111111111111"
+      ],
+      "settledAt": "2026-12-17T12:00:50Z"
+    },
+    "feeEntry": {
+      "orderId": "buy-fixture-0001",
+      "fee": {
+        "minor": 1,
+        "currency": "USD"
+      },
+      "rateBps": 25,
+      "transactionId": "FixtureTransaction111111111111111111111111111111111111111111",
+      "recordedAt": "2026-12-17T12:00:51Z"
+    }
+  }
+}

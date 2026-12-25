@@ -1,0 +1,28 @@
+{
+  "route": "signed",
+  "status": 422,
+  "request": {
+    "method": "POST",
+    "path": "/v1/buy/orders/buy-fixture-0001/signed",
+    "headers": {
+      "x-device-id": "dev-fixture-0001",
+      "idempotency-key": "buy-00000000-0000"
+    },
+    "body": {
+      "transactions": [
+        {
+          "index": 0,
+          "chain": "solana",
+          "transactionId": "FixtureTransaction111111111111111111111111111111111111111111"
+        }
+      ]
+    }
+  },
+  "body": {
+    "error": {
+      "code": "TRANSACTION_MISMATCH",
+      "message": "a transaction id does not belong to this order",
+      "retryable": false
+    }
+  }
+}

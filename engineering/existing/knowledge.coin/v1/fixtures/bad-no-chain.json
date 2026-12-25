@@ -1,0 +1,39 @@
+{
+  "mustFail": "no chain field (L0-P2-01): copy of ok-pepe with every chain removed",
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/knowledge/coins/ethereum/0x6982508145454Ce325dDbE47a25d4ec3d2311933"
+  },
+  "body": {
+    "schemaVersion": "knowledge.coin@1",
+    "coin": {
+      "address": "0x6982508145454Ce325dDbE47a25d4ec3d2311933",
+      "symbol": "PEPE",
+      "name": "Pepe"
+    },
+    "oneLiner": {
+      "state": "read",
+      "value": {
+        "text": "A meme coin on Ethereum named after Pepe the Frog.",
+        "reviewedAt": "2026-12-10T09:00:00Z"
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "knowledge:reviewed"
+    },
+    "howItWorks": {
+      "state": "read",
+      "value": {
+        "text": "Pepe is traded on decentralised exchanges; world.lol shows its price, venues and holders.",
+        "reviewedAt": "2026-12-10T09:00:00Z"
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "knowledge:reviewed"
+    },
+    "glossaryRefs": [
+      "market-cap",
+      "exit-depth"
+    ]
+  }
+}

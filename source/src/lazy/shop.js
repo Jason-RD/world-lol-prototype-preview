@@ -123,7 +123,7 @@ let cache;
 function popular(){
  const stamp=JSON.stringify([S.who,S.wallet?.accounts,S.wallet?.money,S.declines,S.orders?.map(o=>o.status)]);
  if(cache?.stamp===stamp)return cache;
- const pool=W.breakout('home',W.coins,S.times.home??Math.max(0,['d','w','m'].indexOf(F.shelves.periods.home))).list.slice(5).filter(c=>ok(c)&&!inCart(c)&&!c.pegged&&!c.backed&&!c.oddv&&(c.line&8)&&!P13.owns(c)&&c.dex>0&&c.buys+c.sells>0);
+ const pool=W.breakout('home',W.coins,S.times.home===3?0:S.times.home??Math.max(0,['d','w','m'].indexOf(F.shelves.periods.home))).list.slice(5).filter(c=>ok(c)&&!inCart(c)&&!c.pegged&&!c.backed&&!c.oddv&&(c.line&8)&&!P13.owns(c)&&c.dex>0&&c.buys+c.sells>0);
  const score=x=>x.swaps*(F.popular.rank==="swaps_pace"?globalThis.WRank9.pace(byId[x.id]):1);
  const a=pool.map(c=>({id:c.id,sym:c.sym,swaps:c.buys+c.sells,dex:c.dex,avg:c.dex/(c.buys+c.sells),pool:c.pool})).sort((a,b)=>score(b)-score(a)||b.dex-a.dex||b.pool-a.pool||a.id.localeCompare(b.id));
  const floor=a.filter(x=>x.avg>=F.popular.trade_floor).length>=F.popular.min?F.popular.trade_floor:F.popular.fallback;
@@ -135,7 +135,7 @@ function row(page,id){
  const head=W.head(page,id,null,id==='ptoks'?{all:['perps/tokens','all9|All 9 Perp Tokens']}:{});if(id==='trios')return head+'<div class="s-home">'+homePacks().map(box).join('')+'</div>';
  if(id==='ptoks')return head+P13.pitch()+rail();
  if(id==='popular'&&P13.active())return head+P13.recs(popular().list);
- const week=id==='week',list=week?W.coins.filter(c=>ok(c)&&c.line&1&&c.x7>1).sort((a,b)=>b.x7-a.x7||b.vol-a.vol||b.pool-a.pool||a.id.localeCompare(b.id)).slice(0,F.popular.length):popular().list.map(v=>byId[v.id]),span=week?'w':'d',opts=W.deck(list,span);
+ const week=id==='week',list=week?W.coins.filter(c=>ok(c)&&c.line&1&&c.x7>1).sort((a,b)=>b.x7-a.x7||b.vol-a.vol||b.pool-a.pool||a.id.localeCompare(b.id)).slice(0,F.popular.length):popular().list.map(v=>byId[v.id]),span=week?'w':W.homeSpan(),opts=W.deck(list,span);
  return head+W.track(list.map((c,i)=>W.tile(c,{span,...opts[i]})).join(''))
 }
 function aisle(k,list,span){
@@ -194,12 +194,12 @@ function token(c,detail=false){
  <div class="nav-marks">${gains}</div>
  <div class="pt-size">Vault $${(c.vaultSize/1000).toFixed(1)}K · Dec 25</div></article>`
 }
-function rail(){
- const l=P13.lead(ptoks.filter(c=>c.sale));
+function rail(all=false){
+ const l=P13.lead(ptoks.filter(c=>c.sale));if(all)l.push(...ptoks.filter(c=>c.sale&&!l.includes(c)));
  return `<div class="s-rail">${W.track(l.map(c=>token(c)).join(''))}</div>`
 }
 function feature(){
- return S.restricted?'':`<section class="s-feature"><header><h2>Perp Tokens</h2><a href="${href('perps/tokens')}">All 9 Perp Tokens ›</a></header>${rail()}</section>`
+ return S.restricted?'':`<section class="s-feature"><header><h2>Perp Tokens</h2><a href="${href('perps/tokens')}">All 9 Perp Tokens ›</a></header>${rail(true)}</section>`
 }
 function ptPage(){
  if(S.restricted)return '<p class="w-none">'+flag+'</p>';
@@ -209,7 +209,7 @@ function ptPage(){
  
  <div class="p-picks s-grid">${l.filter(c=>c.sale).map(c=>token(c)).join('')}</div>
  <p>Made for days, not weeks. Any of these can go to zero. Ensemble marks · Dec 25.</p>
- ${k==='All'?`<details class="view-pt"><summary>View-only tokens (3)</summary>${l.filter(c=>!c.sale).map(c=>token(c)).join('')}</details>`:''}</section>`
+ ${k==='All'?`<details class="view-pt"><summary>View-only tokens (3)</summary>${l.filter(c=>!c.sale).map(c=>token(c)).join('')}</details>`:''}</section>${globalThis.Sim14?.panel()||''}<wl-signals data-page="ptoks"></wl-signals>`
 }
 function ask(action,arg){
  const [id,u]=arg.split(':'),c=byId[id],n=Math.max(10,+(u||S.amt));
@@ -278,3 +278,20 @@ ACT.region=v=>region(+v);
 globalThis.SH={addAll,listConsent,resetConsent,row,box,pack,homePacks,popular,offer,simulate,small,aisle,hedge,bundle,feature,token,tabs,ptPage,ask,approved,subtitle,flag,region};
 ACT.splitPT=()=>{S.splitDraft=structuredClone({cart:S.cart,land:S.land,mode:S.beforeSplitMode||S.mode,dest:S.dest,pay:S.pay,payPlan:S.payPlan,heldCart:null});
  delete S.beforeSplitMode;S.heldCart=S.cart.filter(x=>byId[x.id].pt);S.cart=S.cart.filter(x=>!byId[x.id].pt);S.payPlan={};draw(true)};
+
+// No extra data request until the shopper approaches the deeper shelves.
+const io=new IntersectionObserver(events=>{
+ for(const e of events)if(e.isIntersecting){
+  const el=e.target;io.unobserve(el);
+  W.need('js/discovery').then(()=>{if(el.isConnected){el.ready=true;Explore14.update(el)}},
+   ()=>{el.innerHTML='<button>Retry loading more rows</button>';el.firstChild.onclick=()=>io.observe(el)})
+ }
+},{rootMargin:'450px'});
+customElements.define('wl-signals',class extends HTMLElement{
+ connectedCallback(){io.observe(this)}
+ disconnectedCallback(){io.unobserve(this)}
+});
+W.AFTER.push(()=>{
+ const el=document.querySelector('wl-signals');
+ if(el?.ready)Explore14.update(el)
+});

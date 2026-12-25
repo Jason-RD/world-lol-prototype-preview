@@ -1,0 +1,62 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/wallets/coins/solana/So11111111111111111111111111111111111111112"
+  },
+  "body": {
+    "schemaVersion": "wallets.coin@1",
+    "coin": {
+      "chain": "solana",
+      "address": "So11111111111111111111111111111111111111112",
+      "symbol": "SOL",
+      "name": "Solana"
+    },
+    "holders": {
+      "state": "read",
+      "value": {
+        "count": 9000000
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "wallets:indexer"
+    },
+    "topWallets": {
+      "state": "read",
+      "value": {
+        "wallets": [
+          {
+            "address": "FakeWalletsol1111111111111111111",
+            "shareBps": 280
+          },
+          {
+            "address": "FakeWalletsol2111111111111111111",
+            "shareBps": 260
+          },
+          {
+            "address": "FakeWalletsol3111111111111111111",
+            "shareBps": 240
+          },
+          {
+            "address": "FakeWalletsol4111111111111111111",
+            "shareBps": 220
+          },
+          {
+            "address": "FakeWalletsol5111111111111111111",
+            "shareBps": 200
+          }
+        ],
+        "moves": [
+          {
+            "wallet": "FakeWalletsol1111111111111111111",
+            "side": "buy",
+            "amount": "1250.5",
+            "at": "2026-12-17T11:40:00Z"
+          }
+        ]
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "wallets:moves"
+    }
+  }
+}

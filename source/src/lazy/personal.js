@@ -4,6 +4,8 @@ import data from '../../../inputs/personalization/demo-wallet-personas.json';
 import {personalization_rules as rules,perp_tokens,packs as defaults} from '../../../ai-formula/storefront-formula.json';
 const W=globalThis.W,{S,esc,go,ico,t,usd,byId}=W;
 const owners=new Map(data.personas.map(p=>[p.id,p])),group=x=>Object.entries(rules.profile.asset_groups).find(([,v])=>v.includes(x.toUpperCase()))?.[0]||x.toUpperCase();
+const aliases14=new Map();
+const canonical=s=>{if(!aliases14.has(s))aliases14.set(s,group(s));return aliases14.get(s)};
 const coins=W.coins.map(c=>({...c,sale:c.sale&&!c.pegged&&!c.counsel&&!WRank9.blocked(c)&&!!(c.line&8),swaps24h:(c.buys||0)+(c.sells||0),dexVol:c.dex}));
 const viable=c=>c.sale&&c.on&&c.pool>=1e6&&!c.stock&&c.aisle!=='wrapped';
 const idx=new Map(coins.filter(viable).sort((a,b)=>a.pool-b.pool).map(c=>[c.sym,c]));
@@ -27,7 +29,7 @@ let packKey='',packsCached=[],stamp='',held=new Set(),shelves=[],byKey={},memo=n
 const fingerprint=()=>JSON.stringify([S.who,!!S.wallet,S.restricted,S.wallet?.money.map(h=>[h.id,h.n]),S.lol?.waiting]);
 function sync(){if(stamp!==fingerprint())apply(false)}
 const active=()=>!!S.wallet&&P.plan?.profile.connected;
-function owns(c){return !!c&&!!S.wallet&&(held.has(group(c.sym))||S.wallet.money.some(h=>h.id===c.id&&h.n>0))}
+function owns(c){return !!c&&!!S.wallet&&(held.has(canonical(c.sym))||S.wallet.money.some(h=>h.id===c.id&&h.n>0))}
 const aliases={popular_not_owned:'popular',most_swapped:'popular',keep_shopping:'keep',packs:'trios',perp_tokens:'ptoks',whales:'whale',moving_both_ways:'bubbles'};
 function apply(reset=false){
  const base=owners.get(S.who)||owners.get('new');
@@ -38,7 +40,7 @@ function apply(reset=false){
  const wallet={...base,connected:!!S.wallet,holdings,totalUsd:holdings.reduce((n,x)=>n+x.usd,0),lolBalance:S.lol||base.lolBalance,recentViews:S.recent||[]};
  held=new Set(holdings.map(h=>group(h.symbol)));
  // Keep tiny positions out of suggested bundles too. Treat sold balances as absent.
- const pool={...catalog,coins:catalog.coins.filter(c=>!held.has(group(c.sym))&&!S.declines[c.id])};
+ const pool={...catalog,coins:catalog.coins.filter(c=>!held.has(canonical(c.sym))&&!S.declines[c.id])};
  const region=S.restricted?'restricted':'open';
  P.compute=()=>buildPersonalizedStorefront(wallet,pool,formula,{region});
  const plan=P.plan=P.compute();
@@ -49,6 +51,16 @@ function apply(reset=false){
  byKey=Object.fromEntries(shelves.map(r=>[r.id,r]));
  for(const r of shelves)if(r.id.startsWith('pw_'))W.SPECIAL[r.id]={t:'pw.'+r.key+'|'+r.title,y:'pwy.'+r.key+'|'+(r.subtitle||reason(r)),html:pg=>personalRow(pg,r),sig:()=>P.version};
  if(reset){
+  if(S.route.name==='home'){
+   S.look.swap=true;
+   for(const k of S.look.up)if(k.startsWith('home:'))S.look.up.delete(k);
+   S.look.up.add('home:popular');
+   const id=S.who;
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(id!==S.who||S.route.name!=='home')return;
+    S.look.up.add('home:ptoks');S.look.up.add('home:trios');W.draw()
+   }));
+  }
   S.lens='';S.market={};S.display=plan.defaultDisplayMode==='table'?1:0; S.times.home=({'1h':1,'24h':0,'7d':1,'30d':2})[plan.defaultTimeframe];
   S.ptSpan='d';S.amt=plan.quickAddPresets.amounts.includes(25)?25:plan.quickAddPresets.amounts[0];
   
@@ -91,17 +103,18 @@ function subtitle(){
  if(!first||!r)return a.heroBanner.line;
  return a.heroBanner.line.replace(new RegExp('\\b'+first.symbol.replace(/[^A-Za-z0-9]/g,'.')+'\\b','g'),()=>byId[r.id].sym)
 }
+const highActivity=coins.filter(viable).sort((a,b)=>b.swaps24h-a.swaps24h);
 function recs(fallback){
  if(!memo){
   const used=new Set();
-  memo=[...P.plan.recommendedTokens,...fallback,...coins.filter(viable).sort((a,b)=>b.swaps24h-a.swaps24h)].filter(r=>{
-   const c=byId[r.id],key=group(c.sym);
-   if(!eligible(c)||used.has(key))return false;
+  memo=[...P.plan.recommendedTokens,...fallback,...highActivity].filter(r=>{
+   const c=byId[r.id],key=canonical(c.sym);
+   if(used.size>=W.FORMULA.popular.length||used.has(key)||!eligible(c))return false;
    used.add(key);return true
   }).slice(0,W.FORMULA.popular.length)
  }
  const rows=memo.filter(r=>!S.declines[r.id]&&!owns(byId[r.id]));
- return strip(rows.map(r=>byId[r.id]),({'7d':'w','30d':'m'})[P.plan.defaultTimeframe]||'d')+
+ return strip(rows.map(r=>byId[r.id]),W.homeSpan())+
  `<details class="pw-reasons" data-k="pw-reasons"><summary>Why these picks?</summary>${rows.map(r=>`<a href="#/coin/${r.id}"><b>${esc(byId[r.id].sym)}</b> ${esc(r.why||'Frequently swapped in the Dec 23 snapshot')}</a>`).join('')}</details>`
 }
 // Keep the signed-off $102 ceiling, even if a suggested chain needs a gas reserve.
@@ -145,7 +158,7 @@ function pitch(){
  const n=u.suggestedUsd;
  const room=Math.max(0,W.maxOf(c)-(S.cart.find(x=>x.id===c.id)?.usd||0)),add=Math.min(room,n||0);
  const detail=n>room?'The half-hedge estimate of '+usd(n)+' exceeds the remaining order limit. '+(room>=10?'You can add up to '+usd(room)+'.':'This order is at its limit.'):u.why;
- return `<aside class="pw-idea"><a href="#/perps/tokens/${c.sym}"><strong>${esc(u.exposure)} · ${esc(c.sym)} ›</strong><span>${esc(detail)} ${esc(u.caveat||u.riskLine)}</span></a>${add>=10?`<button ${go('addUsd',c.id+':'+add)}>+ ${usd(add)}</button>`:''}</aside>`
+ return `<aside class="pw-idea"><a href="#/perps/tokens/${c.sym}">${u.mode==='btc_hedge'?'<b>Hedge half your BTC today</b>':''}<strong>${esc(u.exposure)} · ${esc(c.sym)} ›</strong><span>${esc(detail)} ${esc(u.caveat||u.riskLine)}</span></a>${add>=10?`<button ${go('addUsd',c.id+':'+add)}>+ ${usd(add)}</button>`:''}</aside>`
 }
 function hints(q){
  if(!active())return '';

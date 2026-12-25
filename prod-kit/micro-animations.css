@@ -1,0 +1,14 @@
+.wl-track{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x proximity}
+.wl-card{position:relative;flex:0 0 clamp(154px,19vw,248px);scroll-snap-align:start;min-height:256px;color:#1B1A1F;background:#F3F0EA;border-radius:18px;overflow:hidden}
+.wl-card a{position:absolute;inset:0;padding:12px;display:flex;gap:6px;flex-direction:column;color:inherit;text-decoration:none}
+.wl-card svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wl-card path{stroke:#167057;stroke-width:2.75px;fill:none}
+.wl-card a>:not(svg){position:relative;overflow-wrap:anywhere}
+.wl-card b{display:flex;gap:6px;align-items:center;width:calc(100% - 44px)}
+.wl-card img{border-radius:50%;object-fit:contain;background:white}
+.wl-card strong{margin-top:auto}
+.wl-card button{position:absolute;top:6px;right:6px;border:0;color:white;background:#CC1A36;min-width:44px;min-height:44px;border-radius:50%;font-size:20px}
+.wl-card :focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+@media(prefers-color-scheme:dark){.wl-card{background:#27262C;color:#FBFAF6}.wl-card path{stroke:#74EAC8}}
+@media(prefers-reduced-motion:no-preference){.wl-card button{transition:transform 120ms ease-out}.wl-card button:active{transform:scale(.94)}.wl-card svg{animation:wl-arrive .16s ease-out}}
+@keyframes wl-arrive{from{opacity:.3;transform:translateY(2px)}to{opacity:1;transform:none}}

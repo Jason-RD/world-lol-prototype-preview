@@ -1,0 +1,50 @@
+{
+  "route": "patch",
+  "status": 200,
+  "request": {
+    "method": "PATCH",
+    "path": "/v1/profile",
+    "body": {
+      "personalShelves": false
+    }
+  },
+  "body": {
+    "schemaVersion": "profile@1",
+    "profile": {
+      "profileId": "profile-fixture-0001",
+      "personalShelves": false,
+      "payingWallet": {
+        "chain": "base",
+        "address": "0x00000000000000000000000000000000000000a1"
+      },
+      "lolWallet": {
+        "chain": "solana",
+        "address": "WalletFixture11111111111111111111111111111"
+      },
+      "wallets": [
+        {
+          "chain": "solana",
+          "address": "WalletFixture11111111111111111111111111111",
+          "app": "phantom",
+          "mode": "signed",
+          "linkedAt": "2026-12-17T10:00:00Z"
+        },
+        {
+          "chain": "base",
+          "address": "0x00000000000000000000000000000000000000a1",
+          "app": "metamask",
+          "mode": "signed",
+          "linkedAt": "2026-12-17T10:05:00Z"
+        }
+      ],
+      "referralCode": "FIXTURE1",
+      "referredBy": null,
+      "alerts": {
+        "channels": [
+          "push"
+        ]
+      },
+      "updatedAt": "2026-12-17T12:00:00Z"
+    }
+  }
+}

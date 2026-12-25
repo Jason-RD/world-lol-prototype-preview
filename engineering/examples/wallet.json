@@ -1,0 +1,344 @@
+{
+  "walletId": "multi-token-rotator",
+  "address": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+  "chain": "ethereum",
+  "route": "#/wallet/ethereum/0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+  "source": "real_onchain",
+  "sourceDetail": "Ethplorer public API (top holders, address info, address history), pulled Dec 25, 2026 ~9:30 AM MT",
+  "portfolio": [
+    {
+      "token": "CAP",
+      "name": "Cap",
+      "chain": "ethereum",
+      "contract": "0x99991c6aabba5a096f24f250b73580f5179b9999",
+      "balance": 232999990.0,
+      "usd": 24300325,
+      "sharePct": 24.5,
+      "change7dPct": null
+    },
+    {
+      "token": "SENT",
+      "name": "Sentient",
+      "chain": "ethereum",
+      "contract": "0x56a3ba04e95d34268a19b2a4474dc979babdaf76",
+      "balance": 662999900.0,
+      "usd": 18170596,
+      "sharePct": 18.3,
+      "change7dPct": null
+    },
+    {
+      "token": "LIT",
+      "name": "Lighter",
+      "chain": "ethereum",
+      "contract": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+      "balance": 5940001.0,
+      "usd": 14491303,
+      "sharePct": 14.6,
+      "change7dPct": null
+    },
+    {
+      "token": "ONDO",
+      "name": "Ondo Finance",
+      "chain": "ethereum",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "balance": 89507221.76,
+      "usd": 14067978,
+      "sharePct": 14.2,
+      "change7dPct": null
+    },
+    {
+      "token": "ZRO",
+      "name": "LayerZero",
+      "chain": "ethereum",
+      "contract": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "balance": 10953338.84,
+      "usd": 6842164,
+      "sharePct": 6.9,
+      "change7dPct": null
+    },
+    {
+      "token": "ENA",
+      "name": "Ethena",
+      "chain": "ethereum",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "balance": 52000002.0,
+      "usd": 6655795,
+      "sharePct": 6.7,
+      "change7dPct": null
+    },
+    {
+      "token": "SHIB",
+      "name": "Shiba Inu",
+      "chain": "ethereum",
+      "contract": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+      "balance": 1461262808836.94,
+      "usd": 4674786,
+      "sharePct": 4.7,
+      "change7dPct": null
+    },
+    {
+      "token": "FET",
+      "name": "Fetch.ai",
+      "chain": "ethereum",
+      "contract": "0xaea46a60368a7bd060eec7df8cba43b7ef41ad85",
+      "balance": 35308165.58,
+      "usd": 2817097,
+      "sharePct": 2.8,
+      "change7dPct": null
+    },
+    {
+      "token": "EDGE",
+      "name": "edgeX",
+      "chain": "ethereum",
+      "contract": "0xb0076de78dc50581770bba1d211ddc0ad4f2a241",
+      "balance": 9999990.0,
+      "usd": 2281625,
+      "sharePct": 2.3,
+      "change7dPct": null
+    },
+    {
+      "token": "APEX",
+      "name": "ApeX Token",
+      "chain": "ethereum",
+      "contract": "0x52a8845df664d76c69d2eea607cd793565af42b8",
+      "balance": 15000000.0,
+      "usd": 1887638,
+      "sharePct": 1.9,
+      "change7dPct": null
+    },
+    {
+      "token": "BEAM",
+      "name": "Beam",
+      "chain": "ethereum",
+      "contract": "0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce",
+      "balance": 500000000.0,
+      "usd": 1649721,
+      "sharePct": 1.7,
+      "change7dPct": null
+    },
+    {
+      "token": "SKY",
+      "name": "Sky",
+      "chain": "ethereum",
+      "contract": "0x56072c95faa701256059aa122697b133aded9279",
+      "balance": 32500000.0,
+      "usd": 1419952,
+      "sharePct": 1.4,
+      "change7dPct": null
+    }
+  ],
+  "portfolioTotalUsdShown": 99258980,
+  "portfolioNote": "Ethereum token balances only, positions under $100K and spam/airdrop tokens hidden. 7D change per position was not read.",
+  "hiddenSpamOrDustTokens": [],
+  "archetype": "Multi-token fund-style wallet",
+  "archetypeBasis": "Holds 12 tokens worth over $1M each and trades back and forth with 0xf89d7b9c... in large round lots. Identity unknown.",
+  "holdsTokens": [
+    "ONDO",
+    "ENA"
+  ],
+  "flow": {
+    "7d": "Trimming ONDO",
+    "30d": "Not checked (history window incomplete)",
+    "detail": "7D ONDO net -8,500,000 (sent 28.5M Dec 20-22, received 20M on Dec 25)."
+  },
+  "recentMoves": [
+    {
+      "atUtc": "2026-12-25T15:45:47Z",
+      "atMt": "Dec 25 8:45 AM MT",
+      "direction": "received",
+      "token": "SKY",
+      "amount": 4500000.0,
+      "counterparty": "0x260b364fe0d3d37e6fd3cda0fa50926a06c54cea",
+      "txHash": "0xf11e9872c6a4dabcf4d5785b2612fdfb4a548f12a2427200c1fc524f471b4010",
+      "explorer": "https://etherscan.io/tx/0xf11e9872c6a4dabcf4d5785b2612fdfb4a548f12a2427200c1fc524f471b4010"
+    },
+    {
+      "atUtc": "2026-12-25T15:27:59Z",
+      "atMt": "Dec 25 8:27 AM MT",
+      "direction": "received",
+      "token": "LIT",
+      "amount": 400000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0x7af4081a719457919a6a0964515de47ef68aebd2906fcd9a961dc3a67c0a567d",
+      "explorer": "https://etherscan.io/tx/0x7af4081a719457919a6a0964515de47ef68aebd2906fcd9a961dc3a67c0a567d"
+    },
+    {
+      "atUtc": "2026-12-25T15:27:11Z",
+      "atMt": "Dec 25 8:27 AM MT",
+      "direction": "received",
+      "token": "FET",
+      "amount": 8000000.0,
+      "counterparty": "0x187c9fbf5bd0f266883c03f320260c407c7b4100",
+      "txHash": "0x1d53ffcbd1da9efd65a6f58cb773637ea210b9e07d34b21cc70c6aaaa16d0eb8",
+      "explorer": "https://etherscan.io/tx/0x1d53ffcbd1da9efd65a6f58cb773637ea210b9e07d34b21cc70c6aaaa16d0eb8"
+    },
+    {
+      "atUtc": "2026-12-25T15:06:47Z",
+      "atMt": "Dec 25 8:06 AM MT",
+      "direction": "received",
+      "token": "SENT",
+      "amount": 15000000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0xd11bbc2fd5d5b61898a92b66a7bf904a9e446e1ba9dcb77dbff1d9e8a9cf35ae",
+      "explorer": "https://etherscan.io/tx/0xd11bbc2fd5d5b61898a92b66a7bf904a9e446e1ba9dcb77dbff1d9e8a9cf35ae"
+    },
+    {
+      "atUtc": "2026-12-25T15:06:35Z",
+      "atMt": "Dec 25 8:06 AM MT",
+      "direction": "received",
+      "token": "CAP",
+      "amount": 8000000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0x77fc95fd681535a9e9bace1a1d5c704b33d93cb0fc70f587caa367195797b08d",
+      "explorer": "https://etherscan.io/tx/0x77fc95fd681535a9e9bace1a1d5c704b33d93cb0fc70f587caa367195797b08d"
+    },
+    {
+      "atUtc": "2026-12-25T15:06:11Z",
+      "atMt": "Dec 25 8:06 AM MT",
+      "direction": "received",
+      "token": "ONDO",
+      "amount": 20000000.0,
+      "counterparty": "0xefef30bd1cca520619306c95091ab18473febc5c",
+      "txHash": "0x74b3bc2c030b2439b647395a8ae72f2138ec14de8013be5195c7027f2f71896d",
+      "explorer": "https://etherscan.io/tx/0x74b3bc2c030b2439b647395a8ae72f2138ec14de8013be5195c7027f2f71896d"
+    },
+    {
+      "atUtc": "2026-12-25T14:28:11Z",
+      "atMt": "Dec 25 7:28 AM MT",
+      "direction": "received",
+      "token": "CAP",
+      "amount": 40000000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0x530ec7e5df1127290ea32504216a99f8ef688fa477d2fba72d2da5ef22ea3601",
+      "explorer": "https://etherscan.io/tx/0x530ec7e5df1127290ea32504216a99f8ef688fa477d2fba72d2da5ef22ea3601"
+    },
+    {
+      "atUtc": "2026-12-22T17:30:23Z",
+      "atMt": "Dec 22 10:30 AM MT",
+      "direction": "received",
+      "token": "CAP",
+      "amount": 25000000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0x3d7f2fd90da96201e8bb69f0015c9e478d9029116b01b324a79f1ba651dae2ac",
+      "explorer": "https://etherscan.io/tx/0x3d7f2fd90da96201e8bb69f0015c9e478d9029116b01b324a79f1ba651dae2ac"
+    },
+    {
+      "atUtc": "2026-12-22T09:20:11Z",
+      "atMt": "Dec 22 2:20 AM MT",
+      "direction": "sent",
+      "token": "ZAMA",
+      "amount": 3000000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0x0e6e0f43d8d53b49ca0d9fe4e3e742952d65322f62c728bab2470fd24a7fc2dc",
+      "explorer": "https://etherscan.io/tx/0x0e6e0f43d8d53b49ca0d9fe4e3e742952d65322f62c728bab2470fd24a7fc2dc"
+    },
+    {
+      "atUtc": "2026-12-22T08:56:11Z",
+      "atMt": "Dec 22 1:56 AM MT",
+      "direction": "sent",
+      "token": "ZAMA",
+      "amount": 900000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0x32f64dd161df9c6bf8d968ee0936eaac1089ef3d07cc6040daf90bb3d535dcc9",
+      "explorer": "https://etherscan.io/tx/0x32f64dd161df9c6bf8d968ee0936eaac1089ef3d07cc6040daf90bb3d535dcc9"
+    },
+    {
+      "atUtc": "2026-12-22T03:21:59Z",
+      "atMt": "Dec 21 8:21 PM MT",
+      "direction": "sent",
+      "token": "ZAMA",
+      "amount": 1500000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0x1c12c2efcd4287942a523394ae41b19bcb15b835e9f45ba86dd4c8bab7c402ec",
+      "explorer": "https://etherscan.io/tx/0x1c12c2efcd4287942a523394ae41b19bcb15b835e9f45ba86dd4c8bab7c402ec"
+    },
+    {
+      "atUtc": "2026-12-22T00:51:47Z",
+      "atMt": "Dec 21 5:51 PM MT",
+      "direction": "sent",
+      "token": "ONDO",
+      "amount": 2500000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0x2b4c00feae73eebb8476ebd23496443a7375046353b4058d09ef97927031ca64",
+      "explorer": "https://etherscan.io/tx/0x2b4c00feae73eebb8476ebd23496443a7375046353b4058d09ef97927031ca64"
+    },
+    {
+      "atUtc": "2026-12-21T14:16:47Z",
+      "atMt": "Dec 21 7:16 AM MT",
+      "direction": "sent",
+      "token": "FET",
+      "amount": 5500000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0xc93b918908048a4114f3a5e7080b918fcffe0d38471d2bda72296ce268abaf33",
+      "explorer": "https://etherscan.io/tx/0xc93b918908048a4114f3a5e7080b918fcffe0d38471d2bda72296ce268abaf33"
+    },
+    {
+      "atUtc": "2026-12-21T12:54:47Z",
+      "atMt": "Dec 21 5:54 AM MT",
+      "direction": "sent",
+      "token": "ONDO",
+      "amount": 2000000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0xffb807b08ffd13c7dd363843d74e19bfb7508e30ab55d2be7e6dddabf2ff9964",
+      "explorer": "https://etherscan.io/tx/0xffb807b08ffd13c7dd363843d74e19bfb7508e30ab55d2be7e6dddabf2ff9964"
+    },
+    {
+      "atUtc": "2026-12-21T12:35:11Z",
+      "atMt": "Dec 21 5:35 AM MT",
+      "direction": "sent",
+      "token": "SENT",
+      "amount": 12000000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0xd713c118527760929d9d04aa35323c4dc465e8652d20045aa8a62d55250107c8",
+      "explorer": "https://etherscan.io/tx/0xd713c118527760929d9d04aa35323c4dc465e8652d20045aa8a62d55250107c8"
+    },
+    {
+      "atUtc": "2026-12-21T00:40:35Z",
+      "atMt": "Dec 20 5:40 PM MT",
+      "direction": "sent",
+      "token": "ONDO",
+      "amount": 5000000.0,
+      "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "txHash": "0xb586ca2b0701813ccc962d21d2e928d985720b6bac53a98d19eb66e3bd28ce84",
+      "explorer": "https://etherscan.io/tx/0xb586ca2b0701813ccc962d21d2e928d985720b6bac53a98d19eb66e3bd28ce84"
+    }
+  ],
+  "newPositions7d": [
+    {
+      "token": "CAP",
+      "note": "Received 73M CAP Dec 22-25",
+      "isNewPosition": "not confirmed"
+    },
+    {
+      "token": "SKY",
+      "note": "Received 4.5M SKY Dec 25",
+      "isNewPosition": "not confirmed"
+    },
+    {
+      "token": "LIT",
+      "note": "Received 400K LIT Dec 25",
+      "isNewPosition": "not confirmed"
+    }
+  ],
+  "newPositionsNote": "These are tokens received this week. Whether each was a brand-new position needs the balance before the window, which was not read.",
+  "copyTop3Pack": {
+    "available": true,
+    "label": "Copy their top 3 as a pack",
+    "legs": [
+      {
+        "token": "CAP",
+        "weightPct": 42.6
+      },
+      {
+        "token": "SENT",
+        "weightPct": 31.9
+      },
+      {
+        "token": "LIT",
+        "weightPct": 25.4
+      }
+    ],
+    "weightBasis": "Share of the top 3 by USD value",
+    "note": "Prototype only. Check each leg is listed and sell-tested on world.lol before enabling."
+  }
+}

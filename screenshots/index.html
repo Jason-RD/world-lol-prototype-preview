@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pass 13 · Screenshot review · world.lol</title>
+<title>Pass 14 · Screenshot review · world.lol</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f3f0ea;color:#1b1a1f}
 header,nav,main,footer{margin:auto;width:min(94%,1512px)}header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 0}
@@ -11,17 +11,18 @@ figure.wide{width:calc(50% - 11px)}figure img{display:block;width:100%;height:au
 figcaption{margin-bottom:10px;font-size:13px;letter-spacing:.2px;font-weight:700}figcaption span{float:right;font-weight:400}
 footer{justify-content:center;font-size:13px}@media(max-width:850px){figure.wide{width:100%}nav{padding:10px 0}header{font-size:13px}h1{font-size:16px}}
 </style>
-<header><img width="36" height="36" alt="" src="../store/brand/world-lol-app-icon.svg"><h1>world.lol · Pass 13 screen review</h1><a href="../pages/home/phone.html">Phone demo</a><a href="../pages/home/desktop.html">Desktop demo</a></header>
+<header><img width="36" height="36" alt="" src="../store/brand/world-lol-app-icon.svg"><h1>world.lol · Pass 14 screen review</h1><a href="../pages/home/phone.html">Phone demo</a><a href="../pages/home/desktop.html">Desktop demo</a></header>
 <nav aria-label="Choose a capture"><select id="viewport" aria-label="Viewport"><option>390x844</option><option>390x664</option><option>1440x900</option></select><select id="screen" aria-label="Screen"></select>
 <button id="prev" aria-label="Previous screen">←</button><button id="next" aria-label="Next screen">→</button></nav>
 <main id="shots" aria-live="polite"></main><footer>Captured offline in Chromium · Select an image to inspect at full resolution</footer>
 <script>
 const group=[
+['90-amounts','Guest presets'],['91-hourly','1H market'],['92-btc-hedge','BTC holder · VOL'],['93-row-engine','Adaptive discovery'],['94-pro','Perps · simulator'],['95-vol','VOL · half BTC example'],['96-nav-signals','NAV history shelves'],
 ['70-wallet-menu','Wallet picker'],['71-sol_meme_sniper','Solana sniper · hourly table'],['71-btc_hodler','BTC holder · monthly view'],['71-cycle_whale','Cycle whale'],['72-low-gas','Low gas · selected route'],['73-story','Story and sources'],['74-voices','X voices and draft summary'],['75-ONDO','ONDO holder pulse'],['75-ENA','ENA holder pulse'],['76-wallet','Multi-token wallet'],['77-copy','Copy three assets'],['78-receipt','Copied pack receipt'],
 ['01-home','Home'],['02-confirmation','Add confirmation'],['03-cart','Cart'],['04-checkout','Checkout'],['40-home-packs','Home packs'],['41-perps','Perps'],['42-perp-tokens','Perp Tokens'],['43-first-add','First-add opt-in'],['44-bitcoin','Bitcoin'],['44-dogwifcoin','WIF'],['44-solana','Solana'],['44-venice-token','Venice'],['45-hedge','BTC hedge'],['46-cart','Cart details'],['47-checkout','Checkout details'],['48-quick-view','Phone Quick View'],['60-ondo-table','Full Data Table'],['60-small-price','Low-price precision'],['61-holder','Returning holder'],['62-nav','NAV histories'],['63-ivol','iVOL detail'],['64-automatic','Payment source'],['65-map','Signature map'],['66-split','Split funding'],['67-split-receipt','Split receipt'],['68-fox','Fox order'],['68-turtle','Turtle order'],['all','All coins'],['coin-bitcoin','Bitcoin · buyer'],['perps-tokens','Perp Tokens · buyer'],['perps-tokens-iVOL','iVOL · buyer']];
 const size=document.querySelector('#viewport'),menu=document.querySelector('#screen'),view=document.querySelector('#shots');
 function update(){
- const wide=size.value.startsWith('1440'),current=menu.value||'75-ONDO';menu.replaceChildren();
+ const wide=size.value.startsWith('1440'),current=menu.value||'94-pro';menu.replaceChildren();
  for(const [key,name] of group)if(!(wide&&key==='48-quick-view'))menu.add(new Option(name,key));
  menu.value=current;if(menu.selectedIndex<0)menu.selectedIndex=0;
  view.replaceChildren();

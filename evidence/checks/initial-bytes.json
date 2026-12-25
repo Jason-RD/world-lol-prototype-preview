@@ -4,9 +4,9 @@
     "rows": [
       {
         "file": "pages/home/phone.html",
-        "raw": 25653,
-        "gzip6": 5286,
-        "gzip9": 5236
+        "raw": 25547,
+        "gzip6": 5274,
+        "gzip9": 5224
       },
       {
         "file": "assets/frame.js",
@@ -52,9 +52,9 @@
       },
       {
         "file": "store/js/core.js",
-        "raw": 173792,
-        "gzip6": 68736,
-        "gzip9": 68707
+        "raw": 175586,
+        "gzip6": 69423,
+        "gzip9": 69393
       },
       {
         "file": "assets/review.css",
@@ -64,9 +64,9 @@
       }
     ],
     "totals": {
-      "raw": 509174,
-      "gzip6": 168106,
-      "gzip9": 167451
+      "raw": 510862,
+      "gzip6": 168781,
+      "gzip9": 168125
     }
   },
   {
@@ -74,9 +74,9 @@
     "rows": [
       {
         "file": "pages/home/desktop.html",
-        "raw": 25655,
-        "gzip6": 5286,
-        "gzip9": 5236
+        "raw": 25549,
+        "gzip6": 5274,
+        "gzip9": 5223
       },
       {
         "file": "assets/frame.js",
@@ -122,9 +122,9 @@
       },
       {
         "file": "store/js/core.js",
-        "raw": 173792,
-        "gzip6": 68736,
-        "gzip9": 68707
+        "raw": 175586,
+        "gzip6": 69423,
+        "gzip9": 69393
       },
       {
         "file": "assets/review.css",
@@ -134,9 +134,9 @@
       }
     ],
     "totals": {
-      "raw": 509176,
-      "gzip6": 168106,
-      "gzip9": 167451
+      "raw": 510864,
+      "gzip6": 168781,
+      "gzip9": 168124
     }
   },
   {
@@ -144,9 +144,9 @@
     "rows": [
       {
         "file": "store/index.html",
-        "raw": 25032,
-        "gzip6": 5073,
-        "gzip9": 5022
+        "raw": 24926,
+        "gzip6": 5061,
+        "gzip9": 5010
       },
       {
         "file": "store/store.css",
@@ -186,15 +186,15 @@
       },
       {
         "file": "store/js/core.js",
-        "raw": 173792,
-        "gzip6": 68736,
-        "gzip9": 68707
+        "raw": 175586,
+        "gzip6": 69423,
+        "gzip9": 69393
       }
     ],
     "totals": {
-      "raw": 500079,
-      "gzip6": 164759,
-      "gzip9": 164105
+      "raw": 501767,
+      "gzip6": 165434,
+      "gzip9": 164779
     }
   }
 ]

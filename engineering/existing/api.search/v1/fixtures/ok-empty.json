@@ -1,0 +1,14 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/search?q=zzzz&limit=20"
+  },
+  "body": {
+    "schemaVersion": "api.search@1",
+    "query": "zzzz",
+    "results": [],
+    "nextCursor": null
+  }
+}

@@ -1,7 +1,7 @@
 import {FORMULA as F} from './config.js';
 import {uniqueSymbols} from './breakouts.js';
 // A page of rows: each can be moved, filtered in place, switched between 24 hours, 7 days, 30 days and a year, or put away. What a shopper changes stays in their browser.
-import { S, ACT, ISL, href, draw, need, inPage, AFTER, lines, linesHere, part } from './state.js';
+import { drawEpoch,drawing,S, ACT, ISL, href, draw, need, inPage, AFTER, lines, linesHere, part } from './state.js';
 import { RULES, filtersOf, PROGRAM, PACKS, LENS, lensCat, rowOf, CATS, catOf, allOf } from './rules.js';
 import { byId, coins, big, whaleOf, clock, WHALES_AT, share, lolText } from './data.js';
 import { t, w, at, ico, go, esc, each, isle, cls, pic, pile, btn, seg, SPAN, SPANS, pill, usd, int, nm, lolPic, select, actIsle, minus, leanChip } from './parts.js';
@@ -11,7 +11,7 @@ import { fit, lolFor } from './money.js';
 const LOOK = (S.look = { open: {}, up: new Set(), all: false });       // which filter lines are open, and which rows are drawn already
 /** the start page keeps one order of rows for each lens, so a shopper's own order is never overwritten by another lens */
 const bookOf = (page) => (page === 'home' && S.lens ? 'home~' + S.lens : page);
-const programOf = (page) => { const P = PROGRAM[page] || { on: [], more: [] }; if(page!=='home')return P;
+const programOf = (page) => { const P = PROGRAM[page] || { on: [], more: [] }; if(page!=='home')return P.on.length>3?{on:P.on.slice(0,3),more:P.on.slice(3).concat(P.more)}:P;
  if(!S.lens){
  const custom=globalThis.P13?.order(P);if(custom)return custom;
  const on=['keep','popular',...F.shelves.home_order.slice(0,globalThis.innerWidth<720?F.shelves.phone_count-2:8)];
@@ -19,7 +19,14 @@ const programOf = (page) => { const P = PROGRAM[page] || { on: [], more: [] }; i
  return {on,more:[...P.on,...P.more].filter(i=>!on.includes(i))}
  } const on = [...new Set(["keep","popular","ptoks","trios",...LENS[S.lens][2]])]; return { on, more: [...P.on, ...P.more].filter((id) => !on.includes(id)) }; };
 /** few: rows with less than three coins today. They stay away until the market fills them again, and the next rows of the page's own list take their places, so a category always opens with three */
-export const layout = (page) => {
+let stamp=-1,cache=new Map();
+export const layout=page=>{
+ if(!drawing)return compute(page);
+ if(stamp!==drawEpoch){cache.clear();stamp=drawEpoch}
+ if(!cache.has(page))cache.set(page,compute(page));
+ const plan=cache.get(page);return {...plan,show:plan.show.slice(),order:plan.order.slice()}
+};
+const compute = (page) => {
   const L = S.layout[bookOf(page)] || {}, P = programOf(page), base = [...P.on, ...S.own.filter((o) => o.page === page).map((o) => o.id), ...P.more], order = [...(L.order || []).filter((id) => base.includes(id)), ...base.filter((id) => !(L.order || []).includes(id))], few = order.filter((id) => (id === 'bars' && S.down) || (!SPECIAL[id] && !LATE.includes(id) && !ownOf(id) && !Object.values(L.cfg?.[id]?.f || {}).some(Boolean) && rowOf(page, id).all.length < (RULES[id]?.market?F.rows.minimum:3)) || (id === 'whale' && whaleCoins(page).length < 3));
   const gaps = P.on.filter((id) => few.includes(id)).length, fill = P.more.filter((id) => !few.includes(id)).slice(0, gaps), hide = L.hide || P.more.filter((id) => !fill.includes(id));
   if(S.restricted){const i=order.indexOf("ptoks");if(i>=0)order.splice(i,1)} return { order, few, hide, cfg: L.cfg || {}, show: order.filter((id) => !hide.includes(id) && !few.includes(id)) };
@@ -62,6 +69,7 @@ const track = (inner, c = '') => `<div class="w-track-wrap" data-slides="1">${ar
 const MAX = 14;
 export function row(k) {
   const [page, id] = cut(k), cfg = layout(page).cfg[id] || {};
+  if(LOOK.light&&!LOOK.up.has(k))return '<header class="w-row__head"><h2 class="w-h2">'+esc(titleOf(page,id))+'</h2></header><div class="pending14"></div>';
   if (!LOOK.all && !LOOK.up.has(k)) return `${id === 'keep' ? '' : `<header class="w-row__head"><div class="w-row__txt"><h2 class="w-h2">${esc(titleOf(page, id))}</h2></div></header>`}${bones()}`;
   if (SPECIAL[id]) return SPECIAL[id].html(page, cfg);
   const x = rowOf(page, id, cfg, ownOf(id)), l = x.list.filter(c=>page!=="home"||c.line).sort((a,b)=>!!b.line-!!a.line).slice(0, MAX),opts=deck(l,x.span); if (id === 'year') lines('y');
@@ -124,10 +132,10 @@ export function whalesOf(list) { const seen = new Set(), o = { long: 0, short: 0
 function packRow(page) {
   return `${head(page, 'packs', null)}${track(each(PACKS.filter((p) => p.l().length), (p) => { const l = p.l(), m = l.filter((c) => !S.cart.some((x) => x.id === c.id)), sum = m.reduce((a, c) => a + fit(c, S.amt), 0), lol = m.reduce((a, c) => a + lolFor(c, fit(c, S.amt)), 0); return `<article class="w-pack w-paint--${p.paint}" data-k="p-${p.id}"><h3 class="w-h3">${esc(t(p.t))}</h3><p>${esc(t(p.y))}</p><ul>${each(l, (c) => `<li><a href="${href('coin/' + c.id)}">${pic(c, 32, { on: c.home })}<b>${esc(c.sym)}</b></a>${pill(c.d1, t(SPAN.d))}</li>`)}</ul><button type="button" class="w-add" ${go('pack', p.id)}${m.length ? '' : ' disabled'}>${ico(m.length ? 'plus' : 'check')}${!m.length ? w('b', '', 'pack.in|All in your cart') : w('b', '', m.length === l.length ? 'pack.add|Add all {n}, {sum}' : m.length > 1 ? 'pack.rest|Add {n} more, {sum}' : 'pack.last|Add 1 more, {sum}', { n: String(m.length), sum: usd(sum) })}${m.length ? `<span class="w-add__lol">${lolPic(16)}${w('span', '', 'act.lol|+{n} LOL', { n: lolText(lol) })}</span>` : ''}</button></article>`; }), 'w-row__track--packs')}`;
 }
-ISL.row = { sig: (k) => { const [page, id] = cut(k); return JSON.stringify([!!globalThis.SH,globalThis.P13?.version,S.restricted,["trios","popular","ptoks"].includes(id)?[S.cart,S.amt,S.orders?.length,S.ptSpan]:null,S.declines,S.land,layout(page).cfg[id], LOOK.open[k], LOOK.menu === k, LOOK.all || LOOK.up.has(k), S.who,id==='popular'?[S.wallet?.accounts,S.wallet?.money]:null, ownOf(id), id === 'keep' ? [S.recent, S.saved, S.cart.map((x) => x.id)] : 0, id === 'packs' ? [S.cart.map((x) => x.id), S.amt] : 0, layout(page).show.indexOf(id), page === 'home' ? S.lens : 0, SPECIAL[id]?.sig?.() ?? 0, linesHere()]); }, html: row };
+ISL.row = { sig: (k) => { const [page, id] = cut(k); return JSON.stringify([S.times,!!globalThis.SH,globalThis.P13?.version,S.restricted,["trios","popular","ptoks"].includes(id)?[S.cart,S.amt,S.orders?.length,S.ptSpan]:null,S.declines,S.land,layout(page).cfg[id], LOOK.open[k], LOOK.menu === k, LOOK.all || LOOK.up.has(k), S.who,id==='popular'?[S.wallet?.accounts,S.wallet?.money]:null, ownOf(id), id === 'keep' ? [S.recent, S.saved, S.cart.map((x) => x.id)] : 0, id === 'packs' ? [S.cart.map((x) => x.id), S.amt] : 0, layout(page).show.indexOf(id), page === 'home' ? S.lens : 0, SPECIAL[id]?.sig?.() ?? 0, linesHere()]); }, html: row };
 /** all rows of a page, in the shopper's order. Only the first ones are drawn at once, the others when they come near */
 export function rows(page, first = 3) {
-  const L = layout(page); if(S.restricted)L.show=L.show.filter(id=>id!=='ptoks'); if(page==="home"&&!S.recent.some(id=>byId[id]?.line))L.show=L.show.filter(id=>id!=="keep"); L.show.slice(0, first).forEach((id) => LOOK.up.add(page + ':' + id));
+  const L = layout(page); if(S.restricted)L.show=L.show.filter(id=>id!=='ptoks'); if(page==="home"&&!S.recent.some(id=>byId[id]?.line))L.show=L.show.filter(id=>id!=="keep"); L.show.slice(0, LOOK.light?1:first).forEach((id) => LOOK.up.add(page + ':' + id));
   return `<div class="w-rows" data-rows="${page}">${each(L.show, (id,i) => (page==='home'&&(globalThis.P13?.active()?i===1:id===(S.restricted?'trios':'ptoks'))?isle('lens',null,lens(),'div','w-lensbox'):'')+isle('row', page + ':' + id, row(page + ':' + id), 'section', `w-row w-row--${ownOf(id) ? 'own' : id}`, `aria-labelledby="h-${page}-${id}" data-testid="home-shelf"`))}</div><div class="w-rows__end">${btn('line', 'rows.customize|Customize rows', go('rows.arrange', page + ':'), null, { icon: 'list' })}${btn('line', 'rows.build|Make your own row', go('rows.build', page), null, { icon: 'plus' })}<span class="w-rows__n">${esc(t('rows.on|{a} of {b} rows are on', { a: String(L.show.length), b: String(L.order.length) }))}</span></div>`;
 }
 ISL.rows = { sig: (page) => JSON.stringify([S.display,S.recent.some(id=>byId[id]?.line),layout(page).show, layout(page).hide.length, page === 'home' ? S.lens : 0]), html: (page) => rows(page) };

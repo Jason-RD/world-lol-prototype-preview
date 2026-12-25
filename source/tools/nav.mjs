@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 export function ingest(){
  const read=n=>JSON.parse(fs.readFileSync('gen/'+n+'.json')), snap=read('ptok-nav'), facts=read('market-facts');
+ fs.writeFileSync("gen/marks.json",JSON.stringify(Object.fromEntries(Object.entries(snap.tokens).map(([id,c])=>[id,c.windows]))));
  const pack={t:{},at:snap.capturedAtSec*1000,source:'Ensemble · Dec 25 · Hourly NAV'};
  for(const sym of ['iVOL','VOL','BULL','BEAR','iBULL','iBEAR']){
   const x=snap.tokens[sym];

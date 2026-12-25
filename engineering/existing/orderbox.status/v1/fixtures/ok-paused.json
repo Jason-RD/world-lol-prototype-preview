@@ -1,0 +1,46 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/orderbox/orders/order-fixture-0003"
+  },
+  "body": {
+    "schemaVersion": "orderbox.status@1",
+    "box": {
+      "orderId": "order-fixture-0003",
+      "chain": "base",
+      "mode": "fox",
+      "state": "PAUSED",
+      "limits": {
+        "coins": [
+          {
+            "chain": "base",
+            "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "symbol": "USDC",
+            "name": "USD Coin"
+          }
+        ],
+        "maxSpend": {
+          "minor": 5000,
+          "currency": "USD"
+        },
+        "expiresAt": "2026-12-18T12:00:00Z"
+      },
+      "slices": [],
+      "events": [
+        {
+          "seq": 1,
+          "name": "BoxOpened",
+          "at": "2026-12-17T10:59:00Z"
+        },
+        {
+          "seq": 2,
+          "name": "Paused",
+          "at": "2026-12-17T11:10:00Z"
+        }
+      ],
+      "readAt": "2026-12-17T12:00:00Z"
+    }
+  }
+}

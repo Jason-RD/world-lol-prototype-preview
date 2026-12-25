@@ -1,0 +1,81 @@
+{
+  "admin.desk/v1": [
+    "GET /v1/desk/today",
+    "POST /v1/desk/switches/{switch}/pause"
+  ],
+  "api.buy/v1": [
+    "POST /v1/buy/orders",
+    "POST /v1/buy/orders/{orderId}/signed",
+    "GET /v1/buy/orders/{orderId}"
+  ],
+  "api.cart/v1": [
+    "POST /v1/cart",
+    "GET /v1/cart/{cartId}",
+    "PATCH /v1/cart/{cartId}"
+  ],
+  "api.coin/v1": [
+    "GET /v1/coin/{chain}/{address}"
+  ],
+  "api.home/v1": [
+    "GET /v1/home"
+  ],
+  "api.order.status/v1": [
+    "GET /v1/orders/{orderId}"
+  ],
+  "api.order/v1": [
+    "POST /v1/orders",
+    "POST /v1/orders/{orderId}/pay"
+  ],
+  "api.quote/v1": [
+    "POST /v1/quote"
+  ],
+  "api.search/v1": [
+    "GET /v1/search?q=&chain=&cursor=&limit="
+  ],
+  "data.coin/v1": [
+    "GET /v1/data/coins/{chain}/{address}"
+  ],
+  "events.wrb/v1": [
+    "POST /v1/events",
+    "GET /v1/wrb?week="
+  ],
+  "health/v1": [
+    "GET /health"
+  ],
+  "holdings/v1": [
+    "GET /v1/holdings/{chain}/{address}"
+  ],
+  "knowledge.coin/v1": [
+    "GET /v1/knowledge/coins/{chain}/{address}"
+  ],
+  "money.testpurchase/v1": [
+    "POST /v1/test-purchase/verify",
+    "GET /v1/test-purchase/log?runId="
+  ],
+  "orderbox.status/v1": [
+    "GET /v1/orderbox/orders/{orderId}"
+  ],
+  "pages.template/v1": [
+    "GET /v1/templates/{kind}"
+  ],
+  "profile/v1": [
+    "GET /v1/profile",
+    "PATCH /v1/profile"
+  ],
+  "radar.coin/v1": [
+    "GET /v1/radar/coins/{chain}/{address}"
+  ],
+  "referral/v1": [
+    "GET /v1/refer",
+    "DELETE /v1/refer/by"
+  ],
+  "signals.coin/v1": [
+    "GET /v1/signals/coins/{chain}/{address}"
+  ],
+  "signals.coin/v2": [
+    "GET /v2/signals/coins/{chain}/{address}"
+  ],
+  "wallets.coin/v1": [
+    "GET /v1/wallets/coins/{chain}/{address}"
+  ]
+}

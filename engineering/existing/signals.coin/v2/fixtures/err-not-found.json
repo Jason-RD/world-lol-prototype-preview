@@ -1,0 +1,15 @@
+{
+  "route": "get",
+  "status": 404,
+  "request": {
+    "method": "GET",
+    "path": "/v2/signals/coins/solana/NotAMint"
+  },
+  "body": {
+    "error": {
+      "code": "NOT_FOUND",
+      "message": "no such coin on solana",
+      "retryable": false
+    }
+  }
+}

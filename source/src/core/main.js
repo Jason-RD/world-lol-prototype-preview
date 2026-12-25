@@ -43,7 +43,7 @@ const ends = (x) => { const r = x.scrollWidth - x.clientWidth; x.parentElement.d
 document.addEventListener('scroll', (e) => { if (e.target.dataset?.slide) ends(e.target); }, { capture: true, passive: true });
 const allEnds = () => document.querySelectorAll('[data-slide]').forEach(ends); addEventListener('resize', allEnds); addEventListener('load', allEnds);
 document.addEventListener('pointerover', (e) => { const x = e.target.closest?.('[data-slides]')?.querySelector('[data-slide]'); if (x) ends(x); });
-AFTER.push(() => document.querySelectorAll('[data-slides]:not([data-at]) > [data-slide]').forEach(ends));
+AFTER.push(()=>{const list=[...document.querySelectorAll('[data-slides]:not([data-at]) > [data-slide]')];const sizes=list.map(x=>x.scrollWidth-x.clientWidth);list.forEach((x,i)=>x.parentElement.dataset.at=sizes[i]<8?'fit':'start')});
 // a column that stays in sight beside a long page: when it is taller than the window it stays with its lower end in sight, where the button is
 const keep = () => document.querySelectorAll('.w-ck__side, .w-cp__side').forEach((e) => { e.style.top = ''; const c = getComputedStyle(e); if (c.position === 'sticky') e.style.top = Math.min(parseFloat(c.top) || 0, innerHeight - e.offsetHeight - 16) + 'px'; }); AFTER.push(keep); addEventListener('resize', keep);
 // the category bar brings the open category into sight, once for each page

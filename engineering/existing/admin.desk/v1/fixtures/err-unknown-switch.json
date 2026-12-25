@@ -1,0 +1,18 @@
+{
+  "route": "pause",
+  "status": 404,
+  "request": {
+    "method": "POST",
+    "path": "/v1/desk/switches/everything/pause",
+    "body": {
+      "reason": "fixture"
+    }
+  },
+  "body": {
+    "error": {
+      "code": "NOT_FOUND",
+      "message": "no switch named everything",
+      "retryable": false
+    }
+  }
+}

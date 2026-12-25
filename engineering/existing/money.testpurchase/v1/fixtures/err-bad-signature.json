@@ -1,0 +1,36 @@
+{
+  "route": "verify",
+  "status": 422,
+  "request": {
+    "method": "POST",
+    "path": "/v1/test-purchase/verify",
+    "headers": {
+      "x-world-simulation": "1"
+    },
+    "body": {
+      "payload": {
+        "domain": "world.lol/test-purchase/v1",
+        "environment": "staging",
+        "orderId": "order-fixture-0001",
+        "runId": "walk-00000000-0000",
+        "quoteId": "quote-fixture-0001",
+        "total": {
+          "minor": 502,
+          "currency": "USD"
+        },
+        "payerPublicKey": "FakePayer1111111111111111111111111111111111",
+        "expiresAt": "2026-12-17T12:01:10Z",
+        "nonce": "0123456789abcdef0123456789abcdef"
+      },
+      "algorithm": "ed25519",
+      "signature": "FAKE-SIGNATURE-NOT-VALID"
+    }
+  },
+  "body": {
+    "error": {
+      "code": "BAD_SIGNATURE",
+      "message": "signature does not verify against the registered payer key",
+      "retryable": false
+    }
+  }
+}

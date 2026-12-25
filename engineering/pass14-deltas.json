@@ -1,0 +1,549 @@
+[
+  {
+    "id": "R1",
+    "owner": "L2 L6 L11",
+    "status": "proposed",
+    "operation": "GET /v2/discovery",
+    "requestExample": {
+      "aisle": "rwa",
+      "window": "1h",
+      "formula": "1.1",
+      "snapshotId": "demo-23",
+      "cursor": null
+    },
+    "responseExample": {
+      "snapshotId": "demo-23",
+      "nextCursor": null,
+      "rows": [
+        {
+          "id": "flow",
+          "title": "Volume leaders",
+          "items": [
+            {
+              "coin": {
+                "chain": "ethereum",
+                "address": "0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3"
+              },
+              "volumeUsd": "1000.00",
+              "volumeWindow": "1h",
+              "changePct": "1.28",
+              "pointsObserved": 2,
+              "volumeScope": "dex"
+            }
+          ]
+        }
+      ]
+    },
+    "failClosed": "Suppress a missing signal. Never mix snapshots during pagination."
+  },
+  {
+    "id": "R2",
+    "owner": "L2 L11",
+    "status": "proposed",
+    "operation": "PATCH /v2/profile/discovery",
+    "requestExample": {
+      "version": 3,
+      "aisle": "home",
+      "order": [
+        "flow",
+        "pool"
+      ],
+      "hidden": [],
+      "window": "24h",
+      "mode": "tiles"
+    },
+    "responseExample": {
+      "version": 4
+    },
+    "failClosed": "409 on version mismatch. Keep the local draft."
+  },
+  {
+    "id": "R3",
+    "owner": "L5 L6",
+    "status": "proposed",
+    "operation": "GET /v3/signals/coins/{chain}/{address}",
+    "requestExample": {
+      "chain": "ethereum",
+      "address": "0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3"
+    },
+    "responseExample": {
+      "hotTier": "active",
+      "uniqueSwappers24h": null,
+      "swaps24h": 420,
+      "volumeSource": "dex",
+      "pace1h": null,
+      "observedAt": "2026-12-23T16:50:00Z",
+      "complete": false
+    },
+    "failClosed": "No popularity claim without a known basis."
+  },
+  {
+    "id": "R4",
+    "owner": "L5 L7",
+    "status": "proposed",
+    "operation": "GET /v2/data/coins/{chain}/{address}/evidence",
+    "requestExample": {
+      "chain": "ethereum",
+      "address": "0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3"
+    },
+    "responseExample": {
+      "clusters": null,
+      "reason": "unavailable",
+      "xPostIds": [],
+      "sellTest": null,
+      "implementation": null,
+      "validUntil": null
+    },
+    "failClosed": "Holder map not checked yet. Unknown sell state blocks Add."
+  },
+  {
+    "id": "R5",
+    "owner": "L9",
+    "status": "proposed",
+    "operation": "GET /v2/holders/{chain}/{address}",
+    "requestExample": {
+      "chain": "ethereum",
+      "address": "0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3",
+      "window": "7d",
+      "limit": 20
+    },
+    "responseExample": {
+      "exampleFile": "token.json",
+      "jsonPointer": "/holders"
+    },
+    "failClosed": "Incomplete deltas produce Not checked. Exclude contracts and identified entities."
+  },
+  {
+    "id": "R6",
+    "owner": "L9 L2",
+    "status": "proposed",
+    "operation": "GET /v2/wallets/{chain}/{address}",
+    "requestExample": {
+      "chain": "ethereum",
+      "address": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589"
+    },
+    "responseExample": {
+      "exampleFile": "wallet.json",
+      "jsonPointer": "/"
+    },
+    "failClosed": "Return unknown coverage without inferring a zero balance."
+  },
+  {
+    "id": "R7",
+    "owner": "L9 L2",
+    "status": "proposed",
+    "operation": "GET /v2/me/wallet-profile",
+    "requestExample": {
+      "session": "demo-only"
+    },
+    "responseExample": {
+      "exampleFile": "persona.json",
+      "jsonPointer": "/"
+    },
+    "failClosed": "Return guest defaults if consent or portfolio coverage is missing."
+  },
+  {
+    "id": "R8",
+    "owner": "L10 L15",
+    "status": "proposed",
+    "operation": "GET /v2/knowledge/coins/{chain}/{address}/story",
+    "requestExample": {
+      "chain": "ethereum",
+      "address": "0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3"
+    },
+    "responseExample": {
+      "exampleFile": "token.json",
+      "jsonPointer": "/story"
+    },
+    "failClosed": "Hide unsourced events."
+  },
+  {
+    "id": "R9",
+    "owner": "L15 L2",
+    "status": "proposed",
+    "operation": "GET /v2/intel/{chain}/{address}",
+    "requestExample": {
+      "chain": "ethereum",
+      "address": "0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3"
+    },
+    "responseExample": {
+      "exampleFile": "token.json",
+      "jsonPointer": "/"
+    },
+    "failClosed": "Render sections independently. Only use cleared posts."
+  },
+  {
+    "id": "R10",
+    "owner": "L5 L13",
+    "status": "proposed",
+    "operation": "GET /v1/ensemble/{symbol}/history",
+    "requestExample": {
+      "symbol": "VOL",
+      "interval": "1h",
+      "since": "2026-09-30",
+      "until": "2026-12-25"
+    },
+    "responseExample": {
+      "exampleFile": "nav.json",
+      "jsonPointer": "/"
+    },
+    "failClosed": "Missing observation breaks path. Missing mark disables sizing."
+  },
+  {
+    "id": "R11",
+    "owner": "L2 L3",
+    "status": "proposed",
+    "operation": "POST /v2/quotes",
+    "requestExample": {
+      "cartVersion": "cart17",
+      "funding": "auto",
+      "maxSources": 2,
+      "mode": "instant",
+      "slippageBps": 50
+    },
+    "responseExample": {
+      "exampleFile": "quotes.json",
+      "jsonPointer": "/"
+    },
+    "failClosed": "Requote if expired, changed or unaffordable. Never infer signatures."
+  },
+  {
+    "id": "R12",
+    "owner": "L3 L8",
+    "status": "proposed",
+    "operation": "POST /v2/buy/orders",
+    "requestExample": {
+      "quoteId": "demo-q",
+      "cartVersion": "cart17",
+      "consents": [
+        "demo-terms"
+      ]
+    },
+    "responseExample": {
+      "orderId": "demo-1",
+      "nextPromptId": "P",
+      "state": "awaiting_signature",
+      "version": 1
+    },
+    "failClosed": "409 for cart drift, duplicate request returns prior result."
+  },
+  {
+    "id": "R13",
+    "owner": "L3 L8",
+    "status": "proposed",
+    "operation": "POST /v2/buy/orders/{orderId}/prompts/{promptId}",
+    "requestExample": {
+      "orderId": "demo-1",
+      "promptId": "P",
+      "version": 1,
+      "signedEnvelope": "DEMO_ONLY"
+    },
+    "responseExample": {
+      "state": "awaiting_signature",
+      "nextPromptId": "S",
+      "version": 2
+    },
+    "failClosed": "Reject replaced or replayed envelope. No real signatures in demo."
+  },
+  {
+    "id": "R14",
+    "owner": "L2 L3 L8 L17",
+    "status": "proposed",
+    "operation": "GET /v2/orders/{orderId}",
+    "requestExample": {
+      "orderId": "demo-1"
+    },
+    "responseExample": {
+      "state": "partial",
+      "version": 3,
+      "legs": [
+        {
+          "id": "a",
+          "state": "settled",
+          "paidCents": 6000,
+          "lolHundredths": 1500
+        },
+        {
+          "id": "b",
+          "state": "failed",
+          "reservedCents": 4030,
+          "lolHundredths": 0
+        }
+      ],
+      "actions": [
+        "retry",
+        "refund"
+      ]
+    },
+    "failClosed": "Do not credit unfilled lines."
+  },
+  {
+    "id": "R15",
+    "owner": "L3 L8",
+    "status": "proposed",
+    "operation": "POST /v2/orders/{orderId}/legs/{legId}/resolution",
+    "requestExample": {
+      "orderId": "demo-1",
+      "legId": "b",
+      "version": 3,
+      "action": "refund"
+    },
+    "responseExample": {
+      "state": "refund_pending",
+      "version": 4
+    },
+    "failClosed": "One resolution per failed leg. Poll R14 through reconciliation."
+  },
+  {
+    "id": "R16",
+    "owner": "L16 L3",
+    "status": "proposed",
+    "operation": "POST /v2/orderbox/preview",
+    "requestExample": {
+      "cartVersion": "cart18",
+      "mode": "turtle",
+      "slices": 4,
+      "intervalSec": 3600,
+      "foxSellCapBps": null,
+      "principalCents": 100000
+    },
+    "responseExample": {
+      "sliceCents": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "requiresCreation": true,
+      "creationPromptId": "box1"
+    },
+    "failClosed": "Require eligible amount and simulation per slice. Keep Fox gated."
+  },
+  {
+    "id": "R17",
+    "owner": "L16 L8",
+    "status": "proposed",
+    "operation": "POST /v2/orderbox/{orderId}/cancel",
+    "requestExample": {
+      "orderId": "box1",
+      "version": 3
+    },
+    "responseExample": {
+      "state": "cancelling",
+      "remainingCents": 75000
+    },
+    "failClosed": "Stop scheduling. Show released only after chain reconciliation."
+  },
+  {
+    "id": "R18",
+    "owner": "L8 L17 L18",
+    "status": "proposed",
+    "operation": "GET /v2/me/lol",
+    "requestExample": {},
+    "responseExample": {
+      "era": 1,
+      "claimableHundredths": 5625,
+      "solanaDestination": "Demo",
+      "ledgerCursor": "p1",
+      "lines": [
+        {
+          "orderId": "demo-reward",
+          "feeMicrousd": 562500,
+          "lolHundredths": 5625
+        }
+      ]
+    },
+    "failClosed": "No pending rewards in claimable."
+  },
+  {
+    "id": "R19",
+    "owner": "L17 L8",
+    "status": "proposed",
+    "operation": "POST /v2/me/lol/claims",
+    "requestExample": {
+      "destination": "Demo",
+      "ledgerCursor": "p1"
+    },
+    "responseExample": {
+      "state": "pending",
+      "claimId": "demo-claim"
+    },
+    "failClosed": "Require owner proof. One credit per settled event."
+  },
+  {
+    "id": "R20",
+    "owner": "L13 L5",
+    "status": "proposed",
+    "operation": "GET /v1/perps/markets/{symbol}",
+    "requestExample": {
+      "symbol": "BTC",
+      "interval": "15m"
+    },
+    "responseExample": {
+      "mode": "paper",
+      "mark": null,
+      "observedAt": null,
+      "tradeable": false,
+      "builderFeeBps": null,
+      "agentApproved": false,
+      "builderApproved": false
+    },
+    "failClosed": "Missing or stale mark blocks orders. Never guess a fee."
+  },
+  {
+    "id": "R21",
+    "owner": "L13 L3",
+    "status": "proposed",
+    "operation": "POST /v1/perps/paper/orders",
+    "requestExample": {
+      "symbol": "BTC",
+      "side": "short",
+      "kind": "limit",
+      "usdCents": 2500,
+      "leverage": 2,
+      "limitUsd": "45000",
+      "stopUsd": "46000",
+      "winUsd": "44000",
+      "reduceOnly": false
+    },
+    "responseExample": {
+      "orderId": "paperA",
+      "mode": "paper",
+      "state": "queued"
+    },
+    "failClosed": "Separate namespace, no asset custody or live signing."
+  },
+  {
+    "id": "R22",
+    "owner": "L5 L6 L2",
+    "status": "proposed",
+    "operation": "GET /v2/research",
+    "requestExample": {
+      "kind": "share",
+      "group": "lending",
+      "window": "7d",
+      "metric": "tvl"
+    },
+    "responseExample": {
+      "unit": "USD",
+      "asOf": null,
+      "rows": [],
+      "denominator": null,
+      "coverage": "unavailable"
+    },
+    "failClosed": "No ranking or market share with unknown denominator."
+  },
+  {
+    "id": "R23",
+    "owner": "L1 L2 L6",
+    "status": "proposed",
+    "operation": "POST /v2/events/discovery",
+    "requestExample": {
+      "session": "ephemeral-1",
+      "event": "row_impression",
+      "row": "flow",
+      "position": 1,
+      "variant": "B",
+      "snapshotId": "demo-23",
+      "window": "1h"
+    },
+    "responseExample": {
+      "accepted": true
+    },
+    "failClosed": "Opt out without losing store functionality."
+  },
+  {
+    "id": "R24",
+    "owner": "L8 L18",
+    "status": "proposed",
+    "operation": "GET /v2/lol/ledger",
+    "requestExample": {
+      "kind": "lock",
+      "cursor": null
+    },
+    "responseExample": {
+      "records": [],
+      "nextCursor": null,
+      "verifiedAt": null
+    },
+    "failClosed": "Show unavailable, never imply an on-chain lock."
+  },
+  {
+    "id": "R25",
+    "owner": "L2 L3",
+    "status": "proposed",
+    "operation": "PATCH /v2/cart/{cartId}",
+    "requestExample": {
+      "cartId": "demo-cart",
+      "ifVersion": "cart16",
+      "intent": "buy",
+      "mode": "append",
+      "lines": [
+        {
+          "asset": "btc",
+          "chain": "base",
+          "cents": 10000,
+          "address": "demo-recipient"
+        }
+      ]
+    },
+    "responseExample": {
+      "cartVersion": "cart17",
+      "reprice": true
+    },
+    "failClosed": "Reject invalid pack atomically. Apply line count and destination rules."
+  },
+  {
+    "id": "R26",
+    "owner": "L3 L9",
+    "status": "proposed",
+    "operation": "POST /v2/portfolio/preview",
+    "requestExample": {
+      "intent": "sell",
+      "chain": "solana",
+      "asset": "SOL",
+      "fractionBps": 2500,
+      "receiveAsset": "USDC"
+    },
+    "responseExample": {
+      "previewId": "demo-preview",
+      "minOutAtoms": null,
+      "executable": false
+    },
+    "failClosed": "No fill without fresh minimum. Buying pause never disables a permitted exit."
+  },
+  {
+    "id": "R27",
+    "owner": "L5 L13",
+    "status": "proposed",
+    "operation": "GET /v1/perps/cohorts",
+    "requestExample": {
+      "coin": "BTC",
+      "basket": "swing"
+    },
+    "responseExample": {
+      "longUsd": null,
+      "shortUsd": null,
+      "winnerLongUsd": null,
+      "winnerShortUsd": null,
+      "asOf": null
+    },
+    "failClosed": "Hide unknown markets and unavailable lean."
+  },
+  {
+    "id": "R28",
+    "owner": "L13 L3",
+    "status": "proposed",
+    "operation": "POST /v1/perps/paper/orders/{orderId}/action",
+    "requestExample": {
+      "orderId": "paperA",
+      "action": "partial_close",
+      "fractionBps": 5000
+    },
+    "responseExample": {
+      "mode": "paper",
+      "state": "pending"
+    },
+    "failClosed": "Require a fresh mark and a valid position."
+  }
+]

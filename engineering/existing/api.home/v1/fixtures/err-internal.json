@@ -1,0 +1,15 @@
+{
+  "route": "get",
+  "status": 500,
+  "request": {
+    "method": "GET",
+    "path": "/v1/home"
+  },
+  "body": {
+    "error": {
+      "code": "INTERNAL",
+      "message": "home rows could not be built",
+      "retryable": true
+    }
+  }
+}

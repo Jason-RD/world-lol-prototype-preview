@@ -1,0 +1,18 @@
+{
+  "route": "pause",
+  "status": 403,
+  "request": {
+    "method": "POST",
+    "path": "/v1/desk/switches/buying/pause",
+    "body": {
+      "reason": "fixture"
+    }
+  },
+  "body": {
+    "error": {
+      "code": "FORBIDDEN",
+      "message": "not a staff session",
+      "retryable": false
+    }
+  }
+}

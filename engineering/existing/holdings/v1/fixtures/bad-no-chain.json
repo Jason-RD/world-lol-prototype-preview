@@ -1,0 +1,33 @@
+{
+  "mustFail": "no chain field (L0-P2-01): copy of ok-solana with every chain removed",
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/holdings/solana/WalletFixture11111111111111111111111111111"
+  },
+  "body": {
+    "schemaVersion": "holdings@1",
+    "wallet": {
+      "address": "WalletFixture11111111111111111111111111111"
+    },
+    "positions": {
+      "state": "read",
+      "value": [
+        {
+          "coin": {
+            "address": "So11111111111111111111111111111111111111112",
+            "symbol": "SOL",
+            "name": "Solana"
+          },
+          "amount": "2500000000",
+          "decimals": 9,
+          "valueUsd": "312.50",
+          "priceReadAt": "2026-12-17T11:59:30Z"
+        }
+      ],
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "birdeye"
+    }
+  }
+}

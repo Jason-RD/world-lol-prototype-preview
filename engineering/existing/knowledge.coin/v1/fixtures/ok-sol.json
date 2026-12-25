@@ -1,0 +1,39 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/knowledge/coins/solana/So11111111111111111111111111111111111111112"
+  },
+  "body": {
+    "schemaVersion": "knowledge.coin@1",
+    "coin": {
+      "chain": "solana",
+      "address": "So11111111111111111111111111111111111111112",
+      "symbol": "SOL",
+      "name": "Solana"
+    },
+    "oneLiner": {
+      "state": "read",
+      "value": {
+        "text": "The native coin of Solana, used to pay network fees and to stake.",
+        "reviewedAt": "2026-12-10T09:00:00Z"
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "knowledge:reviewed"
+    },
+    "howItWorks": {
+      "state": "read",
+      "value": {
+        "text": "Solana is traded on decentralised exchanges; world.lol shows its price, venues and holders.",
+        "reviewedAt": "2026-12-10T09:00:00Z"
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "knowledge:reviewed"
+    },
+    "glossaryRefs": [
+      "market-cap",
+      "exit-depth"
+    ]
+  }
+}

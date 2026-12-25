@@ -1,0 +1,31 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/orders/order-fixture-0001",
+    "headers": {
+      "x-device-id": "dev-fixture-0001",
+      "x-world-simulation": "1"
+    }
+  },
+  "body": {
+    "schemaVersion": "api.order.status@1",
+    "order": {
+      "orderId": "order-fixture-0001",
+      "quoteId": "quote-fixture-0001",
+      "cartId": "cart-fixture-0001",
+      "status": "created",
+      "chain": "solana",
+      "total": {
+        "minor": 502,
+        "currency": "USD"
+      },
+      "simulation": true,
+      "idempotencyKey": "walk-00000000-0000",
+      "runId": "walk-00000000-0000",
+      "createdAt": "2026-12-17T12:00:20Z"
+    },
+    "receipt": null
+  }
+}

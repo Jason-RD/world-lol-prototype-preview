@@ -1,0 +1,122 @@
+{
+  "context": {
+    "now": 1798210600000,
+    "cartVersion": "cart17",
+    "lines": [
+      {
+        "id": "L1",
+        "asset": "btc",
+        "address": "demo-recipient",
+        "cents": 10000,
+        "chain": "base",
+        "allowed": true
+      }
+    ],
+    "funds": [
+      {
+        "key": "A",
+        "asset": "usdc",
+        "chain": "base",
+        "spendableCents": 12000,
+        "stable": true
+      },
+      {
+        "key": "B",
+        "asset": "eth",
+        "chain": "ethereum",
+        "spendableCents": 15000,
+        "stable": false
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "quoteId": "demo-q",
+      "cartVersion": "cart17",
+      "expiresMs": 1798210614000,
+      "delivery": [
+        {
+          "lineId": "L1",
+          "asset": "btc",
+          "address": "demo-recipient",
+          "chain": "base",
+          "cents": 10000,
+          "minOutAtoms": "7"
+        }
+      ],
+      "sources": [
+        {
+          "key": "A",
+          "debitCents": 6000
+        },
+        {
+          "key": "B",
+          "debitCents": 4030
+        }
+      ],
+      "storeCents": 25,
+      "gasCents": 5,
+      "bridgeCents": 0,
+      "totalCents": 10030,
+      "lolHundredths": 2500,
+      "prompts": [
+        {
+          "id": "P",
+          "network": "base",
+          "account": "Demo"
+        },
+        {
+          "id": "S",
+          "network": "ethereum",
+          "account": "Demo"
+        }
+      ],
+      "steps": [
+        {
+          "id": "0",
+          "kind": "swap",
+          "network": "base",
+          "provider": "Demo",
+          "lineIds": [
+            "L1"
+          ],
+          "source": "A",
+          "promptId": "P"
+        },
+        {
+          "id": "1",
+          "kind": "bridge",
+          "network": "ethereum",
+          "provider": "Demo",
+          "lineIds": [
+            "L1"
+          ],
+          "source": "B",
+          "promptId": "S"
+        },
+        {
+          "id": "2",
+          "kind": "deliver",
+          "network": "base",
+          "provider": "Demo",
+          "lineIds": [
+            "L1"
+          ],
+          "source": "A",
+          "promptId": null
+        },
+        {
+          "id": "3",
+          "kind": "deliver",
+          "network": "base",
+          "provider": "Demo",
+          "lineIds": [
+            "L1"
+          ],
+          "source": "B",
+          "promptId": null
+        }
+      ]
+    }
+  ]
+}

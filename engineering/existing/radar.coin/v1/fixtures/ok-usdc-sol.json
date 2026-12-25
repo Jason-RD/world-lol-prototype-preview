@@ -1,0 +1,56 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/radar/coins/solana/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  },
+  "body": {
+    "schemaVersion": "radar.coin@1",
+    "coin": {
+      "chain": "solana",
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin"
+    },
+    "rugVerdict": {
+      "state": "read",
+      "value": {
+        "verdict": "clean",
+        "reasons": [
+          "liquidity deep across several venues",
+          "no mint authority held"
+        ]
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "radar:verdict"
+    },
+    "launch": {
+      "state": "read",
+      "value": {
+        "launchedAt": "2020-03-16T00:00:00Z",
+        "launchpad": null
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "radar:launch"
+    },
+    "authorities": {
+      "state": "read",
+      "value": {
+        "mint": "held",
+        "freeze": "held"
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "radar:authorities"
+    },
+    "liquidityLock": {
+      "state": "read",
+      "value": {
+        "lockedBps": 0,
+        "unlockAt": null
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "radar:locks"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "route": "wrb",
+  "status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/v1/wrb?week=2026-W51"
+  },
+  "body": {
+    "error": {
+      "code": "UNAUTHENTICATED",
+      "message": "the WRB report needs a staff session",
+      "retryable": false
+    }
+  }
+}

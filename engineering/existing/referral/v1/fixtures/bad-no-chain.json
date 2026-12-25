@@ -1,0 +1,26 @@
+{
+  "mustFail": "no chain field (L0-P2-01): copy of ok-get with every chain removed",
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/refer"
+  },
+  "body": {
+    "schemaVersion": "referral@1",
+    "referral": {
+      "code": "FIXTURE1",
+      "link": "https://world.lol/r/FIXTURE1",
+      "referredCount": 3,
+      "earned": {
+        "state": "read",
+        "value": {
+          "lol": "12.5"
+        },
+        "readAt": "2026-12-17T11:59:30Z",
+        "source": "L8 ledger"
+      },
+      "referredBy": "FRIEND01"
+    }
+  }
+}

@@ -1,24 +1,22 @@
-# world.lol · Round 4 · Pass 13 candidate
+# world.lol · Round 4 · Pass 14 candidate
 
-**Demo only.** Extract the complete ZIP and open [phone](pages/home/phone.html) or [desktop](pages/home/desktop.html). Keep the folders together. No server, keys or wallet extension are needed. External source links need an internet connection. The storefront follows device color settings and offers Light and Dark in the footer.
+**Offline demo.** Unzip the entire archive. Start at [phone](pages/home/phone.html) or [desktop](pages/home/desktop.html) in a modern browser. Keep the files together. Use fresh site data for a clean first visit. All connections, quotes, signatures and settlements are simulated. The browser follows the device theme until you select another theme in Settings.
 
-## Five minutes with the build
+## Try these paths
 
-1. **Change shoppers.** Select the Demo control beside the logo. Open **Why this layout**. Try the Solana meme sniper, concentrated BTC holder and multi-cycle whale. The first opens an hourly table. The other two open longer-range chart tiles. Use the global amount selector to change the next add. A wallet switch resets demo balances.
-2. **Inspect ONDO.** Use search and choose ONDO. Below the chart and buying controls, open **Insider & Top-Holder Pulse**. Switch from 7D to 30D and back. The issuer contract contributes to the top-ten percentage and stays outside the activity counts. Open the Story and X cards to inspect dates, draft summary and links.
-3. **Follow a wallet.** Select the ONDO row starting with `0xb829e6`. Open Back to check scroll restoration. You can also paste `0xb829e684df8e31b402a4d4aedf3bbc18a52e7589` into search. Try WIF to see a labeled simulated holder. ETH demonstrates the missing-data state.
-4. **Copy a portfolio.** Pick **Shopping wallet** and return to the ONDO address. Select **Copy their top 3 as a pack**. The $100 goes to CAP, SENT and LIT at $43, $32 and $25. Open Cart → Check out → Transaction & Signature Map. Check the four simulated prompts, the $100.53 total and 25 LOL on the receipt. Use the other-token plus buttons for individual adds.
-5. **Exercise the earlier checkout.** Select Shopping wallet again. Type `sol 100, eth, wif 25`. Check the three delivery lines and 56.25 LOL. Try the trouble wallet for an alternative route and a network-fee explanation. The mobile Cart stays in the tab bar.
+1. **Start cold.** Tap the filter icon beside the quick-add amount. Pick $10, $25 or $50. Select 1h and check Popular. Its change uses the matching hourly evidence. Where only two prices are available the chart shows two points.
+2. **Switch perspective.** Open Demo beside the logo. Try the Solana meme sniper, BTC holder and recovery wallet. Check the hourly table, the half-BTC headline, and the explanation when a balance cannot cover gas. A rapid switch keeps the Popular section in the DOM.
+3. **Explore.** Scroll past the short opening program to Explore the market. Repeat on an aisle such as AI, DePIN, Lending or Layer 2. Select a period and drag the grip, use the arrow buttons or focus the grip and press the arrow keys. Reload to check that the order persists. Reset order acts on the current discovery list. The original customizable shelves remain separate.
+4. **Check the calculator.** Perps → Position & Hedge Simulator → VOL → BTC holding → enter 1200 → 50%. Inspect the initial −$600 BTC exposure and $100 position size. Choose iBULL to see the BTC component of a mixed basket, or iVOL to see long exposure. Change periods and compare the observed NAV dates. Open a token to see its own calculator.
+5. **Try an order.** Pick Funded buyer. Paste “sol 100, eth, wif 25” into search. Add the three lines, open the Cart tab and review the transaction map. Check **56.25 LOL** before using the simulated wallet. Try a Perp Token separately and inspect the first-add confirmation. In recovery mode, review insufficient balances and choose a different source.
+6. **Explore holder data.** Open ONDO, expand the holder panel, follow a wallet and go back. Watch for profile labels, unavailable fields, dated posts and scroll restoration. No intelligence bundle loads on the Home critical path.
 
-The demo uses Dec 23 spot data and Dec 25 Ensemble and intelligence snapshots. Wallet profiles and balance changes are local. “Live X” shows the supplied dated capture. Nothing refreshes from X, broadcasts a transaction or moves funds.
+## Files worth opening
 
-## Handoff
+- [Screenshot review](screenshots/index.html) groups the light and dark captures by viewport and screen.
+- [Verification](Pass14-TEST-REPORT.md) and [open items](Pass14-OPEN-ITEMS.md) cover evidence, budget, assumptions and release gates.
+- [Formula v1.1](ai-formula/storefront-formula-v1.1.json), [ranking source](ai-formula/formula-engine.js) and [paired benchmark](ai-formula/SIM-100K-REPORT.md) distinguish captured merchandising from hypothetical response.
+- [Module kit](prod-kit/README.md) and [lane handoff](engineering/18-LANE-INTEGRATION-AND-DELTA-SPEC.md) explain reuse and service contracts. Code in source/ builds the complete offline store. The module kit contains dependency-free building blocks.
+- [Integrity manifest](SHA256SUMS.txt) covers all files except itself. From the extracted directory, run **sha256sum -c SHA256SUMS.txt** before rebuilding or rerunning captures.
 
-- [Verification report](Pass13-TEST-REPORT.md) · [Limits and open items](Pass13-OPEN-ITEMS.md) · [Implementation](engineering/PASS13.md)
-- [Screenshot review](screenshots/index.html) · [Acceptance suite](pass13-acceptance.js) · [New checks](evidence/pass13.cjs) · [Full run logs](evidence/checks/matrix/)
-- [Intelligence specification](inputs/token-intel/TOKEN-INTEL-AND-WALLET-PAGES-SPEC.md) · [Wallet specification](inputs/personalization/WALLET-PERSONALIZATION-SPEC.md) · [Pass 12 independent audit](inputs/pass12-simulation/PASS12-INDEPENDENT-AUDIT.md)
-- [SHA-256 manifest](SHA256SUMS.txt) covers every other file in the package. Run `sha256sum -c SHA256SUMS.txt` at the extracted root before editing or installing dependencies.
-
-## Reproduce locally
-
-Use Node 24. Inside `source/` run `npm install`, then `npx playwright install chromium`. Use `npm run build` to rebuild the distribution. Keep the sibling `inputs/` and `ai-formula/` directories in place. At the extracted root run `node pass13-acceptance.js` for all four pairings. Set `CAPTURE=1` for screenshots or `CHROME_BIN` for an existing Chromium executable. Older tests and prior reports record earlier builds.
+No real purchase, deployment, social feed refresh, revenue-share rate or signing permission is included.

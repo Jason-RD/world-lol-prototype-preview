@@ -1,0 +1,101 @@
+{
+  "id": "btc_hodler",
+  "pass12Id": null,
+  "name": "Concentrated BTC holder",
+  "tagline": "$85K, 88% in BTC and wrapped BTC on Ethereum. Buys rarely and holds for years.",
+  "group": "Blue-Chip HODLers",
+  "tier": "affluent",
+  "connected": true,
+  "totalUsd": 85000,
+  "chains": [
+    "ethereum"
+  ],
+  "chainMixPct": {
+    "ethereum": 100
+  },
+  "holdings": [
+    {
+      "symbol": "WBTC",
+      "chain": "ethereum",
+      "usd": 52000,
+      "amount": 1.11197,
+      "assetGroup": "BTC",
+      "kind": "blue",
+      "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+      "sharePct": 61.2
+    },
+    {
+      "symbol": "CBBTC",
+      "chain": "ethereum",
+      "usd": 22800,
+      "amount": 0.487555,
+      "assetGroup": "BTC",
+      "kind": "blue",
+      "catalogNote": "demo placeholder price; not in the Pass 12 catalog",
+      "sharePct": 26.8
+    },
+    {
+      "symbol": "ETH",
+      "chain": "ethereum",
+      "usd": 6000,
+      "amount": 4.00101,
+      "assetGroup": "ETH",
+      "kind": "blue",
+      "catalogId": "ethereum",
+      "sharePct": 7.1
+    },
+    {
+      "symbol": "USDC",
+      "chain": "ethereum",
+      "usd": 4200,
+      "amount": 4202.15,
+      "assetGroup": "USDC",
+      "kind": "stable",
+      "catalogId": "usd-coin",
+      "sharePct": 4.9
+    }
+  ],
+  "activity30d": {
+    "swapCount": 1,
+    "avgTradeUsd": 2500,
+    "medianHoldDays": 420,
+    "preferredTimeframe": "30d",
+    "lastSwapHoursAgo": 530
+  },
+  "concentration": {
+    "topAssetSymbol": "BTC",
+    "topAssetSharePct": 88,
+    "topNonStableSymbol": "BTC",
+    "topNonStableSharePct": 88,
+    "stablecoinSharePct": 4.9,
+    "memeSharePct": 0,
+    "blueChipSharePct": 95.1,
+    "defiSharePct": 0,
+    "aiGamingSharePct": 0,
+    "perpSharePct": 0,
+    "distinctCoins": 2
+  },
+  "lolBalance": {
+    "waiting": 0,
+    "collected": 0
+  },
+  "gasStatus": {
+    "level": "ok",
+    "lowOn": [],
+    "note": "Has ETH for network fees."
+  },
+  "sampleAddress": {
+    "label": "demo_simulation",
+    "evm": "0xB7c4…19aE"
+  },
+  "recentViews": [],
+  "cart": [],
+  "orders": null,
+  "story": "Long-time BTC holder. Almost everything rides on one coin, so a short-BTC Perp Token is the relevant hedge to show, with its real results.",
+  "expect": {
+    "sizeBand": "affluent",
+    "chainProfile": "single_ethereum",
+    "concentrationRisk": "extreme",
+    "traderStyle": "bluechip_hodler"
+  }
+}

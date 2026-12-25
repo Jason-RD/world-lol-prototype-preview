@@ -1,0 +1,25 @@
+{
+  "route": "pause",
+  "status": 200,
+  "request": {
+    "method": "POST",
+    "path": "/v1/desk/switches/buying/pause",
+    "body": {
+      "reason": "fixture: price feed stale"
+    }
+  },
+  "body": {
+    "schemaVersion": "admin.desk@1",
+    "switch": {
+      "name": "buying",
+      "state": "paused",
+      "by": "staff-fixture-0001",
+      "at": "2026-12-17T12:00:00Z",
+      "reason": "fixture: price feed stale"
+    },
+    "deskLog": {
+      "seq": 1,
+      "at": "2026-12-17T12:00:00Z"
+    }
+  }
+}

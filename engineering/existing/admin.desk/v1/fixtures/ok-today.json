@@ -1,0 +1,50 @@
+{
+  "route": "today",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/desk/today"
+  },
+  "body": {
+    "schemaVersion": "admin.desk@1",
+    "day": "2026-12-17",
+    "readAt": "2026-12-17T12:00:00Z",
+    "steps": [
+      {
+        "n": 1,
+        "name": "Read the overnight report",
+        "count": 1
+      },
+      {
+        "n": 2,
+        "name": "Clear stuck orders",
+        "count": 0
+      },
+      {
+        "n": 3,
+        "name": "Check LOL minting",
+        "count": 0
+      },
+      {
+        "n": 4,
+        "name": "Pin or pull picks",
+        "count": 5
+      },
+      {
+        "n": 5,
+        "name": "Answer tickets",
+        "count": {
+          "state": "notRead",
+          "value": "not read",
+          "readAt": "2026-12-17T12:00:00Z",
+          "reason": "ticket store down"
+        }
+      },
+      {
+        "n": 6,
+        "name": "Write the daily note",
+        "count": 0
+      }
+    ]
+  }
+}

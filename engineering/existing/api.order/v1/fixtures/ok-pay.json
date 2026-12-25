@@ -1,0 +1,53 @@
+{
+  "route": "pay",
+  "status": 200,
+  "request": {
+    "method": "POST",
+    "path": "/v1/orders/order-fixture-0001/pay",
+    "headers": {
+      "x-device-id": "dev-fixture-0001",
+      "x-world-simulation": "1"
+    },
+    "body": {
+      "payload": {
+        "domain": "world.lol/test-purchase/v1",
+        "environment": "staging",
+        "orderId": "order-fixture-0001",
+        "runId": "walk-00000000-0000",
+        "quoteId": "quote-fixture-0001",
+        "total": {
+          "minor": 502,
+          "currency": "USD"
+        },
+        "payerPublicKey": "FakePayer1111111111111111111111111111111111",
+        "expiresAt": "2026-12-17T12:01:10Z",
+        "nonce": "0123456789abcdef0123456789abcdef"
+      },
+      "algorithm": "ed25519",
+      "signature": "FAKE-SIGNATURE-NOT-VALID"
+    }
+  },
+  "body": {
+    "schemaVersion": "api.order@1",
+    "order": {
+      "orderId": "order-fixture-0001",
+      "quoteId": "quote-fixture-0001",
+      "cartId": "cart-fixture-0001",
+      "status": "settled",
+      "chain": "solana",
+      "total": {
+        "minor": 502,
+        "currency": "USD"
+      },
+      "simulation": true,
+      "idempotencyKey": "walk-00000000-0000",
+      "runId": "walk-00000000-0000",
+      "createdAt": "2026-12-17T12:00:20Z"
+    },
+    "settlement": {
+      "settlementId": "settle-fixture-0001",
+      "simulated": true,
+      "recordedAt": "2026-12-17T12:00:40Z"
+    }
+  }
+}

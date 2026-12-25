@@ -1,0 +1,63 @@
+{
+  "mustFail": "no chain field (L0-P2-01): copy of ok-pepe-meme-fee with every chain removed",
+  "route": "create",
+  "status": 201,
+  "request": {
+    "method": "POST",
+    "path": "/v1/quote",
+    "headers": {
+      "x-device-id": "dev-fixture-0001",
+      "x-world-simulation": "1"
+    },
+    "body": {
+      "cartId": "cart-fixture-0002"
+    }
+  },
+  "body": {
+    "schemaVersion": "api.quote@1",
+    "quote": {
+      "quoteId": "quote-fixture-0002",
+      "cartId": "cart-fixture-0002",
+      "lines": [
+        {
+          "lineId": "line-1",
+          "coin": {
+            "address": "0x6982508145454Ce325dDbE47a25d4ec3d2311933",
+            "symbol": "PEPE",
+            "name": "Pepe"
+          },
+          "priceUsd": "0.0000112",
+          "tokenAmount": "446428.57",
+          "spend": {
+            "minor": 500,
+            "currency": "USD"
+          },
+          "feeBps": 100,
+          "fee": {
+            "minor": 5,
+            "currency": "USD"
+          }
+        }
+      ],
+      "subtotal": {
+        "minor": 500,
+        "currency": "USD"
+      },
+      "fee": {
+        "minor": 5,
+        "currency": "USD"
+      },
+      "networkCost": {
+        "minor": 40,
+        "currency": "USD"
+      },
+      "total": {
+        "minor": 545,
+        "currency": "USD"
+      },
+      "quotedAt": "2026-12-17T12:00:10Z",
+      "expiresAt": "2026-12-17T12:01:10Z",
+      "ttlSeconds": 60
+    }
+  }
+}

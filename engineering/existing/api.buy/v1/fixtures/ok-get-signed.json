@@ -1,0 +1,44 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/buy/orders/buy-fixture-0002",
+    "headers": {
+      "x-device-id": "dev-fixture-0001"
+    }
+  },
+  "body": {
+    "schemaVersion": "api.buy@1",
+    "order": {
+      "orderId": "buy-fixture-0002",
+      "quoteId": "quote-fixture-0001",
+      "kind": "buy",
+      "state": "SIGNED",
+      "chain": "solana",
+      "payer": {
+        "chain": "solana",
+        "address": "FixturePayer11111111111111111111111111111111"
+      },
+      "total": {
+        "minor": 502,
+        "currency": "USD"
+      },
+      "idempotencyKey": "buy-00000000-0000",
+      "createdAt": "2026-12-17T12:00:20Z",
+      "signedAt": "2026-12-17T12:00:40Z"
+    },
+    "events": [
+      {
+        "state": "QUOTED",
+        "at": "2026-12-17T12:00:20Z"
+      },
+      {
+        "state": "SIGNED",
+        "at": "2026-12-17T12:00:40Z"
+      }
+    ],
+    "receipt": null,
+    "feeEntry": null
+  }
+}

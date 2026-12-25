@@ -1,0 +1,15 @@
+{
+  "route": "get",
+  "status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/v1/profile"
+  },
+  "body": {
+    "error": {
+      "code": "UNAUTHENTICATED",
+      "message": "sign in with a wallet first",
+      "retryable": false
+    }
+  }
+}

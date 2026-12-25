@@ -1,0 +1,31 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/search?q=pepe&limit=20"
+  },
+  "body": {
+    "schemaVersion": "api.search@1",
+    "query": "pepe",
+    "results": [
+      {
+        "coin": {
+          "chain": "ethereum",
+          "address": "0x6982508145454Ce325dDbE47a25d4ec3d2311933",
+          "symbol": "PEPE",
+          "name": "Pepe"
+        },
+        "price": {
+          "state": "read",
+          "value": {
+            "usd": "0.0000112"
+          },
+          "readAt": "2026-12-17T11:59:30Z",
+          "source": "lake:jupiter"
+        }
+      }
+    ],
+    "nextCursor": null
+  }
+}

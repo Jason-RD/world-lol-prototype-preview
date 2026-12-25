@@ -1,0 +1,46 @@
+{
+  "mustFail": "no chain field (L0-P2-01): copy of ok-pepe with every chain removed",
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/signals/coins/ethereum/0x6982508145454Ce325dDbE47a25d4ec3d2311933"
+  },
+  "body": {
+    "schemaVersion": "signals.coin@1",
+    "coin": {
+      "address": "0x6982508145454Ce325dDbE47a25d4ec3d2311933",
+      "symbol": "PEPE",
+      "name": "Pepe"
+    },
+    "hotScore": {
+      "state": "read",
+      "value": {
+        "score": 81,
+        "band": "hot"
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "signals:hot"
+    },
+    "warnings": {
+      "state": "read",
+      "value": [
+        {
+          "code": "HIGH_VOLATILITY",
+          "text": "Price moved more than 20% in 24 hours."
+        }
+      ],
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "signals:warnings"
+    },
+    "sellTest": {
+      "state": "read",
+      "value": {
+        "result": "pass",
+        "taxBps": 0
+      },
+      "readAt": "2026-12-17T11:59:30Z",
+      "source": "signals:selltest"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "route": "create",
+  "status": 201,
+  "request": {
+    "method": "POST",
+    "path": "/v1/quote",
+    "headers": {
+      "x-device-id": "dev-fixture-0001",
+      "x-world-simulation": "1"
+    },
+    "body": {
+      "cartId": "cart-fixture-0001"
+    }
+  },
+  "body": {
+    "schemaVersion": "api.quote@1",
+    "quote": {
+      "quoteId": "quote-fixture-0001",
+      "cartId": "cart-fixture-0001",
+      "lines": [
+        {
+          "lineId": "line-1",
+          "coin": {
+            "chain": "solana",
+            "address": "So11111111111111111111111111111111111111112",
+            "symbol": "SOL",
+            "name": "Solana"
+          },
+          "priceUsd": "142.37",
+          "tokenAmount": "0.0349",
+          "spend": {
+            "minor": 500,
+            "currency": "USD"
+          },
+          "feeBps": 25,
+          "fee": {
+            "minor": 1,
+            "currency": "USD"
+          }
+        }
+      ],
+      "subtotal": {
+        "minor": 500,
+        "currency": "USD"
+      },
+      "fee": {
+        "minor": 1,
+        "currency": "USD"
+      },
+      "networkCost": {
+        "minor": 1,
+        "currency": "USD"
+      },
+      "total": {
+        "minor": 502,
+        "currency": "USD"
+      },
+      "quotedAt": "2026-12-17T12:00:10Z",
+      "expiresAt": "2026-12-17T12:01:10Z",
+      "ttlSeconds": 60
+    }
+  }
+}

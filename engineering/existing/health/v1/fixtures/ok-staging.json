@@ -1,0 +1,40 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/health"
+  },
+  "body": {
+    "schemaVersion": "health@1",
+    "service": "store-api",
+    "lane": "L2",
+    "environment": "staging",
+    "commit": "a2111cff2a70685e207ded6517ba37283ef7f3a9",
+    "release": null,
+    "flags": [
+      {
+        "name": "STORE_PROFILE",
+        "on": true
+      },
+      {
+        "name": "STORE_ALERTS",
+        "on": true
+      },
+      {
+        "name": "STORE_REFERRALS",
+        "on": true
+      }
+    ],
+    "lake": {
+      "binding": "staging",
+      "access": "read-only"
+    },
+    "paymentProvider": "simulated",
+    "dataSource": {
+      "mode": "live",
+      "readAt": "2026-12-17T11:59:30Z"
+    },
+    "readAt": "2026-12-17T12:00:00Z"
+  }
+}

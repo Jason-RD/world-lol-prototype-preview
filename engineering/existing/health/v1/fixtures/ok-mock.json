@@ -1,0 +1,27 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/health"
+  },
+  "body": {
+    "schemaVersion": "health@1",
+    "service": "mock-server",
+    "lane": "L0",
+    "environment": "mock",
+    "commit": null,
+    "release": null,
+    "flags": [],
+    "lake": {
+      "binding": "none",
+      "access": "none"
+    },
+    "paymentProvider": "simulated",
+    "dataSource": {
+      "mode": "fixture",
+      "readAt": null
+    },
+    "readAt": "2026-12-17T12:00:00Z"
+  }
+}

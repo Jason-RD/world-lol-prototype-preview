@@ -1,0 +1,1530 @@
+{
+  "$schema_note": "world.lol storefront formula config. Machine-readable twin of WORLD-LOL-AI-OPTIMIZATION-FORMULA.md v1.0 (Dec 25, 2026). If the two disagree, this file wins for code.",
+  "version": "1.0",
+  "updated": "2026-12-25",
+  "labels": {
+    "V": "verified in source artifacts or Pass 9 code",
+    "D": "starting default set by this formula, not measured; tunable only within bounds",
+    "T": "target from Astra section 11; needs live traffic; not a result"
+  },
+  "north_star": {
+    "id": "net_fee_revenue_per_visitor",
+    "definition": "sum of world.lol fee on each line of completed orders / unique visitors",
+    "decomposition": "first_add_rate * checkout_completion_given_add * avg_order_value * effective_fee_rate + pack_and_upsell_attach_contribution",
+    "conditions": [
+      "checkout completion must not fall",
+      "every price, fee, chart, exposure label and sell check must stay true"
+    ],
+    "fees": {
+      "formula": "feeOf(usd, bps) = round(round(usd*100) * bps / 100) / 100",
+      "meme_bps": 100,
+      "other_coin_bps": 25,
+      "perp_token_bps": 0,
+      "lol_per_fee_cent_era1": 1,
+      "source": "V"
+    },
+    "regression_totals": {
+      "sol100_eth25_wif25": {
+        "total_usd": 153.75,
+        "lol": 56.25
+      },
+      "ena25": {
+        "total_usd": 28.23
+      },
+      "source": "V"
+    }
+  },
+  "eligibility_gate": {
+    "source": "V",
+    "hard_block_fields": [
+      "hp",
+      "fails",
+      "hard_stop",
+      "rug",
+      "sellFailed"
+    ],
+    "hard_block_flags": [
+      "honeypot",
+      "rug",
+      "rugPull",
+      "sellFailed"
+    ],
+    "basic": [
+      "price present",
+      "for sale",
+      "not stock",
+      "not stable",
+      "not wrapped",
+      "vol24h > 0",
+      "has line or days >= 7",
+      "ASCII ticker"
+    ],
+    "pool_floor_usd": {
+      "home": 1000000,
+      "small_pages": 250000,
+      "other_pages": 500000
+    },
+    "small_pages": [
+      "lending",
+      "ai-agents",
+      "perp-dexs",
+      "hyperevm",
+      "robinhood",
+      "layer-2",
+      "gaming"
+    ],
+    "trade_depth": {
+      "trades_any_of": [
+        {
+          "dex_vol_24h_min_usd": 100000,
+          "room_min_usd": 1000
+        },
+        {
+          "dex_vol_24h_min_usd": 25000,
+          "room_min_usd": 10000
+        }
+      ],
+      "last_resort_fill": {
+        "dex_vol_24h_min_usd": 50000,
+        "room_min_usd": 2500
+      },
+      "room_definition": "1% of pools on the delivery chain"
+    },
+    "min_age_days": {
+      "default": 90,
+      "meme": 30
+    },
+    "min_holders_if_known": 1000,
+    "exclude_if_d30_lte_pct": -60,
+    "admin_exception": {
+      "sole_reason": "trap",
+      "allowed_powers": [
+        "canPauseTransfers",
+        "freezable",
+        "blacklist"
+      ],
+      "min_mcap_usd": 100000000,
+      "min_age_days": 365,
+      "min_holders": 10000,
+      "note": "merchandising rule only; does not certify the coin; sell check still applies"
+    },
+    "unread_contract": {
+      "only_on_own_chain_page": true,
+      "sole_reason": "contract",
+      "min_age_days": 90,
+      "never_slot_1": true
+    },
+    "opening_five_requires_full_chart_history_for_tab": true
+  },
+  "opening_score": {
+    "source": "V",
+    "lvol": "log10(max(1.5, vol24h / 1000000))",
+    "pace": {
+      "missing_both_and_mcap_gte_usd": {
+        "mcap_usd": 500000000,
+        "value": 1
+      },
+      "missing_both_and_mcap_lt": 0,
+      "otherwise": "min(pace_cap, max(x1 or 0, x7 or 0))",
+      "pace_cap": 2,
+      "pace_cap_bounds_D": [
+        1.5,
+        2.5
+      ]
+    },
+    "momentum": {
+      "formula": "1 + min(max(d1, 0), 15) / t",
+      "t_non_meme": 4,
+      "t_non_meme_bounds_D": [
+        3,
+        12
+      ],
+      "t_meme": 10,
+      "t_meme_bounds_D": [
+        8,
+        15
+      ]
+    },
+    "score": {
+      "meme_pages": "lvol * mom(c, 10)",
+      "other_pages": "max(1, pace) * lvol * mom(c, 4)"
+    },
+    "hot": "d1 >= 1 and vol24h >= volMin and (meme_page or pace >= 1)",
+    "vol_min_usd": {
+      "home": 10000000,
+      "meme_or_small": 2000000,
+      "other": 3000000
+    },
+    "vol_min_tunable_D": "plus or minus 50%",
+    "tie_break": [
+      "vol24h desc",
+      "pool desc",
+      "id asc"
+    ],
+    "leader_floor": "min(-1, market_median_d1 - 2.5)",
+    "other_tabs": {
+      "7D": {
+        "key": "x7",
+        "requires": "x7 >= 1.15"
+      },
+      "30D": {
+        "key": "v30",
+        "requires": "v30 > 0"
+      },
+      "meme_short_windows": {
+        "key": "min(pace_w, 2.5) * lvol * mom(c, 10)",
+        "requires": "pace_w >= 1.1 and usd_w >= 5000"
+      }
+    },
+    "chain_aisle_100bps_cap_in_first_five": 1,
+    "dedupe_by_uppercase_ticker": true,
+    "min_tiles_down_coins_fill": {
+      "default": 4,
+      "home": 5
+    },
+    "red_day_stress": {
+      "shifts_points": [
+        -4,
+        -6,
+        -10
+      ],
+      "min_tiles": {
+        "home": 5,
+        "hyperevm": 2,
+        "other": 4
+      },
+      "home_minus6_label": "Largest today"
+    },
+    "third_metric_rule": "Pace on all cards if every opening card has it for the tab, else 'vs mkt' on all",
+    "pool_display": "estimated, prefixed with ~",
+    "tunable_by_experiment": [
+      "momentum t",
+      "pace cap",
+      "volMin"
+    ],
+    "not_tunable_without_second_ai_review": [
+      "eligibility gate",
+      "100 bps cap",
+      "dedupe",
+      "red-day floors",
+      "shelf 1 slot order"
+    ]
+  },
+  "home_shelf_order": {
+    "source": "V",
+    "fixed_shelves": [
+      1,
+      2
+    ],
+    "reorderable_by_experiment": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "shopper_saved_order_wins": true,
+    "hidden_shelf_closes_gap": true,
+    "shelves": [
+      {
+        "n": 1,
+        "title": "Market",
+        "who": "everyone"
+      },
+      {
+        "n": 2,
+        "title_connected": "Popular · not in your wallet yet",
+        "title_disconnected": "Most swapped in 24 hours",
+        "who": "everyone"
+      },
+      {
+        "n": 3,
+        "title": "Perp Tokens",
+        "subtitle": "Several times the move, up or down. By Ensemble.",
+        "who": "open regions"
+      },
+      {
+        "n": 4,
+        "title": "Keep shopping",
+        "who": "returning visitors"
+      },
+      {
+        "n": 5,
+        "title": "Buy 3 as a pack",
+        "subtitle": "Three coins, one tap",
+        "who": "everyone"
+      },
+      {
+        "n": 6,
+        "title": "The meme board",
+        "who": "everyone"
+      },
+      {
+        "n": 7,
+        "title": "Moving both ways",
+        "who": "everyone"
+      },
+      {
+        "n": 8,
+        "title": "A faster week",
+        "subtitle": "Trading more this week than in the month before",
+        "who": "everyone"
+      },
+      {
+        "n": 9,
+        "title": "What whales are doing",
+        "who": "everyone"
+      },
+      {
+        "n": 10,
+        "title": "Blue chips",
+        "who": "everyone"
+      },
+      {
+        "n": "11+",
+        "title": "Remaining Pass 9 shelves",
+        "who": "everyone"
+      }
+    ]
+  },
+  "shelf2_popular_not_owned": {
+    "source": "V",
+    "candidate_pool": "Pass 9 eligible Home pool",
+    "exclude": [
+      "opening five",
+      "blocked assets",
+      "stocks",
+      "wrapped duplicates",
+      "coins without full chart history for the tab"
+    ],
+    "bot_filter": {
+      "metric": "avg_trade = dex_volume_24h / swaps_24h",
+      "min_avg_trade_usd": 50,
+      "fallback_if_fewer_than": 5,
+      "fallback_min_avg_trade_usd": 25,
+      "min_avg_trade_bounds_D": [
+        25,
+        150
+      ],
+      "fallback_bounds_D": [
+        10,
+        50
+      ]
+    },
+    "connected_wallet": {
+      "exclude_held_usd_gte": 1,
+      "held_across": "any chain",
+      "exclude_in_cart_at_build_time": true,
+      "title": "Popular · not in your wallet yet",
+      "subtitle": "Most swapped in 24 hours across the pools we track · Dec 23"
+    },
+    "disconnected": {
+      "title": "Most swapped in 24 hours",
+      "subtitle": "Across the pools we track · Dec 23"
+    },
+    "rank_by": "swaps_24h desc",
+    "rank_key_options_D": [
+      "swaps_24h",
+      "swaps_24h * pace"
+    ],
+    "tie_break": [
+      "dex_volume_24h desc",
+      "delivery_chain_liquidity desc",
+      "asset_id asc"
+    ],
+    "dedupe": [
+      "underlying asset",
+      "uppercase ticker"
+    ],
+    "return_count": 12,
+    "return_count_bounds_D": [
+      8,
+      16
+    ],
+    "visible_desktop": 5,
+    "rebuild_on": [
+      "page load",
+      "wallet switch",
+      "completed purchase"
+    ],
+    "never_rebuild_on": [
+      "add to cart"
+    ],
+    "added_coin_stays_in_place_with_red_count": true,
+    "copy_rule": "tracked DEX swaps, never described as world.lol customer purchases until own order data exists",
+    "snapshot_check_disconnected": [
+      {
+        "sym": "PUMP",
+        "swaps_24h": 124885
+      },
+      {
+        "sym": "SKYAI",
+        "swaps_24h": 80786
+      },
+      {
+        "sym": "DGAI",
+        "swaps_24h": 65939
+      },
+      {
+        "sym": "VVV",
+        "swaps_24h": 61865
+      },
+      {
+        "sym": "VIRTUAL",
+        "swaps_24h": 38442
+      }
+    ]
+  },
+  "packs": {
+    "source": "V",
+    "split_pct": {
+      "anchor": 50,
+      "companion_1": 25,
+      "companion_2": 25
+    },
+    "split_bounds_D": {
+      "anchor": [
+        40,
+        60
+      ],
+      "companion_min_each": 20
+    },
+    "default_notional_usd": 100,
+    "default_notional_options_D": [
+      50,
+      100,
+      250
+    ],
+    "follows_buy_box_amount": false,
+    "edit_sheet": [
+      "$50",
+      "$100",
+      "$250",
+      "Custom",
+      "equal split",
+      "remove"
+    ],
+    "presets_on_page": false,
+    "placement": {
+      "coin_page_phone": "directly under Add to Cart; title, logos, total visible at 390x844; max height 210 px",
+      "coin_page_desktop": "main column under chart and metrics; Add all 3 visible at 1440x900",
+      "home": "shelf 5, three packs",
+      "spot_aisles": "one pack under opening row from first aisle coin whose pack totals <= $102; else none"
+    },
+    "no_pack_for": [
+      "stablecoins",
+      "stocks",
+      "Perp Tokens"
+    ],
+    "recipe_rows": [
+      {
+        "anchor": "SOL",
+        "companions": [
+          "JUP",
+          "RAY",
+          "JTO"
+        ]
+      },
+      {
+        "anchor": "BTC",
+        "companions": [
+          "SOL",
+          "ETH on Base",
+          "HYPE",
+          "JUP"
+        ]
+      },
+      {
+        "anchor": "ETH",
+        "companions": [
+          "SOL",
+          "HYPE",
+          "VIRTUAL",
+          "JUP"
+        ]
+      },
+      {
+        "anchor": "HYPE",
+        "companions": [
+          "SOL",
+          "JUP",
+          "RAY"
+        ]
+      },
+      {
+        "anchor": "memes (WIF, BONK, PENGU, others)",
+        "companions": [
+          "WIF",
+          "BONK",
+          "PENGU",
+          "FARTCOIN"
+        ]
+      },
+      {
+        "anchor": "AI, AI-agent, DePIN (VVV, VIRTUAL, RENDER, others)",
+        "companions": [
+          "VVV",
+          "VIRTUAL",
+          "RENDER"
+        ]
+      },
+      {
+        "anchor": "Solana coins (JUP, RAY, JTO, others)",
+        "companions": [
+          "SOL",
+          "JUP",
+          "RAY",
+          "JTO"
+        ]
+      },
+      {
+        "anchor": "Base coins (MORPHO, BIO, ZEN, others)",
+        "companions": [
+          "VIRTUAL",
+          "VVV",
+          "MORPHO"
+        ]
+      },
+      {
+        "anchor": "BNB coins (ASTER, CAKE, TWT, others)",
+        "companions": [
+          "CAKE",
+          "ASTER",
+          "TWT"
+        ]
+      },
+      {
+        "anchor": "everything else (ENA, LINK, ONDO, gold)",
+        "companions": [
+          "SOL",
+          "JUP",
+          "HYPE"
+        ]
+      }
+    ],
+    "multi_row_rule": "use the first matching row",
+    "companion_checks": [
+      "buyable now",
+      "not the anchor",
+      "not already in cart",
+      "real chart history for selected tab",
+      "network cost <= 1% of its line",
+      "coins the wallet does not hold go first",
+      "passes eligibility gate"
+    ],
+    "companion_network_cost_max_share_of_line": 0.01,
+    "fallback_companions": [
+      "SOL",
+      "JUP",
+      "HYPE"
+    ],
+    "if_still_short": "show no pack",
+    "friction": {
+      "formula": "(quoted_total - coins_notional) / coins_notional",
+      "home_or_aisle_max_total_usd_for_100_of_coins": 102,
+      "home_or_aisle_max_friction": 0.02,
+      "tunable_D": "cap may tighten below $102, never loosen above it"
+    },
+    "home_rank_D": [
+      "passes $102 cap",
+      "expected fee = notional x weighted fee rate desc",
+      "friction asc",
+      "combined 24h swaps desc"
+    ],
+    "home_packs": [
+      {
+        "name": "Solana starter",
+        "lines": [
+          [
+            "SOL",
+            50
+          ],
+          [
+            "JUP",
+            25
+          ],
+          [
+            "RAY",
+            25
+          ]
+        ],
+        "total_usd": 100.28,
+        "lol": 25
+      },
+      {
+        "name": "AI trio",
+        "lines": [
+          [
+            "VVV",
+            50
+          ],
+          [
+            "VIRTUAL",
+            25
+          ],
+          [
+            "RENDER",
+            25
+          ]
+        ],
+        "total_usd": 100.72,
+        "lol": 25
+      },
+      {
+        "name": "Meme trio",
+        "lines": [
+          [
+            "WIF",
+            50
+          ],
+          [
+            "BONK",
+            25
+          ],
+          [
+            "PENGU",
+            25
+          ]
+        ],
+        "total_usd": 101.03,
+        "total_is_estimate": true,
+        "lol": 100,
+        "lol_is_estimate": true
+      }
+    ],
+    "excluded_from_home_until_cap_met": [
+      {
+        "name": "Three majors",
+        "lines": [
+          [
+            "BTC",
+            50
+          ],
+          [
+            "ETH",
+            25
+          ],
+          [
+            "SOL",
+            25
+          ]
+        ],
+        "total_usd": 106.26,
+        "network_cost_usd": 6.01,
+        "possible_fix": "ETH delivered on Base"
+      }
+    ],
+    "behavior": {
+      "all_or_nothing": true,
+      "names_blocking_coin": true,
+      "merges_with_cart": true,
+      "shows_extra_cost": true,
+      "undo_seconds": 6,
+      "undo_removes_exactly_pack_amounts": true,
+      "never_contains_perp_token": true,
+      "leveraged_packs": "separate explicit product, never silent substitute",
+      "cart_max_lines": 20
+    }
+  },
+  "charts": {
+    "source": "V",
+    "cases": [
+      {
+        "case": 1,
+        "when": "full history for tab",
+        "render": "draw it",
+        "allowed_in_opening_five": true
+      },
+      {
+        "case": 2,
+        "when": "no history for tab but longer real series",
+        "render": "draw longer series and relabel whole card (GRIFFAIN on 1D becomes 7D)",
+        "allowed_in_opening_five": false
+      },
+      {
+        "case": 3,
+        "when": "only two prices",
+        "render": "two dots, no line, label '2 prices'",
+        "allowed_in_opening_five": false
+      },
+      {
+        "case": 4,
+        "when": "no history",
+        "render": "no card on Home or aisle opening row; sorts last in aisle with 'Price history unavailable'",
+        "allowed_in_opening_five": false
+      }
+    ],
+    "missing_history_listings": 14,
+    "missing_history_file": "evidence/missing-history.csv",
+    "forbidden_text": [
+      "2 pts"
+    ],
+    "dashed_price_line_allowed": false,
+    "invented_paths_allowed": false
+  },
+  "catalyst_cues": {
+    "source": "V",
+    "max_per_card": 1,
+    "max_per_opening_five": 3,
+    "green_only": true,
+    "data_must_cover_selected_period": true,
+    "priority": [
+      {
+        "rank": 1,
+        "cue": "3× volume",
+        "when": "pace >= 3.0"
+      },
+      {
+        "rank": 2,
+        "cue": "2× volume",
+        "when": "pace >= 2.0"
+      },
+      {
+        "rank": 3,
+        "cue": "Heavy buying",
+        "when": "buys >= 70% of at least 500 trades"
+      },
+      {
+        "rank": 4,
+        "cue": "Whales long",
+        "when": "HeyZibi long-dollar share >= 70%"
+      },
+      {
+        "rank": 5,
+        "cue": "Volume rising",
+        "when": "pace >= 1.5"
+      }
+    ],
+    "thresholds": {
+      "pace_3x": 3,
+      "pace_2x": 2,
+      "heavy_buying_buy_share": 0.7,
+      "heavy_buying_min_trades": 500,
+      "whales_long_share": 0.7,
+      "pace_rising": 1.5
+    },
+    "threshold_bounds_D": "plus or minus 25%",
+    "overflow_rule": "if more qualify than allowed, keep highest priority, then highest pace",
+    "desktop": "name and cue, e.g. 'Ondo · 2× volume'; shorten name if both do not fit",
+    "phone": "cue replaces name except tickers of 2 characters or fewer; AI stays 'Artificial Inu'",
+    "quick_view_sentence": "Trading at 2.1 times its usual volume.",
+    "forbidden_cues": [
+      "vol spike",
+      "Fast breakout"
+    ],
+    "style": {
+      "phone_px": 10,
+      "desktop_px": 11,
+      "pill": false,
+      "emoji": false,
+      "color_background": false,
+      "flashing": false
+    },
+    "perp_token_cards": "no cue, no Vol label"
+  },
+  "upsells": {
+    "source": "V",
+    "small_order_note": {
+      "trigger": "network_cost / line_amount > 0.05",
+      "trigger_share": 0.05,
+      "trigger_share_bounds_D": [
+        0.03,
+        0.08
+      ],
+      "requires_same_network_cost_at_target": true,
+      "target_amount_usd": 100,
+      "target_amount_options_D": [
+        50,
+        100
+      ],
+      "copy": "Network cost is $3.17 whether you buy $25 or $100.  [Make it $100]",
+      "where": [
+        "under cart line",
+        "under Buy Box amount"
+      ],
+      "evidence": "ENA $25 totals $28.23 (13% over); ENA, BTC, ONDO, ETH run 11-13% over at $25; SOL $25 shows no note"
+    },
+    "cart_offer": {
+      "max_offers": 1,
+      "priority": [
+        {
+          "rank": 1,
+          "when": "cart holds two coins of a Home pack",
+          "copy": "Finish your Solana starter · Add RAY $25"
+        },
+        {
+          "rank": 2,
+          "when": "BTC in cart, region open, shopper opened a Perp Token page or #/perps this visit",
+          "copy": "iVOL row from the BTC page"
+        },
+        {
+          "rank": 3,
+          "when": "otherwise",
+          "copy": "first passing companion of the largest cart line from the pack table, at $25; nothing if its row says no pack"
+        }
+      ]
+    },
+    "checkout_offers": 0
+  },
+  "perp_tokens": {
+    "source": "V",
+    "category_name": "Perp Tokens",
+    "route": "#/perps/tokens",
+    "nav_order": [
+      "Perp Tokens",
+      "Perps"
+    ],
+    "home_shelf": 3,
+    "perps_page": "first shelf, with 'All 9 Perp Tokens' link",
+    "exposure_before_ticker_everywhere": true,
+    "shelf_order": [
+      {
+        "token": "iVOL",
+        "exposure": "6× long BTC",
+        "nav_usd": 0.02,
+        "d1_pct": 24.3,
+        "d30_pct": -90.4,
+        "since_sep30_pct": -99.2
+      },
+      {
+        "token": "VOL",
+        "exposure": "6× short BTC",
+        "nav_usd": 7.95,
+        "d1_pct": -23.5,
+        "d30_pct": -5.6,
+        "since_sep30_pct": 174.2
+      },
+      {
+        "token": "BULL",
+        "exposure": "3× long BTC + HYPE",
+        "nav_usd": 0.7,
+        "d1_pct": 8.8,
+        "d30_pct": -13.8,
+        "since_sep30_pct": -75.8
+      },
+      {
+        "token": "BEAR",
+        "exposure": "2× short BTC + ETH + SOL",
+        "nav_usd": 6.8,
+        "d1_pct": -6.5,
+        "d30_pct": 8.3,
+        "since_sep30_pct": 134.8
+      },
+      {
+        "token": "iBEAR",
+        "exposure": "2× long BTC + ETH + SOL",
+        "nav_usd": 0.84,
+        "d1_pct": 5.6,
+        "d30_pct": -21.6,
+        "since_sep30_pct": -70.9
+      },
+      {
+        "token": "iBULL",
+        "exposure": "3× short BTC + HYPE",
+        "nav_usd": 4.24,
+        "d1_pct": -8.8,
+        "d30_pct": -28.6,
+        "since_sep30_pct": 46.3
+      }
+    ],
+    "data_read": "ensemble.io, Dec 25, 2026, 07:10-07:22 UTC",
+    "view_only_last_on_tokens_page": [
+      "SPACEANT",
+      "iSPACEANT",
+      "eaccHYPE"
+    ],
+    "card_footer_example": [
+      "Vault $30K",
+      "30D −90.4%",
+      "Min $10"
+    ],
+    "min_order_usd": 10,
+    "charts": {
+      "with_nav_file": "ptok-nav.json, about 60 points per tab, loaded after first paint, outside 170 KB",
+      "without_nav_file": "BTC chart labeled 'BTC 24H'; 'NAV $0.02 · Dec 25'; no change figure",
+      "never_draw_series_ending_around": "Nov 5",
+      "max_chart_end_age_hours_before_snapshot": 24
+    },
+    "first_add_sheet": {
+      "once_per_token_per_visit": true,
+      "example": [
+        "6× long BTC · iVOL",
+        "BTC up 5% in a day: about +30%. BTC down 5%: about −30%.",
+        "Last 30 days: −90.4%. Since Sep 30: −99.2%.",
+        "Made for days, not weeks. It can go to zero.",
+        "[Add $25]  [See details]"
+      ],
+      "short_puts_falling_case_first": true
+    },
+    "coin_page_modules": [
+      {
+        "pages": [
+          "BTC"
+        ],
+        "title": "Trade BTC at 6×",
+        "rows": [
+          "iVOL",
+          "VOL"
+        ]
+      },
+      {
+        "pages": [
+          "ETH",
+          "SOL"
+        ],
+        "title": "Trade BTC, ETH and SOL at 2×",
+        "rows": [
+          "iBEAR",
+          "BEAR"
+        ]
+      },
+      {
+        "pages": [
+          "HYPE"
+        ],
+        "title": "Trade BTC and HYPE at 3×",
+        "rows": [
+          "BULL",
+          "iBULL"
+        ]
+      }
+    ],
+    "aisles_after_pack": [
+      "hyperevm",
+      "memes",
+      "solana-memes"
+    ],
+    "long_row_copy": "6× long · $10 moves like $60 of BTC, up or down",
+    "short_row_copy": "6× short · gains when BTC falls, loses when it rises",
+    "under_rows_copy": "Made for days, not weeks.",
+    "vol_hedge": {
+      "only_for": "wallets holding BTC",
+      "min_btc_held_usd": 120,
+      "min_btc_held_bounds_D": [
+        120,
+        500
+      ],
+      "hidden_at_btc_usd": 119,
+      "suggested_amount": "BTC value / 12, rounded to nearest $5",
+      "example": "$1,200 BTC -> $100 of VOL",
+      "where": [
+        "Portfolio",
+        "in place of VOL row on BTC page"
+      ],
+      "never_against_btc_only_in_cart": true,
+      "never_for_other_coins": true,
+      "copy": [
+        "Hedge half your BTC today",
+        "$100 of VOL offsets about half of your $1,200 in BTC right now.",
+        "It drifts after a day or two, and can lose even when BTC falls.",
+        "[Add $100 of VOL]"
+      ]
+    },
+    "region": {
+      "restricted_for": [
+        "US",
+        "UK",
+        "Ontario",
+        "sanctioned places"
+      ],
+      "basis": "Ensemble terms: in, resident in, or citizen of",
+      "demo_switch": "Region: Open / Restricted",
+      "live_default": "Restricted",
+      "restricted_message": "Perp Tokens aren't available in your region.",
+      "hyperliquid_perps_exclude_us": true
+    },
+    "live_checks_before_plus": [
+      "vault accepting deposits",
+      "NAV under 15 minutes old",
+      "region open"
+    ],
+    "economics": {
+      "world_lol_fee_bps_now": 0,
+      "six_vaults_total_usd_approx": 243000,
+      "per_vault_cap_usd": 500000,
+      "fill_all_once_at_25bps_usd_approx": 6900
+    },
+    "tunable_D": [
+      "Home shelf position, never above shelf 2",
+      "which coin pages carry the module",
+      "hedge minimum holding within bounds"
+    ],
+    "never_tunable": [
+      "opt-in sheet",
+      "exposure-first labels",
+      "region gating",
+      "real-results text"
+    ]
+  },
+  "optimization_loop": {
+    "health_check_interval_hours_D": 6,
+    "modes": {
+      "offline": "no live traffic: acceptance suite + five-persona phone/desktop simulations + quote engine; logged as offline; no conversion claims",
+      "live": "real event telemetry"
+    },
+    "measure": {
+      "common_fields": [
+        "ts",
+        "visitor_id",
+        "session_id",
+        "experiment_id",
+        "variant",
+        "page",
+        "device",
+        "theme",
+        "wallet_state",
+        "region_mode",
+        "snapshot_id"
+      ],
+      "events": [
+        "shelf_impression",
+        "card_impression",
+        "card_add",
+        "quick_view_open",
+        "pack_impression",
+        "pack_add",
+        "pack_blocked",
+        "pack_edit",
+        "undo",
+        "upsell_impression",
+        "upsell_accept",
+        "ptok_sheet_open",
+        "ptok_sheet_confirm",
+        "cart_view",
+        "checkout_start",
+        "order_complete",
+        "order_failed",
+        "perf",
+        "js_error"
+      ],
+      "impression_rule": ">= 50% visible for >= 1 s",
+      "derived_metrics": [
+        "net_fee_revenue_per_visitor",
+        "first_add_rate",
+        "pack_attach_rate",
+        "distinct_assets_per_order",
+        "avg_order_value",
+        "effective_fee_rate",
+        "checkout_completion",
+        "undo_rate",
+        "median_time_to_first_add",
+        "p95_load",
+        "first_load_kb",
+        "js_errors",
+        "acceptance_pass_count"
+      ]
+    },
+    "hypothesize": {
+      "ai_may_change": [
+        "shelf order below the fold (shelves 3-10)",
+        "pack recipes, split ratios, default pack notional, Home pack order within bounds",
+        "upsell triggers and target amounts within bounds",
+        "catalyst cue thresholds and whether 'Volume rising' shows within bounds",
+        "plain-English copy variants with no unsupported claims",
+        "default timeframe per category",
+        "shelf 2 bot-filter floor and rank key within bounds",
+        "opening-score momentum and pace parameters within bounds, only if red-day and cap checks pass"
+      ],
+      "ai_may_not_change": [
+        "Section 4 guardrails",
+        "fee rates",
+        "routing",
+        "quote math",
+        "sell-check logic",
+        "region gating",
+        "acceptance checks"
+      ],
+      "skip_if_ledger_has_same_change_as_loss": true
+    },
+    "ship": {
+      "steps": [
+        "branch",
+        "change storefront-formula.json only",
+        "run lane-state/Lx/VERIFY.md",
+        "run 98-check suite light+dark at 1440x900 and 390x844",
+        "second-AI review if money/routing/quote/cart/signing",
+        "merge robot lands",
+        "canary then split"
+      ],
+      "acceptance_suite": {
+        "pass9_checks": 70,
+        "pass10_checks": 28,
+        "total": 98,
+        "modes": [
+          "light",
+          "dark"
+        ],
+        "viewports": [
+          "1440x900",
+          "390x844"
+        ],
+        "manual_check": "Pass 10 check 28: hold-to-preview on real iPhone and Android"
+      },
+      "canary_share_D": 0.1,
+      "canary_hours_D": 24,
+      "split_after_canary_D": 0.5,
+      "assignment": "sticky per visitor_id",
+      "max_live_experiments_per_surface": 1,
+      "max_live_experiments_total_D": 2
+    },
+    "decide": {
+      "immediate_rollback_if": [
+        "any acceptance check fails on live variant",
+        "any console/JS error on a storefront page",
+        "any horizontal overflow",
+        "any storefront warning chip",
+        "any displayed total differs from quote engine",
+        "checkout shows any offer",
+        "canary: checkout completion lower than control by > 2 pp with >= 200 checkout starts per arm (D)",
+        "canary: JS error rate higher than control"
+      ],
+      "min_days_D": 7,
+      "max_days_D": 14,
+      "min_visitors_per_arm_D": 1000,
+      "min_checkout_starts_per_arm_D": 100,
+      "promote_if": {
+        "ns_diff_ci95_entirely_above": 0,
+        "checkout_completion_drop_max_pp_D": 0.5,
+        "undo_rate_rise_max_pp_D": 1,
+        "all_guardrails_pass": true
+      },
+      "rollback_if": [
+        "NS lower with 95% CI entirely below 0",
+        "any guardrail violated"
+      ],
+      "inconclusive": "keep control; retry once with a larger change inside bounds; then close",
+      "targets_T": {
+        "visit_to_first_add_pct": 15,
+        "avg_distinct_assets_per_order_pct": 20,
+        "pack_attachment_min_pct": 10,
+        "cart_to_checkout_pct": 5,
+        "time_to_first_add_pct": -20,
+        "checkout_abandonment_increase": 0,
+        "accidental_adds_or_undo_increase": 0,
+        "safety_routing_money_regressions": 0
+      }
+    },
+    "learn": {
+      "ledger_path": "lane-state/storefront/experiment-ledger.jsonl",
+      "append_only": true,
+      "corrections": "new line referencing the old line",
+      "decisions": [
+        "promote",
+        "rollback",
+        "inconclusive",
+        "rejected_pre_ship"
+      ],
+      "promoted_config_committed_with_experiment_id": true,
+      "weekly_upkeep_from": "Sunday"
+    }
+  },
+  "guardrails": {
+    "layout": {
+      "chart_top_max_px": {
+        "desktop_1440x900": 204,
+        "phone_390x844": 271
+      },
+      "first_load_max_kb": 170,
+      "plus_hit_area_px": [
+        44,
+        44
+      ],
+      "plus_visible_circle_phone_px": 30,
+      "cards_visible": {
+        "desktop": 5,
+        "phone": 2,
+        "phone_peek_px": 32
+      },
+      "horizontal_overflow_allowed": false,
+      "opaque_phone_checkout_bar": true,
+      "no_hero_banner_popup_or_new_nav": true,
+      "coin_page_pack_max_height_phone_px": 210,
+      "interaction_latency_target_ms": 500,
+      "storefront_warning_chips": 0,
+      "pages_checked": 24
+    },
+    "truth_and_safety": {
+      "sell_check_hard": true,
+      "famous_coin_skips_sell_check": false,
+      "fresh_sell_test_required_before_real_admission": true,
+      "open_data_gates": {
+        "needs_sell_test": [
+          "USDS"
+        ],
+        "needs_contract_reads": [
+          "PURR",
+          "PONS",
+          "AI"
+        ]
+      },
+      "exact_fee_math_everywhere": true,
+      "pool_estimated_tilde": true,
+      "charts_never_invent_path": true,
+      "perp_exposure_first_and_opt_in_sheet": true,
+      "fabricated_profit_apy_breakout_claims": false,
+      "cue_on_down_coin": false,
+      "lol_from_actual_fees_only": true,
+      "shelf2_reshuffle_on_add": false,
+      "checkout_upsells": 0,
+      "cart_offers_max": 1,
+      "organic_rankings_unpaid": [
+        "Hot",
+        "Nose",
+        "search"
+      ],
+      "stocks_view_only_count": 76,
+      "subtitle_forbidden_tokens": [
+        "÷",
+        "≥",
+        "ratio",
+        "baseline",
+        "bps"
+      ]
+    },
+    "legal": {
+      "perp_tokens_live_start": "Restricted",
+      "counsel_required_before": [
+        "promoting or selling Perp Tokens",
+        "live perps trading",
+        "tokenized-stock aisle",
+        "'A blue chip not in your cart' upsell",
+        "dual fee rates 1% memes vs 0.25% other coins"
+      ],
+      "ensemble_revenue_share_in_writing": "required before live promotion",
+      "ensemble_name_permission": "required",
+      "optimizer_may_change_region_gating": false
+    },
+    "outside_loop_needs_jason_typed_words": [
+      "money limits",
+      "wallets",
+      "keys",
+      "real buys",
+      "opening live buying"
+    ],
+    "test_buy_budget": "only if Jason sets one; L3 must first confirm fixes against paying twice",
+    "world_lol_holiday_freeze": true
+  },
+  "governance": {
+    "files": [
+      {
+        "path": "docs/PRODUCT.md",
+        "owner": "L0 (after L0's world.lol fixes)",
+        "content": "north star, shelf and pack rules, targets, unpaid organic ranking"
+      },
+      {
+        "path": "docs/DESIGN.md",
+        "owner": "L1",
+        "content": "layout invariants, card anatomy, cue styling, chart cases"
+      },
+      {
+        "path": "docs/SECURITY.md",
+        "owner": "L7 with L3 (money) and L4 (build)",
+        "content": "sell-check gate, fee-math invariants, region gating, second-AI review triggers"
+      },
+      {
+        "path": "lane-state/Lx/VERIFY.md",
+        "owner": "L1, L2, L3, L7, L15 first; most others by Saturday evening",
+        "content": "98-check suite, red-day stress, guardrail list, ledger write step"
+      },
+      {
+        "path": "storefront-formula.json",
+        "owner": "storefront lane",
+        "content": "live parameter set"
+      },
+      {
+        "path": "lane-state/storefront/experiment-ledger.jsonl",
+        "owner": "storefront lane",
+        "content": "append-only experiment history"
+      }
+    ],
+    "docs_master_copy": "integration repository, copied to the other nine from Sunday",
+    "docs_effective_when": "their AI reader has checked them",
+    "roles": {
+      "grok_bots": "run computers, keep lanes busy, do not write code; seven bots have 2 lanes, G9 has 3",
+      "coding_lanes": "run the loop",
+      "merge_robot": "automatic landing",
+      "second_company_ai": "reviews fees, quotes, routing, cart math, signing, guardrails; Claude's review does not replace it",
+      "astra_and_claude": "two reviewers for storefront passes",
+      "verify_file_counts_when": "a second chat has followed it without help"
+    },
+    "watcher": {
+      "owner": "L4",
+      "due": "Saturday noon",
+      "flags": [
+        "lane or manager silent 3 hours",
+        "server under 40 GB free",
+        "anyone stuck waiting"
+      ],
+      "loop_added_flags_D": [
+        "live variant guardrail trip",
+        "no ledger decision for 7 days while an experiment is live",
+        "config fails to parse"
+      ]
+    },
+    "decision_rights": {
+      "reversible_storefront_changes": "lane decides, logs, proceeds; another lane building on it gets 1 hour to object",
+      "money_routing_guardrail_changes": "second-AI review required",
+      "real_money_and_legal": "outside the loop"
+    },
+    "open_operational_notes": [
+      "Server B disk: 30 GB free at 10:04 PM MT Dec 24, losing about 1 GB/hour",
+      "L8 and L17 cannot push until cw-team5-writer gets Write access",
+      "Jason's typed approval on the labelled Ensemble shelf was still open in the Dec 24 playbook reply"
+    ]
+  },
+  "day1_experiments": [
+    {
+      "rank": 1,
+      "id": "EXP-001",
+      "name": "Pack default notional",
+      "control": "$100",
+      "variant": "$250 preselected in pack; Edit still offers $50/$100/$250",
+      "primary_metric": "net_fee_revenue_per_visitor",
+      "kill_if": "pack-attach falls, or $250 friction pushes a Home pack over 2%"
+    },
+    {
+      "rank": 2,
+      "id": "EXP-002",
+      "name": "Pack split",
+      "control": "50/25/25",
+      "variant": "40/30/30",
+      "primary_metric": "distinct_assets_per_order, net_fee_revenue_per_visitor",
+      "kill_if": "pack-attach falls or a companion drops under its minimum"
+    },
+    {
+      "rank": 3,
+      "id": "EXP-003",
+      "name": "Make it $100 trigger",
+      "control": "network cost > 5% of line",
+      "variant": "trigger at 3%, $50 target when $100 exceeds shopper's usual amount",
+      "primary_metric": "avg_order_value, net_fee_revenue_per_visitor",
+      "kill_if": "undo rate rises or checkout completion falls"
+    },
+    {
+      "rank": 4,
+      "id": "EXP-004",
+      "name": "Cart offer priority",
+      "control": "finish pack > iVOL (if eligible) > related $25 coin",
+      "variant": "finish pack > related $25 coin > iVOL",
+      "primary_metric": "cart offer accept rate, assets per order",
+      "kill_if": "more than one offer shows or checkout completion falls"
+    },
+    {
+      "rank": 5,
+      "id": "EXP-005",
+      "name": "Home pack order",
+      "control": "Solana starter, AI trio, Meme trio",
+      "variant": "Meme trio first",
+      "primary_metric": "net_fee_revenue_per_visitor",
+      "kill_if": "Meme trio total exceeds $102 on live quote"
+    },
+    {
+      "rank": 6,
+      "id": "EXP-006",
+      "name": "Three majors eligibility",
+      "control": "off Home ($106.26)",
+      "variant": "ETH delivered on Base to reach <= $102, then a fourth Home pack candidate",
+      "primary_metric": "net_fee_revenue_per_visitor",
+      "kill_if": "delivery chain differs from badge, or total stays above $102"
+    },
+    {
+      "rank": 7,
+      "id": "EXP-007",
+      "name": "Coin-page companion rows",
+      "control": "fixed recipe rows",
+      "variant": "reorder companions by 24h swaps x (1 - network cost share), all checks kept",
+      "primary_metric": "pack-attach rate on coin pages",
+      "kill_if": "a companion fails a check or a Perp Token enters a pack"
+    },
+    {
+      "rank": 8,
+      "id": "EXP-008",
+      "name": "Shelf 2 rank key",
+      "control": "24h swaps, bot floor $50",
+      "variant": "swaps x pace at $50; separate arm bot floor $100",
+      "primary_metric": "first-Add rate from shelf 2",
+      "kill_if": "shelf reshuffles on Add or a held coin appears for a connected wallet"
+    },
+    {
+      "rank": 9,
+      "id": "EXP-009",
+      "name": "Catalyst cue density",
+      "control": "up to 3 cues per opening five, thresholds per 2.7",
+      "variant": "up to 2 cues and 'Volume rising' off",
+      "primary_metric": "first-Add rate on opening cards",
+      "kill_if": "cue on a down coin or more cues than allowed"
+    },
+    {
+      "rank": 10,
+      "id": "EXP-010",
+      "name": "Below-fold shelf order",
+      "control": "Pass 10 order, shelves 3-10",
+      "variant": "Buy 3 as a pack moves from shelf 5 to shelf 4 for new visitors",
+      "primary_metric": "pack impressions, pack-attach, net_fee_revenue_per_visitor",
+      "kill_if": "shelves 1-2 move or a hidden shelf leaves a gap"
+    }
+  ],
+  "day1_excluded": [
+    "moving Perp Tokens above shelf 2",
+    "changing region gating",
+    "changing fees",
+    "adding anything to checkout"
+  ],
+  "personalization_rules": {
+    "version": "1.0",
+    "updated": "2026-12-25",
+    "status": "proposed; extends storefront-formula.json v1.0 without changing any existing key",
+    "engine": "personalization/personalization-engine.js",
+    "personas": "personalization/demo-wallet-personas.json",
+    "runs": "in the browser, on wallet connect, wallet switch and completed purchase; never on add to cart",
+    "budget_ms": 5,
+    "ai_credits_per_connect": 0,
+    "profile": {
+      "sizeBand": {
+        "empty": "no wallet or $0",
+        "micro": "under $500",
+        "retail": "$500 to $5K",
+        "active": "$5K to $50K",
+        "affluent": "$50K to $250K",
+        "whale": "$250K and up"
+      },
+      "chainProfile": "single_<chain> when the top chain holds 70% or more and the second chain holds under 15%; otherwise multi_chain; none when not connected",
+      "concentrationRisk": {
+        "dry_powder": "stablecoins 50% or more",
+        "extreme": "one non-stable coin 75% or more",
+        "high": "one non-stable coin 50% to 74%",
+        "balanced": "everything else"
+      },
+      "asset_groups": {
+        "BTC": [
+          "BTC",
+          "WBTC",
+          "CBBTC"
+        ],
+        "ETH": [
+          "ETH",
+          "WETH",
+          "STETH",
+          "WSTETH"
+        ],
+        "SOL": [
+          "SOL",
+          "JITOSOL",
+          "MSOL"
+        ]
+      },
+      "traderStyle_first_match": [
+        "newcomer: not connected, or connected with 0 swaps and not mostly stablecoins",
+        "perps_degen: 10% or more in Perp Tokens, or HyperEVM-only with 20+ swaps",
+        "dry_powder_hunter: mostly stablecoins and at least 1 swap",
+        "newcomer: 0 swaps",
+        "meme_sniper: 40% or more memes and 20+ swaps, or 25+ swaps with typical hold of 2 days or less",
+        "bluechip_hodler: 60% or more blue chips, typical hold 90+ days, 3 or fewer swaps",
+        "defi_builder: 20% or more DeFi and top coin 60% or more",
+        "active_swing: everything else"
+      ]
+    },
+    "storefront": {
+      "shelves_1_and_2_fixed": true,
+      "keep_shopping_position": 3,
+      "perp_tokens_never_above_shelf": 3,
+      "shopper_saved_order_wins": true,
+      "hero_placement": "shelf 2 subtitle (guardrails.layout.no_hero_banner_popup_or_new_nav stays true)",
+      "defaultTimeframe": {
+        "meme_sniper_hold_2d_or_less": "1h",
+        "meme_sniper_other": "24h",
+        "bluechip_hodler_whale_or_hold_365d": "30d",
+        "bluechip_hodler_other": "7d",
+        "defi_builder": "7d",
+        "rwa_hold_30d": "7d",
+        "default": "24h"
+      },
+      "defaultDisplayMode": {
+        "table": [
+          "meme_sniper",
+          "perps_degen",
+          "40+ swaps in 30 days"
+        ],
+        "tiles": "everyone else, and every newcomer"
+      },
+      "quickAddPresets": {
+        "empty": [
+          10,
+          25,
+          50
+        ],
+        "micro": [
+          10,
+          25,
+          50
+        ],
+        "retail": [
+          10,
+          25,
+          50
+        ],
+        "active": [
+          25,
+          100,
+          250
+        ],
+        "affluent": [
+          100,
+          500,
+          1000
+        ],
+        "whale": [
+          500,
+          2500,
+          10000
+        ]
+      },
+      "slice_badge_from_usd": 1000,
+      "recommendations": {
+        "count": 10,
+        "exclude_held_usd_gte": 1,
+        "held_across": "any chain, wrapped BTC counts as BTC, staked ETH counts as ETH",
+        "only_home_eligible": true
+      },
+      "packs": {
+        "count": 3,
+        "split": "formula packs.split_pct (50/25/25)",
+        "never_contains": [
+          "Perp Tokens",
+          "stablecoins",
+          "stocks"
+        ],
+        "held_coin_swapped_for_same_theme_backup": true
+      }
+    },
+    "perp_token_upsell": {
+      "region_restricted": "hide every Perp Token surface (formula region gating wins)",
+      "vol_hedge": "formula perp_tokens.vol_hedge: only wallets holding $120 or more of BTC; suggested amount = BTC value / 12, rounded to $5",
+      "concentrated_without_btc": "BEAR (2x short BTC + ETH + SOL), described as a short-term trade, not insurance",
+      "meme_sniper": "iVOL (Solana) or iBEAR (Base)",
+      "perps_degen": "first of iBEAR, iBULL, iVOL not already held",
+      "dry_powder": "iVOL for whales, iBEAR otherwise",
+      "opt_in_sheet": "always kept",
+      "counsel_required_before": "promoting or selling Perp Tokens (formula guardrails.legal)"
+    },
+    "checkout_hints": {
+      "pay_with": "stablecoin on the wallet's main chain first, then the largest stablecoin, skipping chains with too little gas",
+      "gas_note_when": "gasStatus.level = low",
+      "slice_suggestion_for": [
+        "affluent",
+        "whale"
+      ],
+      "slice_from_usd": 1000
+    },
+    "measure_fields_added": [
+      "persona_profile.sizeBand",
+      "persona_profile.chainProfile",
+      "persona_profile.concentrationRisk",
+      "persona_profile.traderStyle",
+      "personalization_plan_id"
+    ]
+  }
+}

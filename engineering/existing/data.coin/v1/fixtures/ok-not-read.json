@@ -1,0 +1,47 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/data/coins/solana/So11111111111111111111111111111111111111112"
+  },
+  "body": {
+    "schemaVersion": "data.coin@1",
+    "coin": {
+      "chain": "solana",
+      "address": "So11111111111111111111111111111111111111112",
+      "symbol": "SOL",
+      "name": "Solana"
+    },
+    "price": {
+      "state": "notRead",
+      "value": "not read",
+      "readAt": "2026-12-17T11:59:30Z",
+      "reason": "price source older than 120 s"
+    },
+    "chart": {
+      "state": "notRead",
+      "value": "not read",
+      "readAt": "2026-12-17T11:59:30Z",
+      "reason": "no candles"
+    },
+    "venues": {
+      "state": "notRead",
+      "value": "not read",
+      "readAt": "2026-12-17T11:59:30Z",
+      "reason": "venue read failed"
+    },
+    "exitDepth": {
+      "state": "notRead",
+      "value": "not read",
+      "readAt": "2026-12-17T11:59:30Z",
+      "reason": "depth read failed"
+    },
+    "marketCap": {
+      "state": "notRead",
+      "value": "not read",
+      "readAt": "2026-12-17T11:59:30Z",
+      "reason": "supply read failed"
+    }
+  }
+}

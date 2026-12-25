@@ -1,0 +1,133 @@
+{
+  "route": "get",
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/v1/coin/solana/MockNewLaunch11111111111111111111111111111"
+  },
+  "body": {
+    "schemaVersion": "api.coin@1",
+    "coin": {
+      "chain": "solana",
+      "address": "MockNewLaunch11111111111111111111111111111",
+      "symbol": "MOCKNEW",
+      "name": "Mock New Launch"
+    },
+    "facts": {
+      "price": {
+        "state": "read",
+        "value": {
+          "usd": "0.00042"
+        },
+        "readAt": "2026-12-17T11:59:30Z",
+        "source": "lake:jupiter"
+      },
+      "chart": {
+        "state": "read",
+        "value": {
+          "interval": "1m",
+          "points": [
+            {
+              "t": "2026-12-17T11:58:00Z",
+              "usd": "0.00041"
+            },
+            {
+              "t": "2026-12-17T11:59:00Z",
+              "usd": "0.00042"
+            }
+          ]
+        },
+        "readAt": "2026-12-17T11:59:30Z",
+        "source": "lake:candles"
+      },
+      "venues": {
+        "state": "read",
+        "value": [
+          {
+            "name": "Pump AMM",
+            "shareBps": 10000
+          }
+        ],
+        "readAt": "2026-12-17T11:59:30Z",
+        "source": "lake:venues"
+      },
+      "exitDepth": {
+        "state": "read",
+        "value": {
+          "usd": "1800",
+          "slippageBps": 200
+        },
+        "readAt": "2026-12-17T11:59:30Z",
+        "source": "lake:depth"
+      },
+      "holders": {
+        "state": "read",
+        "value": {
+          "count": 312
+        },
+        "readAt": "2026-12-17T11:59:30Z",
+        "source": "wallets:indexer"
+      },
+      "hotScore": {
+        "state": "read",
+        "value": {
+          "score": 93,
+          "band": "hot"
+        },
+        "readAt": "2026-12-17T11:59:30Z",
+        "source": "signals:hot"
+      },
+      "rugVerdict": {
+        "state": "read",
+        "value": {
+          "verdict": "caution",
+          "reasons": [
+            "launched less than 24 hours ago",
+            "one venue only"
+          ]
+        },
+        "readAt": "2026-12-17T11:50:00Z",
+        "source": "radar:verdict"
+      },
+      "topWallets": {
+        "state": "read",
+        "value": {
+          "wallets": [
+            {
+              "address": "FakeWalletnewlaunch1111111111111",
+              "shareBps": 850
+            },
+            {
+              "address": "FakeWalletnewlaunch2111111111111",
+              "shareBps": 800
+            },
+            {
+              "address": "FakeWalletnewlaunch3111111111111",
+              "shareBps": 750
+            },
+            {
+              "address": "FakeWalletnewlaunch4111111111111",
+              "shareBps": 700
+            },
+            {
+              "address": "FakeWalletnewlaunch5111111111111",
+              "shareBps": 650
+            }
+          ],
+          "moves": "no moves in 24h"
+        },
+        "readAt": "2026-12-17T11:59:30Z",
+        "source": "wallets:moves"
+      },
+      "oneLiner": {
+        "state": "read",
+        "value": {
+          "text": "A coin launched today on Solana; world.lol shows it so you can check it before you buy.",
+          "reviewedAt": "2026-12-17T10:00:00Z"
+        },
+        "readAt": "2026-12-17T11:59:30Z",
+        "source": "knowledge:reviewed"
+      }
+    }
+  }
+}

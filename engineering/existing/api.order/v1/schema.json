@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world.lol/contracts/api.order/v1/schema.json",
+  "title": "api.order",
+  "description": "Create an order from a quote (the Idempotency-Key header is required: the same key returns the same order), and pay it with the test signer's signature, which L2 passes to the simulated payment provider (money.testpurchase).",
+  "x-contract": {
+    "name": "api.order",
+    "version": "1.0.0",
+    "provider": "L2",
+    "consumers": [
+      "L1"
+    ],
+    "auth": "device id (X-Device-Id header) + Idempotency-Key header (create); simulation header X-World-Simulation: 1 (pay)",
+    "chainBearing": true,
+    "errors": [
+      "BAD_REQUEST",
+      "NOT_FOUND",
+      "RATE_LIMITED",
+      "UPSTREAM_DOWN",
+      "INTERNAL",
+      "FORBIDDEN",
+      "QUOTE_EXPIRED",
+      "IDEMPOTENCY_CONFLICT",
+      "PAYMENTS_OFF",
+      "NOT_SIMULATION",
+      "BAD_SIGNATURE",
+      "REPLAYED_NONCE",
+      "DOMAIN_MISMATCH",
+      "ENVIRONMENT_MISMATCH",
+      "PAYER_MISMATCH",
+      "AMOUNT_MISMATCH"
+    ],
+    "routes": [
+      {
+        "id": "create",
+        "method": "POST",
+        "path": "/v1/orders"
+      },
+      {
+        "id": "pay",
+        "method": "POST",
+        "path": "/v1/orders/{orderId}/pay"
+      }
+    ]
+  },
+  "routes": {
+    "create": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "order"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "api.order@1",
+          "description": "contract name and major version"
+        },
+        "order": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "orderId",
+            "quoteId",
+            "cartId",
+            "status",
+            "chain",
+            "total",
+            "simulation",
+            "idempotencyKey",
+            "createdAt"
+          ],
+          "properties": {
+            "orderId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            "quoteId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            "cartId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "created",
+                "paid",
+                "settled",
+                "failed",
+                "expired"
+              ]
+            },
+            "chain": {
+              "type": "string",
+              "enum": [
+                "solana",
+                "ethereum",
+                "bnb",
+                "hyperevm",
+                "base",
+                "robinhood"
+              ],
+              "description": "one of the six chains"
+            },
+            "total": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "minor",
+                "currency"
+              ],
+              "properties": {
+                "minor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "integer minor units (USD cents)"
+                },
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$",
+                  "description": "ISO 4217"
+                }
+              }
+            },
+            "simulation": {
+              "type": "boolean",
+              "description": "true when created under the simulation header"
+            },
+            "idempotencyKey": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+              "description": "echo of the Idempotency-Key header; the same key returns the same order"
+            },
+            "runId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 128,
+              "description": "walk run id, when created by the walk"
+            },
+            "createdAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+              "description": "UTC ISO 8601"
+            }
+          }
+        }
+      }
+    },
+    "pay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "order",
+        "settlement"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "api.order@1",
+          "description": "contract name and major version"
+        },
+        "order": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "orderId",
+            "quoteId",
+            "cartId",
+            "status",
+            "chain",
+            "total",
+            "simulation",
+            "idempotencyKey",
+            "createdAt"
+          ],
+          "properties": {
+            "orderId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            "quoteId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            "cartId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "created",
+                "paid",
+                "settled",
+                "failed",
+                "expired"
+              ]
+            },
+            "chain": {
+              "type": "string",
+              "enum": [
+                "solana",
+                "ethereum",
+                "bnb",
+                "hyperevm",
+                "base",
+                "robinhood"
+              ],
+              "description": "one of the six chains"
+            },
+            "total": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "minor",
+                "currency"
+              ],
+              "properties": {
+                "minor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "integer minor units (USD cents)"
+                },
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$",
+                  "description": "ISO 4217"
+                }
+              }
+            },
+            "simulation": {
+              "type": "boolean",
+              "description": "true when created under the simulation header"
+            },
+            "idempotencyKey": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+              "description": "echo of the Idempotency-Key header; the same key returns the same order"
+            },
+            "runId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 128,
+              "description": "walk run id, when created by the walk"
+            },
+            "createdAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+              "description": "UTC ISO 8601"
+            }
+          }
+        },
+        "settlement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "settlementId",
+            "simulated",
+            "recordedAt"
+          ],
+          "properties": {
+            "settlementId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            "simulated": {
+              "type": "boolean"
+            },
+            "recordedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+              "description": "UTC ISO 8601"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requests": {
+    "pay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload",
+        "algorithm",
+        "signature"
+      ],
+      "properties": {
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "domain",
+            "environment",
+            "orderId",
+            "runId",
+            "quoteId",
+            "total",
+            "payerPublicKey",
+            "expiresAt",
+            "nonce"
+          ],
+          "properties": {
+            "domain": {
+              "const": "world.lol/test-purchase/v1"
+            },
+            "environment": {
+              "const": "staging"
+            },
+            "orderId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            "runId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            "quoteId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+            },
+            "total": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "minor",
+                "currency"
+              ],
+              "properties": {
+                "minor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "integer minor units (USD cents)"
+                },
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$",
+                  "description": "ISO 4217"
+                }
+              }
+            },
+            "payerPublicKey": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "expiresAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+              "description": "UTC ISO 8601"
+            },
+            "nonce": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32,64}$"
+            }
+          }
+        },
+        "algorithm": {
+          "const": "ed25519"
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{16,200}$",
+          "description": "base64url ed25519 signature over the canonical JSON of payload (keys sorted)"
+        }
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "BAD_REQUEST",
+              "NOT_FOUND",
+              "RATE_LIMITED",
+              "UPSTREAM_DOWN",
+              "INTERNAL",
+              "FORBIDDEN",
+              "QUOTE_EXPIRED",
+              "IDEMPOTENCY_CONFLICT",
+              "PAYMENTS_OFF",
+              "NOT_SIMULATION",
+              "BAD_SIGNATURE",
+              "REPLAYED_NONCE",
+              "DOMAIN_MISMATCH",
+              "ENVIRONMENT_MISMATCH",
+              "PAYER_MISMATCH",
+              "AMOUNT_MISMATCH"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

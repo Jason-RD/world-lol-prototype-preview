@@ -1,0 +1,26 @@
+{
+  "route": "removeReferredBy",
+  "status": 200,
+  "request": {
+    "method": "DELETE",
+    "path": "/v1/refer/by"
+  },
+  "body": {
+    "schemaVersion": "referral@1",
+    "referral": {
+      "code": "FIXTURE1",
+      "link": "https://world.lol/r/FIXTURE1",
+      "referredCount": 3,
+      "earned": {
+        "state": "read",
+        "value": {
+          "lol": "12.5",
+          "chain": "solana"
+        },
+        "readAt": "2026-12-17T11:59:30Z",
+        "source": "L8 ledger"
+      },
+      "referredBy": null
+    }
+  }
+}

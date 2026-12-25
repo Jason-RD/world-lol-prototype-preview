@@ -1,0 +1,34 @@
+{
+  "route": "verify",
+  "status": 403,
+  "request": {
+    "method": "POST",
+    "path": "/v1/test-purchase/verify",
+    "headers": {},
+    "body": {
+      "payload": {
+        "domain": "world.lol/test-purchase/v1",
+        "environment": "staging",
+        "orderId": "order-fixture-0001",
+        "runId": "walk-00000000-0000",
+        "quoteId": "quote-fixture-0001",
+        "total": {
+          "minor": 502,
+          "currency": "USD"
+        },
+        "payerPublicKey": "FakePayer1111111111111111111111111111111111",
+        "expiresAt": "2026-12-17T12:01:10Z",
+        "nonce": "0123456789abcdef0123456789abcdef"
+      },
+      "algorithm": "ed25519",
+      "signature": "FAKE-SIGNATURE-NOT-VALID"
+    }
+  },
+  "body": {
+    "error": {
+      "code": "NOT_SIMULATION",
+      "message": "the simulation header is required",
+      "retryable": false
+    }
+  }
+}
