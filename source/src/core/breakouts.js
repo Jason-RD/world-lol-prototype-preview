@@ -1,4 +1,5 @@
 import './opening-shelf.js';
+import {FORMULA as F} from './config.js';
 import {roomOn} from './money.js';
 // Shared by the initial storefront, category programs, table and blocks.
 import {coins,stockOf,CHAINS} from './data.js';
@@ -48,14 +49,14 @@ export function isEligibleHero(c,{page='home',viewOnly=false}={}){
  return !!isStable(c)===(page==='stablecoins');
 }
 // Percentage points. Keep the day-only meme sort independent of breakout scoring.
-export const momentum=(c,step=4)=>1+Math.min(Math.max(c.d1||0,0),15)/step;
+export const momentum=(c,step=F.rank.normal)=>1+Math.min(Math.max(c.d1||0,0),15)/step;
 export function breakoutScore(c){
- const pace=Math.min(Math.max(c.x1||1,c.x7||1,1),2);
+ const pace=Math.min(Math.max(c.x1||1,c.x7||1,1),F.rank.pace);
  return pace*Math.log10(Math.max(1.5,c.vol/1e6))*momentum(c);
 }
 // The meme day tab uses reported 24h volume and 24h price change. No
 // short-window or weekly multiplier is imported into a one-day volume sort.
-export const memeDayScore=c=>Math.log10(Math.max(1.5,c.vol/1e6))*momentum(c,10);
+export const memeDayScore=c=>Math.log10(Math.max(1.5,c.vol/1e6))*momentum(c,F.rank.meme);
 
 // Keep Pass 7 dollar parity and issuer grouping. Stock fill is display-only.
 function special(page,group,index){
@@ -73,7 +74,7 @@ function special(page,group,index){
   return {list,hits:list.length,stable:true,kinds:list.map(()=>'volume')};
  }
  const scoped=tickers(set.filter(c=>c.d1>=.5&&c.vol>0));
- const hit=c=>c.d1>=1&&c.vol>=3e6&&(index===2?c.v30>0:index===1?c.x7>=1.15:c.x1>=1.05||c.x7>=1.15);
+ const hit=c=>c.d1>=1&&c.vol>=F.rank.vol[2]&&(index===2?c.v30>0:index===1?c.x7>=1.15:c.x1>=1.05||c.x7>=1.15);
  const score=c=>index===2?c.v30:index===1?c.x7:breakoutScore(c);
  const list=companies(scoped.filter(hit)).sort((a,b)=>score(b)-score(a)||volume(a,b)),hits=list.length;
  function add(xs,n){for(const c of xs){if(list.length>=n)break;if(!list.some(d=>sameListingGroup(c,d)))list.push(c)}}

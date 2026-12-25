@@ -1,0 +1,91 @@
+{
+  "shelves": {
+    "home_order": [
+      "ptoks",
+      "trios",
+      "memes",
+      "bubbles",
+      "whale",
+      "blue",
+      "week",
+      "hot"
+    ],
+    "phone_count": 8,
+    "periods": {
+      "home": "d",
+      "ai": "d",
+      "defi": "d",
+      "gaming": "d",
+      "memes": "d",
+      "blue-chips": "d",
+      "layer-1": "d",
+      "rwa": "d",
+      "stocks": "d",
+      "solana": "d",
+      "base": "d",
+      "stablecoins": "d",
+      "infrastructure": "d",
+      "ethereum": "d",
+      "bnb": "d",
+      "hyperevm": "d",
+      "robinhood": "d",
+      "layer-2": "d",
+      "dex": "d",
+      "perp-dexs": "d",
+      "lending": "d",
+      "ai-agents": "d",
+      "depin": "d",
+      "solana-memes": "d"
+    }
+  },
+  "rows": {
+    "limit": 22,
+    "minimum": 5,
+    "minPool": 0,
+    "minVolume": 0,
+    "priority": {
+      "defi": [
+        0,
+        1,
+        2,
+        20,
+        21,
+        22
+      ],
+      "lending": [
+        0,
+        1,
+        2,
+        20,
+        21,
+        22
+      ],
+      "dex": [
+        0,
+        1,
+        2,
+        20,
+        21,
+        22
+      ],
+      "stablecoins": [
+        0,
+        1,
+        2,
+        42,
+        41,
+        40
+      ],
+      "blue-chips": [
+        0,
+        1,
+        2,
+        12,
+        13,
+        19
+      ]
+    },
+    "weights": {},
+    "filters": {}
+  }
+}

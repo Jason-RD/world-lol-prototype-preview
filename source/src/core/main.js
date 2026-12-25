@@ -5,7 +5,8 @@ import { keys as findKeys, openFind } from './search.js';
 import { pickFilter, LOOK } from './rows.js';
 import { AFTER, DEFAULTS, S, ACT, run, draw, save, restore, forget, goTo, setRoot } from './state.js';
 import { look } from './shell.js';
-globalThis.W = api; if('scrollRestoration' in history)history.scrollRestoration='manual';
+import {attach} from './nav.js';
+globalThis.W = api;attach(); if('scrollRestoration' in history)history.scrollRestoration='manual';
 const B = document.body.dataset; setRoot(B.root || ''); if (!document.querySelector('.w-sprite')) document.body.insertAdjacentHTML('afterbegin', sprite());
 ACT['addMany.ex'] = () => ACT.addMany([{ id: 'solana', usd: 50 }, { id: 'ethereum', usd: 50 }]);
 ACT['addMany.lol'] = () => ACT.addAnew([{ id: 'solana', usd: 100 }, { id: 'shiba-inu', usd: 100 }]);
@@ -37,17 +38,7 @@ document.addEventListener('keydown', (e) => {
 });
 // a row is picked up by its grip; the file that moves rows comes with the first touch
 document.addEventListener('pointerdown', (e) => { const g = e.target.closest?.('[data-grip]'); if (g && e.button === 0) { const x = { k: g.dataset.grip, id: e.pointerId, x: e.clientX, y: e.clientY, type: e.pointerType }; e.preventDefault(); api.need('js/rows').then(() => ACT['rows.lift'](x)); } });
-// A fresh page can move a card underneath a stationary pointer. Only a real
-// mouse move on its chart should open a preview over the next interaction.
-document.addEventListener('pointermove', (e) => {
- if(e.pointerType!=='mouse'||e.buttons||innerWidth<720)return;
- const l=e.target.closest('[data-look]');
- if(l)api.need('js/quick').then(()=>ACT['qv.hover'](l,e));
- if(e.target.closest('[data-grip]'))api.need('js/rows');
-},{passive:true});
-addEventListener('hashchange', () => goTo(location.hash, back ? 'back' : '')); let back = false; addEventListener('popstate', () => { back = true; setTimeout(() => { back = false; }, 50); });
-document.addEventListener('visibilitychange', () => save());
-// a row knows whether there is more to the left or to the right, so no arrow stands there without a use
+document.addEventListener('pointermove',e=>{if(e.target.closest('[data-grip]'))api.need('js/rows')},{passive:true});
 const ends = (x) => { const r = x.scrollWidth - x.clientWidth; x.parentElement.dataset.at = r < 8 ? 'fit' : x.scrollLeft < 8 ? 'start' : x.scrollLeft > r - 8 ? 'end' : 'mid'; };
 document.addEventListener('scroll', (e) => { if (e.target.dataset?.slide) ends(e.target); }, { capture: true, passive: true });
 const allEnds = () => document.querySelectorAll('[data-slide]').forEach(ends); addEventListener('resize', allEnds); addEventListener('load', allEnds);
@@ -56,7 +47,7 @@ AFTER.push(() => document.querySelectorAll('[data-slides]:not([data-at]) > [data
 // a column that stays in sight beside a long page: when it is taller than the window it stays with its lower end in sight, where the button is
 const keep = () => document.querySelectorAll('.w-ck__side, .w-cp__side').forEach((e) => { e.style.top = ''; const c = getComputedStyle(e); if (c.position === 'sticky') e.style.top = Math.min(parseFloat(c.top) || 0, innerHeight - e.offsetHeight - 16) + 'px'; }); AFTER.push(keep); addEventListener('resize', keep);
 // the category bar brings the open category into sight, once for each page
-let barAt = ''; AFTER.push(() => { const a = document.querySelector('.w-aisles [aria-current]'), k = a?.getAttribute('href') || ''; if (k === barAt) return; barAt = k; const b = a?.parentElement; if (b) b.scrollLeft = Math.max(0, a.offsetLeft - (b.clientWidth - a.offsetWidth) / 2); });
+let barAt = ''; AFTER.push(() => { const a = document.querySelector('.w-aisles [aria-current]'), k = a?.getAttribute('href') || ''; if(S.route.name==='home'){const rail=document.querySelector('.w-aisles__in');if(rail&&barAt)rail.scrollLeft=0;}if (k === barAt) return; barAt = k; const b = a?.parentElement; if (b) b.scrollLeft = Math.max(0, a.offsetLeft - (b.clientWidth - a.offsetWidth) / 2); });
 const start = B.start ? JSON.parse(B.start) : null;
 if (!start) restore(); else { api.setQuiet(true); Object.assign(S, start.s || {}); if (start.who) { ACT.who(start.who); Object.assign(S, start.s || {}); } }
 look();
@@ -67,7 +58,7 @@ export { api };
 function measureDock(){
  const body=document.body,bar=document.querySelector('.w-cobar');
  const pay=['cart','checkout'].includes(S.route.name)&&bar?.offsetHeight;
- const dock=S.route.name==='portfolio'?document.querySelector('.w-tray'):pay&&bar;
+ const dock=pay&&bar;
  const was=body.hasAttribute('data-docked');
  if(!was&&!dock)return;
  const frame=document.querySelector('.wl'),y=was?frame.scrollTop:scrollY;

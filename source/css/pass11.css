@@ -1,0 +1,55 @@
+
+.notice{position:fixed;z-index:34;display:flex;align-items:center;justify-content:space-between;color:white;background:#1b1a1f;gap:4px;padding:0 3px 0 12px;width:320px;height:44px;border-radius:16px;box-shadow:0 6px 20px #0002;font-size:13px;font-weight:650;touch-action:none;border:1px solid #ffffff26}
+.notice span{flex:1;line-height:1.1;overflow-wrap:anywhere}
+.notice :is(a,button){display:grid;place-items:center;color:white;min-width:44px;height:44px;flex-shrink:0}
+.notice a{text-decoration:none;background:#cc1a36;border-radius:13px;padding:0 7px;height:36px}
+.notice button:last-child{font-size:22px}
+.focusbar{display:none}
+.p-card,.p-card .w-tile__look{touch-action:manipulation;-webkit-user-select:none;-webkit-touch-callout:none}
+.q-look{position:absolute;z-index:5;top:73%;left:50%;transform:translate(-50%,-50%);background:var(--surface);color:var(--ink);border-radius:24px;font-weight:700;box-shadow:0 2px 14px #0003;min-height:44px;min-width:110px;opacity:0;pointer-events:none}
+.p-card:hover .q-look,.p-card:focus-within .q-look{opacity:1;pointer-events:auto}
+.w-sheet__head,.w-qv__head{touch-action:none}
+html:has(.w-over),body:has(.w-over),body:has(.w-over) .wl{overflow:hidden!important;overscroll-behavior:none}
+.w-over{overscroll-behavior:contain}
+@media(max-width:719px){
+ .wl .q-look,.wl .w-head__cart,.wl [data-grip],.wl [data-act="rows.nudge"],.wl [data-act="row.menu"]{display:none!important}
+ .wl .w-head{top:-54px}
+ .wl .w-head__in{grid-template-columns:1fr auto;gap:4px;padding:4px 16px 6px}
+ .wl .w-head__lol{grid-column:2}
+ .wl .w-head__search{grid-column:1/-1}
+ .wl .w-head .w-search{height:44px}
+ .wl .w-head .wallet-choice{height:44px}
+ .wl .w-aisles a{min-width:44px;min-height:44px}
+ .wl .w-tabs{height:calc(48px + max(12px,env(safe-area-inset-bottom)));padding:2px 0 max(12px,env(safe-area-inset-bottom));grid-template-columns:repeat(3,1fr) 1.15fr 1.05fr}
+ .wl .w-tabs a{min-height:44px;font-size:11px;gap:1px}
+ .wl .w-tabs a:has(b){font-variant-numeric:tabular-nums;font-size:11px;font-weight:800}
+ .cart-count{position:absolute;left:52%;top:-1px;padding:0 4px;min-width:16px;height:16px;background:#cc1a36;color:#fff;border-radius:15px;font-size:10px;line-height:16px}
+ .notice{width:auto;left:8px;right:8px;font-size:12px;gap:3px}
+ .notice a{height:44px;background:none;text-decoration:underline}
+ .w-row__head{padding-right:0}
+ .wl .p-time button,.wl .p-switch button,.wl .p-option,.wl .p-sample{min-width:44px;min-height:44px}
+ .wl :is(button:not([role=switch]),select,summary,.w-btn){min-height:44px!important;min-width:44px!important}
+ .wl input:not([type=checkbox],[type=radio],[type=range]),.wl select{font-size:16px!important}
+ .wl .p-top{margin:0 0 6px;gap:4px}
+ .wl .w-row__tools:empty{display:none}
+ body:is([data-page=cart],[data-page=checkout]) :is(.w-head,.w-aisles,.w-foot,.w-crumbs,.w-ordh h1,.w-slip__paper>.w-btn,.w-slip__paper>[data-testid=pay]){display:none!important}
+ body[data-page=checkout] :is(.w-tabs,.w-ordh){display:none!important}
+ body:is([data-page=cart],[data-page=checkout]) .focusbar{display:grid;grid-template-columns:1fr auto 1fr;background:var(--surface);align-items:center;height:52px;padding:0 16px;border-bottom:1px solid var(--line);z-index:27}
+ .focusbar button:first-child{justify-self:start;font-weight:700}
+ .focusbar button:last-child{justify-self:end;font-size:12px;font-weight:750}
+ body[data-page=checkout] .focusbar{position:sticky;top:0}
+ body:is([data-page=cart],[data-page=checkout]) #main{padding-block:8px 12px}
+ .wl .w-cobar{height:calc(52px + max(12px,env(safe-area-inset-bottom)));left:0;right:0;border-radius:18px 18px 0 0;padding:6px 12px max(12px,env(safe-area-inset-bottom));background:#1b1a1f}
+ body[data-page=checkout] .w-cobar{bottom:0}
+ body[data-page=cart] .w-cobar{bottom:calc(48px + max(12px,env(safe-area-inset-bottom)))}
+}
+
+
+.wl .notice button,.wl .inline-undo button,.wl .focusbar button,.wl .q-look{appearance:none;border:0;background:none;color:inherit;padding:0 5px;cursor:pointer;font:inherit;font-weight:700}
+.wl .notice button:last-child{font-size:22px}
+.wl .notice button:hover{background:#ffffff18;border-radius:12px}
+.wl .focusbar button:last-child{font-size:12px}
+.wl .q-look{background:var(--surface);color:var(--ink);font-size:14px}
+.wl .notice{background:#1b1a1f;color:#fff}
+.wl .notice a{color:#fff}
+

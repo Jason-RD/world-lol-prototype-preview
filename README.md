@@ -1,26 +1,20 @@
-# world.lol · Round 4 Pass 10 candidate
+# world.lol · Round 4 Pass 12 candidate
 
-**Demo only.** Unzip the whole archive. Open [desktop](pages/home/desktop.html) or [phone](pages/home/phone.html) locally. Keep the folder structure intact. Both open the responsive store. For matching screenshots use 1440 × 900 or 390 × 844. The default color scheme follows the device.
+**Offline Demo.** Extract the entire ZIP. Open [phone](pages/home/phone.html) or [desktop](pages/home/desktop.html) in a browser. Keep the folders together. No build, server, keys or real wallet are needed. To force a color scheme, append `?theme=dark` or `?theme=light` to the HTML filename.
 
-## Five-minute review
+## Five minutes with the candidate
 
-1. Browse Market, then **Most swapped in 24 hours**. Add the same coin twice. Open Demo and select Active Holder to see the wallet-aware row.
-2. In a fresh Demo, open SOL. **Add all 3** puts SOL $50, JUP $25 and RAY $25 into one cart. Use Undo, or edit the pack and split it evenly. Choose Funded Buyer before starting the checkout walkthrough.
-3. In another empty cart type `sol 100, eth, wif 25` into search and press Enter. Check the bill, press **Check & Buy · $153.75**, approve the practice prompts and follow delivery. Expect +56.25 LOL.
-4. Open **Perp Tokens**. Tap the plus on 6× long BTC. Read the loss example, then confirm or see details. Try adding the other direction. Each token needs its own first confirmation. The charts are BTC references. The Dec 25 marks are separate. In Demo, select Restricted to test suppression.
-5. Try **Make it $100** on a fresh $25 ENA quote. In Demo, try a failed practice sell check before signing. No account, real wallet or funds are involved.
+1. **Home.** Tap the table icon next to the chart grid. Check ONDO, price and 24H. Tap 7D or 30D to move the selected change column next to Price. Swipe left to see the remaining data. Switch back to the chart grid.
+2. **Wallet.** Open Demo and choose the active holder. Return from Your coins. Popular now reads “Popular · not in your wallet yet”. Adding a coin leaves it in place while its amount changes. The top confirmation gives you six seconds to undo. The phone Cart tab keeps the running count and dollars.
+3. **Ensemble.** Open Perp Tokens from shelf 3 or the navigation. Change the period and open iVOL. Try Buy now. On first use, read the risk sheet and confirm to see a simulated quote. No real funds move.
+4. **Funding.** Switch to Funded buyer with an empty cart. Enter `sol 100, eth, wif 25` in search. Open Cart and Check out. Expand Transaction & Signature Map. The automatic route uses local dollar balances. Choose Change and USDC on Solana to see one source, one signature and a bridge. Use automatic funding to restore the original plan.
+5. **Orders.** With a fresh funded buyer, try ENA at $1,000. Choose Turtle or Fox in checkout and change the schedule. Inspect the approval, Order Box and planned slices. An instant $2,500 ENA order exercises a split across two holdings.
 
-## Review materials
+## Handoff
 
-- [Visual review](screenshots/index.html) and [opening rows](opening-rows.csv)
-- [Test report](Pass10-TEST-REPORT.md), [open items](Pass10-OPEN-ITEMS.md), [design decisions](DESIGN-RATIONALE.md) and [control evidence](ACTIONS-CHECKLIST.md)
-- [Editable project](source/README.md), [source patch from Pass 9](patches/01-pass10.patch) and [rebuild proof](evidence/patch-replay.txt)
-- [Automated acceptance](pass10-acceptance.js) and [device verification protocol](evidence/device-check-28.md)
+- [Test report](Pass12-TEST-REPORT.md) · [Open items](Pass12-OPEN-ITEMS.md) · [Screenshots](screenshots/) · [SHA-256 manifest](SHA256SUMS.txt)
+- [Acceptance entry point](pass12-acceptance.js) · [Navigation checks](evidence/navigation11.cjs) · [Pass 12 checks](evidence/pass12.cjs) · [Matrix logs](evidence/checks/matrix/)
+- [Independent audit](evidence/PASS11-INDEPENDENT-AUDIT.md) · [Pass 11 baseline](PASS11-LOCKED-BRIEF.md) · [Implementation notes](engineering/PASS12.md)
+- [Canonical formula](ai-formula/storefront-formula.json) · [Presentation rules](ai-formula/pass12-policy.json) · [Hourly NAV source](source/gen/ptok-nav.json)
 
-## Reproduce locally
-
-With Node 24 and Python 3 available, run `npm install` in `source` and `npx playwright install chromium` there. Run `npm run build` in the same directory. Preserve the included store data and logos. At the extracted root, run `bash evidence/accept-both.sh`. This starts a loopback server and captures light and dark results at both viewports. The all-in-one script needs its packaged evidence folder and Playwright module resolution. The wrapper sets this up. For a single served copy use `NODE_PATH="$PWD/source/node_modules" node pass10-acceptance.js http://127.0.0.1:8765` with that server running.
-
-The Python replays require Playwright for Python and Chromium. From the archive root use `bash evidence/rows.sh`, `bash evidence/purchases.sh`, `bash evidence/recheck.sh`, `python3 evidence/interaction-pass10.py` and `python3 evidence/offline-smoke.py`. Set CHROMIUM to a local Chromium executable if needed. Screenshots and reports will be regenerated. Verify the archive before changing any files with `sha256sum -c SHA256SUMS.txt`.
-
-The original `pass9-acceptance.js` and earlier notes are retained for provenance only. Pass 10 supersedes earlier expected portfolio values and the five-minute activity selector. No deployment or independent Claude review of this candidate is implied.
+Run `sha256sum -c SHA256SUMS.txt` at the archive root before changing files. For development, use Node 24. Run `npm install` in source/, followed by `npx playwright install chromium`. Run `node pass12-acceptance.js` at the archive root. For a rebuild run `npm run build` inside source/. This candidate uses plain JS modules and CSS. Files under evidence/previous/ and source/tests/ describe prior builds. Only the root Pass 12 suite is authoritative for this candidate.

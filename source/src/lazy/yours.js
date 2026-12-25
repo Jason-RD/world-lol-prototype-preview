@@ -21,7 +21,7 @@ const treeBox = (items, W, H, c) => `<div class="w-tree ${c}" style="--ar:${W}/$
 const spreadBox = (l) => {
   const sum = l.reduce((a, g) => a + g.usd, 0) || 1, items = l.filter((g) => g.usd / sum > .0005).map((g) => ({ id: g.id, c: g.c, v: g.usd, p: g.usd / sum * 100 }));
   const cut = (min) => { const rest = items.filter((x) => x.p < min), least = sum * min / 100; return rest.length > 1 ? [...items.filter((x) => x.p >= min), { rest, v: Math.max(least, rest.reduce((a, x) => a + x.v, 0)), p: rest.reduce((a, x) => a + x.p, 0) }].sort((x, y) => y.v - x.v) : items.map((x) => ({ ...x, v: Math.max(least, x.v) })); };
-  return treeBox(cut(1.2), 100, 34, 'w-tree--d') + treeBox(cut(2.6), 100, 84, 'w-tree--p');
+  return treeBox(cut(1.2), 100, 34, 'w-tree--d') + treeBox(cut(5), 100, 84, 'w-tree--p');
 };
 // ---- the page of what you hold
 const none = (title, text) => `<section class="w-none"><div class="w-none__p">${pile(['solana', 'ethereum', 'dogwifcoin', 'aave', 'hyperliquid'].map((i) => byId[i]), 72, 5)}</div><h1 class="w-h1">${esc(title)}</h1><p class="w-lead">${esc(text)}</p><div class="w-ordn">${btn('main', 'wallet.connect|Connect wallet', go('wal.open'), null, { icon: 'wallet' })}${btn('line', 'pf.demo|Look at a demo wallet', go('who', 'holder'))}</div></section>`;

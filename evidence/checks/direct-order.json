@@ -1,0 +1,12 @@
+{
+  "mint": "Transaction & Signature Map\n1 signature\nDemo \u00b7 Automatic funding \u00b7 USDC on Solana $25.88\nWhat you sign\nBatch \u00b7 Solana\nUSDC \u00b7 $25.88 \u2192 iVOL\nThe router handles the remaining steps.\nWhere the money goes\n$25.00 of iVOL \u00b7 HyperEVM\nUSDC on Solana \u00b7 cross-chain \u00b7 1.5% slippage limit\nRelay \u00b7 Solana \u2192 HyperEVM \u00b7 45s estimate\nEnsemble \u00b7 deposit HyperEVM USDC \u2192 mint iVOL \u00b7 0.1% included",
+  "settled": [
+    1,
+    2588,
+    0,
+    "pt-ivol",
+    1111.5685467270484
+  ],
+  "turtle": "Transaction & Signature Map\n2 signatures\nDemo \u00b7 Automatic funding \u00b7 USDT on Ethereum $1,002.92\nWhat you sign\nToken approval \u00b7 Ethereum\nUSDT \u00b7 $1,002.92 limit \u00b7 no second payment\nOpen Order Box \u00b7 Ethereum\nUSDT \u00b7 $1,002.92 \u2192 ENA\nThe router handles the remaining steps. Scheduled slices need no further signatures.\nWhere the money goes\n$1,000.00 of ENA \u00b7 Ethereum\nUSDT on Ethereum \u00b7 same chain \u00b7 0.5% slippage limit\nTurtle Order Box \u00b7 4 slices every 15 min\n1inch \u00b7 USDT \u2192 ENA on Ethereum \u00d7 4 \u00b7 Uniswap 67%, Curve 33%",
+  "boxSignatures": 2
+}

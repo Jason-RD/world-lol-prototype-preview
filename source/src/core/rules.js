@@ -50,7 +50,15 @@ export const RULES = {
 // the second line of a tile never repeats the number in the pill: a row about today says today's move when its tile shows another span
 const signed = (n, d) => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + share(Math.abs(n), d), capHook = (c) => t('hook.cap|{n} market cap', { n: big(c.mcap) }), volHook = (c) => t('hook.vol|{n} traded today', { n: big(c.dex) }), dayHook = (c) => (c.d1 == null ? capHook(c) : t('hook.today|{n} today', { n: signed(c.d1, 1) })), monthHook = (c) => (c.d30 == null ? capHook(c) : t('hook.month|{n} in 30 days', { n: signed(c.d30) })), yearHook = (c) => { const p = changeOf(c, 'y'); return p == null ? capHook(c) : t('hook.year|{n} in a year', { n: signed(p) }); };
 const ageHook = (x) => { const n = x < 2 ? 1 : x < 60 ? Math.floor(x) : x < 730 ? Math.floor(x / 30.4) : (x / 365.25).toFixed(1); return x < 2 ? t('hook.age.1|1 day old') : x < 60 ? t('hook.age.d|{n} days old', { n }) : x < 730 ? t('hook.age.m|{n} months old', { n }) : t('hook.age.y|{n} years old', { n }); };
-export const allOf = (rule) => { const R = RULES[rule], from = facts(), y = rule === 'year' && !!globalThis.WD.y; if (R._from !== from || R._y !== y) { R._from = from; R._y = y; R._l = coins.filter(R.f).sort((a, b) => R.s(b) - R.s(a)); } return R._l; };
+import {FORMULA as policy} from './config.js';
+const plan=policy.rows;
+const tiebreak=(a,b)=>b.vol-a.vol||b.pool-a.pool||a.id.localeCompare(b.id);
+export const rankRow=(rule,set)=>{
+ const R=RULES[rule],floor=plan.filters[rule]??plan.minVolume,w=plan.weights[rule]||0;
+ const metric=c=>R.s(c)+w*Math.log10(1+(c.vol||0));
+ return set.filter(c=>R.f(c)&&(c.vol||0)>=floor&&(c.pool||0)>=plan.minPool&&!globalThis.WRank9.blocked(c)).sort((a,b)=>metric(b)-metric(a)||tiebreak(a,b));
+};
+export const allOf = (rule) => { const R = RULES[rule], from = facts(), y = rule === 'year' && !!globalThis.WD.y; if (R._from !== from || R._y !== y) { R._from = from; R._y = y; R._l = rankRow(rule,coins); } return R._l; };
 
 // ---- filters inside a row: the same eleven everywhere. The page of tokenized stocks has four, one of them its own
 export const FILTERS = [
@@ -139,7 +147,7 @@ function grouped(input,cat){
 export function rowOf(page, id, cfg = {}, own) {
   const rule = own ? own.rule : id, R = RULES[rule], cat = own ? own.cat : page === 'home' ? lensCat() : page === 'all' ? '' : page; const {raw:l,all}=R.lead?grouped(R.lead(cat||'home'),''):grouped(allOf(rule),cat);
   const f = { ...(own?.f || {}), ...(cfg.f || {}) }; const safe=xs=>xs.filter(c=>(page!=="home"||c.line)&&!S.declines?.[c.id]&&!globalThis.WRank9.blocked(c));
- return { rule, R, cat, all:safe(all), list:safe(Object.values(f).some(Boolean)?uniqueSymbols(sift(l, f)):all), f, span: cfg.span || own?.span || (page !== 'home' && PROGRAM[page]?.span) || R.span || 'w' };
+ return { rule, R, cat, all:safe(all), list:safe(Object.values(f).some(Boolean)?uniqueSymbols(sift(l, f)):all), f, span: cfg.span || own?.span || (id==='memes'?'d':null) || (page !== 'home' && PROGRAM[page]?.span) || R.span || 'w' };
 }
 export const PACKS = [
   { id: 'five', t: 'pack.five|The five largest', y: 'pack.five.y|By market cap, dollar coins left out', paint: 'indigo', l: () => allOf('blue').slice(0, 5) },

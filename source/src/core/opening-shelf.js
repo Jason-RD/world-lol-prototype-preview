@@ -1,24 +1,19 @@
+import {FORMULA} from './config.js';
 // Pass 9 opening-shelf rule. Pure function of the catalog. No dates, no coin names except the network-coin map the store already has.
 (function (root) {
-  const R = {
-    TRADE_DEX: 100000, TRADE_ROOM: 1000,        // trades: $100K+ on DEXs in 24h and $100K+ in pools where it lands (room = 1% of those pools)
-    DEEP_DEX: 25000, DEEP_ROOM: 10000,          // or deep: $1M+ in pools where it lands and $25K+ traded
-    FILL_DEX: 50000, FILL_ROOM: 2500,           // last-resort fill
-    AGE: 90, MEME_AGE: 30, HOLDERS: 1000, CRASH: -60,
-    NOTICE_CAP: 100e6, NOTICE_AGE: 365, NOTICE_HOLDERS: 10000,
-    BLIND_CAP: 500e6,                           // a coin this large with no pace data counts as pace 1.0
-    LAG: 2.5, FLAT: -1,                         // a leader is down 1% at most, or trails the whole market's median move by 2.5 points at most
-    MIN_TILES: 4,                               // coins that are down today only top a page up to this many tiles (Home: 5)
-  };
+  const r=FORMULA.rank;
+  const [TRADE_DEX,TRADE_ROOM,DEEP_DEX,DEEP_ROOM,FILL_DEX,FILL_ROOM]=r.trade;
+  const [AGE,MEME_AGE,HOLDERS,CRASH,NOTICE_CAP,NOTICE_AGE,NOTICE_HOLDERS,BLIND_CAP]=r.gates;
+  const R={TRADE_DEX,TRADE_ROOM,DEEP_DEX,DEEP_ROOM,FILL_DEX,FILL_ROOM,AGE,MEME_AGE,HOLDERS,CRASH,NOTICE_CAP,NOTICE_AGE,NOTICE_HOLDERS,BLIND_CAP,LAG:2.5,FLAT:-1,MIN_TILES:r.fill[0]};
   const CHAINS = ['solana', 'ethereum', 'bnb', 'hyperevm', 'base', 'robinhood'];
-  const SMALL = new Set(['lending', 'ai-agents', 'perp-dexs', 'hyperevm', 'robinhood', 'layer-2', 'gaming']);
+  const SMALL=new Set(r.small);
   const ADMIN = new Set(['canPauseTransfers', 'freezable', 'blacklist']);
   const NETWORK = { solana: 'solana', ethereum: 'ethereum', binancecoin: 'bnb', hyperliquid: 'hyperevm', starknet: 'starknet', bitcoin: 'bitcoin', whitebit: 'whitechain' };
   const isMemePage = p => p === 'memes' || p === 'solana-memes';
   const stable = c => c.aisle === 'stable' || c.pegged || c.cats.includes('stablecoins');
   const byVol = (a, b) => (b.vol || 0) - (a.vol || 0) || (b.pool || 0) - (a.pool || 0) || a.id.localeCompare(b.id);
   const byCap = (a, b) => (b.mcap || 0) - (a.mcap || 0) || byVol(a, b);
-  const pace = c => c.x1 == null && c.x7 == null ? (c.mcap >= R.BLIND_CAP ? 1 : 0) : Math.min(2, Math.max(c.x1 ?? 0, c.x7 ?? 0));
+  const pace = c => c.x1 == null && c.x7 == null ? (c.mcap >= R.BLIND_CAP ? 1 : 0) : Math.min(r.pace, Math.max(c.x1 ?? 0, c.x7 ?? 0));
   const lvol = c => Math.log10(Math.max(1.5, (c.vol || 0) / 1e6));
   const mom = (c, t) => 1 + Math.min(Math.max(c.d1 || 0, 0), 15) / t;
   // Administrative powers are contract facts. Never override a sale block.
@@ -36,7 +31,7 @@
     const chain = CHAINS.includes(page), home = page === 'home', meme = isMemePage(page);
     const lands = c => chain ? page : c.home;
     const room = c => roomOn(c, lands(c)) || 0;
-    const poolMin = home ? 1e6 : SMALL.has(page) ? 25e4 : 5e5, volMin = home ? 1e7 : meme || SMALL.has(page) ? 2e6 : 3e6;
+    const poolMin=r.pools[home?0:SMALL.has(page)?1:2], volMin=r.vol[home?0:meme||SMALL.has(page)?1:2];
     const trades = c => (c.dex >= R.TRADE_DEX && room(c) >= R.TRADE_ROOM) || (c.dex >= R.DEEP_DEX && room(c) >= R.DEEP_ROOM);
     const nearly = c => c.dex >= R.FILL_DEX && room(c) >= R.FILL_ROOM;
     const pool = coins.filter(c => c.px != null && c.sale && !c.stock && !c.hp && !c.fails && !stable(c) && c.aisle !== 'wrapped' && c.vol > 0 && (c.line || c.days >= 7) && /^[\x20-\x7e]+$/.test(c.sym || '')
@@ -45,20 +40,20 @@
       && (page !== 'gaming' || (c.aisle === 'gaming_nft' && !c.cats.includes('depin'))) && (trades(c) || nearly(c)));
     const local = c => c.home === page && (NETWORK[c.id] || c.home) === page;
     const out = [], slot = [];
-    const add = (list, why, max = limit) => { for (const c of list) { if (out.length >= max) return; if (chain && out.length < 5 && c.bps === 100 && out.some(q=>q.bps===100)) continue;
+    const add = (list, why, max = limit) => { for (const c of list) { if (out.length >= max) return; if (chain && out.length < 5 && c.bps === 100 && out.filter(q=>q.bps===100).length>=r.chainLimit) continue;
       if (out.some(q => q.sym.toUpperCase() === c.sym.toUpperCase())) continue; out.push(c); slot.push(why); } };
     const up = i => { if (i > 0) { out.unshift(...out.splice(i, 1)); slot.unshift(...slot.splice(i, 1)); } };
     const good = pool.filter(trades), hot = c => c.d1 >= 1 && c.vol >= volMin && (meme || pace(c) >= 1);
-    const score = c => meme ? lvol(c) * mom(c, 10) : Math.max(1, pace(c)) * lvol(c) * mom(c, 4), byScore = (a, b) => score(b) - score(a) || byVol(a, b);
+    const score = c => meme ? lvol(c) * mom(c, r.meme) : Math.max(1, pace(c)) * lvol(c) * mom(c, r.normal), byScore = (a, b) => score(b) - score(a) || byVol(a, b);
     const cur = list => list.slice();
     const mkt = coins.filter(c => c.on && !c.stock && !stable(c) && c.d1 != null).map(c => c.d1).sort((a, b) => a - b), floor = Math.min(R.FLAT, (mkt[mkt.length >> 1] ?? 0) - R.LAG);
     if (tab !== 'day') {
       // 7D, 30D and the short meme windows keep their Pass 7 order; only the gate above is new
-      const w = { m5: 'm5', h1: 'h1', h6: 'h6' }[tab], key = tab === 'week' ? c => c.x7 : tab === 'month' ? c => c.v30 : c => Math.min(c['pace_' + w] || 0, 2.5) * lvol(c) * mom(c, 10);
+      const w = { m5: 'm5', h1: 'h1', h6: 'h6' }[tab], key = tab === 'week' ? c => c.x7 : tab === 'month' ? c => c.v30 : c => Math.min(c['pace_' + w] || 0, 2.5) * lvol(c) * mom(c, r.meme);
       const pass = tab === 'week' ? c => c.x7 >= 1.15 : tab === 'month' ? c => c.v30 > 0 : c => c['pace_' + w] >= 1.1 && c['usd_' + w] >= 5e3;
       const own = chain ? good.filter(local) : good, more = chain ? good.filter(c => !local(c)) : [];
       for (const l of [own, more]) { add(l.filter(c => c.d1 >= 1 && c.vol >= volMin && pass(c)).sort((a, b) => key(b) - key(a) || byVol(a, b)), 'mover'); add(l.filter(c => c.d1 >= 1).sort(byVol), 'volume'); }
-      add((chain ? pool.filter(local) : pool).filter(c => c.d1 >= 0.5).sort(byVol), 'fill'); add(good.sort(home ? byCap : byVol), 'fill', home ? 5 : R.MIN_TILES);
+      add((chain ? pool.filter(local) : pool).filter(c => c.d1 >= 0.5).sort(byVol), 'fill'); add(good.sort(home ? byCap : byVol), 'fill', home ? r.fill[1] : R.MIN_TILES);
     } else if (home || meme) {
       add(cur(good).filter(hot).sort(byScore), 'mover');
       add(cur(good).filter(c => c.d1 >= 1 && meme).sort(byVol), 'volume');

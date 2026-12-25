@@ -22,7 +22,7 @@ export function series(c, span = 'w', small) {
   MEMO.set(id, o); return o;
 }
 /** the span a coin is shown in: the wanted one, else the nearest that has a line, else one with a known change */
-const NEAR = { d: 'dwmy', w: 'wdmy', m: 'mwdy', y: 'ymwd' };
+const NEAR = { d: 'dwmy', w: 'wmyd', m: 'mywd', y: 'ymwd' };
 export const spanFor = (c, want) => { const l = [...NEAR[want]]; return l.find((s) => hasLine(c, s)) || l.find((s) => changeOf(c, s) != null) || want; };
 export const dirOf = (p) => (p == null || Math.abs(p) < .05 ? 'flat' : p > 0 ? 'up' : 'down');
 /** fewer points, same shape: in each stretch the point that sticks out the most stays */

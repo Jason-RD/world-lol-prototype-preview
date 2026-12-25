@@ -1,0 +1,64 @@
+/* The first three columns occupy exactly one scrollport. All later data is swipeable. */
+@media(max-width:719px){
+.wl .m-table{container-type:inline-size}
+.wl .m-table :is(td,th):first-child{min-width:46cqw!important;max-width:46cqw!important;width:46cqw!important}
+.wl .m-table :is(td,th):nth-child(2){min-width:30cqw!important;max-width:30cqw!important;width:30cqw!important}
+.wl .m-table :is(td,th):nth-child(3){min-width:24cqw!important;max-width:24cqw!important;width:24cqw!important;padding-right:6px}
+.wl .m-table td:nth-child(2),.wl .m-table td:nth-child(3){font-size:clamp(11px,3.5cqw,14px);letter-spacing:-.02em}
+.wl .m-table td.m-precise:nth-child(2){font-size:clamp(10px,3.06cqw,13px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.wl .m-table .m-name a,.wl .m-table .m-name b{display:flex;align-items:center;max-width:none;overflow:visible;white-space:normal;overflow-wrap:anywhere;text-overflow:clip;line-height:1.15}
+.wl .m-table .m-name a{min-width:0;min-height:44px;flex:1}
+.wl .m-table .m-name .m-icon{flex:0 0 44px}
+.wl .m-table .m-name b{font-size:13px;min-width:0}
+.wl .m-table .m-name{overflow:visible}
+}
+.wl .s-token.w-tile{padding:10px 11px;height:280px;min-height:280px}
+.wl .s-token .s-nav{margin:2px 0;font-size:12px;line-height:16px;letter-spacing:-.025em}
+.wl .s-token .s-symbol{display:flex;align-items:center;gap:5px;font-size:14px;height:25px}
+.s-token .nav-tape,.nav-blank{display:block;position:relative;width:calc(100% + 22px);height:70px;margin:4px -11px 6px;pointer-events:none}
+.nav-blank{text-align:center;font-size:12px;padding:12px}
+.wl .s-token .nav-tape path{stroke:currentColor;fill:none;stroke-width:2.5px;stroke-linejoin:round;opacity:1}
+.nav-marks{display:grid;grid-template-columns:1fr 1fr;gap:5px 2px;position:relative;font-size:10px;font-weight:600;pointer-events:none;font-variant-numeric:tabular-nums}
+.nav-mark b{display:block;font-size:15px;letter-spacing:-.035em}
+.nav-mark.selected{padding-left:4px;border-left:2px solid}
+.wl .s-token .pt-size{margin-top:6px;font-size:11px}
+.wl .s-single .s-token{height:auto;width:100%;padding:16px}
+.wl .s-single .s-token .nav-tape{height:clamp(150px,28vh,320px)}
+.wl .s-single .s-token .s-nav{font-size:16px;margin:6px 0}
+.s-single .nav-marks{grid-template-columns:repeat(4,1fr);font-size:12px}
+.s-single .nav-mark b{font-size:clamp(15px,3vw,26px)}
+.wl .nav-period{display:flex;max-width:100%;flex-wrap:nowrap}
+.wl .nav-period button{white-space:nowrap;min-height:44px}
+.wl .s-token.w-tile::after{content:none}
+.wl .s-token .nav-tape{position:absolute;inset:0;margin:0;width:100%;height:100%;z-index:0}
+.wl .s-token .nav-marks{margin-top:78px}
+.wl .s-single .s-token .nav-marks{margin-top:clamp(156px,27vh,310px)}
+.wl .s-single .s-token .nav-tape{height:100%}
+.wl .s-single .s-token .s-nav{margin-top:2px}
+.wl .s-token .nav-tape,.wl .s-token .nav-tape path{pointer-events:none}
+.wl .s-token .nav-blank{height:0;margin:0;top:26px;padding:0}
+.wl .s-token .p-buy{z-index:4}
+.wl .nav-period button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-radius:9px}
+.wl .nav-period{padding:2px}
+.wl .nav-period button{padding:0 8px}
+.wl .nav-period button:last-child{font-size:12px}
+.tx-map{border-block:1px solid var(--line);margin:6px 0;font-size:14px;line-height:1.45}
+.tx-map summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:740;font-size:clamp(12px,3.35vw,15px)}
+.tx-map summary::after{content:'+';font-size:20px}
+.tx-map[open] summary::after{content:'−'}
+.tx-map summary b{font-weight:640;margin-left:auto;white-space:nowrap}
+.tx-map h3{font-size:15px;margin:12px 0 4px}
+.tx-map ol{margin:6px 0 14px;padding-left:24px}
+.tx-map li{padding:4px}
+.tx-map li::marker{font-weight:800}
+.tx-map small{display:block;color:var(--muted);font-size:13px}
+.tx-map .route-path{padding:10px 12px;background:var(--paper-2);border-radius:12px;margin:8px 0}
+.tx-map .route-path ol{margin-bottom:0}
+.wl .w-ck .change-pay summary{gap:5px}
+.wl .w-ck .purchase-summary+.change-pay{margin-block:2px}
+.wl .w-ck .change-pay summary u{margin-left:auto}
+.auto-pay{border:none;border-radius:12px;padding:10px 14px;min-height:44px;background:var(--ink);color:var(--paper);font-weight:700;margin:4px 0 8px}
+.tx-map ol{list-style:decimal outside}
+.tx-map li{display:list-item}
+.wl .s-single .s-token .nav-tape{padding-top:16px}
+.wl .m-table .m-name a b{line-height:1.6;overflow:visible}

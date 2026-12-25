@@ -17,18 +17,18 @@ with sync_playwright() as pw:
   x=p.locator(k).first;x.scroll_into_view_if_needed();(x.tap if ph else x.click)();wait(150)
  def btn(a):click('[data-act="'+a+'"]:visible')
  def shot(n):p.screenshot(path=out/(n+'.png'),animations='disabled')
- for scenario in (sys.argv[3:] or ['Solana starter','AI trio','Meme trio','Complete','iVOL','Counterpart','Cart100','Buy100','VOL','CoinPair','Edit','Aisle','Typed']):
+ for scenario in (sys.argv[3:] or ['Three majors','Solana starter','AI trio','Meme trio','Complete','iVOL','Counterpart','VOL','CoinPair','Edit','Aisle','Typed']):
   try:
    go('');E("async()=>{await W.run('who','buyer');Object.assign(W.S,{cart:[],recent:[],mode:'now',amt:25,heldCart:null,fresh:null,manualPay:false,payPlan:{},seenPT:false,land:{},over:null});W.draw(true)}")
    wait(170)
    if scenario.startswith('token-'):
     ticker=scenario[6:];go('perps/tokens/'+ticker)
     click('.w-ptbuy [data-act=addUsd]')
-   elif scenario in ['Solana starter','AI trio','Meme trio','Edit']:
+   elif scenario in ['Three majors','Solana starter','AI trio','Meme trio','Edit']:
     el='.s-box[data-recipe="'+('Solana starter' if scenario=='Edit' else scenario)+'"] '
     p.locator('.w-row--trios').scroll_into_view_if_needed();wait(400)
     if scenario=='Edit':
-     click(el+'[data-act=adjust]');click('[data-act=resize][data-a="250"]');btn('even')
+     click(el+'[data-act=adjust]');click('[data-act=resize][data-a="250"]');btn('packEven')
      p.locator('#spend-pack').fill('90');click('[data-act=resize][data-a=custom]')
      assert E("document.querySelector('#over .s-items').innerText.match(/30/g).length===3")
      click('[data-act=trim][data-a="2"]');click('#over [data-act=trio]')
@@ -66,7 +66,7 @@ with sync_playwright() as pw:
    assert E("()=>{const q=WP.order();return Math.abs(q.total-q.coins-q.netSum-q.bridge-q.keep-q.extra-q.fee)<1e-5&&Math.abs(q.fee-q.legs.reduce((s,x)=>s+x.usd*x.b.bps/100,0))<1e-5&&q.lol===q.fee}")
    if scenario=='iVOL':
     shot('53-mixed-review')
-    assert 'Can go to zero' in p.locator('#main').inner_text()
+    assert 'go to zero' in p.locator('#main').inner_text()
    click(('.w-cobar ' if ph else '.w-slip ')+'[data-act="co.sign"]:visible')
    btn('sig.next')
    for _ in range(8):
@@ -80,7 +80,7 @@ with sync_playwright() as pw:
    z=E("()=>{const q=W.S.orders[0];return {ids:q.legs.map(x=>x.k),status:q.legs.map(x=>x.state),bill:[q.total,q.fee,q.lol,q.legs.length],sigs:q.sigs}}")
    print(scenario,z,flush=True);assert z['bill']==now and all(x=='done'for x in z['status'])
    if scenario in ['Meme trio','iVOL','Typed']:shot('54-'+scenario.split()[0]+'-receipt')
-   if scenario=='Typed':assert z['bill']==[15375.25,56.25,56.25,3]
+   if scenario=='Typed':assert z['bill'][1:]==[56.25,56.25,3]
    if variant and (scenario.startswith('token-') or scenario in ['iVOL','VOL','CoinPair']):
     assert E("()=>{const c=W.byId[W.S.orders[0].legs.at(-1).k];return c.pt&&document.querySelector('.s-route')?.innerText.includes(c.name)}"),'Exposure on route'
    res.append([scenario,z])

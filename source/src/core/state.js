@@ -1,7 +1,7 @@
 // What the store remembers, the one listener of the page, and the part that redraws. No framework: strings in, the smallest change to the page out.
 import { byId, SLUGS } from './data.js';
 export const inPage = typeof document !== 'undefined';
-export const DEFAULTS = () => ({ who: 'new', restricted:false, display:0, gateCase:0,declines:{},market:{},lwin:0,pad:0,stage:0,lstake:0,guide:0,scan:0,scoped:0,record:0,underMedian:false,eraIndex:0,invite:false,poolAmt:null,queueAmt:null,released:null,feesPaid:null,times:{}, payPlan:{}, heldCart:null, watch:[], theme: '', amt: 25, chain: 'all', lens: '', kind: 'holder', cart: [], later: [], recent: [], saved: [], layout: {}, own: [], wallet: null, orders: [], slow: [], lol: null, pay: 'usdc-solana', mode: 'now', wait: 0, turtle: { slices: 4, every: 15, skip: 5 }, fox: { slices: 4, every: 15, back: 20, cap: 1.5 }, slip: 'auto', land: {}, dest: {}, batch: false, gasless: false, into: '', t0: 0, skew: 0, trap: null, seq: 1051, checks: {}, old: 0, paused: 0, down: 0, perp: null });
+export const DEFAULTS = () => ({ who: 'new', restricted:false, display:0, gateCase:0,declines:{},market:{},lwin:0,pad:0,stage:0,lstake:0,guide:0,scan:0,scoped:0,record:0,underMedian:false,eraIndex:0,invite:false,poolAmt:null,queueAmt:null,released:null,feesPaid:null,times:{}, payPlan:{}, splitDraft:null, heldCart:null, watch:[], theme: '', amt: 25, chain: 'all', lens: '', kind: 'holder', cart: [], later: [], recent: [], saved: [], layout: {}, own: [], wallet: null, orders: [], slow: [], lol: null, pay: 'usdc-solana', mode: 'now', wait: 0, turtle: { slices: 4, every: 15, skip: 5 }, fox: { slices: 4, every: 15, back: 20, cap: 1.5 }, slip: 'auto', land: {}, dest: {}, batch: false, gasless: false, into: '', t0: 0, skew: 0, trap: null, seq: 1051, checks: {}, old: 0, paused: 0, down: 0, perp: null });
 export const S = Object.assign(DEFAULTS(), { route: { name: 'home', args: [], q: {} }, over: null, fresh: null, live: '', find: null });
 const KEEP = Object.keys(DEFAULTS()), BOX = 'world-lol-demo-r4';
 let quiet = false; export const setQuiet = (x) => { quiet = x; };
@@ -16,12 +16,12 @@ export const FILE = { qv: 'quick', rows: 'rows', demo: 'demo', wal: 'demo', pf: 
 export const PAGE = {research:'research', guide:'guides',launch:'launch',ledger:'ledger', c: 'browse', row: 'browse', all: 'browse', search: 'browse', coin: 'coin', cart: 'cart', checkout: 'checkout', order: 'pay', portfolio: 'yours', sell: 'yours', swap: 'yours', rebalance: 'yours', orders: 'yours', slow: 'pay', wallets: 'yours', lol: 'lol', how: 'more', fees: 'more', safety: 'more', help: 'more', settings: 'more', perps: 'perps', perp: 'perp', ppos: 'perps', pfund: 'perps', prew: 'perps', pwhales: 'perps', ptoks: 'ptok', ptok: 'ptok' };
 export const LAYER = { csv: 'yours', quick: 'quick', wallet: 'demo', people: 'demo', arrange: 'rows', build: 'rows', sheet: 'cart', sign: 'pay', tx: 'pay', approve: 'paper', pclose: 'perp', pedit: 'perp', pticket: 'perp', pmarkets: 'perp', psettings: 'perps', land: 'cart' };
 /** a file that stands on others: the money pages all share one quote, one signing window and one order; the perps pages share one paper account. Every later page needs the second style sheet */
-const DEP = { 'js/shop':['js/pay'], 'js/browse':['js/shop','js/market'], 'js/research':['js/market'], 'js/coin':['js/shop','js/guides'],  'js/checkout': ['js/shop','js/pay'], 'js/yours': ['js/shop','js/pay'], 'js/lol': ['js/pay'], 'js/cart': ['js/shop','js/pay'], 'js/more': ['js/pay'], 'js/paper': ['js/shop','js/pay', 'css/perps', 'data/perps'], 'js/perps': ['js/paper', 'data/whales'], 'js/perp': ['js/paper'], 'js/ptok': ['js/paper', 'data/ptok'] };
+const DEP = { 'js/shop':['js/pay'], 'js/browse':['js/shop','js/market'], 'js/research':['js/market'], 'js/coin':['js/shop','js/guides'],  'js/checkout': ['js/shop','js/pay'], 'js/yours': ['js/shop','js/pay'], 'js/lol': ['js/pay'], 'js/cart': ['js/shop','js/pay'], 'js/more': ['js/pay'], 'js/paper': ['js/shop','js/pay', 'css/perps', 'data/perps'], 'js/perps': ['js/paper', 'data/whales'], 'js/perp': ['js/paper'], 'js/ptok': ['js/paper'] };
 const got = new Map();
 /** a script, a file of data or a style sheet of the store, once: 'js/coin', 'data/lines-m', 'data/k3', 'css/later' */
 export function need(path) {
   if (!inPage) return Promise.resolve(); if (got.has(path)) return got.get(path); const first = [...(path.startsWith('js/') ? ['css/later'] : []), ...(DEP[path] || [])];
-  const p = Promise.all(first.map(need)).then(() => new Promise((ok, no) => { const css = path.startsWith('css/'), el = document.createElement(css ? 'link' : 'script'); el.onload = ok; el.onerror = () => { got.delete(path); el.remove(); no(new Error('could not load ' + path)); }; if (css) { el.rel = 'stylesheet'; el.href = root(path + '.css'); } else el.src = root(path + '.js'); document.head.append(el); }));
+  const p = Promise.all([...first.map(need),...(path==='js/shop'?[need('data/ptok').catch(()=>null)]:[])]).then(() => new Promise((ok, no) => { const css = path.startsWith('css/'), el = document.createElement(css ? 'link' : 'script'); el.onload = ok; el.onerror = () => { got.delete(path); el.remove(); no(new Error('could not load ' + path)); }; if (css) { el.rel = 'stylesheet'; el.href = root(path + '.css'); } else el.src = root(path + '.js'); document.head.append(el); }));
   p.catch(() => got.delete(path)); got.set(path, p); return p;
 }
 export const have = (path) => got.set(path, Promise.resolve());
@@ -37,6 +37,9 @@ export const linesHere = () => { const W = globalThis.WD; return (W.l1 ? 1 : 0) 
 export function pack(c) { if (!c.pack) return false; if (globalThis.WD['k' + c.pack]) return true; ask('data/k' + c.pack); return false; }
 
 export async function run(name, arg, el, ev) {
+ if(['who','wal.off','demo.reset'].includes(name))globalThis.SH?.resetConsent();
+ if(name==='addUsd'&&S.over?.name==='quick')S.over=null;
+
   if(['add','addUsd','direct','pt.buy'].includes(name)&&byId[String(arg).split(':')[0]]?.pt){
  await need('js/shop');if(globalThis.SH.ask(name,arg)){draw();return}
 }
@@ -59,11 +62,19 @@ export function parse(hash) {
 }
 const SCROLL = {}; let checkoutKey, nowAt = null, frame = 0, drawnRoute = '';
 export async function goTo(hash, how = '') {
-  const r = parse(hash); if(["perps","ptok","ptoks"].includes(r.name)&&!S.restricted)S.seenPT=true; const  file = PAGE[r.name]; if (nowAt != null && inPage) SCROLL[nowAt] = document.body.hasAttribute('data-docked')?document.querySelector('.wl').scrollTop:scrollY;
+  const r = parse(hash); if(how==='back'||['cart','checkout'].includes(r.name)&&how==='stay')S.fresh=null;
+ if(r.name==='checkout'&&S.invalid){r.name='cart';if(inPage)history.replaceState(history.state,'','#/cart')}
+ if(r.name!=='cart')S.invalid=null;
+  if(["perps","ptok","ptoks"].includes(r.name)&&!S.restricted)S.seenPT=true; const  file = PAGE[r.name]; if (nowAt != null && inPage) SCROLL[nowAt] = document.body.hasAttribute('data-docked')?document.querySelector('.wl').scrollTop:scrollY;
   if (file && !VIEW[r.name]) { document.documentElement.dataset.wait = '1'; try { await need('js/' + file); } finally { delete document.documentElement.dataset.wait; } }
   if (!VIEW[r.name]) { r.name = 'lost'; await need('js/more'); }
   if (r.name==='home' && (S.display||S.lens==='memes')) await need('js/market');
-  if(S.heldCart&&S.route.name==='checkout'&&r.name!=='checkout'){S.cart=S.heldCart;if(S.savedMode){S.mode=S.savedMode;delete S.savedMode}S.heldCart=null;S.payPlan={}}
+  if(r.name!=='checkout')delete S.beforeSplitMode;
+ if(S.splitDraft&&S.route.name==='checkout'&&r.name!=='checkout'){
+  if(r.name!=='order'&&S.cart.length)Object.assign(S,S.splitDraft);
+  S.splitDraft=null
+ }
+ if(S.heldCart&&S.route.name==='checkout'&&r.name!=='checkout'){S.cart=S.heldCart;if(S.savedMode){S.mode=S.savedMode;delete S.savedMode}S.heldCart=null;S.payPlan={}}
   // A previous wallet or basket may have left the review pane at the footer.
   // Keep Back restoration for the same checkout, never for a different one.
   if (r.name === 'checkout') {

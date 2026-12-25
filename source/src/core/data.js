@@ -36,11 +36,12 @@ const PT = [
   ['VOL', 'Volatility', 'indigo', 6, -1, [['bitcoin', 100]], 7.95, -23.5, 45, '0xEb22eC1b402dcc4155B9D8d2E1db2f2d229162CC', 1], ['iVOL', 'Inverse Volatility', 'cobalt', 6, 1, [['bitcoin', 100]], .02, 24.3, 45, '0x59A72A4b8D632005112f7D2bc0D035E06bE043D9', 1],
   ['eaccHYPE', 'Kinetiq eaccHYPE', 'mint', 1.55, 1, [['hyperliquid', 100]], null, null, 15, null, 0], ['SPACEANT', 'SpaceAnt', 'lilac', 3, 1, [['xyz:SPCX', 50], ['xyz:ANT', 50]], null, null, 15, '0xEb82430638fBf47d491774562ba96d26168f1F06', 0], ['iSPACEANT', 'Inverse SpaceAnt', 'blush', null, -1, [['xyz:SPCX', 50], ['xyz:ANT', 50]], null, null, 15, null, 0],
 ];
-export const PT_AT = Date.parse('2026-12-25T07:22:00Z');
+export const PT_AT = Date.parse('2026-12-25T14:56:54Z');
 export const ptoks = PT.map(([sym, name, paint, lev, side, of, px, d1, cash, addr, open]) => ({ id: 'pt-' + sym.toLowerCase(), pt: 1, sym, name: sym, alt: name.toLowerCase(), paint, logo: -2, aisle: 'perp', kind: 'pt', cats: [], chains: ['hyperevm'], home: 'hyperevm', px, d1, d7: null, d30: null, mcap: null, fdv: null, vol: null, dex: null, pool: null, room: 25000, buys: null, sells: null, venues: null, top: null, holders: null, top10: null, flags: [], trap: [], bt: null, st: null, hp: null, age: null, seen: null, rank: null, same: 0, pack: 0, on: false, sale: !!open, why: open ? 0 : 'counsel', fee: 0, bps: 0, line: 0, backed: 0, stock: 0, x2: null, ondex: null, oddv: 0, read: 0, odd: 0, days: 0, flow: null, tvm: null, pegged: false, follows: '', meme: false, lev, side, of, cash, addr, counsel: !open }));
-const marks={"iVOL": [0.02, 24.3, -90.4, -99.2], "VOL": [7.95, -23.5, -5.6, 174.2], "BULL": [0.7, 8.8, -13.8, -75.8], "BEAR": [6.8, -6.5, 8.3, 134.8], "iBEAR": [0.84, 5.6, -21.6, -70.9], "iBULL": [4.24, -8.8, -28.6, 46.3]};
+import MF from '../../gen/market-facts.json' with {type:'json'};
+const marks=Object.fromEntries(Object.entries(MF).filter(([,x])=>x.value.mark).map(([k,x])=>[k,x.value.mark]));
 for(const c of ptoks){
- const a=marks[c.sym];c.sale=!!a;c.counsel=!a;[c.px,c.d1,c.d30,c.since]=a||[null,null,null,null];
+ const a=marks[c.sym];c.d7=MF[c.sym]?.value.d7;c.vaultSize=MF[c.sym]?.value.size;c.sale=!!a;c.counsel=!a;[c.px,c.d1,c.d30,c.since]=a||[null,null,null,null];
  c.exposure=a?c.lev+'× '+(c.side>0?'long ':'short ')+c.of.map(([id])=>({bitcoin:'BTC',hyperliquid:'HYPE',ethereum:'ETH',solana:'SOL'})[id]).join(' + '):'View only';
  c.name=c.exposure+' · '+c.sym;
 }

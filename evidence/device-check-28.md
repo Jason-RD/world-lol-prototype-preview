@@ -11,4 +11,8 @@ Use this exact candidate served over HTTPS or a trusted LAN server. Record archi
 | Physical iPhone | Safari | Pending | None supplied |
 | Physical Android | Chrome | Pending | None supplied |
 
-The Chromium runs in `checks/interaction-pass10.json` exercise emulated input, including a swipe, hold, and selection check. An empty context-menu event array means the emulator did not generate a native event. It cannot certify either mobile operating system.
+4. Allow five minutes per physical device. Pull the modal header, tap outside, hit Back, then open a second sheet and verify background scroll stays locked with a finger swipe. Check the original page position after closing.
+5. With the real keyboard open, edit Spend in all, a line amount and the buy box. Check that the active value and payment action remain reachable. Repeat with the browser toolbar expanded and collapsed and with the home indicator visible.
+6. Add one token, hold the notification for seven seconds and release. Verify the timer resumes, Cart remains accessible, a swipe dismisses and no second notification stacks.
+
+28-E and checks 29–39 in evidence/checks cover emulated interaction only. Record actual OS behavior before changing either result.

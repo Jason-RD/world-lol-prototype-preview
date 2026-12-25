@@ -13,8 +13,9 @@ export const landOf = (c) => { const k = S.land?.[c.id]; return k && c.chains.in
 export const roomOn = (c, k) => (k === c.home ? c.room : globalThis.WD.rooms?.[c.id]?.[c.chains.indexOf(k)] ?? null);
 // The chain on the badge is the receiving chain that Add will use.
 export function listingOn(c){
- const k=S.route?.name==='c'&&S.route.args[0];
- return k&&CHAINS.includes(k)&&c.chains.includes(k)&&!S.cart.some(x=>x.id===c.id)&&(k===c.home||roomOn(c,k)>=25)?k:landOf(c);
+ // The snapshot has no executable alternate-chain quotes with fresh sell proof.
+ // Never reinterpret a category filter as a destination change.
+ return landOf(c);
 }
 export const shelfLand=listingOn;
 export const landPool=(c,k=landOf(c))=>{const room=roomOn(c,k);return room==null?null:100*room};

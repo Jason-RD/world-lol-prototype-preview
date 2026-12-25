@@ -1,0 +1,93 @@
+{
+  "units": "USD cents except LOL and signatures. The Demo fee includes fractional cents before display rounding.",
+  "examples": {
+    "typed": {
+      "source": [
+        [
+          "usdc-solana",
+          12552.25
+        ],
+        [
+          "usdt-ethereum",
+          2520
+        ]
+      ],
+      "principal": 15000,
+      "storeFee": 56.25,
+      "network": 16,
+      "bridge": 0,
+      "total": 15072.25,
+      "LOL": 56.25,
+      "signatures": 3,
+      "steps": "Transaction & Signature Map\n3 signatures\nDemo · Automatic funding · USDC on Solana $125.52 + USDT on Ethereum $25.20\nWhat you sign\nBatch · Solana\nUSDC · $125.52 → SOL + WIF\nToken approval · Ethereum\nUSDT · $25.20 limit · no second payment\nSwap · Ethereum\nUSDT · $25.20 → ETH\nThe router handles the remaining steps.\nWhere the money goes\n$100.00 of SOL · Solana\nUSDC on Solana · same chain · 0.3% slippage limit\nJupiter · USDC → SOL on Solana · Orca 69%, Raydium 31%\n$25.00 of ETH · Ethereum\nUSDT on Ethereum · same chain · 0.3% slippage limit\n1inch · USDT → ETH on Ethereum · Uniswap 100%\n$25.00 of WIF · Solana\nUSDC on Solana · same chain · 1% slippage limit\nJupiter · USDC → WIF on Solana · Raydium 100%"
+    },
+    "typed-override": {
+      "source": [
+        [
+          "usdc-solana",
+          15102.25
+        ]
+      ],
+      "principal": 15000,
+      "storeFee": 56.25,
+      "network": 10,
+      "bridge": 36,
+      "total": 15102.25,
+      "LOL": 56.25,
+      "signatures": 1,
+      "steps": "Transaction & Signature Map\n1 signature\nDemo · Your selection · USDC on Solana $151.02\nWhat you sign\nBatch · Solana\nUSDC · $151.02 → SOL + ETH + WIF\nThe router handles the remaining steps.\nWhere the money goes\n$100.00 of SOL · Solana\nUSDC on Solana · same chain · 0.3% slippage limit\nJupiter · USDC → SOL on Solana · Orca 69%, Raydium 31%\n$25.00 of ETH · Ethereum\nUSDC on Solana · cross-chain · 0.3% slippage limit\nRelay · Solana → Ethereum · 110s estimate\n1inch · USDC → ETH on Ethereum · Uniswap 100%\n$25.00 of WIF · Solana\nUSDC on Solana · same chain · 1% slippage limit\nJupiter · USDC → WIF on Solana · Raydium 100%"
+    },
+    "local": {
+      "source": [
+        [
+          "usdt-ethereum",
+          2520.25
+        ]
+      ],
+      "principal": 2500,
+      "storeFee": 6.25,
+      "network": 14,
+      "bridge": 0,
+      "total": 2520.25,
+      "LOL": 6.25,
+      "signatures": 2,
+      "steps": "Transaction & Signature Map\n2 signatures\nDemo · Automatic funding · USDT on Ethereum $25.20\nWhat you sign\nToken approval · Ethereum\nUSDT · $25.20 limit · no second payment\nSwap · Ethereum\nUSDT · $25.20 → ENA\nThe router handles the remaining steps.\nWhere the money goes\n$25.00 of ENA · Ethereum\nUSDT on Ethereum · same chain · 0.5% slippage limit\n1inch · USDT → ENA on Ethereum · Uniswap 100%"
+    },
+    "local-override": {
+      "source": [
+        [
+          "usdc-solana",
+          2550.25
+        ]
+      ],
+      "principal": 2500,
+      "storeFee": 6.25,
+      "network": 8,
+      "bridge": 36,
+      "total": 2550.25,
+      "LOL": 6.25,
+      "signatures": 1,
+      "steps": "Transaction & Signature Map\n1 signature\nDemo · Your selection · USDC on Solana $25.50\nWhat you sign\nBatch · Solana\nUSDC · $25.50 → ENA\nThe router handles the remaining steps.\nWhere the money goes\n$25.00 of ENA · Ethereum\nUSDC on Solana · cross-chain · 0.5% slippage limit\nRelay · Solana → Ethereum · 110s estimate\n1inch · USDC → ENA on Ethereum · Uniswap 100%"
+    },
+    "split": {
+      "source": [
+        [
+          "usdt-ethereum",
+          163418
+        ],
+        [
+          "usdc-solana",
+          87308
+        ]
+      ],
+      "principal": 250000,
+      "storeFee": 625,
+      "network": 22,
+      "bridge": 79,
+      "total": 250726,
+      "LOL": 625,
+      "signatures": 3,
+      "steps": "Transaction & Signature Map\n3 signatures\nDemo · Automatic funding · USDT on Ethereum $1,634.18 + USDC on Solana $873.08\nWhat you sign\nToken approval · Ethereum\nUSDT · $1,634.18 limit · no second payment\nSwap · Ethereum\nUSDT · $1,634.18 → ENA\nBatch · Solana\nUSDC · $873.08 → ENA\nThe router handles the remaining steps.\nWhere the money goes\n$1,630.00 of ENA · Ethereum\nUSDT on Ethereum · same chain · 0.5% slippage limit\n1inch · USDT → ENA on Ethereum · Uniswap 67%, Curve 33%\n$870.00 of ENA · Ethereum\nUSDC on Solana · cross-chain · 0.5% slippage limit\nRelay · Solana → Ethereum · 110s estimate\n1inch · USDC → ENA on Ethereum · Uniswap 67%, Curve 33%"
+    }
+  }
+}

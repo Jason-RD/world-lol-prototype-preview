@@ -1,3 +1,4 @@
+import {FORMULA as F} from './config.js';
 // One link over the entire graph and one independent cart control.
 // Hover uses data-look. A touch always opens details unless it hits the plus.
 import { S, root, ISL, href, lines } from './state.js';
@@ -28,10 +29,10 @@ export function deck(l,s='w'){
  const tags=['3× volume','2× volume','Heavy buying','Whales long','Volume rising'];
  const d=a.map(({c,s},i)=>{
   const p=short.includes(s)?c.intra?.[short.indexOf(s)]:changeOf(c,s),r=pace(c,s),n=c.buys+c.sells;
-  const rank=!(p>0)?9:r>=3?0:r>=2?1:s==='d'&&n>=500&&c.buys/n>=.7?2:s==='d'&&globalThis.W?.whaleOf(c)?.window==='24h'&&globalThis.W.whaleOf(c).lean>=.7?3:r>=1.5?4:9;
+  const rank=!(p>0)?9:r>=F.cues.triple?0:r>=F.cues.double?1:s==='d'&&n>=F.cues.minTrades&&c.buys/n>=F.cues.heavy_buying?2:s==='d'&&globalThis.W?.whaleOf(c)?.window==='24h'&&globalThis.W.whaleOf(c).lean>=F.cues.whales_long?3:F.cues.enable_volume_rising&&r>=F.cues.volume_rising?4:9;
   return {median,rank,r,i,cue:tags[rank]}
  });
- d.slice(0,5).sort((a,b)=>a.rank-b.rank||(b.r||0)-(a.r||0)).slice(3).forEach(x=>x.cue='');
+ d.slice(0,5).sort((a,b)=>a.rank-b.rank||(b.r||0)-(a.r||0)) .slice(F.cues.max_per_opening_five).forEach(x=>x.cue='');
  return d
 }
 function relative(c,span,p,median){
@@ -69,7 +70,7 @@ export function tile(c,o={}){
  return `<article class="w-tile p-card w-paint--${c.paint}" data-coin="${c.id}" data-k="t-${c.id}" data-cue="${o.cue||''}" data-span="${span}" data-move="${p??''}" data-testid="coin-card">
  ${picture}<a class="w-tile__look" aria-keyshortcuts="Space" href="${href(url)}" data-look="${c.id}" title="${esc(title)}" aria-label="Learn more about ${esc(title)}"></a>
  <div class="p-id">${pic(c,32,{on:net})}<div class="p-idtext"><h3 class="${sym.length>7?'small':''}">${esc(sym)}</h3><span class="s-caption"><span>${esc(o.cue||sym.length<=2?name:extra)}</span>${o.cue?`<b class="s-cue ${sym.length<=2?'s-short':''}">${o.cue}</b>`:''}</span></div></div>
- ${isle('mini',c.id,mini(c.id),'div','p-buy')}
+ <button class="q-look" aria-label="Quick look" ${go('qv.open',c.id)}>Quick look</button>${isle('mini',c.id,mini(c.id),'div','p-buy')}
  <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="${px.length>12?'xl':px.length>=10?'l':px.length>7?'m':''}">${esc(px)}</span><strong class="p-change ${direction}" data-testid="tile-change">${delta}</strong></div>
  <div class="p-window"><span>${label}</span>${before?'<small>from '+esc(before)+'</small>':''}${paired?'<i>2 prices</i>':''}</div>
  <dl class="p-stats">${metrics.map(([key,value])=>'<div><dt>'+key+'</dt><dd class="'+(value.length>7?'tight':'')+'">'+esc(value)+'</dd></div>').join('')}</dl></article>`;

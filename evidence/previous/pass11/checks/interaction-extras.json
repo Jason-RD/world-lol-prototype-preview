@@ -1,0 +1,62 @@
+{
+  "1440": {
+    "height": 7308,
+    "home": 204,
+    "tabs": [
+      "Home",
+      "Shop",
+      "Perps",
+      "Cart",
+      "Your coins"
+    ],
+    "hover": "pause and resume",
+    "period": "7D on card, Quick View and detail",
+    "shop": 190,
+    "slice": "Ethereum network estimate per swap is $0.07. For 4 slices of one coin, that adds $0.28. See the bill for all costs.",
+    "destination": "explicit Ethereum preserved in Solana aisle",
+    "logs": [
+      "confirm_closed",
+      "confirm_closed"
+    ]
+  },
+  "390": {
+    "height": 4901,
+    "home": 258,
+    "tabs": [
+      "Home",
+      "Shop",
+      "Perps",
+      "Cart",
+      "Your coins"
+    ],
+    "touch": "flick up",
+    "period": "7D on card, Quick View and detail",
+    "shop": 219,
+    "slice": "Ethereum network estimate per swap is $0.07. For 4 slices of one coin, that adds $0.28. See the bill for all costs.",
+    "destination": "explicit Ethereum preserved in Solana aisle",
+    "logs": [
+      "confirm_closed",
+      "confirm_closed"
+    ]
+  },
+  "360": {
+    "height": 4949,
+    "home": 258,
+    "tabs": [
+      "Home",
+      "Shop",
+      "Perps",
+      "Cart",
+      "Your coins"
+    ],
+    "touch": "flick up",
+    "period": "7D on card, Quick View and detail",
+    "shop": 219,
+    "slice": "Ethereum network estimate per swap is $0.07. For 4 slices of one coin, that adds $0.28. See the bill for all costs.",
+    "destination": "explicit Ethereum preserved in Solana aisle",
+    "logs": [
+      "confirm_closed",
+      "confirm_closed"
+    ]
+  }
+}
