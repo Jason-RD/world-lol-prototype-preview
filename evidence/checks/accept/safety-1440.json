@@ -1,0 +1,58 @@
+[
+ {
+  "id": "L1",
+  "line": "Unchecked can be added, confirmed red cannot",
+  "how": "Opened AAVE, PEPE and the failed sample",
+  "ok": true,
+  "saw": "AAVE and PEPE Add counts 1 / 1 · Home Memes Sample coin SAM Sample coin SAMPLE on Solana $0.000214 +412% 24H No history for this period 24H 7D 30D 1Y New meme Memes Sample What can go wrong You could buy this coin, but not "
+ },
+ {
+  "id": "L2",
+  "line": "Unread sell check blocks the signature until retry passes",
+  "how": "Added PEPE, chose unread, retried",
+  "ok": true,
+  "saw": "Checking that you can sell this… → Couldn’t check · no response from the pool → Before you sign Demo · 1 order, 1 signature · No real funds "
+ },
+ {
+  "id": "L3",
+  "line": "No warning chips on blue chips",
+  "how": "Read every tile of the page",
+  "ok": true,
+  "saw": "68 tiles, 0 warnings"
+ },
+ {
+  "id": "L4",
+  "line": "No builder talk anywhere",
+  "how": "Read 14 pages",
+  "ok": true,
+  "saw": "{}"
+ },
+ {
+  "id": "L5",
+  "line": "Tokenized stocks are view only, until counsel answers",
+  "how": "Counted the Add buttons",
+  "ok": true,
+  "saw": "71 tiles, 0 Add buttons; 76 stocks in the store, 0 for sale"
+ },
+ {
+  "id": "L6",
+  "line": "No “A blue chip not in your cart”",
+  "how": "Read the cart with one meme in it",
+  "ok": true,
+  "saw": "The cart shows Keep shopping, and nothing it wants to sell on top"
+ },
+ {
+  "id": "L7",
+  "line": "1% on memes, 0.25% on other coins",
+  "how": "Read the fees page and worked out four orders",
+  "ok": true,
+  "saw": "$100: 100 and 25 cents; $25: 25 and 6.25 cents"
+ },
+ {
+  "id": "safety errors",
+  "line": "No script error in this part",
+  "how": "",
+  "ok": true,
+  "saw": "0"
+ }
+]

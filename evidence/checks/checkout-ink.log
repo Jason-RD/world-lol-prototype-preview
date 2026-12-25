@@ -1,0 +1,78 @@
+{
+  colorScheme: 'light',
+  pos: 'top',
+  background: 'rgb(27, 26, 31)',
+  opacity: '1',
+  blend: 'normal',
+  filter: 'none',
+  offset: 0,
+  label: '$181.64\n+62.5 LOL\nCheck & Buy · $181.64',
+  controlChanged: true,
+  acrossUnchanged: true,
+  centerUnchanged: true
+}
+{
+  colorScheme: 'light',
+  pos: 'middle',
+  background: 'rgb(27, 26, 31)',
+  opacity: '1',
+  blend: 'normal',
+  filter: 'none',
+  offset: 2727,
+  label: '$181.64\n+62.5 LOL\nCheck & Buy · $181.64',
+  controlChanged: true,
+  acrossUnchanged: true,
+  centerUnchanged: true
+}
+{
+  colorScheme: 'light',
+  pos: 'end',
+  background: 'rgb(27, 26, 31)',
+  opacity: '1',
+  blend: 'normal',
+  filter: 'none',
+  offset: 4753,
+  label: '$181.64\n+62.5 LOL\nCheck & Buy · $181.64',
+  controlChanged: true,
+  acrossUnchanged: true,
+  centerUnchanged: true
+}
+{
+  colorScheme: 'dark',
+  pos: 'top',
+  background: 'rgb(27, 26, 31)',
+  opacity: '1',
+  blend: 'normal',
+  filter: 'none',
+  offset: 0,
+  label: '$181.64\n+62.5 LOL\nCheck & Buy · $181.64',
+  controlChanged: true,
+  acrossUnchanged: true,
+  centerUnchanged: true
+}
+{
+  colorScheme: 'dark',
+  pos: 'middle',
+  background: 'rgb(27, 26, 31)',
+  opacity: '1',
+  blend: 'normal',
+  filter: 'none',
+  offset: 2727,
+  label: '$181.64\n+62.5 LOL\nCheck & Buy · $181.64',
+  controlChanged: true,
+  acrossUnchanged: true,
+  centerUnchanged: true
+}
+{
+  colorScheme: 'dark',
+  pos: 'end',
+  background: 'rgb(27, 26, 31)',
+  opacity: '1',
+  blend: 'normal',
+  filter: 'none',
+  offset: 4753,
+  label: '$181.64\n+62.5 LOL\nCheck & Buy · $181.64',
+  controlChanged: true,
+  acrossUnchanged: true,
+  centerUnchanged: true
+}

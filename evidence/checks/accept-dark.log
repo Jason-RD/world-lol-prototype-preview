@@ -1,0 +1,74 @@
+Device dark verified { width: 390, height: 844 }
+pass  P0-1  phone   every opening coin passes the shelf rule or the narrow admin / own-chain exception, on every tab
+pass  P0-1  phone   Home allows only eligible listings or established admin-only listings
+pass  P0-1  phone   an unread coin never takes the first tile
+pass  P0-1  phone   no opening coin is down 60% in 30 days, under $25K of DEX volume, or with top-10 above 100%
+pass  P1-1  phone   opening tiles match the Pass 9 list on all 24 pages
+pass  P1-1  phone   Full Data Table and Mini-Block Rows start with the same coins
+pass  P9-1  phone   tight heading, controls and early chart on all 24 pages
+pass  P9-2  phone   no risk, fee or delivery pills, text CTAs or whale chips on cards
+pass  P9-3  phone   full link plus icon-only Add with 44px target, stocks detail only
+pass  P9-4  phone   active timeframe, price, volume, pool, relative and full-bleed graph
+pass  P9-5  phone   start cue and signed percent track the active series
+pass  P9-6  phone   one 100 bps coin at most on chain aisles, every tab
+pass  P9-7  phone   opening images decode
+pass  P9-8  phone   honeypot, failed sell and rug exclusions with injected fixtures
+pass  KEEP  phone   no sideways overflow
+pass  KEEP  phone   no internal or debug text
+pass  KEEP  phone   7D and 30D preserve their volume ranking without a hero
+pass  P9-11 phone   chart settings update the plus amount and LOL reward
+pass  P9-9  phone   two additions grow one line and update its badge
+pass  P9-10 phone   clicking the graph opens the corresponding coin
+pass  P0-3  phone   every tile badge names the chain where Add delivers
+pass  P0-3  phone   STRK badge and detail delivery network are Solana
+pass  P0-2  phone   no page is empty or short when every coin is 4, 6 or 10 points lower
+pass  P1-2  phone   tray, header, cart sheet, cart and checkout show the same total
+pass  P1-3  phone   checkout starts on the cheapest dollar balance that covers the order
+pass  P1-4  phone   a new wallet at checkout starts at the top; choosing a balance does not move the page
+pass  P1-5  phone   sell-back, pools and default chain use the pools where the coin lands
+pass  P1-6  phone   warnings are specific and stay with the coin through checkout
+pass  P1-7  phone   WIF fee, BTC delivery and four admin facts at decision time
+pass  P1-8  phone   the portfolio shows profit and loss, in total and per coin
+pass  P1-9  phone   "Check out" is on screen in the cart without scrolling
+pass  P2    phone   copy changes
+pass  P2    phone   table: the chain badge does not cover the coin name
+pass  KEEP  phone   third Home tile still peeks in by about 32 px
+pass  KEEP  phone   checkout bar is opaque
+pass  P9-12 phone   all three practice sell outcomes live inside Demo
+pass  KEEP  phone   no console or page errors
+Device dark verified { width: 1440, height: 900 }
+pass  P0-1  desktop every opening coin passes the shelf rule or the narrow admin / own-chain exception, on every tab
+pass  P0-1  desktop Home allows only eligible listings or established admin-only listings
+pass  P0-1  desktop an unread coin never takes the first tile
+pass  P0-1  desktop no opening coin is down 60% in 30 days, under $25K of DEX volume, or with top-10 above 100%
+pass  P1-1  desktop opening tiles match the Pass 9 list on all 24 pages
+pass  P1-1  desktop Full Data Table and Mini-Block Rows start with the same coins
+pass  P9-1  desktop tight heading, controls and early chart on all 24 pages
+pass  P9-2  desktop no risk, fee or delivery pills, text CTAs or whale chips on cards
+pass  P9-3  desktop full link plus icon-only Add with 44px target, stocks detail only
+pass  P9-4  desktop active timeframe, price, volume, pool, relative and full-bleed graph
+pass  P9-5  desktop start cue and signed percent track the active series
+pass  P9-6  desktop one 100 bps coin at most on chain aisles, every tab
+pass  P9-7  desktop opening images decode
+pass  P9-8  desktop honeypot, failed sell and rug exclusions with injected fixtures
+pass  KEEP  desktop no sideways overflow
+pass  KEEP  desktop no internal or debug text
+pass  KEEP  desktop 7D and 30D preserve their volume ranking without a hero
+pass  P9-11 desktop chart settings update the plus amount and LOL reward
+pass  P9-9  desktop two additions grow one line and update its badge
+pass  P9-10 desktop clicking the graph opens the corresponding coin
+pass  P0-3  desktop every tile badge names the chain where Add delivers
+pass  P0-3  desktop STRK badge and detail delivery network are Solana
+pass  P0-2  desktop no page is empty or short when every coin is 4, 6 or 10 points lower
+pass  P1-2  desktop tray, header, cart sheet, cart and checkout show the same total
+pass  P1-3  desktop checkout starts on the cheapest dollar balance that covers the order
+pass  P1-4  desktop a new wallet at checkout starts at the top; choosing a balance does not move the page
+pass  P1-5  desktop sell-back, pools and default chain use the pools where the coin lands
+pass  P1-6  desktop warnings are specific and stay with the coin through checkout
+pass  P1-7  desktop WIF fee, BTC delivery and four admin facts at decision time
+pass  P1-8  desktop the portfolio shows profit and loss, in total and per coin
+pass  P2    desktop copy changes
+pass  P9-12 desktop all three practice sell outcomes live inside Demo
+pass  KEEP  desktop no console or page errors
+
+70 of 70 checks passed

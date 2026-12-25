@@ -1,0 +1,30 @@
+[
+ {
+  "id": "J1",
+  "line": "LOL calculator: 1 LOL for each cent of our fee",
+  "how": "$100 of a meme, $100 of another coin, $1,000 of a meme",
+  "ok": true,
+  "saw": "+100 LOL from $1.00  / +25 LOL from $0.25 o / +1,000 LOL from $10."
+ },
+ {
+  "id": "J2",
+  "line": "Collect the LOL",
+  "how": "Pressed Collect them, signed",
+  "ok": true,
+  "saw": "498.75 waited; now 723.75 collected; 1 signature"
+ },
+ {
+  "id": "J3",
+  "line": "The LOL of an order appears in the plus description, the coin page, the cart and the checkout",
+  "how": "Looked at all four",
+  "ok": true,
+  "saw": "{\"tile\":true,\"coin\":true,\"cart\":true,\"checkout\":true}"
+ },
+ {
+  "id": "lol errors",
+  "line": "No script error in this part",
+  "how": "",
+  "ok": true,
+  "saw": "0"
+ }
+]

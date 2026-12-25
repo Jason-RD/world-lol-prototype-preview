@@ -1,0 +1,44 @@
+[
+ {
+  "id": "H1",
+  "line": "Portfolio value, allocations and assets",
+  "how": "Changed Networks to Coins",
+  "ok": true,
+  "saw": "Home Your coins Wallet balance Networks Coins $5,980.72 Up $230.84 · +4.3% since you bought 18 assets · 5 netw"
+ },
+ {
+  "id": "H2",
+  "line": "Sell 25%, 50%, all, through to the receipt",
+  "how": "Pressed each part, sold half",
+  "ok": true,
+  "saw": "1.16 / 2.31 / 4.60; 1 signature; Sold. The money is in your wallet"
+ },
+ {
+  "id": "H3",
+  "line": "Swap, through to the receipt",
+  "how": "Took half, picked another coin, signed",
+  "ok": true,
+  "saw": "to hyperliquid; 1 signature; It’s all in your wallet"
+ },
+ {
+  "id": "H4",
+  "line": "Rebalance to equal value, through to the receipt",
+  "how": "Pressed The same of each, signed",
+  "ok": true,
+  "saw": "9 signatures; afterwards the coins are worth $36, $340, $342, $343, $343, $396, $398, $399, $401, $401, $401, $402, $402, $402, $410"
+ },
+ {
+  "id": "H5",
+  "line": "Sell parts of several coins in one go",
+  "how": "Half of two coins",
+  "ok": true,
+  "saw": "solana and hyperliquid; 2 signatures; Sold. The money is in your wallet"
+ },
+ {
+  "id": "portfolio errors",
+  "line": "No script error in this part",
+  "how": "",
+  "ok": true,
+  "saw": "0"
+ }
+]

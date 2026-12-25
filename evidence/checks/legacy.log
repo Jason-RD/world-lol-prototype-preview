@@ -1,0 +1,5 @@
+BAD  coin 390 D6 | Add to cart and Learn more | stopped: TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 6000ms exceeded. Call log: [2m  - waiting for locator('main .w-tile__more').visible().first()[22m
+BAD  coin 1440 D6 | Add to cart and Learn more | stopped: TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 6000ms exceeded. Call log: [2m  - waiting for locator('main .w-tile__more').visible().first()[22m
+BAD  lol 1440 J3 | The LOL of an order stands on the tile, the coin page, the cart and the checkout | {"tile":false,"coin":true,"cart":true,"checkout":true}
+BAD  lol 390 J3 | The LOL of an order stands on the tile, the coin page, the cart and the checkout | {"tile":false,"coin":true,"cart":true,"checkout":true}
+291 of 295 in 372 s

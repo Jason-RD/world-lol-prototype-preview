@@ -1,0 +1,100 @@
+[
+ {
+  "id": "A1",
+  "line": "Row timeframe switches 24H, 7D, 30D, 1Y",
+  "how": "Pressed all four in Most bought today",
+  "ok": true,
+  "saw": "+2.3% / +7.3% / −23.6% / −52.4%"
+ },
+ {
+  "id": "A2",
+  "line": "Filters inside a row",
+  "how": "Opened the filters, chose Base",
+  "ok": true,
+  "saw": "14 coins, all on Base"
+ },
+ {
+  "id": "A3",
+  "line": "Customize: 25 rows, show and hide",
+  "how": "Hid one row, then switched every row on",
+  "ok": true,
+  "saw": "12 rows at the start, 24 can be switched and Keep shopping always stays, 25 rows with all on"
+ },
+ {
+  "id": "A3b",
+  "line": "Each of the 25 rows has something in it",
+  "how": "Scrolled to every row",
+  "ok": true,
+  "saw": "All 25 filled"
+ },
+ {
+  "id": "A4",
+  "line": "Drag to reorder the rows",
+  "how": "Dragged What whales are doing downward by its grip",
+  "ok": true,
+  "saw": "place 5 to place 12"
+ },
+ {
+  "id": "A4b",
+  "line": "Reorder without dragging",
+  "how": "Pressed the up button in Customize",
+  "ok": true,
+  "saw": "place 5 to place 4"
+ },
+ {
+  "id": "A5",
+  "line": "Interest lens",
+  "how": "Pressed all seven",
+  "ok": true,
+  "saw": "everything: blue then hot; memes: hot then memes; big: wall then whale; defi: bubbles then hot; ai: bubbles then hot; real: wall then hot; trade: whale then winners"
+ },
+ {
+  "id": "A6",
+  "line": "Momentum bubble wall",
+  "how": "Pressed a bubble",
+  "ok": true,
+  "saw": "28 bubbles; the quick view shows OpenGradient OPG on Base $0.1314 −15.7% 24H $0.197 $0.0784 J"
+ },
+ {
+  "id": "A7",
+  "line": "Keep shopping",
+  "how": "Looked at Chainlink, then Aerodrome, went back home",
+  "ok": true,
+  "saw": "aero, chainlink, opengradient"
+ },
+ {
+  "id": "A8",
+  "line": "Try a $100 cart",
+  "how": "Pressed it",
+  "ok": true,
+  "saw": "solana $50, ethereum $50; 2 coins added, $100 Undo $103.45 2 coins on 2 chains, one order · costs included +25 est. "
+ },
+ {
+  "id": "A9",
+  "line": "Typed list: sol 100, eth, wif 25",
+  "how": "Typed it into search and pressed Enter",
+  "ok": true,
+  "saw": "solana $100, ethereum $25, dogwifcoin $25; the cart page says 56.25 LOL: true"
+ },
+ {
+  "id": "A10",
+  "line": "Quick view on hover",
+  "how": "Rested the mouse on a tile",
+  "ok": true,
+  "saw": "w-qvbox: Solana SOL on Solana $58.57 +2.3% 24H $124.95 $51.86 Jun 26 Sep 24 Dec 22 24H 7D 30D 1Y Candles Market cap $34.9B FDV, every coin counted $37.5B DEX volume, 24 h $91.6M Whales Even Winners 93"
+ },
+ {
+  "id": "A11",
+  "line": "A tile offers Add to cart and Learn more, Compare is gone",
+  "how": "Read every tile",
+  "ok": true,
+  "saw": "add; the word Compare: 0 times"
+ },
+ {
+  "id": "home errors",
+  "line": "No script error in this part",
+  "how": "",
+  "ok": true,
+  "saw": "0"
+ }
+]

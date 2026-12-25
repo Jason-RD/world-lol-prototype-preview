@@ -1,0 +1,6625 @@
+{
+ "blue-chips": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 20,
+   "top": [
+    "solana",
+    "ethereum",
+    "bitcoin",
+    "tether-gold",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 21,
+   "top": [
+    "ethereum",
+    "bitcoin",
+    "solana",
+    "uniswap",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 39,
+   "top": [
+    "bitcoin",
+    "ethereum",
+    "binancecoin",
+    "ripple",
+    "solana"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 20,
+   "top": [
+    "solana",
+    "ethereum",
+    "chainlink",
+    "bitcoin",
+    "tether-gold"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 18,
+   "top": [
+    "solana",
+    "ethereum",
+    "bitcoin",
+    "tether-gold",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 6,
+   "top": [
+    "solana",
+    "venice-token",
+    "aster-2",
+    "canton-network",
+    "the-open-network"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 39,
+   "top": [
+    "bitcoin",
+    "ethereum",
+    "solana",
+    "zcash",
+    "ripple"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 33,
+   "top": [
+    "zcash",
+    "sky",
+    "ethena",
+    "pieverse",
+    "near"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 28,
+   "top": [
+    "venice-token",
+    "ethena",
+    "morpho",
+    "zcash",
+    "uniswap"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 39,
+   "top": [
+    "pieverse",
+    "just",
+    "venice-token",
+    "ethena",
+    "sky"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 19,
+   "top": [
+    "venice-token",
+    "sky",
+    "ethena",
+    "ethereum",
+    "the-open-network"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 21,
+   "top": [
+    "solana",
+    "ethereum",
+    "venice-token",
+    "aave",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 39,
+   "top": [
+    "ethena",
+    "htx-dao",
+    "near",
+    "zcash",
+    "sui"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 21,
+   "top": [
+    "chainlink",
+    "aave",
+    "uniswap",
+    "ethena",
+    "morpho"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 22,
+   "top": [
+    "solana",
+    "ethereum",
+    "chainlink",
+    "uniswap",
+    "pieverse"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 21,
+   "top": [
+    "canton-network",
+    "pieverse",
+    "aster-2",
+    "rain",
+    "hyperliquid"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 20,
+   "top": [
+    "chainlink",
+    "ethereum",
+    "crypto-com-chain",
+    "okb",
+    "bitcoin"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 15,
+   "top": [
+    "hyperliquid",
+    "aave",
+    "uniswap",
+    "morpho",
+    "sky"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 12,
+   "top": [
+    "aave",
+    "morpho",
+    "hyperliquid",
+    "ethena",
+    "just"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 13,
+   "top": [
+    "hyperliquid",
+    "aave",
+    "sky",
+    "uniswap",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 29,
+   "top": [
+    "zcash",
+    "pieverse",
+    "sky",
+    "near",
+    "crypto-com-chain"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 21,
+   "top": [
+    "ethereum",
+    "solana",
+    "bitcoin",
+    "venice-token",
+    "uniswap"
+   ]
+  }
+ ],
+ "layer-1": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 21,
+   "top": [
+    "solana",
+    "ethereum",
+    "bitcoin",
+    "canton-network",
+    "internet-computer"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 20,
+   "top": [
+    "solana",
+    "ethereum",
+    "bitcoin",
+    "internet-computer",
+    "canton-network"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 19,
+   "top": [
+    "solana",
+    "ethereum",
+    "bitcoin",
+    "stable-2",
+    "internet-computer"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 9,
+   "top": [
+    "solana",
+    "canton-network",
+    "aioz-network",
+    "chain-2",
+    "the-open-network"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 94,
+   "top": [
+    "bitcoin",
+    "ethereum",
+    "solana",
+    "zcash",
+    "ripple"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 73,
+   "top": [
+    "zcash",
+    "monad",
+    "somnia",
+    "stable-2",
+    "plasma"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 58,
+   "top": [
+    "elrond-erd-2",
+    "harmony",
+    "monad",
+    "algorand",
+    "zcash"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 94,
+   "top": [
+    "initia",
+    "nervos-network",
+    "somnia",
+    "wemix-token",
+    "algorand"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 26,
+   "top": [
+    "zetachain",
+    "particle-network",
+    "chiliz",
+    "kite-2",
+    "beldex"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 32,
+   "top": [
+    "solana",
+    "ethereum",
+    "bitcoin",
+    "zignaly",
+    "cross-2"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 32,
+   "top": [
+    "ethereum",
+    "bitcoin",
+    "solana",
+    "hyperliquid",
+    "aioz-network"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 94,
+   "top": [
+    "bitcoin",
+    "ethereum",
+    "binancecoin",
+    "ripple",
+    "solana"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 94,
+   "top": [
+    "particle-network",
+    "chiliz",
+    "story-2",
+    "thorchain",
+    "saga-2"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 32,
+   "top": [
+    "injective-protocol",
+    "the-open-network",
+    "zignaly",
+    "ethereum",
+    "hyperliquid"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 31,
+   "top": [
+    "solana",
+    "ethereum",
+    "crypto-com-chain",
+    "zignaly",
+    "bitcoin"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 32,
+   "top": [
+    "canton-network",
+    "aleo",
+    "beldex",
+    "zero-gravity",
+    "peaq-2"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 25,
+   "top": [
+    "ethereum",
+    "gnosis",
+    "crypto-com-chain",
+    "bitcoin",
+    "injective-protocol"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 7,
+   "top": [
+    "hyperliquid",
+    "near",
+    "thorchain",
+    "sui",
+    "dydx-chain"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 8,
+   "top": [
+    "hyperliquid",
+    "near",
+    "dydx-chain",
+    "thorchain",
+    "injective-protocol"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 6,
+   "top": [
+    "hyperliquid",
+    "near",
+    "thorchain",
+    "sui",
+    "dydx-chain"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 72,
+   "top": [
+    "zcash",
+    "monad",
+    "stable-2",
+    "somnia",
+    "plasma"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 32,
+   "top": [
+    "ethereum",
+    "solana",
+    "bitcoin",
+    "chiliz",
+    "cross-2"
+   ]
+  }
+ ],
+ "memes": [
+  {
+   "id": "pulse50",
+   "title": "5m surges",
+   "rule": "5m volume rate ÷ preceding 55m rate. Highest first.",
+   "total": 35,
+   "top": [
+    "memecore",
+    "vine",
+    "zerebro",
+    "pudgy-penguins",
+    "build-on"
+   ]
+  },
+  {
+   "id": "pulse51",
+   "title": "A busy hour",
+   "rule": "1h rate ÷ preceding 5h rate. Highest first.",
+   "total": 50,
+   "top": [
+    "ape-and-pepe",
+    "griffain",
+    "non-playable-coin",
+    "cash-cat",
+    "pepe"
+   ]
+  },
+  {
+   "id": "pulse52",
+   "title": "Six-hour heat",
+   "rule": "6h rate ÷ preceding 18h rate. Highest first.",
+   "total": 51,
+   "top": [
+    "ape-and-pepe",
+    "giggle-fund",
+    "memecoin-2",
+    "yzy",
+    "griffain"
+   ]
+  },
+  {
+   "id": "pulse53",
+   "title": "Last five minutes",
+   "rule": "5m volume on matched pools. Highest first.",
+   "total": 36,
+   "top": [
+    "griffain",
+    "build-on",
+    "moonbirds",
+    "between-breaths",
+    "useless-3"
+   ]
+  },
+  {
+   "id": "pulse54",
+   "title": "Five-minute trades",
+   "rule": "Recent transactions on matched pools. Highest first.",
+   "total": 52,
+   "top": [
+    "griffain",
+    "moonbirds",
+    "between-breaths",
+    "bonk",
+    "build-on"
+   ]
+  },
+  {
+   "id": "pulse55",
+   "title": "Hourly leaders",
+   "rule": "1h volume on matched pools. Highest first.",
+   "total": 51,
+   "top": [
+    "griffain",
+    "cash-cat",
+    "between-breaths",
+    "useless-3",
+    "banana-for-scale-2"
+   ]
+  },
+  {
+   "id": "pulse56",
+   "title": "Six-hour leaders",
+   "rule": "6h volume on matched pools. Highest first.",
+   "total": 51,
+   "top": [
+    "griffain",
+    "bianrensheng",
+    "between-breaths",
+    "lobster-2",
+    "cash-cat"
+   ]
+  },
+  {
+   "id": "pulse57",
+   "title": "Full-day leaders",
+   "rule": "24h volume on matched pools. Highest first.",
+   "total": 51,
+   "top": [
+    "lobster-2",
+    "pepe",
+    "useless-3",
+    "cash-cat",
+    "griffain"
+   ]
+  },
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 10,
+   "top": [
+    "ape-and-pepe",
+    "floki",
+    "griffain",
+    "useless-3",
+    "comedian"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 29,
+   "top": [
+    "lobster-2",
+    "pepe",
+    "useless-3",
+    "bianrensheng",
+    "griffain"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 28,
+   "top": [
+    "pepe",
+    "useless-3",
+    "official-trump",
+    "fartcoin",
+    "comedian"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 27,
+   "top": [
+    "official-trump",
+    "pepe",
+    "useless-3",
+    "mubarak",
+    "bianrensheng"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 8,
+   "top": [
+    "useless-3",
+    "bianrensheng",
+    "lobster-2",
+    "griffain",
+    "cash-cat"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 56,
+   "top": [
+    "dogecoin",
+    "pepe",
+    "official-trump",
+    "shiba-inu",
+    "memecoin-2"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 45,
+   "top": [
+    "peanut-the-squirrel",
+    "super-inu-2",
+    "czs-dog",
+    "bianrensheng",
+    "lobster-2"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 37,
+   "top": [
+    "artificial-inu-3",
+    "lobster-2",
+    "useless-3",
+    "purr-2",
+    "czs-dog"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 55,
+   "top": [
+    "artificial-inu-3",
+    "super-inu-2",
+    "moonbirds",
+    "useless-3",
+    "marscoin-4"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 49,
+   "top": [
+    "giggle-fund",
+    "bianrensheng",
+    "between-breaths",
+    "mog-coin",
+    "cheems-token"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 52,
+   "top": [
+    "moonbirds",
+    "between-breaths",
+    "lobster-2",
+    "official-trump",
+    "useless-3"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 52,
+   "top": [
+    "yzy",
+    "pepe",
+    "floki",
+    "spx6900",
+    "baby-doge-coin"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 56,
+   "top": [
+    "dogecoin",
+    "shiba-inu",
+    "pepe",
+    "memecore",
+    "bianrensheng"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 56,
+   "top": [
+    "between-breaths",
+    "vine",
+    "memecoin-2",
+    "peanut-the-squirrel",
+    "coq-inu"
+   ]
+  }
+ ],
+ "ai": [
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 8,
+   "top": [
+    "aioz-network",
+    "griffain",
+    "pha",
+    "eigenlayer",
+    "axis-robotics"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 30,
+   "top": [
+    "genlayer",
+    "elsa",
+    "griffain",
+    "venice-token",
+    "axis-robotics"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 28,
+   "top": [
+    "genlayer",
+    "elsa",
+    "akedo",
+    "griffain",
+    "venice-token"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 27,
+   "top": [
+    "elsa",
+    "akedo",
+    "venice-token",
+    "internet-computer",
+    "griffain"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 11,
+   "top": [
+    "genlayer",
+    "griffain",
+    "venice-token",
+    "aioz-network",
+    "fetch-ai"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 73,
+   "top": [
+    "near",
+    "bittensor",
+    "fetch-ai",
+    "genlayer",
+    "venice-token"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 49,
+   "top": [
+    "chainbase",
+    "victoria-vr",
+    "okzoo",
+    "velvet",
+    "kaito"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 36,
+   "top": [
+    "elrond-erd-2",
+    "pha",
+    "victoria-vr",
+    "allora",
+    "venice-token"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 72,
+   "top": [
+    "tagger",
+    "allora",
+    "victoria-vr",
+    "sentient",
+    "pieverse"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 46,
+   "top": [
+    "zetachain",
+    "victoria-vr",
+    "sapien-2",
+    "pha",
+    "myshell"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 55,
+   "top": [
+    "genlayer",
+    "venice-token",
+    "virtual-protocol",
+    "velvet",
+    "okzoo"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 55,
+   "top": [
+    "diem",
+    "venice-token",
+    "virtual-protocol",
+    "unibase",
+    "axis-robotics"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 73,
+   "top": [
+    "near",
+    "bittensor",
+    "venice-token",
+    "pieverse",
+    "internet-computer"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 73,
+   "top": [
+    "genlayer",
+    "mira-3",
+    "wayfinder",
+    "mind-network",
+    "cookie"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 55,
+   "top": [
+    "virtual-protocol",
+    "zignaly",
+    "diem",
+    "venice-token",
+    "render-token"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 56,
+   "top": [
+    "virtual-protocol",
+    "okzoo",
+    "pieverse",
+    "kaito",
+    "grass"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 54,
+   "top": [
+    "genlayer",
+    "axis-robotics",
+    "neosoul",
+    "sapien-2",
+    "dappos"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 43,
+   "top": [
+    "livepeer",
+    "origintrail",
+    "render-token",
+    "iotex",
+    "pha"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 10,
+   "top": [
+    "near",
+    "venice-token",
+    "render-token",
+    "aethir",
+    "virtual-protocol"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 6,
+   "top": [
+    "eigenlayer",
+    "near",
+    "chutes",
+    "proprietary-trading-network",
+    "velvet"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 10,
+   "top": [
+    "near",
+    "venice-token",
+    "render-token",
+    "aethir",
+    "livepeer"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 48,
+   "top": [
+    "okzoo",
+    "chainbase",
+    "victoria-vr",
+    "velvet",
+    "kaito"
+   ]
+  }
+ ],
+ "defi": [
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 15,
+   "top": [
+    "based-one",
+    "frax-share",
+    "lido-dao",
+    "ethena",
+    "numeraire"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 50,
+   "top": [
+    "crvusd",
+    "pump-fun",
+    "bitway",
+    "sosovalue",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 85,
+   "top": [
+    "hyperliquid",
+    "aave",
+    "pump-fun",
+    "uniswap",
+    "morpho"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 85,
+   "top": [
+    "lido-dao",
+    "aave",
+    "morpho",
+    "ssv-network",
+    "hyperliquid"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 82,
+   "top": [
+    "hyperliquid",
+    "pump-fun",
+    "aave",
+    "sky",
+    "aero"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 46,
+   "top": [
+    "crvusd",
+    "chainlink",
+    "sosovalue",
+    "bitway",
+    "pump-fun"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 43,
+   "top": [
+    "evaa-protocol",
+    "crvusd",
+    "pump-fun",
+    "chainlink",
+    "sosovalue"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 12,
+   "top": [
+    "sosovalue",
+    "ondo-finance",
+    "aster-2",
+    "pancakeswap-token",
+    "sanctum-2"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 130,
+   "top": [
+    "hyperliquid",
+    "ethena",
+    "uniswap",
+    "dai",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 99,
+   "top": [
+    "dia-data",
+    "home",
+    "block-street",
+    "kamino",
+    "jito-governance-token"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 83,
+   "top": [
+    "home",
+    "dia-data",
+    "momentum-3",
+    "lista",
+    "extended-2"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 129,
+   "top": [
+    "home",
+    "dia-data",
+    "based-one",
+    "yei-finance",
+    "vision-3"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 92,
+   "top": [
+    "venus",
+    "1inch",
+    "hastra-auto",
+    "raydium",
+    "spark-2"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 112,
+   "top": [
+    "o1-exchange",
+    "pump-fun",
+    "aero",
+    "bitway",
+    "doppler-finance"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 112,
+   "top": [
+    "dai",
+    "crvusd",
+    "frax",
+    "helio-protocol-hay",
+    "uniswap"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 130,
+   "top": [
+    "hyperliquid",
+    "chainlink",
+    "dai",
+    "uniswap",
+    "spiko-amundi-overnight-swap-fund-eur"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 130,
+   "top": [
+    "o1-exchange",
+    "home",
+    "bullbit",
+    "dia-data",
+    "coin98"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 112,
+   "top": [
+    "chainlink",
+    "aave",
+    "frax",
+    "sushi",
+    "curve-dao-token"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 115,
+   "top": [
+    "pancakeswap-token",
+    "chainlink",
+    "jupiter-exchange-solana",
+    "dai",
+    "pump-fun"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 112,
+   "top": [
+    "lombard-protocol",
+    "extended-2",
+    "momentum-3",
+    "aero",
+    "concrete"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 90,
+   "top": [
+    "chainlink",
+    "uma",
+    "band-protocol",
+    "gnosis",
+    "dai"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 87,
+   "top": [
+    "dia-data",
+    "block-street",
+    "kamino",
+    "jito-governance-token",
+    "lab"
+   ]
+  }
+ ],
+ "rwa": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 16,
+   "top": [
+    "onyc",
+    "tether-gold",
+    "chainlink",
+    "usa",
+    "saturn"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 16,
+   "top": [
+    "onyc",
+    "chainlink",
+    "saturn",
+    "tether-gold",
+    "usa"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 14,
+   "top": [
+    "tether-gold",
+    "onyc",
+    "chainlink",
+    "pax-gold",
+    "ondo-finance"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 6,
+   "top": [
+    "onyc",
+    "usa",
+    "ondo-finance",
+    "quant-network",
+    "injective-protocol"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 78,
+   "top": [
+    "figure-heloc",
+    "chainlink",
+    "tether-gold",
+    "ondo-finance",
+    "stellar"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 36,
+   "top": [
+    "dia-data",
+    "ravencoin",
+    "redstone-oracles",
+    "plume",
+    "centrifuge-2"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 28,
+   "top": [
+    "dia-data",
+    "kernel-2",
+    "algorand",
+    "chainlink",
+    "dusk-network"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 77,
+   "top": [
+    "dia-data",
+    "openeden",
+    "algorand",
+    "collect-on-fanable",
+    "kernel-2"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 23,
+   "top": [
+    "reental",
+    "redstone-oracles",
+    "syrup",
+    "collector-crypt",
+    "injective-protocol"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 30,
+   "top": [
+    "chainlink",
+    "onyc",
+    "collector-crypt",
+    "dia-data",
+    "pax-gold"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 30,
+   "top": [
+    "chainlink",
+    "pax-gold",
+    "tether-gold",
+    "usa",
+    "reental"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 78,
+   "top": [
+    "figure-heloc",
+    "chainlink",
+    "stellar",
+    "tether-gold",
+    "hashnote-usyc"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 78,
+   "top": [
+    "dia-data",
+    "saturn",
+    "ravencoin",
+    "openeden",
+    "ondo-big-5-core-allocation-portfolio"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 30,
+   "top": [
+    "chainlink",
+    "pax-gold",
+    "injective-protocol",
+    "ondo-us-dollar-yield",
+    "collector-crypt"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 55,
+   "top": [
+    "chainlink",
+    "ondo-finance",
+    "quant-network",
+    "zebec-network",
+    "pax-gold"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 30,
+   "top": [
+    "ondo-magnificent-7-and-crypto-portfolio",
+    "nest-blackopal-liquidstone-ii-vault",
+    "saturn",
+    "kinesis-silver",
+    "usa"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 24,
+   "top": [
+    "chainlink",
+    "origintrail",
+    "pax-gold",
+    "quant-network",
+    "dia-data"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 12,
+   "top": [
+    "collector-crypt",
+    "ondo-finance",
+    "syrup",
+    "chainlink",
+    "centrifuge-2"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 7,
+   "top": [
+    "syrup",
+    "chainlink",
+    "kernel-2",
+    "re",
+    "saturn"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 12,
+   "top": [
+    "collector-crypt",
+    "chainlink",
+    "syrup",
+    "centrifuge-2",
+    "saturn"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 25,
+   "top": [
+    "dia-data",
+    "ravencoin",
+    "redstone-oracles",
+    "plume",
+    "re"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 30,
+   "top": [
+    "onyc",
+    "tether-gold",
+    "chainlink",
+    "pax-gold",
+    "dia-data"
+   ]
+  }
+ ],
+ "stocks": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 15,
+   "top": [
+    "nvidia-coinbase-tokenized-stock",
+    "meta-coinbase-tokenized-stock",
+    "alphabet-coinbase-tokenized-stock",
+    "tesla-coinbase-tokenized-stocks",
+    "cea-industries-bstocks-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 15,
+   "top": [
+    "nvidia-coinbase-tokenized-stock",
+    "meta-coinbase-tokenized-stock",
+    "alphabet-coinbase-tokenized-stock",
+    "tesla-coinbase-tokenized-stocks",
+    "ishares-china-large-cap-etf-ondo-tokenized"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 15,
+   "top": [
+    "nvidia-coinbase-tokenized-stock",
+    "meta-coinbase-tokenized-stock",
+    "alphabet-coinbase-tokenized-stock",
+    "tesla-coinbase-tokenized-stocks",
+    "ishares-china-large-cap-etf-ondo-tokenized"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 34,
+   "top": [
+    "direxion-daily-semiconductor-bull-3x-shares-etf-rstock",
+    "nvidia-bstocks",
+    "direxion-semiconductor-bear-3x-etf-bstocks-tokenized-stock",
+    "anthropic-bstocks-tokenized-stock",
+    "sandisk-bstocks-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 21,
+   "top": [
+    "cea-industries-bstocks-tokenized-stock",
+    "anthropic-bstocks-tokenized-stock",
+    "spacex-bstocks-tokenized-stock",
+    "south-korea-bull-3x-etf-bstocks-tokenized-stock",
+    "t-rex-2x-long-mstr-daily-target-etf-rstock"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 19,
+   "top": [
+    "cea-industries-bstocks-tokenized-stock",
+    "t-rex-2x-long-mstr-daily-target-etf-rstock",
+    "proshares-ultrapro-qqq-bstocks-tokenized-stock",
+    "robinhood-markets-inc-coinbase-tokenized-stock",
+    "circle-internet-group-bstock"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 34,
+   "top": [
+    "anthropic-pbc-coinbase-tokenized-stock",
+    "graniteshares-2x-short-nvda-daily-etf-rstock",
+    "meta-coinbase-tokenized-stock",
+    "spacex-bstocks-tokenized-stock",
+    "micron-technology-bstock"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 26,
+   "top": [
+    "spacex-bstocks-tokenized-stock",
+    "proshares-ultrapro-qqq-bstocks-tokenized-stock",
+    "intel-tokenized-bstocks",
+    "ishares-china-large-cap-etf-ondo-tokenized",
+    "advanced-micro-devices-inc-coinbase-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 28,
+   "top": [
+    "ishares-china-large-cap-etf-ondo-tokenized",
+    "cea-industries-bstocks-tokenized-stock",
+    "spdr-s-p-500-etf-trust-robinhood-tokenized-stock",
+    "spacex-bstocks-tokenized-stock",
+    "invesco-qqq-trust-bstocks-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 28,
+   "top": [
+    "nvidia-bstocks",
+    "spdr-s-p-500-etf-trust-robinhood-tokenized-stock",
+    "spacex-bstocks-tokenized-stock",
+    "invesco-qqq-trust-bstocks-tokenized-stock",
+    "cea-industries-bstocks-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 34,
+   "top": [
+    "nvidia-bstocks",
+    "spacex-bstocks-tokenized-stock",
+    "circle-internet-group-bstock",
+    "ishares-core-s-p-500-etf-ondo-tokenized-etf",
+    "sandisk-bstocks-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 34,
+   "top": [
+    "graniteshares-2x-short-nvda-daily-etf-rstock",
+    "roundhill-t-rex-2x-long-dram-daily-target-etf-rstock",
+    "apple-reality-protocol",
+    "robinhood-markets-inc-coinbase-tokenized-stock",
+    "oracle-corporation-coinbase-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 28,
+   "top": [
+    "spdr-s-p-500-etf-trust-robinhood-tokenized-stock",
+    "alphabet-coinbase-tokenized-stock",
+    "meta-coinbase-tokenized-stock",
+    "spacex-bstocks-tokenized-stock",
+    "amazon-coinbase-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 30,
+   "top": [
+    "spacex-bstocks-tokenized-stock",
+    "ishares-china-large-cap-etf-ondo-tokenized",
+    "nvidia-bstocks",
+    "cea-industries-bstocks-tokenized-stock",
+    "sp500-xstock"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 28,
+   "top": [
+    "robinhood-markets-inc-coinbase-tokenized-stock",
+    "take-two-interactive-software-inc-coinbase-tokenized-stock",
+    "anthropic-bstocks-tokenized-stock",
+    "oracle-corporation-coinbase-tokenized-stock",
+    "advanced-micro-devices-inc-coinbase-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 11,
+   "top": [
+    "apple-xstock",
+    "nvidia-xstock",
+    "sp500-xstock",
+    "tesla-xstock",
+    "circle-xstock"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 19,
+   "top": [
+    "anthropic-bstocks-tokenized-stock",
+    "spacex-bstocks-tokenized-stock",
+    "cea-industries-bstocks-tokenized-stock",
+    "south-korea-bull-3x-etf-bstocks-tokenized-stock",
+    "direxion-daily-semiconductor-bull-3x-shares-etf-rstock"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 28,
+   "top": [
+    "meta-coinbase-tokenized-stock",
+    "amazon-coinbase-tokenized-stock",
+    "alphabet-coinbase-tokenized-stock",
+    "spdr-s-p-500-etf-trust-robinhood-tokenized-stock",
+    "cea-industries-bstocks-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse25",
+   "title": "Most buys",
+   "rule": "Count of observed buys in 24h. Highest first.",
+   "total": 28,
+   "top": [
+    "ishares-china-large-cap-etf-ondo-tokenized",
+    "cea-industries-bstocks-tokenized-stock",
+    "spdr-s-p-500-etf-trust-robinhood-tokenized-stock",
+    "spacex-bstocks-tokenized-stock",
+    "invesco-qqq-trust-bstocks-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse26",
+   "title": "Most sells",
+   "rule": "Count of observed sells in 24h. Highest first.",
+   "total": 28,
+   "top": [
+    "ishares-china-large-cap-etf-ondo-tokenized",
+    "cea-industries-bstocks-tokenized-stock",
+    "spdr-s-p-500-etf-trust-robinhood-tokenized-stock",
+    "spacex-bstocks-tokenized-stock",
+    "invesco-qqq-trust-bstocks-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse27",
+   "title": "Pullbacks today",
+   "rule": "1D change, lowest first.",
+   "total": 34,
+   "top": [
+    "proshares-ultrapro-short-qqq-etf-rstock",
+    "direxion-semiconductor-bear-3x-etf-bstocks-tokenized-stock",
+    "graniteshares-2x-short-nvda-daily-etf-rstock",
+    "meta-coinbase-tokenized-stock",
+    "take-two-interactive-software-inc-coinbase-tokenized-stock"
+   ]
+  },
+  {
+   "id": "pulse28",
+   "title": "Weekly pullbacks",
+   "rule": "7D change, lowest first.",
+   "total": 34,
+   "top": [
+    "graniteshares-2x-short-nvda-daily-etf-rstock",
+    "proshares-ultrapro-short-qqq-etf-rstock",
+    "direxion-semiconductor-bear-3x-etf-bstocks-tokenized-stock",
+    "sandisk-bstocks-tokenized-stock",
+    "micron-technology-bstock"
+   ]
+  }
+ ],
+ "gaming": [
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 4,
+   "top": [
+    "immutable-x",
+    "floki",
+    "tensor",
+    "power-protocol"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 20,
+   "top": [
+    "power-protocol",
+    "memecoin-2",
+    "beam-2",
+    "render-token",
+    "chiliz"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 18,
+   "top": [
+    "floki",
+    "beam-2",
+    "power-protocol",
+    "render-token",
+    "fetch-ai"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 16,
+   "top": [
+    "beam-2",
+    "render-token",
+    "floki",
+    "power-protocol",
+    "memecoin-2"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 7,
+   "top": [
+    "fetch-ai",
+    "memecoin-2",
+    "zora",
+    "four",
+    "decentraland"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 48,
+   "top": [
+    "fetch-ai",
+    "chiliz",
+    "memecoin-2",
+    "render-token",
+    "power-protocol"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 34,
+   "top": [
+    "four",
+    "catizen",
+    "smooth-love-potion",
+    "doodles",
+    "moonbirds"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 22,
+   "top": [
+    "notcoin",
+    "moonbirds",
+    "catizen",
+    "power-protocol",
+    "hunt-token"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 48,
+   "top": [
+    "power-protocol",
+    "moonbirds",
+    "wemix-token",
+    "memecoin-2",
+    "portal-2"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 33,
+   "top": [
+    "zora",
+    "axie-infinity",
+    "alien-worlds",
+    "immutable-x",
+    "my-neighbor-alice"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 43,
+   "top": [
+    "moonbirds",
+    "power-protocol",
+    "aria-ai",
+    "geodnet",
+    "cross-2"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 43,
+   "top": [
+    "floki",
+    "baby-doge-coin",
+    "rollbit-coin",
+    "non-playable-coin",
+    "beam-2"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 48,
+   "top": [
+    "render-token",
+    "beam-2",
+    "fetch-ai",
+    "apenft",
+    "floki"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 48,
+   "top": [
+    "pixels",
+    "my-neighbor-alice",
+    "memecoin-2",
+    "superrare",
+    "big-time"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 43,
+   "top": [
+    "apecoin",
+    "stepn",
+    "baby-doge-coin",
+    "axie-infinity",
+    "decentraland"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 45,
+   "top": [
+    "baby-doge-coin",
+    "zora",
+    "memecoin-2",
+    "floki",
+    "decentraland"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 43,
+   "top": [
+    "big-time",
+    "moonbirds",
+    "collect-on-fanable",
+    "power-protocol",
+    "aria-ai"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 40,
+   "top": [
+    "decentraland",
+    "xyo-network",
+    "render-token",
+    "fetch-ai",
+    "chiliz"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 7,
+   "top": [
+    "geodnet",
+    "render-token",
+    "axie-infinity",
+    "gala",
+    "baby-doge-coin"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 8,
+   "top": [
+    "blur",
+    "zora",
+    "baby-doge-coin",
+    "immutable-x",
+    "tensor"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 7,
+   "top": [
+    "geodnet",
+    "render-token",
+    "axie-infinity",
+    "baby-doge-coin",
+    "zora"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 35,
+   "top": [
+    "four",
+    "smooth-love-potion",
+    "immutable-x",
+    "catizen",
+    "doodles"
+   ]
+  }
+ ],
+ "solana": [
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 19,
+   "top": [
+    "frax-share",
+    "griffain",
+    "ethena",
+    "tensor",
+    "bubblemaps"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 70,
+   "top": [
+    "usds",
+    "solana",
+    "paypal-usd",
+    "onyc",
+    "usd1-wlfi"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 68,
+   "top": [
+    "usds",
+    "solana",
+    "paypal-usd",
+    "usd1-wlfi",
+    "tether"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 62,
+   "top": [
+    "usds",
+    "solana",
+    "paypal-usd",
+    "tether",
+    "usd1-wlfi"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 20,
+   "top": [
+    "solana",
+    "onyc",
+    "useless-3",
+    "griffain",
+    "open-usd"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 159,
+   "top": [
+    "tether",
+    "usd-coin",
+    "solana",
+    "usd1-wlfi",
+    "ethena"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 98,
+   "top": [
+    "the9bit",
+    "home",
+    "super-inu-2",
+    "kamino",
+    "jito-governance-token"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 79,
+   "top": [
+    "home",
+    "the9bit",
+    "arcium",
+    "useless-3",
+    "starknet"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 157,
+   "top": [
+    "fight-2",
+    "home",
+    "frax-share",
+    "starknet",
+    "stonk-3"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 129,
+   "top": [
+    "jupusd",
+    "zetachain",
+    "hastra-auto",
+    "raydium",
+    "huma-finance"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 139,
+   "top": [
+    "usd-coin",
+    "solana",
+    "global-dollar",
+    "pump-fun",
+    "tether"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 139,
+   "top": [
+    "tether",
+    "usd-coin",
+    "usds",
+    "paypal-usd",
+    "global-dollar"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 157,
+   "top": [
+    "tether",
+    "usd-coin",
+    "solana",
+    "usds",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 157,
+   "top": [
+    "qavvi",
+    "between-breaths",
+    "home",
+    "solayer",
+    "vine"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 139,
+   "top": [
+    "usd-coin",
+    "chainlink",
+    "aave",
+    "ethena-usde",
+    "euro-coin"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 157,
+   "top": [
+    "usd-coin",
+    "solana",
+    "tether",
+    "baby-doge-coin",
+    "pancakeswap-token"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 139,
+   "top": [
+    "qavvi",
+    "between-breaths",
+    "ondo-magnificent-7-and-crypto-portfolio",
+    "nest-blackopal-liquidstone-ii-vault",
+    "canton-network"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 111,
+   "top": [
+    "usd-coin",
+    "chainlink",
+    "basic-attention-token",
+    "pax-gold",
+    "render-token"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 42,
+   "top": [
+    "aave",
+    "pump-fun",
+    "ethena",
+    "jupiter-exchange-solana",
+    "meteora"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 35,
+   "top": [
+    "aave",
+    "ethena",
+    "jupiter-exchange-solana",
+    "chainlink",
+    "pancakeswap-token"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 42,
+   "top": [
+    "pump-fun",
+    "aave",
+    "collector-crypt",
+    "jupiter-exchange-solana",
+    "world-liberty-financial"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 87,
+   "top": [
+    "the9bit",
+    "super-inu-2",
+    "kamino",
+    "jito-governance-token",
+    "world-liberty-financial"
+   ]
+  }
+ ],
+ "base": [
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 15,
+   "top": [
+    "ethena",
+    "eigenlayer",
+    "space-and-time",
+    "chainlink",
+    "axis-robotics"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 59,
+   "top": [
+    "usds",
+    "genlayer",
+    "ripple-usd",
+    "crvusd",
+    "elsa"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 52,
+   "top": [
+    "usds",
+    "genlayer",
+    "ripple-usd",
+    "crvusd",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 50,
+   "top": [
+    "usds",
+    "ripple-usd",
+    "elsa",
+    "crvusd",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 13,
+   "top": [
+    "genlayer",
+    "sosovalue",
+    "venice-token",
+    "usual-usd",
+    "open-usd"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 141,
+   "top": [
+    "usd-coin",
+    "ripple-usd",
+    "ethena",
+    "usds",
+    "uniswap"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 86,
+   "top": [
+    "towns",
+    "home",
+    "chainbase",
+    "river",
+    "block-street"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 70,
+   "top": [
+    "home",
+    "river",
+    "allora",
+    "venice-token",
+    "ethena"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 140,
+   "top": [
+    "home",
+    "river",
+    "allora",
+    "impossible-cloud-network-token",
+    "portal-2"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 110,
+   "top": [
+    "venus",
+    "redstone-oracles",
+    "zora",
+    "1inch",
+    "hastra-auto"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 125,
+   "top": [
+    "usd-coin",
+    "o1-exchange",
+    "genlayer",
+    "venice-token",
+    "aero"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 125,
+   "top": [
+    "usd-coin",
+    "usds",
+    "crvusd",
+    "ripple-usd",
+    "frax-usd"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 141,
+   "top": [
+    "usd-coin",
+    "usds",
+    "chainlink",
+    "ethena-usde",
+    "ripple-usd"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 141,
+   "top": [
+    "towns",
+    "o1-exchange",
+    "home",
+    "bullbit",
+    "genlayer"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 125,
+   "top": [
+    "usd-coin",
+    "chainlink",
+    "aave",
+    "ethena-usde",
+    "layerzero"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 137,
+   "top": [
+    "usd-coin",
+    "b3",
+    "baby-doge-coin",
+    "pancakeswap-token",
+    "zora"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 123,
+   "top": [
+    "genlayer",
+    "aero",
+    "axis-robotics",
+    "open-usd",
+    "doppler-finance"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 100,
+   "top": [
+    "usd-coin",
+    "chainlink",
+    "origintrail",
+    "holotoken",
+    "pax-gold"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 48,
+   "top": [
+    "aave",
+    "uniswap",
+    "morpho",
+    "ethena",
+    "ether-fi"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 44,
+   "top": [
+    "aave",
+    "morpho",
+    "layerzero",
+    "ethena",
+    "ether-fi"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 48,
+   "top": [
+    "aave",
+    "aero",
+    "uniswap",
+    "chainlink",
+    "pancakeswap-token"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 76,
+   "top": [
+    "towns",
+    "chainbase",
+    "block-street",
+    "river",
+    "velvet"
+   ]
+  }
+ ],
+ "stablecoins": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 22,
+   "top": [
+    "usds",
+    "ripple-usd",
+    "paypal-usd",
+    "usd1-wlfi",
+    "crvusd"
+   ]
+  },
+  {
+   "id": "pulse42",
+   "title": "Steady day",
+   "rule": "Absolute one-day change, smallest first.",
+   "total": 67,
+   "top": [
+    "ondo-u-s-dollar-token",
+    "crown-brlv",
+    "cap-usd",
+    "tori-trusd",
+    "usual-usd"
+   ]
+  },
+  {
+   "id": "pulse41",
+   "title": "Steady week",
+   "rule": "Absolute 7-day change, smallest first.",
+   "total": 68,
+   "top": [
+    "ondo-u-s-dollar-token",
+    "usdgo",
+    "bfusd",
+    "straitsx-xusd",
+    "paypal-usd"
+   ]
+  },
+  {
+   "id": "pulse40",
+   "title": "Small moves",
+   "rule": "Absolute 30-day change, smallest first.",
+   "total": 68,
+   "top": [
+    "ondo-u-s-dollar-token",
+    "avant-usd",
+    "cap-usd",
+    "usds",
+    "felix-feusd"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 21,
+   "top": [
+    "usds",
+    "paypal-usd",
+    "ripple-usd",
+    "usd1-wlfi",
+    "tether"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 17,
+   "top": [
+    "usds",
+    "paypal-usd",
+    "ripple-usd",
+    "crvusd",
+    "tether"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 68,
+   "top": [
+    "tether",
+    "usd-coin",
+    "usd1-wlfi",
+    "ripple-usd",
+    "united-stables"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 24,
+   "top": [
+    "apxusd",
+    "dola-usd",
+    "quantoz-usdq",
+    "metronome-synth-usd",
+    "ylds"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 16,
+   "top": [
+    "apxusd",
+    "crown-brlv",
+    "metronome-synth-usd",
+    "allunity-chf",
+    "first-digital-usd"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 68,
+   "top": [
+    "crown-brlv",
+    "brz",
+    "brla-digital-brla",
+    "metronome-synth-usd",
+    "apxusd"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 37,
+   "top": [
+    "jupusd",
+    "metronome-synth-usd",
+    "metamask-usd",
+    "usd1-wlfi",
+    "agora-dollar"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 56,
+   "top": [
+    "usd-coin",
+    "global-dollar",
+    "tether",
+    "usd1-wlfi",
+    "euro-coin"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 56,
+   "top": [
+    "tether",
+    "usd-coin",
+    "dai",
+    "usds",
+    "paypal-usd"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 68,
+   "top": [
+    "tether",
+    "usd-coin",
+    "usds",
+    "ethena-usde",
+    "dai"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 68,
+   "top": [
+    "usd-coinvertible",
+    "newrails-euro",
+    "quantoz-usdq",
+    "zar-universal",
+    "straitsx-xusd"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 56,
+   "top": [
+    "usd-coin",
+    "frax",
+    "ethena-usde",
+    "euro-coin",
+    "global-dollar"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 60,
+   "top": [
+    "usd-coin",
+    "tether",
+    "cygnus-finance-global-usd",
+    "cash-4",
+    "dai"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 56,
+   "top": [
+    "open-usd",
+    "axis-usd",
+    "allunity-chf",
+    "tori-trusd",
+    "usd-infra"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 44,
+   "top": [
+    "usd-coin",
+    "true-usd",
+    "dai",
+    "binance-usd",
+    "gemini-dollar"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 19,
+   "top": [
+    "dola-usd",
+    "quantoz-usdq",
+    "ylds",
+    "axis-usd",
+    "zar-universal"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 56,
+   "top": [
+    "usd-coin",
+    "usds",
+    "tether",
+    "global-dollar",
+    "paypal-usd"
+   ]
+  },
+  {
+   "id": "pulse25",
+   "title": "Most buys",
+   "rule": "Count of observed buys in 24h. Highest first.",
+   "total": 56,
+   "top": [
+    "usd-coin",
+    "global-dollar",
+    "tether",
+    "usd1-wlfi",
+    "euro-coin"
+   ]
+  }
+ ],
+ "infrastructure": [
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 15,
+   "top": [
+    "immutable-x",
+    "aioz-network",
+    "lido-dao",
+    "pha",
+    "eigenlayer"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 47,
+   "top": [
+    "genlayer",
+    "dgrid-ai",
+    "arbitrum",
+    "chainlink",
+    "bsquared-network"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 45,
+   "top": [
+    "genlayer",
+    "dgrid-ai",
+    "arbitrum",
+    "chainlink",
+    "bsquared-network"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 42,
+   "top": [
+    "dgrid-ai",
+    "apro",
+    "arbitrum",
+    "chainlink",
+    "stable-2"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 17,
+   "top": [
+    "genlayer",
+    "adi-token",
+    "quant-network",
+    "aioz-network",
+    "starknet"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 117,
+   "top": [
+    "starknet",
+    "litecoin",
+    "chainlink",
+    "arbitrum",
+    "bittensor"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 85,
+   "top": [
+    "dia-data",
+    "towns",
+    "block-street",
+    "starknet",
+    "stable-2"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 62,
+   "top": [
+    "dia-data",
+    "starknet",
+    "bsquared-network",
+    "pha",
+    "ethgas-2"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 115,
+   "top": [
+    "initia",
+    "starknet",
+    "dia-data",
+    "nervos-network",
+    "yei-finance"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 72,
+   "top": [
+    "manadia",
+    "redstone-oracles",
+    "zora",
+    "merlin-chain",
+    "immutable-x"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 93,
+   "top": [
+    "genlayer",
+    "dgrid-ai",
+    "qavvi",
+    "optimism",
+    "arbitrum"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 93,
+   "top": [
+    "chainlink",
+    "aztec",
+    "derive",
+    "hermez-network-token",
+    "railgun"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 117,
+   "top": [
+    "chainlink",
+    "litecoin",
+    "bittensor",
+    "okb",
+    "quant-network"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 117,
+   "top": [
+    "towns",
+    "qavvi",
+    "tea-protocol",
+    "dia-data",
+    "genlayer"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 93,
+   "top": [
+    "chainlink",
+    "lido-dao",
+    "arbitrum",
+    "ankr",
+    "starknet"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 92,
+   "top": [
+    "arbitrum",
+    "zora",
+    "chainlink",
+    "helium",
+    "grass"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 92,
+   "top": [
+    "qavvi",
+    "genlayer",
+    "aleo",
+    "dgrid-ai",
+    "kiichain"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 71,
+   "top": [
+    "chainlink",
+    "uma",
+    "livepeer",
+    "band-protocol",
+    "origintrail"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 24,
+   "top": [
+    "lido-dao",
+    "thorchain",
+    "chainlink",
+    "pyth-network",
+    "derive"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 25,
+   "top": [
+    "lido-dao",
+    "eigenlayer",
+    "arbitrum",
+    "polygon-ecosystem-token",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 24,
+   "top": [
+    "chainlink",
+    "lido-dao",
+    "thorchain",
+    "geodnet",
+    "pyth-network"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 84,
+   "top": [
+    "dia-data",
+    "towns",
+    "block-street",
+    "stable-2",
+    "redstone-oracles"
+   ]
+  }
+ ],
+ "ethereum": [
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 34,
+   "top": [
+    "immutable-x",
+    "based-one",
+    "frax-share",
+    "aioz-network",
+    "floki"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 144,
+   "top": [
+    "usds",
+    "ethereum",
+    "genlayer",
+    "ripple-usd",
+    "paypal-usd"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 134,
+   "top": [
+    "usds",
+    "ethereum",
+    "paypal-usd",
+    "genlayer",
+    "ripple-usd"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 119,
+   "top": [
+    "usds",
+    "paypal-usd",
+    "ethereum",
+    "ripple-usd",
+    "bitcoin"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 42,
+   "top": [
+    "genlayer",
+    "onyc",
+    "sosovalue",
+    "usa",
+    "adi-token"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 337,
+   "top": [
+    "tether",
+    "bitcoin",
+    "usd-coin",
+    "ethereum",
+    "usd1-wlfi"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 222,
+   "top": [
+    "dia-data",
+    "towns",
+    "victoria-vr",
+    "river",
+    "block-street"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 172,
+   "top": [
+    "dia-data",
+    "river",
+    "starknet",
+    "worldcoin-wld",
+    "pha"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 334,
+   "top": [
+    "power-protocol",
+    "river",
+    "starknet",
+    "dia-data",
+    "based-one"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 207,
+   "top": [
+    "venus",
+    "zetachain",
+    "victoria-vr",
+    "redstone-oracles",
+    "safepal"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 290,
+   "top": [
+    "usd-coin",
+    "global-dollar",
+    "genlayer",
+    "tether",
+    "ethereum"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 290,
+   "top": [
+    "tether",
+    "usd-coin",
+    "dai",
+    "ethereum",
+    "usds"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 332,
+   "top": [
+    "bitcoin",
+    "ethereum",
+    "tether",
+    "usd-coin",
+    "usds"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 332,
+   "top": [
+    "towns",
+    "usd-coinvertible",
+    "quantoz-usdq",
+    "tea-protocol",
+    "resolv"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 290,
+   "top": [
+    "usd-coin",
+    "chainlink",
+    "aave",
+    "frax",
+    "ethena-usde"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 332,
+   "top": [
+    "usd-coin",
+    "ethereum",
+    "tether",
+    "arbitrum",
+    "baby-doge-coin"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 290,
+   "top": [
+    "genlayer",
+    "lombard-protocol",
+    "ondo-magnificent-7-and-crypto-portfolio",
+    "nest-blackopal-liquidstone-ii-vault",
+    "saturn"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 239,
+   "top": [
+    "decentraland",
+    "usd-coin",
+    "chainlink",
+    "true-usd",
+    "basic-attention-token"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 80,
+   "top": [
+    "aave",
+    "uniswap",
+    "morpho",
+    "lido-dao",
+    "sky"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 82,
+   "top": [
+    "lido-dao",
+    "aave",
+    "morpho",
+    "ssv-network",
+    "layerzero"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 78,
+   "top": [
+    "aave",
+    "sky",
+    "uniswap",
+    "world-liberty-financial",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 196,
+   "top": [
+    "dia-data",
+    "towns",
+    "victoria-vr",
+    "block-street",
+    "river"
+   ]
+  }
+ ],
+ "bnb": [
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 23,
+   "top": [
+    "based-one",
+    "frax-share",
+    "aioz-network",
+    "floki",
+    "skyai"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 98,
+   "top": [
+    "skyai",
+    "dgrid-ai",
+    "usd1-wlfi",
+    "lorenzo-protocol",
+    "crvusd"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 92,
+   "top": [
+    "skyai",
+    "dgrid-ai",
+    "usd1-wlfi",
+    "crvusd",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 84,
+   "top": [
+    "dgrid-ai",
+    "evaa-protocol",
+    "skyai",
+    "crvusd",
+    "apro"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 28,
+   "top": [
+    "skyai",
+    "useless-3",
+    "bianrensheng",
+    "lobster-2",
+    "aster-2"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 211,
+   "top": [
+    "usd1-wlfi",
+    "binancecoin",
+    "united-stables",
+    "pepe",
+    "uniswap"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 139,
+   "top": [
+    "dia-data",
+    "towns",
+    "home",
+    "chainbase",
+    "river"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 104,
+   "top": [
+    "home",
+    "skyai",
+    "dia-data",
+    "lobster-2",
+    "river"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 209,
+   "top": [
+    "fight-2",
+    "skyai",
+    "power-protocol",
+    "home",
+    "river"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 168,
+   "top": [
+    "venus",
+    "manadia",
+    "giggle-fund",
+    "safepal",
+    "1inch"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 199,
+   "top": [
+    "o1-exchange",
+    "skyai",
+    "dgrid-ai",
+    "ark-3",
+    "usd1-wlfi"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 199,
+   "top": [
+    "crvusd",
+    "ark-3",
+    "frax-usd",
+    "unity-usd",
+    "ethena-usde"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 207,
+   "top": [
+    "binancecoin",
+    "chainlink",
+    "ethena-usde",
+    "canton-network",
+    "uniswap"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 207,
+   "top": [
+    "towns",
+    "o1-exchange",
+    "home",
+    "resolv",
+    "sleepless-ai"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 199,
+   "top": [
+    "chainlink",
+    "aave",
+    "frax",
+    "ethena-usde",
+    "layerzero"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 209,
+   "top": [
+    "baby-doge-coin",
+    "pancakeswap-token",
+    "ark-3",
+    "bonk",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 199,
+   "top": [
+    "lombard-protocol",
+    "ondo-magnificent-7-and-crypto-portfolio",
+    "saturn",
+    "arpa",
+    "momentum-3"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 158,
+   "top": [
+    "chainlink",
+    "true-usd",
+    "ankr",
+    "compound-governance-token",
+    "dia-data"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 49,
+   "top": [
+    "aave",
+    "uniswap",
+    "pancakeswap-token",
+    "world-liberty-financial",
+    "trust-wallet-token"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 52,
+   "top": [
+    "aave",
+    "layerzero",
+    "uniswap",
+    "chainlink",
+    "pancakeswap-token"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 47,
+   "top": [
+    "aave",
+    "uniswap",
+    "world-liberty-financial",
+    "trust-wallet-token",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 125,
+   "top": [
+    "dia-data",
+    "towns",
+    "okzoo",
+    "chainbase",
+    "block-street"
+   ]
+  }
+ ],
+ "hyperevm": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 12,
+   "top": [
+    "chainlink",
+    "soon-2",
+    "canton-network",
+    "derive",
+    "kinetiq"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 12,
+   "top": [
+    "chainlink",
+    "soon-2",
+    "derive",
+    "kinetiq",
+    "canton-network"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 11,
+   "top": [
+    "chainlink",
+    "stable-2",
+    "soon-2",
+    "derive",
+    "kinetiq"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 20,
+   "top": [
+    "usd-coin",
+    "hyperliquid",
+    "chainlink",
+    "ethena-usde",
+    "pendle"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 13,
+   "top": [
+    "stable-2",
+    "based-one",
+    "kite-2",
+    "apecoin",
+    "pudgy-penguins"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 12,
+   "top": [
+    "purr-2",
+    "based-one",
+    "pendle",
+    "chainlink",
+    "hyperliquid"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 20,
+   "top": [
+    "based-one",
+    "kinetiq",
+    "felix-feusd",
+    "usd-coin",
+    "ethena-usde"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 19,
+   "top": [
+    "kinetiq",
+    "kite-2",
+    "purr-2",
+    "ethena-usde",
+    "derive"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 20,
+   "top": [
+    "usd-coin",
+    "chainlink",
+    "kinetiq",
+    "derive",
+    "pendle"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 20,
+   "top": [
+    "usd-coin",
+    "ethena-usde",
+    "chainlink",
+    "aztec",
+    "derive"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 20,
+   "top": [
+    "usd-coin",
+    "hyperliquid",
+    "chainlink",
+    "ethena-usde",
+    "canton-network"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 20,
+   "top": [
+    "based-one",
+    "synapse-2",
+    "usd-coin",
+    "pendle",
+    "apecoin"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 20,
+   "top": [
+    "usd-coin",
+    "chainlink",
+    "ethena-usde",
+    "pendle",
+    "apecoin"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 16,
+   "top": [
+    "usd-coin",
+    "chainlink",
+    "pudgy-penguins",
+    "apecoin",
+    "kite-2"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 20,
+   "top": [
+    "canton-network",
+    "based-one",
+    "stable-2",
+    "aztec",
+    "kinetiq"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 18,
+   "top": [
+    "usd-coin",
+    "chainlink",
+    "pendle",
+    "synapse-2",
+    "apecoin"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 7,
+   "top": [
+    "hyperliquid",
+    "chainlink",
+    "kinetiq",
+    "derive",
+    "pendle"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 6,
+   "top": [
+    "hyperliquid",
+    "chainlink",
+    "kinetiq",
+    "pendle",
+    "derive"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 7,
+   "top": [
+    "hyperliquid",
+    "chainlink",
+    "derive",
+    "pendle",
+    "kinetiq"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 11,
+   "top": [
+    "stable-2",
+    "based-one",
+    "pudgy-penguins",
+    "kite-2",
+    "derive"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 20,
+   "top": [
+    "usd-coin",
+    "ethena-usde",
+    "chainlink",
+    "kinetiq",
+    "derive"
+   ]
+  },
+  {
+   "id": "pulse25",
+   "title": "Most buys",
+   "rule": "Count of observed buys in 24h. Highest first.",
+   "total": 20,
+   "top": [
+    "usd-coin",
+    "chainlink",
+    "kinetiq",
+    "derive",
+    "pendle"
+   ]
+  }
+ ],
+ "robinhood": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 17,
+   "top": [
+    "ripple-usd",
+    "chainlink",
+    "uniswap",
+    "united-stables",
+    "lighter"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 15,
+   "top": [
+    "ripple-usd",
+    "chainlink",
+    "global-dollar",
+    "uniswap",
+    "united-stables"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 12,
+   "top": [
+    "ripple-usd",
+    "chainlink",
+    "uniswap",
+    "united-stables",
+    "pons"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 23,
+   "top": [
+    "ripple-usd",
+    "united-stables",
+    "global-dollar",
+    "uniswap",
+    "chainlink"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 17,
+   "top": [
+    "peanut-the-squirrel",
+    "virtual-protocol",
+    "artificial-inu-3",
+    "sushi",
+    "apecoin"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 13,
+   "top": [
+    "artificial-inu-3",
+    "virtual-protocol",
+    "uniswap",
+    "mowcat",
+    "pendle"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 23,
+   "top": [
+    "artificial-inu-3",
+    "mowcat",
+    "pons",
+    "cash-cat",
+    "midas-mf-one"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 21,
+   "top": [
+    "1inch",
+    "sushi",
+    "peanut-the-squirrel",
+    "ethena-usde",
+    "unity-usd"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 21,
+   "top": [
+    "global-dollar",
+    "pons",
+    "virtual-protocol",
+    "chainlink",
+    "artificial-inu-3"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 21,
+   "top": [
+    "ripple-usd",
+    "global-dollar",
+    "unity-usd",
+    "ethena-usde",
+    "mowcat"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 22,
+   "top": [
+    "chainlink",
+    "ethena-usde",
+    "ripple-usd",
+    "uniswap",
+    "global-dollar"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 22,
+   "top": [
+    "peanut-the-squirrel",
+    "pons",
+    "pendle",
+    "united-stables",
+    "1inch"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 21,
+   "top": [
+    "chainlink",
+    "ethena-usde",
+    "sushi",
+    "uniswap",
+    "global-dollar"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 18,
+   "top": [
+    "virtual-protocol",
+    "chainlink",
+    "pudgy-penguins",
+    "uniswap",
+    "apecoin"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 21,
+   "top": [
+    "peanut-the-squirrel",
+    "mowcat",
+    "artificial-inu-3",
+    "pons",
+    "cash-cat"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 14,
+   "top": [
+    "chainlink",
+    "sushi",
+    "uniswap",
+    "gatechain-token",
+    "1inch"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 8,
+   "top": [
+    "uniswap",
+    "lighter",
+    "chainlink",
+    "pons",
+    "sushi"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 6,
+   "top": [
+    "uniswap",
+    "chainlink",
+    "lighter",
+    "pendle",
+    "sushi"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 8,
+   "top": [
+    "uniswap",
+    "chainlink",
+    "lighter",
+    "pons",
+    "pendle"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 11,
+   "top": [
+    "peanut-the-squirrel",
+    "sushi",
+    "pudgy-penguins",
+    "virtual-protocol",
+    "apecoin"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 21,
+   "top": [
+    "global-dollar",
+    "ripple-usd",
+    "ethena-usde",
+    "pons",
+    "uniswap"
+   ]
+  },
+  {
+   "id": "pulse25",
+   "title": "Most buys",
+   "rule": "Count of observed buys in 24h. Highest first.",
+   "total": 21,
+   "top": [
+    "global-dollar",
+    "pons",
+    "virtual-protocol",
+    "chainlink",
+    "artificial-inu-3"
+   ]
+  }
+ ],
+ "solana-memes": [
+  {
+   "id": "pulse50",
+   "title": "5m surges",
+   "rule": "5m volume rate ÷ preceding 55m rate. Highest first.",
+   "total": 16,
+   "top": [
+    "vine",
+    "zerebro",
+    "pudgy-penguins",
+    "ponke",
+    "bonk"
+   ]
+  },
+  {
+   "id": "pulse51",
+   "title": "A busy hour",
+   "rule": "1h rate ÷ preceding 5h rate. Highest first.",
+   "total": 21,
+   "top": [
+    "popcat",
+    "pudgy-penguins",
+    "between-breaths",
+    "moo-deng",
+    "moonbirds"
+   ]
+  },
+  {
+   "id": "pulse52",
+   "title": "Six-hour heat",
+   "rule": "6h rate ÷ preceding 18h rate. Highest first.",
+   "total": 21,
+   "top": [
+    "book-of-meme",
+    "official-trump",
+    "between-breaths",
+    "melania-meme",
+    "comedian"
+   ]
+  },
+  {
+   "id": "pulse53",
+   "title": "Last five minutes",
+   "rule": "5m volume on matched pools. Highest first.",
+   "total": 17,
+   "top": [
+    "moonbirds",
+    "between-breaths",
+    "useless-3",
+    "zerebro",
+    "fartcoin"
+   ]
+  },
+  {
+   "id": "pulse54",
+   "title": "Five-minute trades",
+   "rule": "Recent transactions on matched pools. Highest first.",
+   "total": 21,
+   "top": [
+    "moonbirds",
+    "between-breaths",
+    "bonk",
+    "useless-3",
+    "dogwifcoin"
+   ]
+  },
+  {
+   "id": "pulse55",
+   "title": "Hourly leaders",
+   "rule": "1h volume on matched pools. Highest first.",
+   "total": 21,
+   "top": [
+    "between-breaths",
+    "useless-3",
+    "moonbirds",
+    "official-trump",
+    "super-inu-2"
+   ]
+  },
+  {
+   "id": "pulse56",
+   "title": "Six-hour leaders",
+   "rule": "6h volume on matched pools. Highest first.",
+   "total": 21,
+   "top": [
+    "between-breaths",
+    "official-trump",
+    "useless-3",
+    "moonbirds",
+    "super-inu-2"
+   ]
+  },
+  {
+   "id": "pulse57",
+   "title": "Full-day leaders",
+   "rule": "24h volume on matched pools. Highest first.",
+   "total": 21,
+   "top": [
+    "useless-3",
+    "between-breaths",
+    "super-inu-2",
+    "moonbirds",
+    "official-trump"
+   ]
+  },
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 5,
+   "top": [
+    "useless-3",
+    "comedian",
+    "bonk",
+    "fartcoin",
+    "chill-guy"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 13,
+   "top": [
+    "useless-3",
+    "official-trump",
+    "book-of-meme",
+    "fartcoin",
+    "dogwifcoin"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 13,
+   "top": [
+    "useless-3",
+    "official-trump",
+    "fartcoin",
+    "comedian",
+    "book-of-meme"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 13,
+   "top": [
+    "official-trump",
+    "useless-3",
+    "book-of-meme",
+    "fartcoin",
+    "act-i-the-ai-prophecy"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 21,
+   "top": [
+    "official-trump",
+    "dogwifcoin",
+    "pudgy-penguins",
+    "bonk",
+    "vine"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 18,
+   "top": [
+    "super-inu-2",
+    "chill-guy",
+    "official-trump",
+    "dogwifcoin",
+    "moonbirds"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 14,
+   "top": [
+    "useless-3",
+    "moonbirds",
+    "chill-guy",
+    "vine",
+    "fartcoin"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 20,
+   "top": [
+    "super-inu-2",
+    "moonbirds",
+    "useless-3",
+    "zerebro",
+    "chill-guy"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 21,
+   "top": [
+    "between-breaths",
+    "dog-go-to-the-moon-rune",
+    "comedian",
+    "ponke",
+    "melania-meme"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 21,
+   "top": [
+    "moonbirds",
+    "between-breaths",
+    "official-trump",
+    "useless-3",
+    "bonk"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 21,
+   "top": [
+    "baby-doge-coin",
+    "book-of-meme",
+    "melania-meme",
+    "fartcoin",
+    "official-trump"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 21,
+   "top": [
+    "official-trump",
+    "pudgy-penguins",
+    "bonk",
+    "useless-3",
+    "dogwifcoin"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 21,
+   "top": [
+    "between-breaths",
+    "vine",
+    "act-i-the-ai-prophecy",
+    "chill-guy",
+    "ponke"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 21,
+   "top": [
+    "baby-doge-coin",
+    "bonk",
+    "pudgy-penguins",
+    "useless-3",
+    "dogwifcoin"
+   ]
+  }
+ ],
+ "layer-2": [
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 7,
+   "top": [
+    "immutable-x",
+    "pha",
+    "bsquared-network",
+    "polygon-ecosystem-token",
+    "arbitrum"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 19,
+   "top": [
+    "genlayer",
+    "arbitrum",
+    "bsquared-network",
+    "adi-token",
+    "optimism"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 18,
+   "top": [
+    "genlayer",
+    "arbitrum",
+    "bsquared-network",
+    "adi-token",
+    "soon-2"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 16,
+   "top": [
+    "arbitrum",
+    "bsquared-network",
+    "adi-token",
+    "soon-2",
+    "derive"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 8,
+   "top": [
+    "genlayer",
+    "adi-token",
+    "starknet",
+    "zora",
+    "pha"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 35,
+   "top": [
+    "starknet",
+    "arbitrum",
+    "towns",
+    "genlayer",
+    "polygon-ecosystem-token"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 27,
+   "top": [
+    "towns",
+    "starknet",
+    "celo",
+    "katana-network-token",
+    "zksync"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 17,
+   "top": [
+    "starknet",
+    "bsquared-network",
+    "pha",
+    "katana-network-token",
+    "altlayer"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 34,
+   "top": [
+    "starknet",
+    "nervos-network",
+    "bsquared-network",
+    "mind-network",
+    "kiichain"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 21,
+   "top": [
+    "zora",
+    "merlin-chain",
+    "immutable-x",
+    "pha",
+    "polygon-ecosystem-token"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 30,
+   "top": [
+    "genlayer",
+    "optimism",
+    "arbitrum",
+    "bsquared-network",
+    "derive"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 30,
+   "top": [
+    "aztec",
+    "derive",
+    "hermez-network-token",
+    "adi-token",
+    "mantle"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 35,
+   "top": [
+    "okb",
+    "arbitrum",
+    "mantle",
+    "polygon-ecosystem-token",
+    "starknet"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 35,
+   "top": [
+    "towns",
+    "genlayer",
+    "katana-network-token",
+    "mind-network",
+    "zora"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 30,
+   "top": [
+    "arbitrum",
+    "starknet",
+    "derive",
+    "zora",
+    "soon-2"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 29,
+   "top": [
+    "arbitrum",
+    "zora",
+    "mind-network",
+    "polygon-ecosystem-token",
+    "immutable-x"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 29,
+   "top": [
+    "genlayer",
+    "kiichain",
+    "katana-network-token",
+    "astar",
+    "adi-token"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 25,
+   "top": [
+    "okb",
+    "coti",
+    "pha",
+    "hermez-network-token",
+    "immutable-x"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 13,
+   "top": [
+    "arbitrum",
+    "polygon-ecosystem-token",
+    "optimism",
+    "merlin-chain",
+    "mantle"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 26,
+   "top": [
+    "towns",
+    "celo",
+    "immutable-x",
+    "prometeus",
+    "mind-network"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 30,
+   "top": [
+    "genlayer",
+    "arbitrum",
+    "bsquared-network",
+    "derive",
+    "adi-token"
+   ]
+  },
+  {
+   "id": "pulse25",
+   "title": "Most buys",
+   "rule": "Count of observed buys in 24h. Highest first.",
+   "total": 30,
+   "top": [
+    "genlayer",
+    "optimism",
+    "arbitrum",
+    "bsquared-network",
+    "derive"
+   ]
+  }
+ ],
+ "dex": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 16,
+   "top": [
+    "pump-fun",
+    "uniswap",
+    "jupiter-exchange-solana",
+    "raydium",
+    "aero"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 32,
+   "top": [
+    "hyperliquid",
+    "pump-fun",
+    "uniswap",
+    "jupiter-exchange-solana",
+    "meteora"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 29,
+   "top": [
+    "hyperliquid",
+    "uniswap",
+    "jupiter-exchange-solana",
+    "pancakeswap-token",
+    "falcon-finance-ff"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 31,
+   "top": [
+    "hyperliquid",
+    "pump-fun",
+    "aero",
+    "jupiter-exchange-solana",
+    "uniswap"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 14,
+   "top": [
+    "pump-fun",
+    "uniswap",
+    "jupiter-exchange-solana",
+    "raydium",
+    "aero"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 14,
+   "top": [
+    "pump-fun",
+    "uniswap",
+    "jupiter-exchange-solana",
+    "raydium",
+    "aero"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 34,
+   "top": [
+    "hyperliquid",
+    "uniswap",
+    "o1-exchange",
+    "pump-fun",
+    "thorchain"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 27,
+   "top": [
+    "humidifi",
+    "deep",
+    "based-one",
+    "momentum-3",
+    "thorchain"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 25,
+   "top": [
+    "momentum-3",
+    "humidifi",
+    "based-one",
+    "raydium",
+    "uniswap"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 34,
+   "top": [
+    "frax-share",
+    "based-one",
+    "yei-finance",
+    "joe",
+    "cow-protocol"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 26,
+   "top": [
+    "1inch",
+    "raydium",
+    "humidifi",
+    "thena",
+    "sushi"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 30,
+   "top": [
+    "o1-exchange",
+    "pump-fun",
+    "aero",
+    "jupiter-exchange-solana",
+    "raydium"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 30,
+   "top": [
+    "uniswap",
+    "pump-fun",
+    "pancakeswap-token",
+    "raydium",
+    "curve-dao-token"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 34,
+   "top": [
+    "hyperliquid",
+    "uniswap",
+    "aster-2",
+    "pump-fun",
+    "jupiter-exchange-solana"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 34,
+   "top": [
+    "o1-exchange",
+    "momentum-3",
+    "thena",
+    "thorchain",
+    "based-one"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 30,
+   "top": [
+    "sushi",
+    "curve-dao-token",
+    "uniswap",
+    "pendle",
+    "pancakeswap-token"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 29,
+   "top": [
+    "pancakeswap-token",
+    "jupiter-exchange-solana",
+    "pump-fun",
+    "uniswap",
+    "raydium"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 30,
+   "top": [
+    "momentum-3",
+    "aero",
+    "o1-exchange",
+    "edgex",
+    "based-one"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 25,
+   "top": [
+    "gnosis",
+    "0x",
+    "havven",
+    "curve-dao-token",
+    "sushi"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 25,
+   "top": [
+    "humidifi",
+    "deep",
+    "yei-finance",
+    "based-one",
+    "sushi"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 30,
+   "top": [
+    "o1-exchange",
+    "aero",
+    "uniswap",
+    "pump-fun",
+    "jupiter-exchange-solana"
+   ]
+  },
+  {
+   "id": "pulse25",
+   "title": "Most buys",
+   "rule": "Count of observed buys in 24h. Highest first.",
+   "total": 30,
+   "top": [
+    "o1-exchange",
+    "pump-fun",
+    "raydium",
+    "aero",
+    "jupiter-exchange-solana"
+   ]
+  }
+ ],
+ "perp-dexs": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 9,
+   "top": [
+    "jupiter-exchange-solana",
+    "raydium",
+    "derive",
+    "pancakeswap-token",
+    "lighter"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 9,
+   "top": [
+    "jupiter-exchange-solana",
+    "raydium",
+    "derive",
+    "aster-2",
+    "pancakeswap-token"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 9,
+   "top": [
+    "jupiter-exchange-solana",
+    "raydium",
+    "derive",
+    "pancakeswap-token",
+    "aster-2"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 19,
+   "top": [
+    "hyperliquid",
+    "aster-2",
+    "lighter",
+    "jupiter-exchange-solana",
+    "pancakeswap-token"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 16,
+   "top": [
+    "based-one",
+    "derive",
+    "arkham",
+    "mango-markets",
+    "hyperliquid"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 15,
+   "top": [
+    "extended-2",
+    "based-one",
+    "raydium",
+    "hyperliquid",
+    "lighter"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 18,
+   "top": [
+    "based-one",
+    "hyperliquid",
+    "flying-tulip",
+    "mango-markets",
+    "pancakeswap-token"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 14,
+   "top": [
+    "raydium",
+    "thena",
+    "derive",
+    "aster-2",
+    "jupiter-exchange-solana"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 17,
+   "top": [
+    "jupiter-exchange-solana",
+    "raydium",
+    "pancakeswap-token",
+    "derive",
+    "aster-2"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 17,
+   "top": [
+    "pancakeswap-token",
+    "raydium",
+    "derive",
+    "hyperliquid",
+    "jupiter-exchange-solana"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 19,
+   "top": [
+    "hyperliquid",
+    "aster-2",
+    "jupiter-exchange-solana",
+    "lighter",
+    "pancakeswap-token"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 19,
+   "top": [
+    "bullbit",
+    "coin98",
+    "thena",
+    "based-one",
+    "avantis"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 17,
+   "top": [
+    "pancakeswap-token",
+    "gmx",
+    "coin98",
+    "derive",
+    "hyperliquid"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 16,
+   "top": [
+    "pancakeswap-token",
+    "jupiter-exchange-solana",
+    "gmx",
+    "raydium",
+    "aster-2"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 17,
+   "top": [
+    "extended-2",
+    "genius-3",
+    "based-one",
+    "flying-tulip",
+    "lighter"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 12,
+   "top": [
+    "pancakeswap-token",
+    "coin98",
+    "gmx",
+    "raydium",
+    "mango-markets"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 16,
+   "top": [
+    "hyperliquid",
+    "jupiter-exchange-solana",
+    "pancakeswap-token",
+    "lighter",
+    "raydium"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 14,
+   "top": [
+    "hyperliquid",
+    "jupiter-exchange-solana",
+    "pancakeswap-token",
+    "lighter",
+    "raydium"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 14,
+   "top": [
+    "hyperliquid",
+    "jupiter-exchange-solana",
+    "lighter",
+    "pancakeswap-token",
+    "gmx"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 15,
+   "top": [
+    "based-one",
+    "derive",
+    "bullbit",
+    "mango-markets",
+    "arkham"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 17,
+   "top": [
+    "jupiter-exchange-solana",
+    "derive",
+    "pancakeswap-token",
+    "lighter",
+    "raydium"
+   ]
+  },
+  {
+   "id": "pulse25",
+   "title": "Most buys",
+   "rule": "Count of observed buys in 24h. Highest first.",
+   "total": 17,
+   "top": [
+    "raydium",
+    "jupiter-exchange-solana",
+    "pancakeswap-token",
+    "derive",
+    "aster-2"
+   ]
+  }
+ ],
+ "lending": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 6,
+   "top": [
+    "aave",
+    "morpho",
+    "evaa-protocol",
+    "compound-governance-token",
+    "spark-2"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 14,
+   "top": [
+    "aave",
+    "morpho",
+    "spark-2",
+    "syrup",
+    "kamino"
+   ]
+  },
+  {
+   "id": "pulse21",
+   "title": "Protocol liquidity",
+   "rule": "Reported total value locked by protocol. Highest first.",
+   "total": 14,
+   "top": [
+    "aave",
+    "morpho",
+    "spark-2",
+    "syrup",
+    "lista"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 14,
+   "top": [
+    "aave",
+    "syrup",
+    "venus",
+    "spark-2",
+    "kamino"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 5,
+   "top": [
+    "evaa-protocol",
+    "aave",
+    "morpho",
+    "compound-governance-token",
+    "spark-2"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 15,
+   "top": [
+    "aave",
+    "morpho",
+    "compound-governance-token",
+    "cap-4",
+    "evaa-protocol"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 13,
+   "top": [
+    "kamino",
+    "venus",
+    "spark-2",
+    "compound-governance-token",
+    "folks"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 9,
+   "top": [
+    "lista",
+    "morpho",
+    "folks",
+    "venus",
+    "zest-protocol"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 15,
+   "top": [
+    "yei-finance",
+    "lista",
+    "spark-2",
+    "concrete",
+    "folks"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 14,
+   "top": [
+    "venus",
+    "spark-2",
+    "compound-governance-token",
+    "syrup",
+    "folks"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 15,
+   "top": [
+    "aave",
+    "evaa-protocol",
+    "kamino",
+    "morpho",
+    "zest-protocol"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 15,
+   "top": [
+    "aave",
+    "olympus",
+    "compound-governance-token",
+    "morpho",
+    "kamino"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 15,
+   "top": [
+    "aave",
+    "morpho",
+    "olympus",
+    "cap-4",
+    "kamino"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 15,
+   "top": [
+    "evaa-protocol",
+    "yei-finance",
+    "zest-protocol",
+    "compound-governance-token",
+    "concrete"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 15,
+   "top": [
+    "aave",
+    "compound-governance-token",
+    "venus",
+    "morpho",
+    "folks"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 15,
+   "top": [
+    "compound-governance-token",
+    "aave",
+    "morpho",
+    "lista",
+    "venus"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 15,
+   "top": [
+    "concrete",
+    "cap-4",
+    "zest-protocol",
+    "folks",
+    "yei-finance"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 12,
+   "top": [
+    "compound-governance-token",
+    "aave",
+    "venus",
+    "olympus",
+    "kamino"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 11,
+   "top": [
+    "kamino",
+    "compound-governance-token",
+    "yei-finance",
+    "venus",
+    "spark-2"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 15,
+   "top": [
+    "aave",
+    "morpho",
+    "evaa-protocol",
+    "zest-protocol",
+    "olympus"
+   ]
+  },
+  {
+   "id": "pulse25",
+   "title": "Most buys",
+   "rule": "Count of observed buys in 24h. Highest first.",
+   "total": 15,
+   "top": [
+    "aave",
+    "evaa-protocol",
+    "kamino",
+    "morpho",
+    "zest-protocol"
+   ]
+  },
+  {
+   "id": "pulse26",
+   "title": "Most sells",
+   "rule": "Count of observed sells in 24h. Highest first.",
+   "total": 15,
+   "top": [
+    "aave",
+    "evaa-protocol",
+    "kamino",
+    "zest-protocol",
+    "morpho"
+   ]
+  }
+ ],
+ "ai-agents": [
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 8,
+   "top": [
+    "elsa",
+    "venice-token",
+    "origintrail",
+    "cookie",
+    "fetch-ai"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 8,
+   "top": [
+    "elsa",
+    "venice-token",
+    "origintrail",
+    "cookie",
+    "kite-2"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 8,
+   "top": [
+    "elsa",
+    "venice-token",
+    "origintrail",
+    "kite-2",
+    "cookie"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 13,
+   "top": [
+    "fetch-ai",
+    "venice-token",
+    "virtual-protocol",
+    "pha",
+    "elsa"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 8,
+   "top": [
+    "virtual-protocol",
+    "cookie",
+    "pha",
+    "wayfinder",
+    "kite-2"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 7,
+   "top": [
+    "pha",
+    "venice-token",
+    "virtual-protocol",
+    "cookie",
+    "wayfinder"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 13,
+   "top": [
+    "venice-token",
+    "iotex",
+    "pha",
+    "wayfinder",
+    "elsa"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 10,
+   "top": [
+    "pha",
+    "kite-2",
+    "venice-token",
+    "wayfinder",
+    "origintrail"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 13,
+   "top": [
+    "venice-token",
+    "virtual-protocol",
+    "elsa",
+    "cookie",
+    "fetch-ai"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 13,
+   "top": [
+    "venice-token",
+    "virtual-protocol",
+    "fetch-ai",
+    "elsa",
+    "kite-2"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 13,
+   "top": [
+    "venice-token",
+    "virtual-protocol",
+    "fetch-ai",
+    "kite-2",
+    "origintrail"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 13,
+   "top": [
+    "wayfinder",
+    "cookie",
+    "pha",
+    "elsa",
+    "fetch-ai"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 13,
+   "top": [
+    "virtual-protocol",
+    "venice-token",
+    "cookie",
+    "elsa",
+    "fetch-ai"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 13,
+   "top": [
+    "virtual-protocol",
+    "elsa",
+    "fetch-ai",
+    "venice-token",
+    "kite-2"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 12,
+   "top": [
+    "elsa",
+    "kite-2",
+    "stp-network",
+    "wayfinder",
+    "cortex-2"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 11,
+   "top": [
+    "origintrail",
+    "iotex",
+    "pha",
+    "fetch-ai",
+    "virtual-protocol"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 8,
+   "top": [
+    "cookie",
+    "wayfinder",
+    "kite-2",
+    "virtual-protocol",
+    "pha"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 13,
+   "top": [
+    "venice-token",
+    "virtual-protocol",
+    "elsa",
+    "cookie",
+    "origintrail"
+   ]
+  },
+  {
+   "id": "pulse25",
+   "title": "Most buys",
+   "rule": "Count of observed buys in 24h. Highest first.",
+   "total": 13,
+   "top": [
+    "venice-token",
+    "virtual-protocol",
+    "elsa",
+    "cookie",
+    "fetch-ai"
+   ]
+  },
+  {
+   "id": "pulse26",
+   "title": "Most sells",
+   "rule": "Count of observed sells in 24h. Highest first.",
+   "total": 13,
+   "top": [
+    "venice-token",
+    "virtual-protocol",
+    "elsa",
+    "cookie",
+    "fetch-ai"
+   ]
+  },
+  {
+   "id": "pulse27",
+   "title": "Pullbacks today",
+   "rule": "1D change, lowest first.",
+   "total": 12,
+   "top": [
+    "proprietary-trading-network",
+    "elsa",
+    "iotex",
+    "fetch-ai",
+    "stp-network"
+   ]
+  },
+  {
+   "id": "pulse28",
+   "title": "Weekly pullbacks",
+   "rule": "7D change, lowest first.",
+   "total": 13,
+   "top": [
+    "cortex-2",
+    "iotex",
+    "elsa",
+    "origintrail",
+    "fetch-ai"
+   ]
+  }
+ ],
+ "depin": [
+  {
+   "id": "pulse1",
+   "title": "A faster week",
+   "rule": "7-day average ÷ preceding 30-day average. Baseline ≥ $100 and ratio > 1. Highest first.",
+   "total": 6,
+   "top": [
+    "aioz-network",
+    "pha",
+    "bittorrent",
+    "jasmycoin",
+    "impossible-cloud-network-token"
+   ]
+  },
+  {
+   "id": "pulse2",
+   "title": "One-day pool leaders",
+   "rule": "Last complete day in a tracked pool, USD. Highest first.",
+   "total": 11,
+   "top": [
+    "impossible-cloud-network-token",
+    "origintrail",
+    "render-token",
+    "aioz-network",
+    "pha"
+   ]
+  },
+  {
+   "id": "pulse3",
+   "title": "Seven days of demand",
+   "rule": "Total tracked volume over 7 complete days. Highest first.",
+   "total": 11,
+   "top": [
+    "impossible-cloud-network-token",
+    "origintrail",
+    "render-token",
+    "zebec-network",
+    "aioz-network"
+   ]
+  },
+  {
+   "id": "pulse4",
+   "title": "Monthly volume leaders",
+   "rule": "Sum of 30 complete days in the tracked pool. Highest first.",
+   "total": 11,
+   "top": [
+    "impossible-cloud-network-token",
+    "render-token",
+    "origintrail",
+    "zebec-network",
+    "aethir"
+   ]
+  },
+  {
+   "id": "pulse5",
+   "title": "Sustained activity",
+   "rule": "At least 3 daily increases in 6, last 3 days above prior 4 on average. Rank by 7-day pool volume. Highest first.",
+   "total": 5,
+   "top": [
+    "aioz-network",
+    "pha",
+    "jasmycoin",
+    "bittorrent",
+    "grass"
+   ]
+  },
+  {
+   "id": "pulse6",
+   "title": "Most traded today",
+   "rule": "Reported 24-hour volume across venues. Highest first.",
+   "total": 34,
+   "top": [
+    "bittensor",
+    "filecoin",
+    "bittorrent",
+    "render-token",
+    "grass"
+   ]
+  },
+  {
+   "id": "pulse7",
+   "title": "Day runners",
+   "rule": "Positive 1D price moves, highest first. Highest first.",
+   "total": 23,
+   "top": [
+    "ankr",
+    "jasmycoin",
+    "pha",
+    "io",
+    "filecoin"
+   ]
+  },
+  {
+   "id": "pulse8",
+   "title": "Weekly breakouts",
+   "rule": "Positive 7D and 1D move, ranked by 7D. Highest first.",
+   "total": 15,
+   "top": [
+    "pha",
+    "filecoin",
+    "aioz-network",
+    "arweave",
+    "bittensor"
+   ]
+  },
+  {
+   "id": "pulse9",
+   "title": "Thirty-day movers",
+   "rule": "Largest 30D price changes. Highest first.",
+   "total": 34,
+   "top": [
+    "bittorrent",
+    "impossible-cloud-network-token",
+    "iotex",
+    "xpin-network",
+    "geodnet"
+   ]
+  },
+  {
+   "id": "pulse10",
+   "title": "Buy pressure",
+   "rule": "Buy count ÷ total trades, at least 100 trades. Highest first.",
+   "total": 22,
+   "top": [
+    "pha",
+    "jasmycoin",
+    "ankr",
+    "beldex",
+    "io"
+   ]
+  },
+  {
+   "id": "pulse11",
+   "title": "Busy markets",
+   "rule": "Recorded buys plus sells in the last 24 hours. Highest first.",
+   "total": 25,
+   "top": [
+    "impossible-cloud-network-token",
+    "geodnet",
+    "aioz-network",
+    "helium",
+    "xpin-network"
+   ]
+  },
+  {
+   "id": "pulse12",
+   "title": "Deep pools",
+   "rule": "Reported liquidity in USD across covered pools. Highest first.",
+   "total": 25,
+   "top": [
+    "aioz-network",
+    "geodnet",
+    "render-token",
+    "xpin-network",
+    "origintrail"
+   ]
+  },
+  {
+   "id": "pulse13",
+   "title": "Largest by market cap",
+   "rule": "Circulating value in USD. Highest first.",
+   "total": 34,
+   "top": [
+    "bittensor",
+    "render-token",
+    "beldex",
+    "bittorrent",
+    "filecoin"
+   ]
+  },
+  {
+   "id": "pulse14",
+   "title": "Heavy turnover",
+   "rule": "24h volume ÷ market cap. Highest first.",
+   "total": 34,
+   "top": [
+    "radicle",
+    "pha",
+    "zelcash",
+    "xyo-network",
+    "io"
+   ]
+  },
+  {
+   "id": "pulse15",
+   "title": "Venue reach",
+   "rule": "Count of chain and DEX combinations. Highest first.",
+   "total": 25,
+   "top": [
+    "ankr",
+    "bittorrent",
+    "render-token",
+    "the-graph",
+    "aioz-network"
+   ]
+  },
+  {
+   "id": "pulse16",
+   "title": "Broad ownership",
+   "rule": "Holder count on the checked network. Highest first.",
+   "total": 25,
+   "top": [
+    "helium",
+    "grass",
+    "livepeer",
+    "render-token",
+    "the-graph"
+   ]
+  },
+  {
+   "id": "pulse17",
+   "title": "First pools",
+   "rule": "Age of the oldest observed pool. Youngest first.",
+   "total": 25,
+   "top": [
+    "beldex",
+    "peaq-2",
+    "acurast",
+    "radicle",
+    "xpin-network"
+   ]
+  },
+  {
+   "id": "pulse18",
+   "title": "Year-old pools",
+   "rule": "Observed pool age ≥ 365 days. Highest first.",
+   "total": 22,
+   "top": [
+    "livepeer",
+    "origintrail",
+    "holotoken",
+    "xyo-network",
+    "ankr"
+   ]
+  },
+  {
+   "id": "pulse20",
+   "title": "Fees in use",
+   "rule": "DefiLlama fees over 30 days. Highest first.",
+   "total": 7,
+   "top": [
+    "geodnet",
+    "render-token",
+    "aethir",
+    "livepeer",
+    "ankr"
+   ]
+  },
+  {
+   "id": "pulse22",
+   "title": "Protocol revenue",
+   "rule": "Reported revenue over 30 days. Highest first.",
+   "total": 7,
+   "top": [
+    "geodnet",
+    "render-token",
+    "aethir",
+    "livepeer",
+    "ankr"
+   ]
+  },
+  {
+   "id": "pulse23",
+   "title": "Accelerating today",
+   "rule": "1D move minus one seventh of the 7D move, in percentage points. Highest first.",
+   "total": 23,
+   "top": [
+    "ankr",
+    "jasmycoin",
+    "io",
+    "zelcash",
+    "zebec-network"
+   ]
+  },
+  {
+   "id": "pulse24",
+   "title": "On-chain volume",
+   "rule": "24-hour DEX volume in dollars. Highest first.",
+   "total": 25,
+   "top": [
+    "impossible-cloud-network-token",
+    "aioz-network",
+    "geodnet",
+    "render-token",
+    "xpin-network"
+   ]
+  }
+ ]
+}

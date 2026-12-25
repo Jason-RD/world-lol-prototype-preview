@@ -1,0 +1,1007 @@
+diff --git a/source/README.md b/source/README.md
+index 8b0dfb249b81117883f221edc83b0b85180c21d0..47c0de61e64181dda4aff5a4b0726e76fc031d74 100644
+--- a/source/README.md
++++ b/source/README.md
+@@ -118,32 +118,20 @@ If a browser renderer is interrupted, the harness also supports four disjoint su
+ 
+ For constrained browser replays, set LOWMEM=1. This enables Chromium’s low-end-device option, limits the JavaScript heap, turns off GPU acceleration and asks the folder harness to collect garbage between entries. `node replay-components.mjs 1440 dark 0 --resume` reuses completed subgroups in the output directory. Use only within the same build. The script accumulates all findings, including failures, across those four subgroups.
+ 
+-## Round 4 Pass 8
++## Round 4 Pass 9
+ 
+-Use Node 24 and the versions in package.json. Run npm install and npx playwright install chromium in source. Keep the sibling store directory alongside source. It includes the original price chunks, room data, art and deferred assets. The build reads the existing day and week chunks before repartitioning them, and preserves their measurements on subsequent runs. The historical test scripts with earlier pass numbers retain those passes' ranking expectations. Use the current acceptance file and the new shopper suite to evaluate this build.
++Use Node 24. Install development dependencies in source with npm install and npx playwright install chromium. Run npm run build in source. Keep the sibling data and assets directories. The offline phone and desktop wrappers open the built store. The phone wrapper is responsive, so set the actual viewport to 390 × 844.
+ 
+-Run from the package root in a disposable extraction. Rebuilding or recording new test results changes the checksums in SHA256SUMS.txt.
++Run bash evidence/accept-both.sh from the package root. To run one scheme, start python3 -m http.server 8765 --bind 127.0.0.1 there and use these commands in a second shell.
+ 
+ ```sh
+-(cd source && npm run build)
+-bash evidence/accept-both.sh
+-for w in 390 1440
+-do
+-  for t in light dark
+-  do
+-    (cd source/tests && node pass8-shopper.mjs "$w" "$t")
+-  done
+-done
++export NODE_PATH="$PWD/source/node_modules"
++node pass9-acceptance.js
++NODE_OPTIONS="--require=$PWD/evidence/dark-context.cjs" node pass9-acceptance.js
+ ```
+ 
+-The supplied acceptance script retains its original two viewport runs. The dark run sets only Playwright's device color scheme via a preload, checking the browser's media query. No test expectations change between themes. For a separate server, run python3 -m http.server 8765 --bind 127.0.0.1 at the root, then NODE_PATH="$PWD/source/node_modules" node pass8-acceptance.js in another shell at the root.
++Use a disposable extraction for new runs. Browser reports and captures change the manifest. Additional offline scripts in evidence require Python Playwright and Chromium. CHROMIUM may name a local executable. The scripts pass9-shopper.mjs, pass2.mjs, discovery.mjs, nextpass.mjs and phone-rail.mjs run from source/tests. Earlier pass scripts are historical and target earlier names.
+ 
+-The optional offline replays use Python 3, Playwright and Chromium. Set CHROMIUM if using an existing Chromium executable.
+-
+-```sh
+-python evidence/replay-openings.py
+-python evidence/extra.py
+-python evidence/offline-smoke.py
+-```
++### What changed
+ 
+-All opening rows come from src/core/breakouts.js and the supplied src/core/pass8-opening-shelf.js. The new selector uses actual room on the receiving chain. The special stablecoin and stock branches preserve liquid dollar ranking and company deduplication. src/shared/quote.js owns funding selection. src/lazy/demo.js controls the outcome used by the simulated gate in src/lazy/checkout.js. All displayed prices are snapshot values and all wallet actions are local.
++The pure ranker is src/core/opening-shelf.js. The public selector in breakouts.js also handles practice declines, view-only stocks and recognized USD listings. pulse.js owns the compact toolbar and time selection. tile.js owns chart, metrics, link and add control. main.js handles hold and keyboard previews. Chart short windows are local to the lazy market module. gen/moves.json is included. See ../DESIGN-RATIONALE.md for the data contract. The numbered source patch is relative to the Pass 8 candidate archive. It covers source files. The candidate root contains the independent acceptance file and evidence.
+diff --git a/source/css/pulse.css b/source/css/pulse.css
+index 08feb97ee20877235fe71e3532e7253d6def47bb..567cdb9b318ad13b1bff97e0d872097cbd2a5a0b 100644
+--- a/source/css/pulse.css
++++ b/source/css/pulse.css
+@@ -1,31 +1,64 @@
+-.p-top,.p-jump,.p-brand,.p-switch,.p-opening,.p-line,.p-time,.p-copy small,.p-line>button{display:flex;align-items:center;gap:12px}
+-.p-top{margin-top:20px;flex-wrap:wrap;gap:14px}.p-brand{font-weight:750}.p-brand span,.p-copy p{font-size:14px;color:var(--muted)}.p-brand b{font-size:23px;letter-spacing:-.7px}
+-.p-switch,.p-time{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:4px;gap:2px}.p-switch button,.p-time button,.p-line>button,.p-line>a{font-size:14px;font-weight:760;padding:9px 13px;border-radius:10px;white-space:nowrap}.p-switch button{display:flex;align-items:center;gap:8px}.p-switch [aria-pressed=true],.p-time [aria-pressed=true]{color:var(--paper);background:var(--ink)}
+-.p-ico{width:14px;height:14px;background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 5px);display:inline-block}.p-i0{background:currentColor;clip-path:polygon(0 0,42% 0,42% 100%,0 100%,0 58%,100% 58%,100% 100%,58% 100%,58% 0,100% 0,100% 42%,0 42%)}.p-i2{border-left:4px solid;box-shadow:inset 2px 0 var(--surface)}
+-.p-jump{margin-left:auto;gap:16px;font-size:14px;font-weight:760;overflow:auto;white-space:nowrap}.p-jump a:hover{text-decoration:underline}.p-opening{justify-content:space-between;flex-wrap:wrap;padding:25px 0 18px}.p-copy small{color:var(--action);font-weight:850;letter-spacing:.09em;font-size:12px;text-transform:uppercase;gap:4px}.p-copy h1{font:800 clamp(42px,4.3vw,68px)/1.06 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em;overflow-wrap:anywhere;margin:3px 0}.p-copy strong{color:var(--up);font-weight:780}.p-copy svg,.p-line svg{width:17px;height:17px}.p-line>button,.p-line>a{padding:14px 18px;background:var(--action);color:white;border-radius:14px}.p-line{flex-wrap:wrap}.p-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-bottom:10px}.p-picks .w-tile{width:100%;height:clamp(322px,25vw,380px)}.p-picks .w-tile__who span{max-width:100%}.p-top+section{min-width:0}.p-copy{min-width:0}
+-@media(min-width:360px) and (max-width:480px){
+- /* Two touch targets plus a clear preview of the next chart, including gaps. */
+- body[data-page=home] .p-picks .w-tile{width:max(151px,calc((100vw - 68px)/2))}
+- body[data-page=home] .p-picks .w-add{padding:0 8px;font-size:13px}
+- body[data-page=home] .p-picks .w-add__lol{font-size:12px}
+- body[data-page=home] .p-picks .w-add__lol .w-lolpic{width:12px;height:12px}
+- body[data-page=home] .p-picks .w-add--1 .w-lolpic{display:none}
++/* One compact navigation line. Controls keep the same targets on touch screens. */
++.p-top,.p-brand,.p-switch,.p-time,.p-option,.p-sample,.p-jump,.p-category{display:flex;align-items:center}
++.p-top{gap:14px;margin:21px 0 16px;flex-wrap:wrap}
++.p-brand{gap:10px;min-width:0}
++.p-brand h1{font:800 26px/1.1 var(--font-display);letter-spacing:-.045em}
++.p-brand span{font-size:13px;color:var(--muted);white-space:nowrap}
++.p-switch,.p-time{padding:3px;gap:2px;background:var(--shelf);border-radius:13px}
++.p-switch{margin-left:auto}
++.p-switch button,.p-time button,.p-option,.p-sample,.p-presets button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;min-height:36px;font-size:14px;font-weight:700;border-radius:10px;white-space:nowrap}
++.p-option{padding:0 9px;min-height:42px}
++.p-option b{display:none}
++.p-option svg,.p-sample svg{width:17px;height:17px}
++.p-switch svg{width:15px;height:15px;fill:currentColor}
++.p-top button:not([aria-pressed=true]):hover,.p-presets button:hover{box-shadow:inset 0 0 0 1px var(--muted)}
++.p-top button[aria-pressed=true],.p-presets button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
++.p-sample{background:var(--action);color:white;min-height:42px;border-radius:13px;padding:0 15px}
++.p-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:4px 1px 8px;margin:0 -1px}
++.p-picks[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
++.p-picks[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
++.p-picks[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
++.p-picks .w-tile{width:100%}
++.p-promise,.p-jump{margin-top:6px;font-size:13px;font-weight:600;line-height:22px;color:var(--muted)}
++.p-jump{gap:19px;white-space:nowrap;overflow:auto;scrollbar-width:none}
++.p-jump a:hover{color:var(--ink);text-decoration:underline}
++.p-category{margin-top:8px;gap:8px;align-items:flex-start;flex-wrap:wrap}
++.p-category .w-subs{margin:0;max-width:100%}
++.p-overview{flex:1 1 auto;min-width:0}
++.p-overview[open]{flex-basis:100%}
++.p-overview summary{list-style:none;display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700;min-height:42px;cursor:pointer}
++.p-overview summary svg{width:14px;height:14px}
++.p-overview[open] summary svg{transform:rotate(180deg)}
++.p-help p{line-height:1.5;margin:8px 0 16px;color:var(--muted);font-size:15px}
++.p-help h3{font-weight:750}
++.p-presets{display:flex;gap:4px;background:var(--shelf);border-radius:12px;margin:10px 0 20px;padding:4px}
++.p-presets button{flex:1;padding:0 4px;min-height:44px}
++.wl .w-rows{padding-top:24px;gap:30px}
++.wl .w-lens{margin-top:12px}
++@media(max-width:1150px){
++ .p-picks{display:flex;overflow:auto;scroll-snap-type:x proximity;scrollbar-width:none}
++ .p-picks .w-tile{width:218px;scroll-snap-align:start}
++ .p-switch button span,.p-brand span{display:none}
+ }
+-@media(min-width:360px) and (max-width:385px){
+- body[data-page=home] .p-picks .w-add__lol .w-lolpic{display:none}
++@media(max-width:860px){
++ .p-option span{display:none}.p-option b{display:block}.p-top{gap:7px}
++ .p-switch button,.p-time button{padding:0 8px;min-width:35px}
+ }
+-@media(max-width:1150px){.p-picks{display:flex;overflow:auto;scroll-snap-type:x proximity}.p-picks .w-tile{width:219px;scroll-snap-align:start}.p-jump{margin:0}}
+-@media(max-width:719px){.p-top{gap:10px;margin-top:12px}.p-brand{width:100%;justify-content:space-between}.p-brand b{font-size:20px}.p-switch{width:100%;justify-content:space-between}.p-switch button{font-size:12px;gap:4px;padding:9px 6px;justify-content:center;flex:1}.p-ico{display:none}.p-jump{font-size:13px;gap:16px;padding:3px 0}.p-opening{padding:14px 0;gap:10px}.p-copy h1{font-size:38px}.p-copy p{font-size:13px}.p-line{justify-content:space-between;width:100%;gap:5px}.p-line>a,.p-line>button{font-size:13px;padding:11px 10px;gap:5px}.p-time button{font-size:13px;padding:7px 10px}.p-picks{margin-right:-16px;gap:10px;padding-right:16px}.p-picks .w-tile{width:max(169px,44vw);height:316px}}
+-.p-switch button,.p-time button,.p-line button{border:0;background-color:transparent}.p-switch button[aria-pressed=true],.p-time button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.p-line>button{background:var(--action)}.p-switch button:hover,.p-time button:hover{box-shadow:inset 0 0 0 1px var(--subtle)}.p-jump{scrollbar-width:none}.p-copy strong{color:var(--ink)}.p-copy small{color:var(--down)}.p-brand span{font-size:12px}
+-@media(max-width:719px){.p-jump{gap:12px;font-size:12px}.p-top{gap:6px}.p-line>a{padding:9px;font-size:12px}.p-line{gap:3px}.p-time{gap:0}.p-time button{padding:8px}.p-brand span{font-size:12px}}
+-@media(min-width:1151px){
+- /* Use the actual card count in both the lead and the shelf below. */
+- .p-picks[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr));justify-content:center}
+- [data-k$=":pulse0"] .w-row__track:has(>article:nth-child(4):last-child) .w-tile{flex:1 0 0;min-width:0}
++@media(max-width:719px){
++ .p-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;margin:9px 0 6px;column-gap:6px;row-gap:4px}
++ .p-brand h1{font-size:20px;overflow-wrap:anywhere}
++ .p-option{grid-area:1/2;min-height:42px;font-size:13px;gap:4px;padding:0 5px}
++ .p-switch{grid-area:1/3}
++ .p-switch,.p-time{padding:2px;gap:0;border-radius:11px}
++ .p-time{grid-row:2;grid-column:1/3;justify-self:start}
++ .p-time button,.p-switch button{font-size:13px;min-width:39px;min-height:38px;padding:0 8px}
++ .p-time button{min-width:44px}
++ .p-sample{grid-area:2/3;justify-self:end;min-height:38px;font-size:12px;padding:0 11px;border-radius:11px;gap:4px}
++ .p-picks{gap:10px;margin:0 -16px;padding:5px 16px 6px;scroll-padding:0 16px}
++ .p-picks .w-tile{width:max(151px,calc((100vw - 68px)/2))}
++ .p-jump,.p-promise{margin-top:4px;font-size:12px;gap:14px}
++ .p-category{margin-top:4px}
++ .wl .w-rows{padding-top:18px;gap:24px}
++ .wl .w-lens{margin-top:6px}
+ }
+-
+-.p-promise{font-size:14px;font-weight:700;text-align:center;line-height:1.4}
+-.w-tile__who .p-risk,.m-name a .p-risk{display:block;width:fit-content;max-width:100%;margin:3px 0 0;padding:2px 5px;border-radius:6px;line-height:1.18;white-space:normal;font-weight:750;font-size:11px;letter-spacing:-.2px;background:#ffe8ef;color:#82132e;box-shadow:0 0 0 1px #1b1a1f16;opacity:1;pointer-events:auto}
+-.p-picks .w-tile__hook{font-size:12px;letter-spacing:-.2px}
+-@container wl (max-width:719px){.p-promise{font-size:13px;width:100%}.p-picks .w-tile__hook{font-size:11px}.w-tile__who .p-risk{font-size:10px;padding:2px 4px}}
+-@container wl (min-width:1000px){.p-picks[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.p-picks[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
++@media(max-width:359px){.p-time button{min-width:35px}.p-switch button{min-width:32px}.p-option{padding:0}.p-brand h1{font-size:17px}}
+diff --git a/source/css/tile.css b/source/css/tile.css
+index b47f5f3ed67cb0c06da584be3a815d29d6b3bd09..23a88526e9fa88c3e745dc158b16eeb5f8804224 100644
+--- a/source/css/tile.css
++++ b/source/css/tile.css
+@@ -29,3 +29,58 @@
+ }
+ @container wl (max-width: 379px) { .w-grid .w-add__lol .w-lolpic { display: none; } .w-grid .w-add { gap: 4px; padding: 0 8px; font-size: var(--t-14); } .w-grid .w-add__lol { font-size: .75rem; } }
+ @container wl (max-width: 379px) { .w-tile__lean { margin-top: 11px; } } @container wl (max-width: 345px) { .w-grid .w-tile__sig { flex-wrap: wrap; gap: 3px; height: auto; min-height: 26px; } .w-grid .w-odd { flex-basis: 100%; } .w-grid .w-tile__px.is-long b { font-size: .9375rem; } .w-grid .w-tile__px.is-xl b { font-size: .8125rem; } .w-grid .w-add--no { font-size: var(--t-13); letter-spacing: -.01em; } .w-grid .w-add--no > .w-i { display: none; } .w-grid .w-add { flex-direction: column; justify-content: center; gap: 0; line-height: 1.2; } .w-grid .w-add__lol { margin: 0; } }
++/* Chart canvas, a single identity line, two price cues and the three readings. */
++.w-tile.p-card{height:300px;border-radius:21px;position:relative;box-shadow:inset 0 0 0 1px #1b1a1f0b;--inset:14px;--plate-tone:var(--pi)}
++.p-picks .w-tile.p-card{height:318px}
++.w-tile.p-card::before{opacity:.16;background:repeating-linear-gradient(to bottom,currentColor 0 1px,transparent 1px 33.3%);inset:38% 0 22%;mask-image:linear-gradient(to right,transparent,black 24%,black 76%,transparent)}
++.w-tile.p-card::after{content:'';position:absolute;inset:71% 0 0;background:linear-gradient(transparent,var(--p2) 59%);pointer-events:none}
++.p-card .w-tile__look{cursor:pointer;z-index:2}
++.p-card .w-spark__l{stroke-width:2.75px;opacity:1}
++.p-card .w-spark__a{opacity:.22}
++.p-card .w-spark__e{stroke-width:8px}
++.p-card .two-prices .w-spark__l{stroke-dasharray:5 6}
++.p-card .w-new{padding:0;place-content:center;top:14%}
++.p-id,.p-quote,.p-window,.p-stats{position:relative;z-index:1;display:flex;align-items:center;pointer-events:none;margin:0 var(--inset)}
++.p-id{gap:11px;margin-top:13px;margin-right:52px;min-height:36px}
++.p-idtext{min-width:0;line-height:1.14}
++.p-id h3,.p-idtext>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
++.p-id h3{font:800 17px/1.14 var(--font-display);letter-spacing:-.03em}
++.p-id h3.small{font-size:13px}
++.p-idtext>span{display:block;font-size:12px;font-weight:550;margin-top:2px}
++.p-buy{position:absolute;z-index:3;top:9px;right:8px}
++.wl .p-buy button.p-plus{display:grid;place-items:center;position:relative;width:44px;height:44px;padding:0;margin:0;border-radius:50%;border:0;box-shadow:none;background:none;line-height:1;gap:0;transition:transform .14s}
++.p-plus>span{width:33px;height:33px;display:grid;place-items:center;color:#1b1a1f;border-radius:50%;background:#fffffff2;box-shadow:0 1px 5px #16111f15}
++.wl .p-buy .p-plus svg{width:19px;height:19px;stroke-width:2.55;margin:0}
++.p-plus:hover>span,.p-plus.in-bag>span{background:#cc1a36;color:white}
++.wl .p-buy button:active{transform:scale(.92)}
++.wl .p-buy button.p-plus b{font:750 10px/15px var(--font-body);letter-spacing:0;position:absolute;bottom:-1px;right:2px;border-radius:8px;min-width:26px;padding:0 4px;background:#1b1a1f;color:#fff}
++.p-quote{gap:6px;justify-content:space-between;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
++.p-price{font:800 24px/1.1 var(--font-display);letter-spacing:-.046em}
++.p-price[data-digits=m]{font-size:21px}.p-price[data-digits=l]{font-size:17px}.p-price[data-digits=xl]{font-size:14px}
++.p-change{font-size:15px;font-weight:800;letter-spacing:-.025em}
++.p-change.up{color:var(--lu)}.p-change.down{color:var(--ld)}
++.p-window{gap:7px;font-size:12px;line-height:1.25;margin-top:4px;white-space:nowrap}
++.p-window span{font-weight:780}
++.p-window small,.p-window i{font:inherit;font-weight:500}
++.p-window i{margin-left:auto;font-size:10px}
++.p-stats{margin-top:auto;padding:10px 0 13px;display:flex;justify-content:space-between;align-items:flex-end;gap:2px}
++.p-stats dt{font-size:11px;font-weight:570;letter-spacing:0}
++.p-stats dd{margin:2px 0 0;font:750 14px/1.18 var(--font-display);letter-spacing:-.035em;white-space:nowrap}
++.p-stats dd.tight{font-size:12px}
++.p-stats>div:last-child{text-align:right}
++@media(max-width:719px){
++ .w-tile.p-card,.p-picks .w-tile.p-card{height:271px;--inset:10px;border-radius:18px}
++ .p-id{margin-top:9px;gap:8px;margin-right:41px;min-height:31px}
++ .p-id .w-coin{--cs:26px}
++ .p-id h3{font-size:14px}.p-id h3.small{font-size:11px}
++ .p-idtext>span{font-size:10px}
++ .p-buy{top:3px;right:1px}
++ .p-plus>span{width:30px;height:30px}
++ .p-quote{margin-top:11px;gap:2px}
++ .p-price{font-size:19px}.p-price[data-digits=m]{font-size:16px}.p-price[data-digits=l]{font-size:13px}.p-price[data-digits=xl]{font-size:11px}
++ .p-change{font-size:12px}
++ .p-window{font-size:10.5px;gap:5px}
++ .p-window i{font-size:9px}
++ .p-stats{padding-bottom:12px}.p-stats dt{font-size:10px}.p-stats dd{font-size:11.5px}.p-stats dd.tight{font-size:10px}
++}
++.p-card .w-tile__look{-webkit-touch-callout:none}
+diff --git a/source/gen/moves.json b/source/gen/moves.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b63e79dff75db861f0d742b9bc2da3e00edf670d
+--- /dev/null
++++ b/source/gen/moves.json
+@@ -0,0 +1 @@
++{"pepe":[0.06,0.78231,0.0,[3.870008e-06,3.870008e-06,3.877518e-06,3.877518e-06,3.877518e-06,3.877518e-06,3.879998e-06,3.870008e-06,3.897569e-06,3.895089e-06,3.892467e-06,3.897569e-06,3.887508e-06,3.870008e-06,3.850028e-06,3.867528e-06,3.852437e-06,3.827568e-06,3.834937e-06,3.842447e-06,3.839967e-06,3.839967e-06,3.875038e-06,3.872487e-06,3.870008e-06]],"official-trump":[0.61,0.34663,-1.5276,[0.7640194,0.7645077,0.7655,0.766256,0.7750133,0.7749818,0.7700046,0.7680043,0.7647597,0.7695006,0.7715009,0.766256,0.7652479,0.7637516,0.7617513,0.7622396,0.7577507,0.7580027,0.7557346,0.754254,0.7497494,0.7520017,0.754002,0.754254,0.7523482]],"shiba-inu":[null,0.71649,-1.3261,[3.202479e-06,3.199987e-06,3.202479e-06,3.197547e-06,3.199987e-06,3.202479e-06,3.199987e-06,3.207515e-06,3.199987e-06,3.202479e-06,3.202479e-06,3.199987e-06,3.192459e-06,3.182491e-06,3.179999e-06,3.169979e-06,3.164943e-06,3.147551e-06,3.162451e-06,3.152483e-06,3.137531e-06,3.147551e-06,3.165047e-06,3.162451e-06,3.160011e-06]],"memecoin-2":[null,0.0644,2.09737,[0.0003567503,0.0003766869,0.0003700002,0.0003752496,0.0003682483,0.0003697535,0.0003687542,0.000364245,0.0003632457,0.0003645041,0.0003657563,0.0003677549,0.0003687542,0.0003682483,0.000366003,0.0003662436,0.0003637392,0.0003647508,0.0003672491,0.0003672491,0.0003639983,0.0003652443,0.0003690009,0.0003662436,0.0003642327]],"dogwifcoin":[0.42,1.13342,-0.04272,[0.109373,0.1091498,0.1088253,0.1085761,0.1088746,0.108776,0.1089006,0.1083996,0.1091264,0.1095989,0.109373,0.1093003,0.1091991,0.1091498,0.1085501,0.1087007,0.1080751,0.1081997,0.1085501,0.1084489,0.1081011,0.1085761,0.1093756,0.1095755,0.1093263]],"pudgy-penguins":[0.82,1.38258,-0.22161,[0.003174998,0.003174998,0.003160996,0.003170987,0.003169017,0.003178727,0.003170213,0.003169017,0.003174998,0.003189,0.003191955,0.003183019,0.003174013,0.003161488,0.003142983,0.003152271,0.003137987,0.003127996,0.003136721,0.00314242,0.003124759,0.003141998,0.003159518,0.003170987,0.003167961]],"bonk":[0.22,0.66108,-1.16832,[1.922454e-06,1.92e-06,1.912472e-06,1.910017e-06,1.910017e-06,1.910017e-06,1.912472e-06,1.910017e-06,1.92e-06,1.92e-06,1.92e-06,1.92e-06,1.912472e-06,1.907522e-06,1.899994e-06,1.899994e-06,1.899994e-06,1.890012e-06,1.892466e-06,1.892466e-06,1.887516e-06,1.890012e-06,1.897539e-06,1.892466e-06,1.899994e-06]],"vine":[-0.76,-0.11508,-0.49644,[0.006997249,0.006956771,0.006962144,0.006963101,0.006997838,0.006970534,0.006962512]],"useless-3":[0.95,2.66334,0.28571,[0.1090616,0.1100771,0.1086511,0.1085704,0.1082368,0.108739,0.1092009,0.1090323,0.1102237,0.1103264,0.1101944,0.1100441,0.1098168,0.1079215,0.1078739,0.1090983,0.1085008,0.107357,0.1071334,0.1076649,0.1065358,0.107258,0.1085887,0.1093696,0.1093732]],"ape-and-pepe":[-0.95,69.85,-11.04],"fartcoin":[0.02,0.57602,-2.16767,[0.06550534,0.065477,0.06513264,0.06523042,0.06504478,0.06510005,0.06494275,0.0647727,0.06488465,0.06526868,0.06548975,0.06547275,0.06509721,0.06506037,0.06448219,0.06457713,0.06418601,0.06377222,0.06398903,0.06403155,0.06371837,0.06367019,0.06400746,0.06445951,0.0640854]],"floki":[null,0.96576,-1.1754,[1.531998e-05,1.531483e-05,1.528744e-05,1.529992e-05,1.529259e-05,1.533002e-05,1.532243e-05,1.532243e-05,1.535009e-05,1.538751e-05,1.541002e-05,1.538995e-05,1.536012e-05,1.530263e-05,1.519741e-05,1.517734e-05,1.509246e-05,1.506018e-05,1.507727e-05,1.508242e-05,1.49951e-05,1.50252e-05,1.511252e-05,1.511496e-05,1.513991e-05]],"peanut-the-squirrel":[-0.2,-2.52437,0.94978,[0.009247996,0.009064175,0.008917481,0.00876807,0.009233508,0.009577606,0.009335832]],"bianrensheng":[0.23,1.67111,4.02377,[0.5238966,0.5228873,0.5291839,0.5293674,0.5324526,0.5360195,0.544977]],"moo-deng":[-0.5,1.41722,-0.3053,[0.0236746,0.0236348,0.02364761,0.02365493,0.0237176,0.02364486,0.02361238,0.02362016,0.02367734,0.0237025,0.02372492,0.02371989,0.02360735,0.02353279,0.0234724,0.02350259,0.02340241,0.02338,0.02344999,0.02336948,0.0232725,0.02330498,0.02343032,0.02357487,0.02360232]],"ordinals":[null,1.05645,-1.25682,[2.227999,2.223267,2.211943,2.203255,2.203992,2.202247,2.204768,2.196002,2.198989,2.205737,2.209499,2.205,2.209228,2.202014,2.194994,2.189991,2.189991,2.180489,2.184018,2.18747,2.176998,2.184018,2.194529,2.194761,2.199997]],"act-i-the-ai-prophecy":[null,0.86512,-0.56855,[0.007210027,0.007207542,0.007189876,0.007190014,0.007172485,0.007142465,0.007122452,0.007135081,0.007127559,0.007157509,0.007149987,0.007149987,0.007139981,0.007147503,0.007157509,0.007159994,0.007134943,0.007139981,0.007149987,0.007127421,0.007107545,0.007127559,0.007147503,0.007155094,0.007169034]],"book-of-meme":[null,0.5963,-0.29895,[0.0004121977,0.0004120745,0.000410975,0.0004092214,0.0004083209,0.0004091266,0.0004090697,0.0004088991,0.0004112214,0.0004161599,0.0004189657,0.0004202169,0.0004215344,0.00042216,0.0004168519,0.0004159514,0.0004120461,0.0004103304,0.0004121219,0.0004098375,0.0004085294,0.0004100745,0.0004112025,0.0004125295,0.0004109655]],"cash-cat":[0.12,-3.37699,-4.0051,[0.04624263,0.0461109,0.04602533,0.04602758,0.04620547,0.04594202,0.04439056]],"czs-dog":[0.07,-0.49277,2.17706,[0.01184632,0.01171598,0.01163483,0.0117584,0.01207286,0.01216416,0.01210422]],"chill-guy":[null,0.87857,-0.06779,[0.007027909,0.007017736,0.006997648,0.00701735,0.007013101,0.007008723,0.007004473,0.007005761,0.007036537,0.007069116,0.007066669,0.007052633,0.007062806,0.007053019,0.007006018,0.006994944,0.006971122,0.006965971,0.006991596,0.006987862,0.006961979,0.006969061,0.006995073,0.007015676,0.007023145]],"griffain":[4.24,-5.37,0.27],"mubarak":[null,0.39983,-4.9375,[0.02698457,0.02689971,0.02674945,0.02654297,0.0265127,0.02661054,0.02651216,0.0264619,0.02629758,0.02625974,0.02630515,0.02629758,0.02613218,0.02603759,0.0258949,0.02588517,0.02578463,0.02569275,0.02567977,0.02565977,0.02555005,0.02575004,0.0258576,0.02574734,0.02565221]],"constitutiondao":[null,1.43683,-0.08103,[0.004172431,0.004164917,0.004160034,0.004162438,0.004154925,0.004157555,0.004180019,0.004152446,0.004170026,0.004202634,0.004190012,0.004202484,0.004200004,0.004180019,0.004160034,0.004167547,0.004124947,0.004127502,0.004119988,0.004127427,0.004109996,0.004119988,0.004145083,0.004172581,0.00416905]],"comedian":[0.43,-0.91421,-1.73268,[0.04225197,0.04219713,0.04202511,0.04181654,0.04216472,0.04220045,0.04230017,0.04206001,0.04229269,0.04254946,0.04250209,0.04233258,0.04229934,0.04220544,0.04201431,0.04206251,0.04187969,0.04181986,0.0416894,0.0417592,0.04190296,0.0418074,0.0419578,0.04211237,0.04151988]],"niu-lai":[-0.24,0.46216,-0.82127,[0.03626827,0.03607107,0.03582837,0.03600764,0.03602143,0.03580493,0.03597041]],"lobster-2":[-0.09,-0.42679,-2.28402,[0.01429578,0.01438519,0.01417682,0.01424867,0.01389821,0.01402913,0.01396926]],"giggle-fund":[null,0.82653,-1.00979,[18.77975,18.62223,18.62496,18.50708,18.46505,18.47257,18.49478,18.3974,18.46505,18.54535,18.55731,18.70765,18.6851,18.80776,18.72303,18.72234,18.6048,18.67314,18.67758,18.60959,18.43772,18.46266,18.55492,18.63726,18.59011]],"melania-meme":[-0.09,0.91931,-0.7023,[0.04152527,0.0414474,0.04115653,0.04125272,0.04168101,0.04207112,0.04181003,0.04174514,0.04168559,0.0418001,0.04187263,0.04172987,0.04153977,0.04148786,0.04121226,0.0411947,0.04093971,0.04081985,0.04095956,0.04106186,0.04085802,0.04099773,0.04113744,0.04121226,0.04123363]],"spx6900":[0.18,-0.85307,-1.37002,[0.2514129,0.2510071,0.2509413,0.2516872,0.2538262,0.2501021,0.2479685]],"turbo":[null,0.62116,-0.33258,[0.0004479986,0.0004464937,0.0004449963,0.0004442439,0.0004429998,0.0004439981,0.0004449963,0.0004429998,0.0004457562,0.0004479986,0.0004484903,0.0004482444,0.0004470003,0.000446002,0.0004462479,0.000446002,0.0004454955,0.0004447505,0.0004449963,0.0004462479,0.0004437522,0.0004439981,0.0004457562,0.0004470003,0.0004465086]],"between-breaths":[-9.87,19.74,62.91],"ponke":[0.12,-2.55549,-0.05298,[0.01073261,0.01068225,0.0108401,0.01100228,0.0110085,0.01100823,0.01072692]],"zerebro":[0.34,0.3015,-0.44966,[0.02289819,0.02283474,0.02275607,0.02278471,0.02281263,0.0228235,0.02281879,0.02276985,0.02282713,0.0228652,0.02283619,0.02281553,0.02279232,0.02281371,0.02277673,0.02279559,0.02276296,0.02277275,0.02282242,0.02280501,0.0227267,0.022809,0.02287644,0.02285251,0.02279522]],"popcat":[0.02,1.85187,-0.52939,[0.02320498,0.02315484,0.02305255,0.0230726,0.02305756,0.02306007,0.02307762,0.02302497,0.02301243,0.02305756,0.02312776,0.02315283,0.02308765,0.0230726,0.02292469,0.02295026,0.02281237,0.02276023,0.02282491,0.02281689,0.02266245,0.02273516,0.0229277,0.02305756,0.02308213]],"mog-coin":[-0.02,0.53251,-0.73704,[5.264994e-08,5.265488e-08,5.26623e-08,5.27554e-08,5.281307e-08,5.305035e-08,5.303057e-08,5.280236e-08,5.295807e-08,5.327527e-08,5.309648e-08,5.309731e-08,5.301739e-08,5.286497e-08,5.286497e-08,5.259803e-08,5.23072e-08,5.235499e-08,5.235169e-08,5.233686e-08,5.198507e-08,5.204768e-08,5.228825e-08,5.234757e-08,5.226189e-08]],"based-brett":[-0.05,0.71279,-0.67624,[0.002606713,0.00261775,0.002595729,0.002605052,0.002608267,0.002609499,0.002612982,0.002607999,0.002618768,0.002628788,0.002629216,0.002632003,0.002626484,0.002622251,0.002605963,0.0026125,0.002594176,0.002586996,0.002593479,0.002577727,0.002570761,0.002574512,0.002586782,0.002596265,0.002589086]],"coq-inu":[null,-0.01195,-0.00909,[5.795727e-08,5.825978e-08,5.796244e-08,5.796722e-08,5.796585e-08,5.795893e-08,5.7952e-08]],"moonbirds":[-0.17,0.45684,-1.21603,[0.08169652,0.08167121,0.08134216,0.08177878,0.08150458,0.08152145,0.08119874,0.08118608,0.08111858,0.08081696,0.08020106,0.08033395,0.08024536,0.08053011,0.08047948,0.08061237,0.0806419,0.08008927,0.08054909,0.08037191,0.08033606,0.08068619,0.0808254,0.08083805,0.08070306]],"super-inu-2":[0.07,-1.99392,-8.95684,[0.012338,0.01307682,0.01269072,0.01214704,0.01294429,0.01146144,0.01123291]],"marscoin-4":[-0.1,0.38992,0.38992,[0.03890036,0.03890036,0.03899998,0.03899998,0.03879983,0.03879983,0.03879983,0.03879983,0.03890036,0.03940027,0.03940027,0.03947566,0.0394999,0.03859969,0.03890036,0.03935181,0.0394999,0.03877381,0.0390996,0.0390996,0.03890036,0.03890036,0.0390996,0.03899998,0.03905204]],"non-playable-coin":[null,0.06653,0.93499,[0.008989819,0.0089555,0.00895617,0.008957109,0.009082184,0.00906784,0.009073873]],"test-3":[-0.03,1.79476,-0.27491,[0.009347482,0.009322334,0.009207589,0.009194946,0.009200031,0.009297461,0.009269977,0.009269977,0.009244967,0.009287567,0.009307355,0.009325082,0.009282482,0.009284956,0.009280009,0.009287567,0.009229851,0.009242493,0.00924744,0.009259808,0.009157431,0.009179967,0.009255136,0.009480092,0.009321784]],"artificial-inu-3":[0.1,-5.29027,-5.32761,[0.03523949,0.0366738,0.03587095,0.03582309,0.03633722,0.03522559,0.03336206]],"build-on":[0.04,0.7834,-2.09247,[0.07831185,0.07793236,0.07771462,0.07757278,0.07768724,0.07757278,0.07741973,0.07719453,0.07716964,0.07737743,0.07764494,0.0774048,0.0769519,0.07681753,0.07650025,0.07658486,0.07617924,0.07637334,0.07637707,0.0765326,0.07607721,0.07630988,0.07667071,0.07691458,0.0766732]],"memecore":[0.74,0.67144,1.29873,[0.4869752,0.4867078,0.4844175,0.4846501,0.4828713,0.48372,0.4863358,0.4861382,0.4878356,0.4876728,0.4900793,0.4903467,0.4935787,0.4937764,0.4906723,0.4869985,0.4855801,0.4852314,0.4881495,0.4877193,0.4900096,0.4916256,0.4934857,0.4992987,0.4932997]],"coco-2":[0.25,0.09899,0.10509,[0.1071115,0.1070028,0.1071523,0.1073764,0.1071115,0.1071181,0.1072241]],"yzy":[null,0.0,-0.02079,[0.2880659,0.2880601,0.2879286,0.2879564,0.2880572,0.288006,0.288006]],"dog-go-to-the-moon-rune":[null,-0.00818,-1.86987,[0.0006140987,0.0006186032,0.0006139805,0.0006121077,0.0006096534,0.0006026652,0.0006026159]],"cheems-token":[0.1,0.73163,-0.21968,[2.642475e-07,2.65247e-07,2.642475e-07,2.650016e-07,2.66001e-07,2.65247e-07,2.650016e-07,2.647562e-07,2.66001e-07,2.662464e-07,2.65247e-07,2.657556e-07,2.66001e-07,2.647562e-07,2.619974e-07,2.60998e-07,2.582451e-07,2.595078e-07,2.60998e-07,2.619974e-07,2.61752e-07,2.630028e-07,2.647562e-07,2.667551e-07,2.63667e-07]],"banana-for-scale-2":[-0.23,0.73803,-0.10682,[0.004732745,0.004732676,0.00473903,0.004730285,0.004730217,0.004746271,0.004752488,0.004752215,0.00478528,0.004793478,0.004806253,0.004804476,0.004799968,0.004799284,0.004795527,0.004754947,0.004717647,0.004705282,0.004719218,0.004729944,0.004693053,0.004708766,0.004729056,0.004723932,0.004727689]],"purr-2":[null,1.65801,-0.25609,[0.07116863,0.07058303,0.07080113,0.0706383,0.0706383,0.06982861,0.07098638]],"baby-doge-coin":[0.13,0.40177,-1.04525,[2.149987e-10,2.149987e-10,2.149987e-10,2.149987e-10,2.149987e-10,2.149987e-10,2.149987e-10,2.149987e-10,2.149987e-10,2.149987e-10,2.149987e-10,2.149987e-10,2.149987e-10,2.147265e-10,2.138981e-10,2.140515e-10,2.133229e-10,2.127016e-10,2.132002e-10,2.127016e-10,2.119001e-10,2.114476e-10,2.126518e-10,2.127476e-10,2.127515e-10]]}
+\ No newline at end of file
+diff --git a/source/src/core/breakouts.js b/source/src/core/breakouts.js
+index 5e05aaed5e64c860980464a23245d7fe73cda910..b240811581d1827ff69fdbf0360f7094bc4a19b7 100644
+--- a/source/src/core/breakouts.js
++++ b/source/src/core/breakouts.js
+@@ -1,4 +1,4 @@
+-import './pass8-opening-shelf.js';
++import './opening-shelf.js';
+ import {roomOn} from './money.js';
+ // Shared by the initial storefront, category programs, table and blocks.
+ import {coins,stockOf,CHAINS} from './data.js';
+@@ -62,7 +62,14 @@ function special(page,group,index){
+  const stable=page==='stablecoins';
+  const set=group.filter(c=>c.cats.includes(page)&&isEligibleHero(c,{page,viewOnly:true})&&!c.badTop&&c.pool>=(stable?1e6:5e5));
+  if(stable){
+-  const list=tickers(set.filter(c=>c.vol>=1e6&&Math.abs(c.px-1)<=.02)).sort(volume);
++  const list=tickers(set.filter(c=>c.on&&c.vol>=1e6&&Math.abs(c.px-1)<=.02)).sort(volume);
++  // Resolve ambiguous symbols only inside the opening five. Prefer a
++  // known instrument by catalog ID, and use volume then depth within that set.
++  const known=new Set(['dai','paypal-usd','usds','tether','usd-coin','ethena-usde']);
++  for(let i=0;i<Math.min(5,list.length);i++)if(list[i].sym.length===1){
++    const j=list.findIndex((c,k)=>k>=5&&known.has(c.id)&&c.bps!==100);
++    if(j!==-1)list.splice(i,0,...list.splice(j,1));
++  }
+   return {list,hits:list.length,stable:true,kinds:list.map(()=>'volume')};
+  }
+  const scoped=tickers(set.filter(c=>c.d1>=.5&&c.vol>0));
+@@ -76,16 +83,12 @@ function special(page,group,index){
+  return {list,hits,kinds:list.map((c,i)=>i<hits?'mover':'fill')};
+ }
+ export function breakout(page,group=coins,index){
+- const set=group.filter(c=>!S.declines?.[c.id]);
++ const set=group.filter(c=>!S.declines?.[c.id]&&!globalThis.WRank9.blocked(c));
+  if(page==='stablecoins'||page==='stocks')return special(page,set,index);
+  const meme=page==='memes'||page==='solana-memes';
+  const tab=meme?['m5','h1','h6','day'][index??3]:['day','week','month'][index??0];
+- const r=globalThis.WRank8.opening(page,set,roomOn,tab,60);
++ const short=['m5','h1','h6'].indexOf(tab);
++ const eligible=short>=0?set.filter(c=>c.intra?.[short]!=null):set;
++ const r=globalThis.WRank9.opening(page,eligible,roomOn,tab,60);
+  return {...r,kinds:r.slot,hits:r.slot.filter(x=>['network','leader','mover'].includes(x)).length,meme,chain:CHAINS.includes(page)};
+ }
+-export function warningChip(c,page){
+- if(!page||c.on||c.stock)return '';
+- const state=globalThis.WRank8.status(c,page);
+- const [label,why]=state==='notice'?(c.trap.includes('canPauseTransfers')?['Can be paused','Its maker can stop all transfers']:['Can be frozen','Its maker can block single wallets']):state==='unread'?['Unchecked','Nobody has checked this coin’s contract yet']:['',''];
+- return label?'<span class="p-risk" role="note" title="'+why+'" aria-label="'+why+'">'+label+'</span>':'';
+-}
+diff --git a/source/src/core/cart.js b/source/src/core/cart.js
+index da6f0e792475a69814b596e10211e601411003fd..e5e51c9492a8ffe1be30866ca34d3511e944f7b9 100644
+--- a/source/src/core/cart.js
++++ b/source/src/core/cart.js
+@@ -19,7 +19,7 @@ let clockId = 0;
+ const fresh = (x) => { S.fresh = x; clearTimeout(clockId); clockId = soon(() => { S.fresh = null; }, 6000); };
+ /** l: [{ id, usd }]. A coin that is in the cart already gets the amount on top, up to the most one order may hold. anew: the lines of these coins start again (the worked examples) */
+ function add(l, el, anew) {
+-  const before = S.cart.map((x) => ({ ...x })), put = []; let full = 0, top = null; if (anew) S.cart = S.cart.filter((x) => !l.some((y) => y.id === x.id)); for (const { id, usd: n } of l) { const c = byId[id], k = c&&listingOn(c); if(c&&k&&k!==S.land?.[id]&&S.route.name==='c'&&CHAIN_CATS.includes(S.route.args[0])&&!S.cart.some(y=>y.id===id))S.land={...S.land,[id]:k}; if (!c || !c.sale || c.hp || c.fails||S.declines?.[id]) continue; const x = S.cart.find((y) => y.id === id); if (!x && S.cart.length >= 20) { full = 1; continue; } const was = x ? x.usd : 0, now = fit(c, was + n); if (now <= was) { top = id; continue; } if (x) x.usd = now; else S.cart = [...S.cart, { id, usd: now }]; put.push({ id, usd: now - was }); }
++  const before = S.cart.map((x) => ({ ...x })), put = []; let full = 0, top = null; if (anew) S.cart = S.cart.filter((x) => !l.some((y) => y.id === x.id)); for (const { id, usd: n } of l) { const c = byId[id], k = c&&listingOn(c); if(c&&k&&k!==S.land?.[id]&&S.route.name==='c'&&CHAIN_CATS.includes(S.route.args[0])&&!S.cart.some(y=>y.id===id))S.land={...S.land,[id]:k}; if (!c || !c.sale || c.stock || c.counsel || globalThis.WRank9.blocked(c)||S.declines?.[id]) continue; const x = S.cart.find((y) => y.id === id); if (!x && S.cart.length >= 20) { full = 1; continue; } const was = x ? x.usd : 0, now = fit(c, was + n); if (now <= was) { top = id; continue; } if (x) x.usd = now; else S.cart = [...S.cart, { id, usd: now }]; put.push({ id, usd: now - was }); }
+   if (!put.length) { if (full) fresh({ note: t('tray.full|A cart takes 20 coins. Check out, or take one out first') }); else if (top) ACT.most(top); return; } const s = put.reduce((a, x) => a + x.usd, 0); fresh({ n: put.length, id: put[0].id, usd: s, back: before }); S.live = put.length === 1 ? t('live.added|{n} of {name} is in your cart', { n: usd(put[0].usd), name: nm(byId[put[0].id]) }) : t('live.added.n|{n} coins are in your cart, {sum}', { n: String(put.length), sum: usd(s) }); if (el) fly(put[0].id, el);
+ }
+ const set = (id, n) => { S.cart = S.cart.map((x) => (x.id === id ? { ...x, usd: n } : x)); };
+diff --git a/source/src/core/chart.js b/source/src/core/chart.js
+index c94f6a8f1ac4f1229596e03e3f1d886c8ff6ffa7..b34e0988f90089768229a78906ccce2c6b5f3fe7 100644
+--- a/source/src/core/chart.js
++++ b/source/src/core/chart.js
+@@ -37,7 +37,13 @@ export function thin(p, max) {
+ /** the line uses the whole height, also on a quiet day: the number says how small the move was. Only a dollar coin is held to 2% of its price, so that it looks as flat as it is */
+ export function scale(v, peg) { const lo = Math.min(...v), hi = Math.max(...v), mid = (lo + hi) / 2, half = Math.max((hi - lo) / 2, mid * (peg ? .01 : .0004)); return [mid - half, mid + half]; }
+ /** the change over a span, in percent: the snapshot says 24 hours, 7 and 30 days; the year stands beside its line */
+-export function changeOf(c, span) { if (span !== 'y') return { d: c.d1, w: c.d7, m: c.d30 }[span] ?? null; if (c.pt) { const l = navOf(c); return l ? (c.px / l[0][1] - 1) * 100 : null; } return G.y?.[c.id]?.[3] ?? null; }
++export function changeOf(c, span) { if (span !== 'y') {
++    const reported={d:c.d1,w:c.d7,m:c.d30}[span];
++    if(reported!=null)return reported;
++    // Use a measured first price only when a complete daily month is available.
++    const path=span==='m'&&hasLine(c,'m')&&series(c,'m',1);
++    return path?.length>=31&&path[0][1]>0&&c.px>0?(c.px/path[0][1]-1)*100:null;
++  } if (c.pt) { const l = navOf(c); return l ? (c.px / l[0][1] - 1) * 100 : null; } return G.y?.[c.id]?.[3] ?? null; }
+ export const pointsOf = (c, span, small) => series(c, span, small) || [];
+ const r1 = (x) => +x.toFixed(1);
+ /** the picture behind a tile: the line lives between top and bot (percent of the tile), the wash under it runs to the floor. dir: up, down or flat, the same as the number beside it. gap: nothing was recorded before the last point, so the way to it is dashed */
+diff --git a/source/src/core/main.js b/source/src/core/main.js
+index 933f2cb3a9449a792573c05eba88bb2617bb6eff..15b06e94640e1cca5d997ace75c28bc0f1cafd55 100644
+--- a/source/src/core/main.js
++++ b/source/src/core/main.js
+@@ -79,3 +79,28 @@ addEventListener('resize',measureDock);
+ document.fonts.ready.then(measureDock);
+ 
+ matchMedia('(max-width:719px)').addEventListener('change',()=>{if(S.route.name==='portfolio')draw(true)});
++// Learn more on tap or Enter. Hold or use Space for a quick preview.
++// Cancel on movement so swiping the rail never opens the sheet.
++let peekTouch;
++function clearPeek(){if(peekTouch)clearTimeout(peekTouch.timer);peekTouch=null}
++document.addEventListener('touchstart',e=>{
++ clearPeek();
++ const a=e.target.closest?.('a.w-tile__look[data-look]');
++ if(!a||e.touches.length!==1)return;
++ const t=e.touches[0];
++ peekTouch={x:t.clientX,y:t.clientY,a,timer:setTimeout(()=>{
++  if(!a.isConnected)return;
++  peekTouch.shown=true;run('qv.open',a.dataset.look,a)
++ },500)};
++},{passive:true});
++document.addEventListener('touchmove',e=>{
++ const t=e.touches[0];
++ if(peekTouch&&!peekTouch.shown&&(!t||Math.hypot(t.clientX-peekTouch.x,t.clientY-peekTouch.y)>9))clearPeek()
++},{passive:true});
++document.addEventListener('touchcancel',clearPeek);
++document.addEventListener('touchend',e=>{if(peekTouch?.shown&&e.cancelable)e.preventDefault();clearPeek()},{passive:false});
++document.addEventListener('contextmenu',e=>{if(peekTouch?.a===e.target)e.preventDefault()});
++document.addEventListener('keydown',e=>{
++ const a=e.target.closest?.('a.w-tile__look[data-look]');
++ if(a&&e.key===' '&&!e.repeat){e.preventDefault();run('qv.open',a.dataset.look,a)}
++});
+diff --git a/source/src/core/pass8-opening-shelf.js b/source/src/core/opening-shelf.js
+similarity index 87%
+rename from source/src/core/pass8-opening-shelf.js
+rename to source/src/core/opening-shelf.js
+index ce6d95f653458b3deff3e64c2e83821c135e5603..ef44a301655c1dd5b8c9b522a805cc0c7c14e4cc 100644
+--- a/source/src/core/pass8-opening-shelf.js
++++ b/source/src/core/opening-shelf.js
+@@ -1,4 +1,4 @@
+-// Pass 8 opening-shelf rule. Pure function of the catalog. No dates, no coin names except the network-coin map the store already has.
++// Pass 9 opening-shelf rule. Pure function of the catalog. No dates, no coin names except the network-coin map the store already has.
+ (function (root) {
+   const R = {
+     TRADE_DEX: 100000, TRADE_ROOM: 1000,        // trades: $100K+ on DEXs in 24h and $100K+ in pools where it lands (room = 1% of those pools)
+@@ -21,11 +21,13 @@
+   const pace = c => c.x1 == null && c.x7 == null ? (c.mcap >= R.BLIND_CAP ? 1 : 0) : Math.min(2, Math.max(c.x1 ?? 0, c.x7 ?? 0));
+   const lvol = c => Math.log10(Math.max(1.5, (c.vol || 0) / 1e6));
+   const mom = (c, t) => 1 + Math.min(Math.max(c.d1 || 0, 0), 15) / t;
+-  // ok = passes the shelf rule | notice = sound coin whose maker keeps an admin power | unread = contract not read yet, own chain page only
++  // Administrative powers are contract facts. Never override a sale block.
++  const blocked=c=>!!(c.hp||c.fails||c.hard_stop||c.rug||c.sellFailed||c.flags?.some(k=>['honeypot','rug','rugPull','sellFailed'].includes(k)));
+   function status(c, page) {
++    if (blocked(c)) return null;
+     if (c.on) return 'ok';
+     const why = String(c.why || '').split(',');
+-    if (page !== 'home' && why.length === 1 && why[0] === 'trap' && c.trap.length && c.trap.every(f => ADMIN.has(f)) && c.mcap >= R.NOTICE_CAP && c.age >= R.NOTICE_AGE && c.holders >= R.NOTICE_HOLDERS) return 'notice';
++    if (why.length === 1 && why[0] === 'trap' && c.trap.length && c.trap.every(f => ADMIN.has(f)) && c.mcap >= R.NOTICE_CAP && c.age >= R.NOTICE_AGE && c.holders >= R.NOTICE_HOLDERS) return 'notice';
+     if (CHAINS.includes(page) && c.home === page && why.length === 1 && why[0] === 'contract' && c.age >= R.AGE) return 'unread';
+     return null;
+   }
+@@ -43,7 +45,8 @@
+       && (page !== 'gaming' || (c.aisle === 'gaming_nft' && !c.cats.includes('depin'))) && (trades(c) || nearly(c)));
+     const local = c => c.home === page && (NETWORK[c.id] || c.home) === page;
+     const out = [], slot = [];
+-    const add = (list, why, max = limit) => { for (const c of list) { if (out.length >= max) return; if (out.some(q => q.sym.toUpperCase() === c.sym.toUpperCase())) continue; out.push(c); slot.push(why); } };
++    const add = (list, why, max = limit) => { for (const c of list) { if (out.length >= max) return; if (chain && out.length < 5 && c.bps === 100 && out.some(q=>q.bps===100)) continue;
++      if (out.some(q => q.sym.toUpperCase() === c.sym.toUpperCase())) continue; out.push(c); slot.push(why); } };
+     const up = i => { if (i > 0) { out.unshift(...out.splice(i, 1)); slot.unshift(...slot.splice(i, 1)); } };
+     const good = pool.filter(trades), hot = c => c.d1 >= 1 && c.vol >= volMin && (meme || pace(c) >= 1);
+     const score = c => meme ? lvol(c) * mom(c, 10) : Math.max(1, pace(c)) * lvol(c) * mom(c, 4), byScore = (a, b) => score(b) - score(a) || byVol(a, b);
+@@ -77,8 +80,10 @@
+       const checked = c => status(c, page) !== 'unread', i = out.findIndex(c => checked(c) && c.d1 > 0);
+       up(i > 0 ? i : out.findIndex(checked));
+     }
++    // Once the opening is selected the full board may still list other memes.
++    if(chain && limit>5 && out.length>=5) add(good.filter(c=>c.bps===100).sort(byScore),'volume');
+     return { list: out, slot, status: out.map(c => status(c, page)) };
+   }
+-  const api = { opening, status, R, pace, CHAINS };
+-  if (typeof module !== 'undefined') module.exports = api; else root.WRank8 = api;
++  const api = { opening, status, blocked, R, pace, CHAINS };
++  if (typeof module !== 'undefined') module.exports = api; else root.WRank9 = api;
+ })(typeof window !== 'undefined' ? window : globalThis);
+diff --git a/source/src/core/pulse.js b/source/src/core/pulse.js
+index dad4d21898351ad8d9efe83b9e9ac4d28fbd4789..d6f33bac32bc22d36d452a9a762fe28db32d7304 100644
+--- a/source/src/core/pulse.js
++++ b/source/src/core/pulse.js
+@@ -11,40 +11,32 @@ coins.forEach((c,i)=>{let [x1,x7,v1,v7,v30]=observations[i]||[]; Object.assign(c
+ export const isMeme=k=> k==='memes'||k==='solana-memes'||k==='home'&&S.lens==='memes';
+ export const scope=k=>coins.filter(c=>k==='home'?c.px!=null&&c.id!=='test-3'&&!c.stock&&(!lensCat()||c.cats.includes(lensCat())):c.cats.includes(k)&&(k==='stocks'||!c.stock)&&c.px!=null&&c.id!=='test-3');
+ const label=['Chart Tiles','Full Data Table','Mini-Block Rows'];
+-export const views=()=>'<div class="p-switch" role="group" aria-label="Display mode">'+label.map((s,i)=>`<button ${go('display',i)} aria-label="${s}" aria-pressed="${i===S.display}"><i class="p-ico p-i${i}"></i><span>${s}</span></button>`).join('')+'</div>';
++const svg=['<path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/>','<path d="M2 4h20v3H2zm0 6h20v3H2zm0 6h20v3H2z"/>','<path d="M2 4h8v7H2zm10 0h10v7H12zM2 13h8v7H2zm10 0h10v7H12z"/>'];
++export const views=()=>'<div class="p-switch" role="group" aria-label="Display mode">'+label.map((s,i)=>`<button ${go('display',i)} aria-label="${s}" title="${s}" aria-pressed="${i===S.display}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg[i]}</svg><span>${['Charts','Table','Blocks'][i]}</span></button>`).join('')+'</div>';
+ const links=()=>'<nav class="p-jump"><a href="#/research">Market share</a><a href="#/research/scan">Improving</a><a href="#/research/pairs">A vs B</a><a href="#/launch">Launchpads</a><a href="#/guide">Guides</a></nav>';
+ const periods=k=>isMeme(k)?['5m','1h','6h','24h']:['1D','7D','30D'];
+ export function pulse(k){
+- const meme=isMeme(k), title=k==='home'?S.lens&&lensCat()?t(catOf(lensCat())[0]):'Market':t(catOf(k)[0]);
+- const page=k==='home'&&lensCat()||k;
++ const page=k==='home'&&lensCat()||k, meme=isMeme(k);
++ const title=page==='home'?'Market':t(catOf(page)[0]);
+  const a=page==='stablecoins'?[]:periods(k),idx=(S.times[page]??(meme?3:0))%(a.length||1);
+- const span=meme?'d':['d','w','m'][idx],{list,hits,stable,chain,homes,kinds}=breakout(page,coins,idx),head=list[0];
+- const basket=k==='home'?`<button ${go('addMany.ex')}>Try a $100 cart ${ico('right')}</button>`:meme?'<a href="#/launch">Launchpad graduates →</a>':k==='stocks'?'<b>Not for sale yet</b>':'';
+- const bar=`<div class="p-top"><div class="p-brand"><b>${esc(title)}</b><span>Dec 23 snapshot</span></div>${views()}${!S.wallet&&!S.cart.length&&!S.recent.length?'<div class="p-promise">Buy coins from six chains in one order.</div>':links()}</div>`;
+- if(S.display)return bar+(globalThis.WMarket?globalThis.WMarket.board(k,scope(k)):'');
+- if(!head)return bar+'<p>No matches for this selection.</p>';
+- const day=meme?idx===3:idx===0;
+- const low=page==='home'&&day&&!(head.d1>=1),measured=kinds[0]==='mover',gold=page==='rwa'&&day;
+- const range=stable?'Most liquid USD stables':!day?(measured?a[idx]+' volume':'24h volume leaders'):
+-  meme?'24h meme movers':page==='stocks'?(hits<5?'Breakouts & volume leaders':'Hottest Breakouts'):
+-  low?'Largest today':page==='home'?'Breakouts today':gold?'Gold first, then movers':'Leaders & movers';
+- const move=head.d1==null?'—':(head.d1<0?'−':head.d1>0?'+':'')+Math.abs(head.d1).toFixed(1)+'%';
+- const value=stable?big(head.vol):day?(gold?price(head.px):move):!measured?big(head.vol):
+-  meme?head[['pace_m5','pace_h1','pace_h6'][idx]].toFixed(2)+'×':idx===1?head.x7.toFixed(2)+'×':big(head.v30);
+- const sub=stable?'24h volume · then pool depth':chain?(day?'Everything here lands on ':a[idx]+' · Everything here lands on ')+CHAIN[page]:
+-  day?(meme?'24h volume & price movement':page==='stocks'?(hits<5?'24h breakouts, then volume leaders':'24h breakouts · ranked by volume &amp; pace'):
+-  low?'Few coins are up today. These are the largest that trade here.':page==='home'?'24h breakouts · ranked by volume &amp; pace':'The two largest, then 24h movers by volume &amp; pace'):
+-  !measured?'No '+a[idx]+' spikes · ranked by 24h volume':
+-  meme?['5m vs prior 55m pace','Hour vs prior 5h pace','6h vs prior 18h pace'][idx]:
+-  idx===1?'Daily pace vs prior 30-day average':'30-day pool volume';
+- const feature=`<div class="p-line">${a.length?`<div class="p-time">${a.map((s,i)=>`<button ${go('pulse',k+':'+i)} aria-pressed="${idx===i}">${s}</button>`).join('')}</div>`:''}${basket}</div>`;
+- const hook=c=>stable?big(landPool(c))+' in pools':meme&&!day&&kinds[list.indexOf(c)]==='mover'?
+-  c[['pace_m5','pace_h1','pace_h6'][idx]].toFixed(2)+'× '+a[idx]+' pace':big(c.vol)+' vol · all venues';
+- return bar+`<section class="p-opening"><div class="p-copy"><small>${stable||low||day&&head.d1<0?'':ico('up')}${range}</small><h1>${esc(head.sym)} <strong>${value}</strong></h1><p>${sub}</p></div>${feature}</section><div class="p-picks" data-count="${Math.min(5,list.length)}" data-k="lead-${page}-${idx}-${head.id}">${list.slice(0,5).map(c=>tile(c,{opening:page,span,hook:hook(c)})).join('')}</div>`;
++ const span=meme?['m5','h1','h6','d'][idx]:['d','w','m'][idx];
++ const {list,chain,kinds}=breakout(page,coins,idx),head=list[0];
++ const low=page==='home'&&idx===0&&!(head?.d1>=1);
++ const order=page==='stablecoins'?'Liquid USD':low?'Largest today':meme&&idx===3?'Meme movers':page==='stocks'?'Not for sale yet':
++  (meme||idx!==0)?(kinds[0]==='mover'?a[idx]+' volume':'24h volume leaders'):page==='home'?'Breakouts today':page==='rwa'?'Gold first':'Leaders & movers';
++ const action=k==='home'?`<button class="p-sample" ${go('addMany.ex')}>Try a $100 cart ${ico('right')}</button>`:meme?'<a class="p-sample" href="#/launch">Launchpads →</a>':'';
++ const tabs=a.length?`<div class="p-time" role="group" aria-label="Opening timeframe">${a.map((s,i)=>`<button ${go('pulse',k+':'+i)} aria-pressed="${idx===i}">${s}</button>`).join('')}</div>`:'';
++ const controls=`<div class="p-top"><div class="p-brand"><h1>${esc(title)}</h1><span>Dec 23</span></div>${tabs}
++ <button type="button" class="p-option" ${go('chartOptions',page)} aria-haspopup="dialog" aria-label="Chart settings and ranking" title="Chart settings and ranking">${ico('filter')}<span>${order}</span><b>+$${S.amt}</b></button>
++ ${views()}${action}</div>`;
++ const after=k==='home'&&!S.wallet&&!S.cart.length&&!S.recent.length?'<div class="p-promise">Buy coins from six chains in one order.</div>':links();
++ if(S.display)return controls+(globalThis.WMarket?globalThis.WMarket.board(k,scope(k)):'')+after;
++ if(!head)return controls+'<p>No matches for this selection.</p>'+after;
++ return controls+`<section class="p-picks" aria-label="${esc(order)}" data-count="${Math.min(5,list.length)}" data-k="lead-${page}-${idx}-${head.id}">${list.slice(0,5).map(c=>tile(c,{opening:page,span})).join('')}</section>`+after;
+ }
+ export const front=k=>isle('pulse',k,pulse(k));
+-ISL.pulse={sig:k=>JSON.stringify([k,S.declines,S.times,S.display,S.lens,S.who,S.wallet?.accounts,S.cart,S.land,S.recent.length,S.market,globalThis.WD.l1?1:0,globalThis.WD.m?1:0,!!globalThis.WMarket]),html:pulse};
++ISL.pulse={sig:k=>JSON.stringify([k,S.amt,S.declines,S.times,S.display,S.lens,S.who,S.wallet?.accounts,S.cart,S.land,S.recent.length,S.market,globalThis.WD.l1?1:0,globalThis.WD.m?1:0,!!globalThis.WMarket]),html:pulse};
+ ACT.display=async a=>{if(+a)await need('js/market');S.display=+a;draw(true)};
+ ACT.pulse=async a=>{let [k,i]=a.split(':');if(isMeme(k))await need('js/market');S.times[k==='home'&&lensCat()||k]=+i;draw(true)};
+-ACT.direct=(a)=>{let [id,n]=a.split(':'),c=byId[id];if(!c?.sale||c.hp||c.fails||S.declines?.[id]){ACT.whynot(id);return}if(!S.heldCart)S.heldCart=S.cart;if(listingOn(c))S.land={...S.land,[id]:shelfLand(c)};S.cart=[{id,usd:fit(c,+n||S.amt)}];S.fresh=null;S.over=null;S.payPlan={};S.mode='now';save();visit('checkout')};
++ACT.direct=(a)=>{let [id,n]=a.split(':'),c=byId[id];if(!c?.sale||globalThis.WRank9.blocked(c)||S.declines?.[id]){ACT.whynot(id);return}if(!S.heldCart)S.heldCart=S.cart;if(listingOn(c))S.land={...S.land,[id]:shelfLand(c)};S.cart=[{id,usd:fit(c,+n||S.amt)}];S.fresh=null;S.over=null;S.payPlan={};S.mode='now';save();visit('checkout')};
+ ACT.resumeCart=()=>{if(S.heldCart)S.cart=S.heldCart;S.heldCart=null;S.payPlan={};save();visit('cart')};
+diff --git a/source/src/core/rows.js b/source/src/core/rows.js
+index e92ae8649ac8494688df75da9041c10b96d2390c..0c37ffbe8552307b77ea43a261b2dbce41a6f675 100644
+--- a/source/src/core/rows.js
++++ b/source/src/core/rows.js
+@@ -116,7 +116,7 @@ export function whalesOf(list) { const seen = new Set(), o = { long: 0, short: 0
+ function packRow(page) {
+   return `${head(page, 'packs', null)}${track(each(PACKS.filter((p) => p.l().length), (p) => { const l = p.l(), m = l.filter((c) => !S.cart.some((x) => x.id === c.id)), sum = m.reduce((a, c) => a + fit(c, S.amt), 0), lol = m.reduce((a, c) => a + lolFor(c, fit(c, S.amt)), 0); return `<article class="w-pack w-paint--${p.paint}" data-k="p-${p.id}"><h3 class="w-h3">${esc(t(p.t))}</h3><p>${esc(t(p.y))}</p><ul>${each(l, (c) => `<li><a href="${href('coin/' + c.id)}">${pic(c, 32, { on: c.home })}<b>${esc(c.sym)}</b></a>${pill(c.d1, t(SPAN.d))}</li>`)}</ul><button type="button" class="w-add" ${go('pack', p.id)}${m.length ? '' : ' disabled'}>${ico(m.length ? 'plus' : 'check')}${!m.length ? w('b', '', 'pack.in|All in your cart') : w('b', '', m.length === l.length ? 'pack.add|Add all {n}, {sum}' : m.length > 1 ? 'pack.rest|Add {n} more, {sum}' : 'pack.last|Add 1 more, {sum}', { n: String(m.length), sum: usd(sum) })}${m.length ? `<span class="w-add__lol">${lolPic(16)}${w('span', '', 'act.lol|+{n} LOL', { n: lolText(lol) })}</span>` : ''}</button></article>`; }), 'w-row__track--packs')}`;
+ }
+-ISL.row = { sig: (k) => { const [page, id] = cut(k); return JSON.stringify([layout(page).cfg[id], LOOK.open[k], LOOK.menu === k, LOOK.all || LOOK.up.has(k), S.who, ownOf(id), id === 'keep' ? [S.recent, S.saved, S.cart.map((x) => x.id)] : 0, id === 'packs' ? [S.cart.map((x) => x.id), S.amt] : 0, layout(page).show.indexOf(id), page === 'home' ? S.lens : 0, SPECIAL[id]?.sig?.() ?? 0, linesHere()]); }, html: row };
++ISL.row = { sig: (k) => { const [page, id] = cut(k); return JSON.stringify([S.declines,S.land,layout(page).cfg[id], LOOK.open[k], LOOK.menu === k, LOOK.all || LOOK.up.has(k), S.who, ownOf(id), id === 'keep' ? [S.recent, S.saved, S.cart.map((x) => x.id)] : 0, id === 'packs' ? [S.cart.map((x) => x.id), S.amt] : 0, layout(page).show.indexOf(id), page === 'home' ? S.lens : 0, SPECIAL[id]?.sig?.() ?? 0, linesHere()]); }, html: row };
+ /** all rows of a page, in the shopper's order. Only the first ones are drawn at once, the others when they come near */
+ export function rows(page, first = 3) {
+   const L = layout(page); if(page==="home"&&!S.recent.some(id=>byId[id]))L.show=L.show.filter(id=>id!=="keep"); L.show.slice(0, first).forEach((id) => LOOK.up.add(page + ':' + id));
+diff --git a/source/src/core/rules.js b/source/src/core/rules.js
+index c012d3901be73f95a1f8933f5d0dc97aa8b4adc7..d388ce8855acdd4cc7b4a55df4bf3ee4f225e10d 100644
+--- a/source/src/core/rules.js
++++ b/source/src/core/rules.js
+@@ -5,7 +5,7 @@ import { S } from './state.js';
+ import { t } from './h.js';
+ import { changeOf } from './chart.js';
+ const M = 1e6, K = 1e3;
+-export const shelf = (c) => c.on && !c.stock && c.id !== 'test-3';
++export const shelf = (c) => (c.on || globalThis.WRank9.status(c,'home')==='notice') && !globalThis.WRank9.blocked(c) && !c.stock && c.id !== 'test-3';
+ export const strong = (c) => shelf(c) && c.pool >= 250 * K && !c.pegged;
+ const busy = (c) => strong(c) && c.dex >= 100 * K;
+ const days = (d) => Math.round((Date.parse(d) - NOW) / 864e5);
+@@ -73,7 +73,7 @@ export const sift = (l, f = {}) => { const on = Object.entries(f).filter(([, v])
+ 
+ // ---- which rows stand on which page. on: what a new visitor sees, more: what can be switched on under Customize. A category opens with three
+ export const PROGRAM = {
+-  home: { on: ['keep', 'bubbles', 'whale', 'hot', 'packs', 'memes', 'blue', 'perps', 'ptoks', 'winners', 'up', 'down'], more: ['heat', 'wall', 'flow', 'earn', 'fresh', 'ai', 'spread', 'crowd', 'proven', 'unlock', 'high', 'low', 'world'] },
++  home: { on: ['keep', 'memes', 'blue', 'bubbles', 'whale', 'hot', 'packs', 'perps', 'ptoks', 'winners', 'up', 'down'], more: ['heat', 'wall', 'flow', 'earn', 'fresh', 'ai', 'spread', 'crowd', 'proven', 'unlock', 'high', 'low', 'world'] },
+   'blue-chips': { on: ['size', 'year', 'reach'], more: ['wall', 'proven', 'exits', 'vol', 'high', 'low'], span: 'y' },
+   'layer-1': { on: ['size', 'high', 'reach'], more: ['wall', 'vol', 'proven', 'low', 'unlock'], span: 'm' },
+   memes: { on: ['tug', 'hot', 'heat'], more: ['bubbles', 'flow', 'sold', 'fresh', 'spread', 'crowd', 'zoo', 'up', 'down', 'cent'], span: 'd' },
+@@ -138,7 +138,8 @@ function grouped(input,cat){
+ }
+ export function rowOf(page, id, cfg = {}, own) {
+   const rule = own ? own.rule : id, R = RULES[rule], cat = own ? own.cat : page === 'home' ? lensCat() : page === 'all' ? '' : page; const {raw:l,all}=R.lead?grouped(R.lead(cat||'home'),''):grouped(allOf(rule),cat);
+-  const f = { ...(own?.f || {}), ...(cfg.f || {}) }; return { rule, R, cat, all, list: Object.values(f).some(Boolean)?uniqueSymbols(sift(l, f)):all, f, span: cfg.span || own?.span || (page !== 'home' && PROGRAM[page]?.span) || R.span || 'w' };
++  const f = { ...(own?.f || {}), ...(cfg.f || {}) }; const safe=xs=>xs.filter(c=>!S.declines?.[c.id]&&!globalThis.WRank9.blocked(c));
++ return { rule, R, cat, all:safe(all), list:safe(Object.values(f).some(Boolean)?uniqueSymbols(sift(l, f)):all), f, span: cfg.span || own?.span || (page !== 'home' && PROGRAM[page]?.span) || R.span || 'w' };
+ }
+ export const PACKS = [
+   { id: 'five', t: 'pack.five|The five largest', y: 'pack.five.y|By market cap, dollar coins left out', paint: 'indigo', l: () => allOf('blue').slice(0, 5) },
+diff --git a/source/src/core/safety.js b/source/src/core/safety.js
+index 02fe69646f69cddf41b9bf1faea1a06608c7a405..541bf109da8c9c47e6ff252724a81d029fcd6a45 100644
+--- a/source/src/core/safety.js
++++ b/source/src/core/safety.js
+@@ -4,7 +4,7 @@ import { big, share, price, byId } from './data.js';
+ import { t } from './h.js';
+ const code = (id) => [...id].reduce((a, x) => (a * 31 + x.charCodeAt(0)) >>> 0, 7);
+ /** ok: a test sell went through n hours ago. none: nobody has tried yet, so it can't be added. bad: the test sell failed. The snapshot holds no test sells: these times are demo data and say so on the page */
+-export function checkOf(c) { if (c.hp || c.fails || S.declines?.[c.id]) return { state: 'bad' }; const x = S.checks?.[c.id]; if (x) return { state: 'ok', h: 0 };  return { state: 'none', busy: S.checking === c.id }; }
++export function checkOf(c) { if (globalThis.WRank9.blocked(c) || S.declines?.[c.id]) return { state: 'bad' }; const x = S.checks?.[c.id]; if (x) return { state: 'ok', h: 0 };  return { state: 'none', busy: S.checking === c.id }; }
+ export const checkText = (k) => (k.state === 'ok' ? (k.h ? t('check.ok|Demo check · {n}h ago', { n: String(k.h) }) : t('check.now|Demo check passed')) : k.state === 'bad' ? t('check.bad|The test sell failed') : t('check.none|Not checked yet'));
+ /** the first shelf rule that a coin fails, in one sentence. Search, lists and the coin page say the same */
+ const WHY = { chain: 'why.chain|Not on our six chains', stock: 'why.stock|Stocks are view only', contract: 'why.contract|Its contract is not checked yet', pools: 'why.pools|Its pools are not checked yet', thin: 'why.thin|Too little money in its pools', volume: 'why.volume|Its trading looks odd against its size', size: 'why.size|Its pools are small for its size', sells: 'why.sells|Too few sells seen', trap: 'why.trap|Its contract has a rule that can hurt you', peg: 'why.peg|It has lost its dollar', price: 'why.price|No fresh price', counsel: 'why.counsel|View only until our lawyers have answered', old: 'why.old|Not checked on its own chain yet', twin: 'why.twin|The smaller of two contracts with this ticker' };
+@@ -17,7 +17,7 @@ export const power = (c, k) => (POWER[k][0].split(' ').some((x) => c.flags.inclu
+ /** the worst first. An issuer that stands behind its coin may freeze it: that is part of what it is, and is said on the page, not on the tile */
+ export function risks(c) {
+   const o = [], add = (lvl, s, v, b) => o.push({ lvl, s: t(s, v), b: t(b, v) }), f = (x) => c.flags.includes(x);
+-  if (c.hp || c.fails || S.declines?.[c.id]) add('bad', 'risk.hp|You could buy this coin, but not sell it', null, 'risk.hp.b|Our test sell failed. We don’t sell it.');
++  if (globalThis.WRank9.blocked(c) || S.declines?.[c.id]) add('bad', 'risk.hp|You could buy this coin, but not sell it', null, 'risk.hp.b|Our test sell failed. We don’t sell it.');
+   if (c.follows === 'USD' && c.px != null && c.px < .97) add('bad', 'risk.peg|This dollar coin trades at {n}', { n: price(c.px) }, 'risk.peg.b|It has lost its dollar. Buying it is a bet that it comes back.');
+   if (!c.backed && Math.max(c.st || 0, c.bt || 0) > 0) add('warn', 'risk.tax|The contract takes {b} when you buy and {s} when you sell', { b: share(c.bt || 0, 1), s: share(c.st || 0, 1) }, 'risk.tax.b|That is on top of our fee and goes to whoever wrote the contract.');
+   if (f('canPauseTransfers')) add(c.backed ? 'info' : 'warn', 'risk.pause|Someone can stop all transfers', null, 'risk.pause.b|While transfers are stopped you can’t sell.');
+diff --git a/source/src/core/shell.js b/source/src/core/shell.js
+index ce3c50d72fd432df15c04a000a1c90ae2dd748a3..de1041d3e0035788f9a00c2bce55361e9d463e29 100644
+--- a/source/src/core/shell.js
++++ b/source/src/core/shell.js
+@@ -51,3 +51,14 @@ export const look = () => { if (!inPage) return; const h = document.documentElem
+ export const sheet = (title, inner, o = {}) => `<div class="w-over${o.side ? ' w-over--side' : ''}" data-close="1"><div class="${cls('w-sheet', o.cls)}" role="dialog" aria-modal="true" aria-labelledby="sheet-t"><div class="w-sheet__head"><h2 class="w-h2" id="sheet-t">${title}</h2>${o.sub ? `<p>${o.sub}</p>` : ''}<button type="button" class="w-sheet__x" ${go('close')} ${at('aria-label', 'sheet.close|Close')}>${ico('x')}</button></div><div class="w-sheet__in"${o.read ? ' tabindex="0"' : ''}>${inner}</div>${o.foot ? `<div class="w-sheet__foot">${o.foot}</div>` : ''}</div></div>`;
+ export const frame = (main, o = {}) => `<div class="wl"${o.phone ? ' data-frame="phone"' : ''}><a class="w-skip" href="#main">${esc(t('shell.skip|Skip to the coins'))}</a>${header()}${isle('nav', null, nav())}${isle('strip', null, strip())}<main class="w-main" id="main" tabindex="-1">${main}</main><footer class="w-foot" data-is="foot">${foot()}</footer>${isle('tray', null, '', 'div', 'w-trayslot')}${isle('tabs', null, tabs(), 'div', 'w-tabslot')}<div id="over" data-is="over">${over()}</div><p class="w-sr" role="status" aria-live="polite" data-is="live"></p></div>`;
+ export { esc, cls };
++
++// One explanation for the whole shelf. The per-tap amount is shared with the header.
++ACT.chartOptions=k=>open('chartOptions',{key:k});
++OVER.chartOptions=({key})=>sheet('Chart settings',`<div class="p-help">
++<h3>Each + adds</h3><div class="p-presets">${AMOUNTS.map(x=>`<button ${go('amt',x)} aria-pressed="${S.amt===x}">$${x}</button>`).join('')}</div>
++<h3>Opening order</h3><p>${key==='home'?'Breakouts by volume, pace and price change. Larger coins fill quiet sessions.':key==='stablecoins'?'USD stablecoins by volume and pool depth, with recognizable listings first.':key.endsWith('memes')?'Short windows favor matched pool activity. The day view uses volume and price movement.':key==='stocks'?'One listing per company. Stocks are view only.':'Large, liquid leaders first, then movers by volume and pace. Chain shelves prioritize local tokens.'} Use Table to filter by network or volume.</p>
++<h3>Reading a chart</h3><p>Dec 23 snapshot. The start price is implied by the displayed move. A dashed two-point line shows only the endpoints. If a monthly move is missing, we use the first recorded price of a full month. A shorter available range is labeled on its chart. Hold a chart or press Space for Quick View.</p>
++<p>Volume covers 24 hours across venues unless a shorter pool window is shown. Pool size is estimated for the delivery chain. The logo badge marks that chain.</p>
++<p>Pace shows measured pool activity against an earlier daily or hourly average. When pace is missing, “vs mkt” shows the move in percentage points above or below the market median over the same window. A dash means no reading.</p>
++<p>Fees are 1% for memes and 0.25% for other coins. Review the contract, delivery asset and demo sell check before signing.</p>
++<button class="w-btn w-btn--main w-btn--full" ${go('close')}>Done</button></div>`);
+diff --git a/source/src/core/tile.js b/source/src/core/tile.js
+index 5d2d78b0b3eb9147d245131740ffdbf167aa5199..538dc2894aa7019b1194383a3965428ca0201066 100644
+--- a/source/src/core/tile.js
++++ b/source/src/core/tile.js
+@@ -1,17 +1,65 @@
+-// The coin tile: its chart is the whole tile. Words and controls lie on top, on the coin's own paint. Two ways on: add it, or learn more. The chart itself opens the quick look.
++// One link over the entire graph and one independent cart control.
++// Hover uses data-look. A touch always opens details unless it hits the plus.
+ import { S, root, ISL, href, lines } from './state.js';
+-import { spark, changeOf, series, spanFor } from './chart.js';
+-import { t, w, at, d, ico, go, esc, pic, pill, pct, SPAN, price, nm, names, act, actSig, actIsle, flowBar, holdBadge, cls, each, shield, oddNote, leanTag } from './parts.js';
+-import { listingOn,routeNote } from './money.js';
+-import { warningChip } from './breakouts.js';
+-import { byId,big } from './data.js';
+-ISL.act = { sig: actSig, html: (id) => act(id) };
+-/** o.span: the span of the chart and of the change beside the price. A coin without a line for it shows the nearest span it has, and its pill names that span. o.hook: the number that put the coin in this row. o.bar: buys against sells */
+-export function tile(c, o = {}) {
+-  const span = spanFor(c, o.span || 'w'), p = changeOf(c, span), bar = o.bar && c.flow != null, long = price(c.px).length;
+-  return `<article class="w-tile w-paint--${c.paint}${bar ? ' w-tile--bar' : ''}" data-coin="${c.id}" data-k="t-${c.id}" data-testid="coin-card">${spark(c, span, { top: 21, bot: 43 })}<button type="button" class="w-tile__look" ${go('qv.open', c.id)} data-look="${c.id}" aria-haspopup="dialog" ${at('aria-label', 'tile.look|Quick look at {name}', { name: nm(c) })}></button>
+-<div class="w-tile__top">${pic(c, 40, { on: listingOn(c) })}<div class="w-tile__who">${d('h3', c.sym.length > 8 ? 'is-long' : '', 'sym', c.sym)}${d('span', '', 'name', nm(c))}${o.opening?warningChip(c,o.opening):leanTag(c)}</div>${shield(c)}</div>${holdBadge(c)}
+-<div class="w-tile__foot"><p class="w-tile__px${long > 14 ? ' is-long is-xl' : long > 9 ? ' is-long' : ''}" data-testid="tile-price">${d('b', '', 'price', price(c.px))}</p><p class="w-tile__sig" data-testid="tile-change">${pill(p, t(SPAN[span]), 1)} ${oddNote(c, span)}</p><p class="w-tile__why">${o.hook ? `<span class="w-tile__hook">${esc(o.opening&&c.bps===100?big(c.vol)+' vol · 1% fee':routeNote(c)||o.hook)}</span>` : ''}${bar ? flowBar(c) : ''}</p>${actIsle(c.id)}<a class="w-tile__more" href="${href('coin/' + c.id)}" ${at('aria-label', 'tile.more.say|Learn more about {name}', { name: nm(c) })}>${w('span', '', 'tile.more|Learn more')}${ico('right')}</a></div></article>`;
++import { hasLine, spark, changeOf, series, spanFor, fill, freshState, differs } from './chart.js';
++import { isle,t,w,at,d,ico,go,esc,pic,pill,pct,SPAN,price,nm,names,act,actSig,actIsle,cls,each,usd } from './parts.js';
++import {listingOn,landPool,lolFor,roomOn} from './money.js';
++import {byId,big,coins,lolText} from './data.js';
++import {holdingOf} from './who.js';
++ISL.act={sig:actSig,html:id=>act(id)};
++const windows={d:'24H',w:'7D',m:'30D',y:'1Y',m5:'5m',h1:'1H',h6:'6H'};
++const short=['m5','h1','h6'];
++const signed=(p,places=1)=>p==null?'—':(p>0?'+':p<0?'−':'')+Math.abs(p).toFixed(places);
++const compact=x=>x==null?'—':big(x);
++function mini(id){
++ const c=byId[id],x=S.cart.find(l=>l.id===id),was=x?.usd||0;
++ if(!c.sale||c.stock||c.counsel||globalThis.WRank9.blocked(c)||S.declines?.[id])return '';
++ const room=roomOn(c,listingOn(c)),inc=Math.min(S.amt,Math.max(0,Math.floor(room??Infinity)-was));
++ const msg=(inc?'Add '+usd(inc)+' to cart':'View cart limit')+' · '+c.sym+(inc&&c.bps?' · est. +'+lolText(lolFor(c,inc))+' LOL':'')+(x?' · '+usd(was)+' in cart':'');
++ return '<button type="button" class="w-add p-plus'+(x?' in-bag':'')+'" data-testid="cart-add" '+go(inc?'add':'most',id)+' title="'+esc(msg)+'" aria-label="'+esc(msg)+'"><span aria-hidden="true">'+ico('plus')+'</span>'+(x?'<b>'+esc(usd(was))+'</b>':'')+'</button>';
++}
++ISL.mini={sig:id=>actSig(id)+':'+S.amt+':'+!!S.declines?.[id]+':'+listingOn(byId[id]),html:mini};
++// Do not substitute the ranking model's guessed pace for a volume measurement.
++const medians=new Map();
++function relative(c,span,p){
++ const ratio=span==='d'?c.x1:span==='w'?c.x7:c['pace_'+span];
++ if(Number.isFinite(ratio)&&ratio>=0)return ['Pace',ratio===0?'0×':ratio<.01?'<.01×':ratio>=1000?big(ratio,'')+'×':+ratio.toFixed(ratio<10?2:1)+'×'];
++ if(p==null)return ['Pace','—'];
++ const i=short.indexOf(span);
++ if(!medians.has(span)){
++  const vals=coins.filter(o=>o.on&&!o.stock&&!o.pegged).map(o=>i<0?changeOf(o,span):o.intra?.[i]).filter(Number.isFinite).sort((a,b)=>a-b);
++  if(vals.length)medians.set(span,(vals[vals.length>>1]+vals[(vals.length-1)>>1])/2);
++ }
++ const base=medians.get(span);
++ if(base==null)return ['Pace','—'];
++ const diff=p-base;
++ return ['vs mkt',signed(diff,Math.abs(diff)<100?1:0)+'pt'];
++}
++export function tile(c,o={}){
++ const wanted=o.span||'w',i=short.indexOf(wanted),isShort=i>=0&&c.intra?.[i]!=null;
++ const span=isShort||i<0&&c.line&&changeOf(c,wanted)!=null?wanted:spanFor(c,i<0?wanted:'d');
++ const label=windows[span],p=isShort?c.intra[i]:changeOf(c,span);
++ const net=listingOn(c),pool=landPool(c,net),now=c.px,prev=p!=null&&p>-100&&now>0?now/(1+p/100):null;
++ const before=prev==null?'':price(prev),px=price(now),delta=signed(p,Math.abs(p)<1?2:1)+(p==null?'':'%');
++ const direction=p==null||p===0?'flat':p>0?'up':'down',opt={top:38,bot:78,end:97,max:96,dir:direction};
++ let picture,paired=false;
++ if(isShort||c.line&&prev!=null&&!hasLine(c,span)){
++  const fine=c.intra?.[3],data=i>0&&fine?fine.slice(i===1?-(fine.length-1)/6-1:0):[prev,now];
++  paired=data.length===2;
++  picture=fill(data.map((v,j)=>[j/(data.length-1),v]),{...opt,cls:paired?'two-prices':''});
++ }else picture=spark(c,span,opt);
++ const quote=isShort?c['usd_'+span]:c.vol,volLabel=isShort?'Vol '+label:'Vol 24h';
++ const metrics=[[volLabel,compact(quote)],['Pool',compact(pool)],relative(c,span,p)];
++ const name=nm(c),sym=c.sym,h=holdingOf(c),extra=h&&h.usd>=1?'Held '+usd(Math.round(h.usd)):name;
++ const title=name+' · '+px+' · '+label+' '+delta+(before?' · from ≈'+before:'')+(paired?' · two endpoints':'')+(net?' · '+(net==='bnb'?'BNB Chain':net):'');
++ const url=(c.pt?'perps/tokens/'+sym:'coin/'+c.id);
++ return `<article class="w-tile p-card w-paint--${c.paint}" data-coin="${c.id}" data-k="t-${c.id}" data-span="${span}" data-move="${p??''}" data-testid="coin-card">
++ ${picture}<a class="w-tile__look" aria-keyshortcuts="Space" href="${href(url)}" data-look="${c.id}" title="${esc(title)}" aria-label="Learn more about ${esc(title)}"></a>
++ <div class="p-id">${pic(c,32,{on:net})}<div class="p-idtext"><h3 class="${sym.length>7?'small':''}">${esc(sym)}</h3><span>${esc(extra)}</span></div></div>
++ ${isle('mini',c.id,mini(c.id),'div','p-buy')}
++ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="${px.length>12?'xl':px.length>=10?'l':px.length>7?'m':''}">${esc(px)}</span><strong class="p-change ${direction}" data-testid="tile-change">${delta}</strong></div>
++ <div class="p-window"><span>${label}</span>${before?'<small>from '+esc(before)+'</small>':''}${paired?'<i>2 pts</i>':''}</div>
++ <dl class="p-stats">${metrics.map(([key,value])=>'<div><dt>'+key+'</dt><dd class="'+(value.length>7?'tight':'')+'">'+esc(value)+'</dd></div>').join('')}</dl></article>`;
+ }
+ export const bones = (n = 6) => `<div class="w-bones" aria-hidden="true">${'<i></i>'.repeat(n)}</div>`;
+ /** the small tile of the hero: one tap puts the coin in the cart */
+diff --git a/source/src/lazy/browse.js b/source/src/lazy/browse.js
+index 7a56ec132e201a796fb5e4b952d0b5261f0b7a51..ccf06470ae9a8f5044747d043f0084e9ebc723b5 100644
+--- a/source/src/lazy/browse.js
++++ b/source/src/lazy/browse.js
+@@ -58,14 +58,14 @@ Object.assign(ACT, {
+ // ---- a category
+ const stat = ([a, b, c, bar]) => `<div class="w-stat"><dt>${esc(a)}</dt><dd><b>${esc(b)}</b>${bar ? flowBar(bar) : ''}<small>${esc(c)}</small></dd></div>`;
+ /** how many went up and how many fell in 24 hours, as one bar */
+-function breadth(l) { const k = l.filter((c) => c.d1 != null), u = k.filter((c) => c.d1 >= .05).length, d = k.filter((c) => c.d1 <= -.05).length; return k.length < 3 ? '' : `<div class="w-breadth" role="img" ${at('aria-label', 'breadth.say|In 24 hours {u} went up and {d} fell', { u: int(u), d: int(d) })}><span><b>${ico('up')}${esc(t('breadth.up|{n} up', { n: int(u) }))}</b><small>${esc(t('breadth.t|Last 24 hours'))}</small><b>${esc(t('breadth.down|{n} down', { n: int(d) }))}${ico('down')}</b></span><i><u style="flex:${u}"></u><u style="flex:${Math.max(0, k.length - u - d)}"></u><u style="flex:${d}"></u></i></div>`; }
++function breadth(l) { const k = l.filter((c) => c.d1 != null), u = k.filter((c) => c.d1 >= .05).length, d = k.filter((c) => c.d1 <= -.05).length; return k.length < 3 ? '' : `<div class="w-breadth" role="img" ${at('aria-label', 'breadth.say|In 24 hours {u} went up and {d} fell', { u: int(u), d: int(d) })}><span><b>${ico('up')}${esc(t('breadth.up|{n} up', { n: int(u) }))}</b><small>${esc(t('breadth.t|Last 24 hours'))}</small><b>${esc(t('breadth.down|{n} down', { n: int(d) }))}${ico('dn')}</b></span><i><u style="flex:${u}"></u><u style="flex:${Math.max(0, k.length - u - d)}"></u><u style="flex:${d}"></u></i></div>`; }
+ /** what whales hold in the perps of these coins, read by dollars */
+ function whaleSum(k, l) { const x = whalesOf(l); return !x || x.long + x.short < 1e6 ? '' : `<section class="w-wsum" ${at('aria-label', 'wsum.label|Whales in this category')}><span class="w-wsum__i">${ico('whale')}</span><div class="w-wsum__t"><b>${esc(t('wsum.t|Whales here'))}</b><small>${esc(t('wsum.n|{n} markets on Hyperliquid', { n: int(x.n) }))}</small></div>${leanChip(x.lean, 'w-lean--paper')}<div class="w-wsum__b">${sides(x.long, x.short, 'w-sides--big')}<p><span>${esc(t('whale.long|{n} long', { n: big(x.long) }))}</span><span>${esc(t('whale.short|{n} short', { n: big(x.short) }))}</span></p></div>${x.win == null ? '' : `<div class="w-wsum__w"><small>${ico('star')}${esc(t('whale.win|Winners'))}</small>${leanChip(x.win, 'w-lean--paper')}</div>`}<a class="w-txtbtn" href="${href('perps/whales')}">${w('span', '', 'wsum.go|See all whales')}${ico('right')}</a></section>`; }
+ VIEW.c = { isles: 1, title: ({ args: [k] }) => (catOf(k) ? t('title.cat|{cat}: coins you can buy on world.lol', { cat: t(catOf(k)[0]) }) : ''), enter: (r) => { if (r.args[0] === 'infra') r.args[0] = 'infrastructure'; if (!catOf(r.args[0])) { r.name = 'all'; r.args = []; } else if (CHAIN_CATS.includes(r.args[0])) lines('rooms'); }, html: ({ args: [k] }) => {
+   const [name, sub, paint, up] = catOf(k), m = M[k], l = inCat(k), x = indexFor(k, 'w'), st = m.stats.map((s) => STATS[s](l)).filter(Boolean), subs = Object.keys(SUBS).filter((o) => SUBS[o][3] === (up || k)), others = Object.keys(CATS).filter((o) => o !== k);
+-  return `${front(k)}<section class="w-chero w-paint--${paint}">${x ? fill(x.p, { dir: dirOf(x.change), peg: k === 'stablecoins', top: 26, bot: 82, end: 98, max: 90 }) : ''}<div class="w-chero__in">${crumbs([['tab.home|Home', ''], ...(up ? [[CATS[up][0], 'c/' + up]] : []), [name]])}<div class="w-chero__t"><h1 class="w-h1">${CHAIN_CATS.includes(k) ? chainPic(k, '', 1) : ''}${esc(t(name))}</h1>${w('p', '', sub)}</div>${x ? `<p class="w-chero__ix">${pill(x.change, t(SPAN.w))}<span>${esc(t('cat.index|The average of the {n} coins on this shelf', { n: int(x.n) }))}</span></p>` : ''}</div></section>
+-${subs.length ? `<nav class="w-subs" ${at('aria-label', 'cat.subs|Smaller aisles')}><a href="${href('c/' + (up || k))}"${up ? '' : ' aria-current="page"'}>${w('span', '', 'cat.subs.all|All {cat}', { cat: t(CATS[up || k][0]) })}</a>${each(subs, (o) => `<a href="${href('c/' + o)}"${o === k ? ' aria-current="page"' : ''}>${esc(t(SUBS[o][0]))}</a>`)}</nav>` : ''}<div class="w-cinfo">${breadth(l)}${k === 'stocks' ? '' : whaleSum(k, l)}</div>${st.length ? `<dl class="w-stats">${each(st, stat)}</dl>` : ''}<p class="w-tip">${ico(k === 'stocks' ? 'warn' : 'eye')}<span>${esc(t(m.tip))}</span></p>
+-${isle('rows', k, rows(k, 3))}<section class="w-sec" aria-labelledby="h-list"><header class="w-sec__head"><h2 class="w-h2" id="h-list">${esc(t(k === 'stocks' ? 'cat.list.look|All {n} to look at' : 'cat.list|All {n} coins', { n: int(l.length) }))}</h2></header>${isle('list', k, list(k))}</section>${whalesOf(l) && k !== 'stocks' ? whaleCredit() : ''}${keptFoot()}
++  return `${front(k)}<div class="p-category">${subs.length ? `<nav class="w-subs" ${at('aria-label', 'cat.subs|Smaller aisles')}><a href="${href('c/' + (up || k))}"${up ? '' : ' aria-current="page"'}>${w('span', '', 'cat.subs.all|All {cat}', { cat: t(CATS[up || k][0]) })}</a>${each(subs, (o) => `<a href="${href('c/' + o)}"${o === k ? ' aria-current="page"' : ''}>${esc(t(SUBS[o][0]))}</a>`)}</nav>` : ''}<details class="p-overview" data-k="overview-${k}"><summary>About ${esc(t(name))} ${ico('dn')}</summary><section class="w-chero w-paint--${paint}">${x ? fill(x.p, { dir: dirOf(x.change), peg: k === 'stablecoins', top: 26, bot: 82, end: 98, max: 90 }) : ''}<div class="w-chero__in">${crumbs([['tab.home|Home', ''], ...(up ? [[CATS[up][0], 'c/' + up]] : []), [name]])}<div class="w-chero__t"><h2 class="w-h1">${CHAIN_CATS.includes(k) ? chainPic(k, '', 1) : ''}${esc(t(name))}</h2>${w('p', '', sub)}</div>${x ? `<p class="w-chero__ix">${pill(x.change, t(SPAN.w))}<span>${esc(t('cat.index|The average of the {n} coins on this shelf', { n: int(x.n) }))}</span></p>` : ''}</div></section>
++<div class="w-cinfo">${breadth(l)}${k === 'stocks' ? '' : whaleSum(k, l)}</div>${st.length ? `<dl class="w-stats">${each(st, stat)}</dl>` : ''}<p class="w-tip">${ico(k === 'stocks' ? 'warn' : 'eye')}<span>${esc(t(m.tip))}</span></p>
++</details></div>${isle('rows', k, rows(k, 3))}<section class="w-sec" aria-labelledby="h-list"><header class="w-sec__head"><h2 class="w-h2" id="h-list">${esc(t(k === 'stocks' ? 'cat.list.look|All {n} to look at' : 'cat.list|All {n} coins', { n: int(l.length) }))}</h2></header>${isle('list', k, list(k))}</section>${whalesOf(l) && k !== 'stocks' ? whaleCredit() : ''}${keptFoot()}
+ <nav class="w-sec w-hop" ${at('aria-label', 'cat.other|Other categories')}>${w('h2', 'w-h2', 'cat.other|Other categories')}<div>${each(others, (o) => `<a class="w-paint--${CATS[o][2]}" href="${href('c/' + o)}">${CHAIN_CATS.includes(o) ? chainPic(o, '', 1) : pile(coins.filter((c) => c.cats.includes(o) && (c.on || o === 'stocks')).sort((a, b) => (b.mcap || 0) - (a.mcap || 0)).slice(0, 3), 24, 3)}<b>${esc(t(CATS[o][0]))}</b></a>`)}</div></nav>`;
+ } };
+ // ---- one row, all of it
+diff --git a/source/src/lazy/checkout.js b/source/src/lazy/checkout.js
+index f30c7f4049ff5ce052e97393a2a54a56bc921d9b..a5f39dc7000ce79655f732352a41cd06c1332d22 100644
+--- a/source/src/lazy/checkout.js
++++ b/source/src/lazy/checkout.js
+@@ -110,18 +110,21 @@ async function sellGate(){
+  const spot=S.cart.filter(x=>!byId[x.id].pt&&!byId[x.id].fund);
+  if(!spot.length)return true;
+  if(status()==='busy')return false;
+- const id=spot.find(x=>byId[x.id].hp||byId[x.id].fails||S.declines?.[x.id])?.id||spot[0].id,key=stamp(),run=++runId;
++ const id=spot.find(x=>globalThis.WRank9.blocked(byId[x.id])||S.declines?.[x.id])?.id||spot[0].id,key=stamp(),run=++runId;
+  gate={stage:'busy',key,id};draw(true);
+  const el=document.getElementById('sellgate');el?.scrollIntoView({block:'center'});
+  await new Promise(ok=>setTimeout(ok,760));
+  if(run!==runId||key!==stamp()||S.route.name!=='checkout')return false;
+- if(S.declines?.[id]||byId[id].hp||byId[id].fails||S.gateCase===2){if(S.gateCase===2)S.demoFailed=id;S.declines={...S.declines,[id]:true};gate.stage='fail';return false}
++ if(S.declines?.[id]||globalThis.WRank9.blocked(byId[id])||S.gateCase===2){if(S.gateCase===2)S.demoFailed=id;S.declines={...S.declines,[id]:true};gate.stage='fail';return false}
+  if(S.gateCase===1){S.gateCase=0;gate.stage='unknown';return false}
+  gate.stage='pass';draw(true);await new Promise(ok=>setTimeout(ok,300));
+  return run===runId&&key===stamp()
+ }
+ 
+ function caution(c){
+- const text=riskLine(c);
++ const facts=new Set([riskLine(c)]);
++ if(c.flags?.includes('canPauseTransfers'))facts.add(t('risk.pause|Someone can stop all transfers'));
++ if(c.flags?.some(k=>['freezable','blacklist'].includes(k)))facts.add(t('risk.freeze|Someone can block single wallets'));
++ const text=[...facts].filter(Boolean).join(' · ');
+  return text?`<span class="line-risk">${ico('warn')}<span>${esc(text)}</span></span>`:'';
+ }
+diff --git a/source/src/lazy/market.js b/source/src/lazy/market.js
+index bba45f82096550003ab44a4bdcf0f580d34899d9..438fbeeaa1caa9aad05af0405f27737aea45e044 100644
+--- a/source/src/lazy/market.js
++++ b/source/src/lazy/market.js
+@@ -1,8 +1,9 @@
+ // Data-heavy views load only on demand. A null window is never a zero.
+-import {CHAIN_CATS,warningChip,listingOn,routeNote,sameListingGroup,breakout,breakoutScore,isEligibleHero,uniqueSymbols,lensCat,S,ACT,coins,byId,scope,esc,t,go,pic,ico,CHAIN,whaleOf,price,usd,big,nm,href,tile,isMeme,PROGRAM,RULES,CATS,SUBS,draw,fit,actIsle,lines,catOf,spanFor,save,visit} from '../core/api.js';
++import {CHAIN_CATS,listingOn,routeNote,sameListingGroup,breakout,breakoutScore,isEligibleHero,uniqueSymbols,lensCat,S,ACT,coins,byId,scope,esc,t,go,pic,ico,CHAIN,whaleOf,price,usd,big,nm,href,tile,isMeme,PROGRAM,RULES,CATS,SUBS,draw,fit,actIsle,lines,catOf,spanFor,save,visit} from '../core/api.js';
++import moves from '../../gen/moves.json';
+ import ext from '../../gen/extended.json';
+ import {DEX} from '../shared/dex.js';
+-coins.forEach((c,i)=>{ext.keys.forEach((key,j)=>{if(!['x1','x7','v1','v7','v30'].includes(key))c[key]=ext.rows[i][j]});c.tx=c.buys!=null&&c.sells!=null?c.buys+c.sells:null;let z=whaleOf(c);c.lean=z?.sum?z.long/z.sum:null;c.delta=c.d1!=null&&c.d7!=null?c.d1-c.d7/7:null;c.floatRatio=c.fdv>0&&c.mcap!=null?c.mcap/c.fdv:null});
++coins.forEach((c,i)=>{c.intra=moves[c.id];ext.keys.forEach((key,j)=>{if(!['x1','x7','v1','v7','v30'].includes(key))c[key]=ext.rows[i][j]});c.tx=c.buys!=null&&c.sells!=null?c.buys+c.sells:null;let z=whaleOf(c);c.lean=z?.sum?z.long/z.sum:null;c.delta=c.d1!=null&&c.d7!=null?c.d1-c.d7/7:null;c.floatRatio=c.fdv>0&&c.mcap!=null?c.mcap/c.fdv:null});
+ const num=x=>Number.isFinite(x),fmt=x=>num(x)?big(x):'—',count=x=>num(x)?big(x,''):'—',pct=x=>num(x)?(x>=0?'+':'')+x.toLocaleString('en-US',{maximumFractionDigits:2})+'%':'—',ratio=x=>num(x)?x.toFixed(2)+'×':'—';
+ const dollar=['vol','mcap','fdv','v1','v7','v30','pool','fees30','tvl','rev30','dex','usd_m5','usd_h1','usd_h6','usd_h24','whale_usd','network_tvl'];
+ const pp=['flow','lean','floatRatio'];
+@@ -79,27 +80,28 @@ for(let key of [...Object.keys(CATS),...Object.keys(SUBS)]){
+  const seq=[...new Set([...fav,...spec.map((_,i)=>i)])].map(i=>'pulse'+i)
+   .filter(id=>id!=='pulse0'&&uniqueSymbols(set.filter(RULES[id].f)).length>=5);
+  seq.unshift(CHAIN_CATS.includes(key)?'networkLeaders':isMeme(key)?'memeLeaders':key==='stablecoins'?'usdLeaders':'pulse0');
+- const fresh=seq.slice(0,22);rules[key]=fresh;P.more=[...new Set([...P.on,...P.more,...seq.slice(22)])];P.on=fresh;P.span='d';
++ const fresh=seq.length>22?seq.slice(1,23):seq.slice(0,22);rules[key]=fresh;P.more=[...new Set([...P.on,...P.more,...seq.filter(id=>!fresh.includes(id))])];P.more=P.more.filter(id=>!fresh.includes(id));P.on=fresh;P.span='d';
+ }
+ const conf=k=>S.market?.[k]||{};
+ const flows=c=>c.flow==null?'—':`<b class="m-pressure"><i style="width:${100*c.flow}%"></i></b>${Math.round(c.flow*100)}% buys`;
+ const ink=x=>`<span class="${x>0?'m-up':x<0?'m-down':''}">${pct(x)}</span>`;
+ const cell=(name,v)=>`<span><small>${name}</small><b>${v}</b></span>`;
+-const tag=(c,page)=>`<button class="m-icon" ${go('qv.open',c.id)} data-look="${c.id}" aria-label="Quick View ${esc(c.sym)}">${pic(c,32,{on:listingOn(c)})}</button><a href="#/coin/${c.id}"><b>${esc(c.sym)}</b><small>${esc(nm(c))}</small>${warningChip(c,page)}${c.bps===100?'<small>1% fee</small>':''}</a>`;
++const tag=(c,page)=>`<button class="m-icon" ${go('qv.open',c.id)} data-look="${c.id}" aria-label="Quick View ${esc(c.sym)}">${pic(c,32,{on:listingOn(c)})}</button><a href="#/coin/${c.id}"><b>${esc(c.sym)}</b><small>${esc(nm(c))}</small></a>`;
+ const net=c=>esc(routeNote(c)||[CHAIN[listingOn(c)]||c.chains.map(x=>CHAIN[x]).join(' · '),DEX[c.top]||(!c.top||c.top.startsWith('0x')?'':c.top)].filter(Boolean).join(' · ')||'—');
+-const actions=c=>`<div class="m-actions">${actIsle(c.id)}${c.sale&&!c.hp&&!c.fails&&!c.stock&&!S.declines?.[c.id]?`<button class="m-primary" ${go('direct',c.id)}>Buy Now</button>`:''}</div>`;
++const actions=c=>`<div class="m-actions">${actIsle(c.id)}${c.sale&&!globalThis.WRank9.blocked(c)&&!c.stock&&!S.declines?.[c.id]?`<button class="m-primary" ${go('direct',c.id)}>Buy Now</button>`:''}</div>`;
+ const pills=(k,list,value)=>list.map(([key,label])=>`<button ${go('mx',k+'|'+key)} aria-pressed="${key===value}">${label}</button>`).join('');
+ function board(k,all){
+  const m=isMeme(k),a=conf(k),sort=a.sort||(k==='search'?'match':'leaders'),period=m?['5m','1h','6h','24h']:['1D','7D','30D'],fld=m?['m5','h1','h6','d1']:['d1','d7','d30'];
+- let l=[...new Set(all)].filter(c=>(!a.net||c.chains.includes(a.net))&&(!a.only||({busy:c.vol>=1e6,pass:c.sale&&!c.hp&&!c.fails&&!c.stock&&!S.declines?.[c.id],buys:c.flow>.55,hot:c[m?'pace_m5':'x1']>1,whales:c.lean>=.55,deep:c.pool>=1e6})[a.only]));
++ let l=[...new Set(all)].filter(c=>(!a.net||c.chains.includes(a.net))&&(!a.only||({busy:c.vol>=1e6,pass:c.sale&&!globalThis.WRank9.blocked(c)&&!c.stock&&!S.declines?.[c.id],buys:c.flow>.55,hot:c[m?'pace_m5':'x1']>1,whales:c.lean>=.55,deep:c.pool>=1e6})[a.only]));
+  const page=k==='home'&&lensCat()||k;
+  // A ticker search can resolve to unrelated contracts. Keep the strongest on the grid.
+  const exact=k==='search'&&!S.display?l.filter(c=>!c.stock&&c.sym.toUpperCase()===(S.route.q.q||'').trim().replace(/^\$/,'').toUpperCase()):[];
+  if(sort==='leaders'){
+   const pool=!a.only&&!a.net?globalThis.W.coins:l;
+   const opening=breakout(page,pool,S.times[page]).list;
++  const chainCap=CHAIN_CATS.includes(page)&&opening.slice(0,5).some(c=>c.bps===100);
+   const tail=uniqueSymbols(l.filter(c=>!opening.some(x=>sameListingGroup(x,c))));
+-  l=[...opening,...tail.sort((a,b)=>Number(!!b.on)-Number(!!a.on)||b.vol-a.vol)];
++  l=[...opening,...tail.sort((a,b)=>(chainCap?Number(a.bps===100)-Number(b.bps===100):0)||Number(!!b.on)-Number(!!a.on)||b.vol-a.vol)];
+   if(a.asc)l.reverse();
+  }else if(k!=='search')l=uniqueSymbols(l);
+  else {const distinct=new Set(uniqueSymbols(l.filter(c=>!c.stock)));l=l.filter(c=>c.stock||distinct.has(c))}
+diff --git a/source/tests/accept-list.mjs b/source/tests/accept-list.mjs
+index 845edec1880b700b50927bbaeed57926a19f4d8a..93b855e2f3aea37f5a7097cde233175ea37dd48e 100644
+--- a/source/tests/accept-list.mjs
++++ b/source/tests/accept-list.mjs
+@@ -14,7 +14,7 @@ export const G = {
+     await K.try('A7', 'Keep shopping remembers', async () => { await K.to('#/coin/chainlink'); await K.to('#/coin/aero'); await K.to('#/'); await wait(500); const l = await ev(() => [...document.querySelectorAll('[data-k="home:keep"] [data-coin]')].map((e) => e.dataset.coin)); const first = await ev(() => document.querySelector('.w-rows > .w-row').dataset.k); ok('A7', 'Keep shopping', 'Looked at Chainlink, then Aerodrome, went back home', first === 'home:keep' && l[0] === 'aero' && l[1] === 'chainlink', l.slice(0, 4).join(', ')); });
+     await K.try('A8', 'Try a $100 cart', async () => { await open('#/', 'new'); await tap('addMany.ex'); await wait(300); const s = await ev(() => W.S.cart.reduce((a, x) => a + x.usd, 0)); ok('A8', 'Try a $100 cart', 'Pressed it', s === 100, `${await K.cart()}; ${(await text('.w-tray, .w-cartbox, [data-testid="cart-tray"]')).slice(0, 90)}`); });
+     await K.try('A9', 'Typed list: sol 100, eth, wif 25', async () => { await open('#/', 'new'); await ev(() => { W.S.cart = []; W.draw(true); }); await p.locator('#find').click(); await p.keyboard.type('sol 100, eth, wif 25'); await wait(350); const t = await text('#find-box'); await p.keyboard.press('Enter'); await wait(500); const c = await K.cart(), lol = await ev(() => W.sums(W.S.cart, W.byId).lol ?? null); await K.to('#/cart'); const page = await text('main'); ok('A9', 'Typed list: sol 100, eth, wif 25', 'Typed it into search and pressed Enter', c === 'solana $100, ethereum $25, dogwifcoin $25' && /56\.25/.test(page) && /\$150/.test(t), `${c}; the cart page says 56.25 LOL: ${/56\.25/.test(page)}`); });
+-    await K.try('A10', 'Quick view', async () => { await open('#/', 'new'); await p.locator('[data-k="home:hot"]').scrollIntoViewIfNeeded(); await wait(500); const e = p.locator('[data-k="home:hot"] [data-act="qv.open"]').first(); await e.scrollIntoViewIfNeeded(); if (phone) { await e.click(); await wait(450); const t = await text('#over'); ok('A10', 'Quick view', 'Pressed the chart of a tile', /SOL|Solana/.test(t), t.slice(0, 120)); } else { await p.mouse.move(5, 5); const q = await e.boundingBox(); await p.mouse.move(q.x + q.width / 2, q.y + q.height / 2, { steps: 5 }); await wait(1100); const t = await ev(() => { const l = [...document.querySelectorAll('[class*="w-peek"], [class*="w-qv"], [class*="w-pop"]')].filter((x) => x.getClientRects().length); return l.map((x) => x.className + ': ' + x.innerText.replace(/\s+/g, ' ')).join(' | ').slice(0, 300); }); ok('A10', 'Quick view on hover', 'Rested the mouse on a tile', /Solana|SOL/.test(t), t.slice(0, 200)); } });
++    await K.try('A10', 'Quick view', async () => { await open('#/', 'new'); await p.locator('[data-k="home:hot"]').scrollIntoViewIfNeeded(); await wait(500); const e = p.locator('[data-k="home:hot"] a.w-tile__look').first(); await e.scrollIntoViewIfNeeded(); const ticker=await e.evaluate(a=>W.byId[a.dataset.look].sym); if (phone) { await e.focus();await e.press('Space'); await wait(450); const t = await text('#over'); ok('A10', 'Quick view', 'Space on a chart', t.includes(ticker), t.slice(0, 120)); } else { await p.mouse.move(5, 5); const q = await e.boundingBox(); await p.mouse.move(q.x + q.width / 2, q.y + q.height / 2, { steps: 5 }); await wait(1100); const t = await ev(() => { const l = [...document.querySelectorAll('[class*="w-peek"], [class*="w-qv"], [class*="w-pop"]')].filter((x) => x.getClientRects().length); return l.map((x) => x.className + ': ' + x.innerText.replace(/\s+/g, ' ')).join(' | ').slice(0, 300); }); ok('A10', 'Quick view on hover', 'Rested the mouse on a tile', t.includes(ticker), t.slice(0, 200)); } });
+     await K.try('A11', 'Only Add to cart and Learn more on a tile', async () => { const l = await ev(() => { const o = new Set(); for (const c of document.querySelectorAll('main [data-testid="coin-card"]')) for (const e of c.querySelectorAll('button, a')) if (e.getClientRects().length && !e.matches('.w-tile__look')) o.add((e.dataset.act || (e.classList.contains('w-tile__more') ? 'Learn more' : e.className)).toString()); return [...o]; }); const cmp = await ev(() => (document.body.innerText.match(/\bcompare\b/gi) || []).length); ok('A11', 'A tile offers Add to cart and Learn more, Compare is gone', 'Read every tile', !cmp && l.every((x) => ['add', 'Learn more', 'less', 'up', 'drop', 'whynot', 'check', 'pt.buy'].includes(x)), l.join(', ') + `; the word Compare: ${cmp} times`); });
+   },
+   async categories(K) { const { p, open, tap, ok, n, ev, wait } = K; await open('#/', 'new');
+@@ -36,7 +36,7 @@ export const G = {
+     await K.try('D3', 'Price history 24H, 7D, 30D, 1Y and candles', async () => { const o = []; for (const s of ['d', 'w', 'm', 'y', 'k']) { await tap('coin.span', s); await wait(500); o.push(await ev(() => { const g = document.querySelector('[data-testid="fact-chart"]'); return (g.querySelector('.w-spark__l')?.getAttribute('d') || '').slice(0, 60) + '|' + g.querySelectorAll('rect, .w-cndl path, [class*="cand"] path').length; })); } ok('D3', 'Price history 24H, 7D, 30D, 1Y and candles', 'Pressed all five', new Set(o).size === 5, o.map((x) => x.length).join()); });
+     await K.try('D4', 'HeyZibi Whales tab', async () => { await tap('coin.tab', 'whales'); await wait(400); const t = await text('main'); ok('D4', 'Whales tab: long and short dollars of all whales and of the winners, with source and time', 'Pressed Whales', /long/i.test(t) && /short/i.test(t) && /Winners/.test(t) && /HeyZibi/.test(t) && /Updated 3:00 PM MT/.test(t), (t.match(/All whales.{0,120}|Whales hold.{0,120}/) || [''])[0]); });
+     await K.try('D5', 'Trade perp link', async () => { const l = p.locator('main a[href^="#/perps/AAVE"]').filter({ visible: true }).first(); await l.scrollIntoViewIfNeeded(); const s = (await l.innerText()).trim(); await l.click(); await wait(900); ok('D5', 'Link to the perp', 'Pressed it', p.url().includes('#/perps/AAVE') && /AAVE/.test(await text('main')), s.replace(/\s+/g, ' ') + ' opens ' + p.url().split('#')[1]); });
+-    await K.try('D6', 'Add to cart and Learn more', async () => { await K.to('#/coin/aave'); await tap('coin.add', 'aave'); await wait(250); const c = await K.cart(); await K.to('#/c/defi'); await wait(500); const m = p.locator('main .w-tile__more').filter({ visible: true }).first(); await m.scrollIntoViewIfNeeded(); const h = await m.getAttribute('href'); await m.click(); await wait(500); ok('D6', 'Add to cart, and Learn more on a tile', 'Pressed both', /^aave \$/.test(c) && p.url().endsWith(h), `${c}; Learn more opens ${h}`); });
++    await K.try('D6', 'Add to cart and Learn more', async () => { await K.to('#/coin/aave'); await tap('coin.add', 'aave'); await wait(250); const c = await K.cart(); await K.to('#/c/defi'); await wait(500); const m = p.locator('main a.w-tile__look').filter({ visible: true }).first(); await m.scrollIntoViewIfNeeded(); const h = await m.getAttribute('href'); await m.click(); await wait(500); ok('D6', 'Add to cart, and Learn more on a tile', 'Pressed both', /^aave \$/.test(c) && p.url().endsWith(h), `${c}; Learn more opens ${h}`); });
+     await K.try('D7', 'No Whales tab without a market', async () => { await K.to('#/coin/pancakeswap-token'); await wait(400); const a = await n('[data-act="coin.tab"][data-a="whales"]'); const none = await ev(() => W.coins.find((c) => c.on && !W.whaleOf?.(c) && !c.stock)?.id); await K.to('#/coin/' + (none || 'usd-coin')); await wait(500); const z = await n('[data-act="coin.tab"][data-a="whales"]'); ok('D7', 'No Whales tab where Hyperliquid has no such market', 'Opened a coin without a market', !z, `${none || 'usd-coin'}: ${z} tabs; CAKE: ${a} tab`); });
+   },
+   async cart(K) { const { p, open, tap, ok, n, text, ev, wait } = K; const set = (l) => ev((l) => { W.S.cart = l.map(([id, usd]) => ({ id, usd })); W.draw(true); }, l);
+diff --git a/source/tests/accept-list2.mjs b/source/tests/accept-list2.mjs
+index f277efb7affa9bece92839df8728b9fa05337636..4f35cccfb287d76bf23476cf2ef4567321d65fab 100644
+--- a/source/tests/accept-list2.mjs
++++ b/source/tests/accept-list2.mjs
+@@ -36,7 +36,7 @@ export const G = {
+   async lol(K) { const { p, open, tap, ok, text, ev, wait } = K; await open('#/lol', 'holder');
+     await K.try('J1', 'LOL calculator', async () => { const o = []; for (const [k, a, want] of [['100', '100', '100'], ['25', '100', '25'], ['100', '1000', '1,000']]) { await tap('lol.kind', k); await tap('lol.amt', a); await wait(200); const t = await text('.w-calc__r'); o.push([t, new RegExp('\\+' + want + '(?![\\d,.])').test(t)]); } ok('J1', 'LOL calculator: 1 LOL for each cent of our fee', '$100 of a meme, $100 of another coin, $1,000 of a meme', o.every((x) => x[1]), o.map((x) => x[0].slice(0, 20)).join(' / ')); });
+     await K.try('J2', 'Collect LOL', async () => { const a = await ev(() => ({ ...W.S.lol })); await tap('lol.collect'); await wait(300); const s = await K.sign(); await wait(900); const z = await ev(() => ({ ...W.S.lol })); ok('J2', 'Collect the LOL', 'Pressed Collect them, signed', a.waiting > 0 && z.waiting === 0 && z.collected >= a.collected + a.waiting - .01, `${a.waiting} waited; now ${z.collected} collected; ${s} signature`); });
+-    await K.try('J3', 'LOL everywhere', async () => { const o = {}; await K.to('#/'); await wait(500); o.tile = /\+[\d.]+ LOL/.test(await text('main [data-testid="cart-add"]')); await K.to('#/coin/aave'); await wait(500); o.coin = /LOL/.test(await text('.w-buy')); await tap('coin.add', 'aave').catch(() => {}); await K.to('#/cart'); await wait(400); o.cart = /LOL/.test(await text('.w-slip')); await K.to('#/checkout'); await wait(700); o.checkout = /LOL/.test(await text('main')); ok('J3', 'The LOL of an order stands on the tile, the coin page, the cart and the checkout', 'Looked at all four', Object.values(o).every(Boolean), JSON.stringify(o)); });
++    await K.try('J3', 'LOL everywhere', async () => { const o = {}; await K.to('#/'); await wait(500); o.tile = /\+[\d.]+ LOL/.test(await p.locator('.p-picks .p-plus').first().getAttribute('aria-label')); await K.to('#/coin/aave'); await wait(500); o.coin = /LOL/.test(await text('.w-buy')); await tap('coin.add', 'aave').catch(() => {}); await K.to('#/cart'); await wait(400); o.cart = /LOL/.test(await text('.w-slip')); await K.to('#/checkout'); await wait(700); o.checkout = /LOL/.test(await text('main')); ok('J3', 'The LOL of an order appears in the plus description, the coin page, the cart and the checkout', 'Looked at all four', Object.values(o).every(Boolean), JSON.stringify(o)); });
+   },
+   async people(K) { const { p, open, tap, ok, n, text, ev, wait, phone } = K;
+     await K.try('K1', 'New visitor connects a wallet', async () => { await open('#/', 'new'); await tap('wal.open').catch(async () => { await K.to('#/wallets'); await wait(400); await tap('wal.open'); }); await wait(300); await tap('wal.pick', 'Phantom', '#over'); await wait(400); const a = await text('#over'); await tap('wal.yes', null, '#over'); await wait(700); const w = await ev(() => !!W.S.wallet); ok('K1', 'New visitor: connect a wallet', 'Opened the list, picked one, agreed', w && /Demo|demo/.test(a), a.slice(0, 120)); });
+@@ -69,7 +69,7 @@ export const G = {
+   async whales(K) { const { p, open, tap, ok, n, text, ev, wait } = K; await open('#/', 'new');
+     await K.try('M1', 'Home: What whales are doing', async () => { await p.locator('[data-k="home:whale"]').scrollIntoViewIfNeeded(); await wait(500); const t = await text('[data-k="home:whale"]'); ok('M1', 'Home: What whales are doing, by dollars, with time and source', 'Read the row', /long/.test(t) && /Winners/.test(t) && /Updated 3:00 PM MT/.test(t) && /HeyZibi/.test(t) && /not advice/i.test(t), t.slice(0, 180)); });
+     await K.try('M2', 'Winners by trader type', async () => { await ev(async () => { for (const r of document.querySelectorAll('.w-rows > .w-row')) { r.scrollIntoView({ block: 'center' }); await new Promise((f) => setTimeout(f, 80)); } }); await wait(400); const l = await ev(() => [...document.querySelectorAll('[data-act="wh.kind"]')].map((e) => e.dataset.a)), o = []; for (const k of l) { await tap('wh.kind', k); await wait(250); o.push(await ev(() => { const r = document.querySelector('[data-act="wh.kind"]').closest('.w-row'); return r.innerText.replace(/\s+/g, ' ').match(/Winners now (.*?) Whales hold|Winners now (.{0,90})/)?.[0].replace('Winners now ', '').slice(0, 70) || ''; })); } ok('M2', 'Winners by trader type, all nine baskets', 'Pressed all nine', new Set(l).size === 9 && new Set(o).size >= 5, l.map((k, i) => k + ': ' + o[i]).join('; ')); });
+-    await K.try('M3', 'Categories: summary and chips', async () => { await K.to('#/c/defi'); await wait(900); await ev(async () => { for (const r of document.querySelectorAll('.w-rows > .w-row')) { r.scrollIntoView({ block: 'center' }); await new Promise((f) => setTimeout(f, 100)); } }); const t = await text('.w-wsum'), chips = await n('main .w-tile__lean'); ok('M3', 'Categories: a whale summary and lean chips', 'Read DeFi', /Whales here/.test(t) && chips > 2, `${t.slice(0, 140)}; ${chips} chips`); });
++    await K.try('M3', 'Categories: summary and chips', async () => { await K.to('#/c/defi'); await wait(900); await ev(async () => { for (const r of document.querySelectorAll('.w-rows > .w-row')) { r.scrollIntoView({ block: 'center' }); await new Promise((f) => setTimeout(f, 100)); } }); await p.locator('details.p-overview>summary').first().click();const t = await text('.w-wsum'), chips = await n('main .w-tile__lean'); ok('M3', 'Categories: a whale summary in the overview and no lean chips', 'Read DeFi', /Whales here/.test(t) && chips === 0, `${t.slice(0, 140)}; ${chips} chips`); });
+     await K.try('M4', 'Whales page and one wallet', async () => { await K.to('#/perps/whales'); await wait(900); const t = await text('main'); const l = p.locator('main [data-act="ph.wallet"]').filter({ visible: true }).nth(1); await l.scrollIntoViewIfNeeded(); await l.click(); await wait(500); const z = await text('main'); ok('M4', 'Whales page: every market, nine baskets, and one wallet with its card', 'Pressed a wallet', /day trader/i.test(t) && z !== t, (z.match(/0x[0-9a-f]{4}…[0-9a-f]{4}.{0,100}/i) || [''])[0]); });
+   },
+   async perps(K) { const { p, open, tap, ok, n, text, ev, wait, phone } = K; await open('#/perps', 'new'); await wait(500); const acc = () => ev(() => JSON.parse(JSON.stringify(W.S.perp)));
+diff --git a/source/tests/accept-list3.mjs b/source/tests/accept-list3.mjs
+index a7c685c1f536fc1ae2a53e7e680d244c12812ee1..818e2c3ca13261c18cbbf3639dd98a05e6ae5bce 100644
+--- a/source/tests/accept-list3.mjs
++++ b/source/tests/accept-list3.mjs
+@@ -15,7 +15,7 @@ export const G = {
+     await K.try('Z9', 'Back', async () => { await open('#/', 'new'); await p.locator('main .w-rows > .w-row').nth(3).scrollIntoViewIfNeeded(); await wait(500); const l = p.locator('main .w-rows > .w-row .w-tile a[href^="#/coin/"]').nth(6); await l.scrollIntoViewIfNeeded(); await wait(300); await ev(()=>{window.__clickY=undefined;addEventListener('click',e=>{if(e.isTrusted)window.__clickY=Math.round(scrollY)}, {once:true,capture:true})});await l.click();const y=await ev(()=>window.__clickY); await wait(600); const h = await ev(() => location.hash); await p.goBack(); await wait(700); const z = await ev(() => [location.hash, Math.round(scrollY)]); ok('Z9', 'The Back button of the browser', 'Opened a coin from a row, then went back', /coin/.test(h) && Math.abs(z[1] - y) < 60, `left at ${y}, back at ${z[1]}`); });
+     await K.try('Z10', 'Load again', async () => { await open('#/', 'buyer'); await ev(() => { W.run('demo.try', 'buyer:four'); }); await wait(900); const a = await K.cart(); await p.reload(); await p.waitForFunction(() => document.documentElement.dataset.ready); await wait(500); const b = await K.cart(), who = await ev(() => W.S.who); ok('Z10', 'Load the page again', 'Loaded the checkout again', a === b && a.length > 10 && who === 'buyer', `the cart and the wallet are still there: ${b}`); });
+     await K.try('Z11', 'The device goes dark', async () => { await open('#/', 'new'); const c = () => ev(() => getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()), a = await c(); await p.emulateMedia({ colorScheme: 'dark' }); await wait(300); const b = await c(); await p.emulateMedia({ colorScheme: 'light' }); await wait(300); const z = await c(); ok('Z11', 'The device switches to dark, and back', 'Switched the device', a !== b && a === z, `${a} to ${b}`); });
+-    await K.try('Z12', 'Close a window', async () => { await open('#/', 'new'); const b = p.locator('main [data-act="qv.open"]').filter({ visible: true }).first(); await b.scrollIntoViewIfNeeded(); await wait(200); await tap('rows.arrange'); await wait(300); const o1 = await ev(() => W.S.over?.name); await p.keyboard.press('Escape'); await wait(300); const c1 = await ev(() => !W.S.over), f = await ev(() => document.activeElement?.dataset?.act); await tap('rows.arrange'); await wait(300); await p.mouse.click(8, phone ? 40 : 450); await wait(300); const c2 = await ev(() => !W.S.over); ok('Z12', 'Close a window without its X', 'Pressed Esc, opened it again, pressed beside it', !!o1 && c1 && c2 && f === 'rows.arrange', `the cursor is back on the button that opened it (${f})`); });
++    await K.try('Z12', 'Close a window', async () => { await open('#/', 'new'); const b = p.locator('main a.w-tile__look').filter({ visible: true }).first(); await b.scrollIntoViewIfNeeded(); await wait(200); await tap('rows.arrange'); await wait(300); const o1 = await ev(() => W.S.over?.name); await p.keyboard.press('Escape'); await wait(300); const c1 = await ev(() => !W.S.over), f = await ev(() => document.activeElement?.dataset?.act); await tap('rows.arrange'); await wait(300); await p.mouse.click(8, phone ? 40 : 450); await wait(300); const c2 = await ev(() => !W.S.over); ok('Z12', 'Close a window without its X', 'Pressed Esc, opened it again, pressed beside it', !!o1 && c1 && c2 && f === 'rows.arrange', `the cursor is back on the button that opened it (${f})`); });
+     await K.try('Z13', 'Move a row sideways', async () => { await open('#/', 'new'); const row = '[data-k="home:hot"]', tr = p.locator(row + ' [data-slide]').first(); await p.locator(row).scrollIntoViewIfNeeded(); await wait(600); await tr.scrollIntoViewIfNeeded(); await wait(300); const x = () => tr.evaluate((e) => Math.round(e.scrollLeft)); if (phone) { await tr.evaluate((e) => { e.scrollLeft = 320; }); await wait(300); ok('Z13', 'Move a row sideways', 'Swiped it', await x() > 200, 'moved by ' + await x()); return; } await tr.hover(); await wait(200); const go = (a) => p.locator(`${row} [data-act="slide"][data-a="${a}"]`).first().click(); await go('1'); await wait(900); const a = await x(); await go('-1'); await wait(900); const b = await x(); ok('Z13', 'Move a row sideways', 'Pressed the arrow at its right end, then the one at its left end', a > 200 && b < a, `0 to ${a} to ${b}`); });
+   },
+ };
+diff --git a/source/tests/discovery.mjs b/source/tests/discovery.mjs
+index 72f883b1d9bca24795e6263a3420502d0b4dca9e..54d70e12f9d171b82c7c443cc4a9c7f68142dd27 100644
+--- a/source/tests/discovery.mjs
++++ b/source/tests/discovery.mjs
+@@ -9,13 +9,15 @@ await test('customize',async()=>{await tap('rows.arrange');await l('#over [data-
+ await test('program',async()=>{
+ await go('c/memes');const programs=await ev(()=>Object.fromEntries(Object.entries(WMarket.rules).map(([k,v])=>[k,W.layout(k).show.map(id=>{let r=W.rowOf(k,id);return {id,title:W.t(r.R.t),rule:W.t(r.R.y),total:r.list.length,top:r.list.slice(0,5).map(c=>c.id)}})])));
+ fs.writeFileSync(F+'../category-programs-'+w+'.json',JSON.stringify(programs,null,1));
+-for(const [k,rows] of Object.entries(programs)){await go('c/'+k);check(k+' rows '+rows.length,rows.length>=20&&rows.every(x=>x.total&&x.rule)&&await ev(()=>document.querySelectorAll('#main .w-rows>.w-row').length>=20));check(k+' measured lead',await ev(()=>document.querySelector('.p-copy')&&document.body.scrollWidth<=innerWidth))}
++for(const [k,rows] of Object.entries(programs)){await go('c/'+k);check(k+' rows '+rows.length,rows.length>=20&&rows.every(x=>x.total&&x.rule)&&await ev(()=>document.querySelectorAll('#main .w-rows>.w-row').length>=20));check(k+' measured lead',await ev(()=>document.querySelector('.p-picks .p-quote')&&document.body.scrollWidth<=innerWidth))}
+ });
+ await test('display',async()=>{await go('c/defi');await tap('display','1');await tap('mx','only|busy');check('volume filter',await ev(()=>[...document.querySelectorAll('tr[data-coin]')].every(n=>W.byId[n.dataset.coin].vol>=1e6)&&W.S.market.defi?.only==='busy'));
+ await l('select[data-on="mnet"]').selectOption('ethereum');check('network',await ev(()=>W.S.market.defi?.net==='ethereum'));await tap('mx','reset|');await tap('mx','dir|flip');check('ascending',await ev(()=>W.S.market.defi.asc));await tap('display','2');check('mini blocks',await l('.m-block').count());await tap('display','0')});
+ for(const [a,id] of [['qv.open','artificial-inu-3'],['add','artificial-inu-3'],['link','artificial-inu-3'],['qv.open','sleepless-ai'],['add','sleepless-ai'],['link','sleepless-ai'],['whynot','ai-analysis-token']])await test(a+id,async()=>{
+  await ev(()=>W.run('demo.reset'));await go('search?q=ai');await ev(()=>{W.S.cart=[];W.draw(true)});
+- if(a==='link'){await clk('.m-grid a[href="#/coin/'+id+'"]');await p.waitForFunction(id=>W.S.route.args[0]===id,id);check('learn '+id,true)}
++ if(a==='qv.open'){const link=l('.m-grid a[data-look="'+id+'"]');await link.focus();await link.press('Space');await wait(450);check('quick '+id,await ev(()=>!!W.S.over));await p.keyboard.press('Escape')}
++ else if(a==='whynot'){check('no purchase '+id,!await p.locator('.m-grid [data-coin="'+id+'"] button').count());await clk('.m-grid a[data-look="'+id+'"]');await p.waitForFunction(id=>W.S.route.args[0]===id,id);await wait(350);check('why off '+id,await p.locator('.w-buy__h').count()&&!await p.locator('[data-act="coin.add"]').count())}
++ else if(a==='link'){await clk('.m-grid a[href="#/coin/'+id+'"]');await p.waitForFunction(id=>W.S.route.args[0]===id,id);check('learn '+id,true)}
+  else {await clk('.m-grid [data-act="'+a+'"][data-a="'+id+'"]');await wait(200);check(a+' '+id,await ev(([a,id])=>a==='add'?W.S.cart.some(x=>x.id===id):!!W.S.over||!!W.S.fresh,[a,id]));await p.keyboard.press('Escape')}
+ });
+ await test('research',async()=>{for(let [t,v,c] of [['share','field',36],['pairs','pair',398]]){await go('research/'+t);let s=l('[data-on="rs.'+v+'"]');check(v+' options',await s.locator('option').count()===c);await s.selectOption(String(c-1));await wait(200);check(v+' selection',await s.inputValue()===String(c-1))}
+diff --git a/source/tests/pass2.mjs b/source/tests/pass2.mjs
+index ad4b7a8f34486e167a7bb6a17749846c5d31fe0c..199bc1a870c0e87c4896a5e7414b6c16f80030a1 100644
+--- a/source/tests/pass2.mjs
++++ b/source/tests/pass2.mjs
+@@ -35,7 +35,7 @@ async function plan(){
+ try{
+ await p.goto(url);await p.waitForFunction(()=>document.documentElement.dataset.ready);await wait(520);
+ if(mode!=='pay'){
+-await snap('01-home'); await tap('pulse','home:1');check('7d switch',(await text()).includes('7D VOLUME'));await tap('pulse','home:0');
++await snap('01-home'); await tap('pulse','home:1');check('7d switch',await p.locator('.p-picks>article[data-span=w]').count()===5);await tap('pulse','home:0');
+ await go('c/memes');await snap('02-memes');await tap('pulse','memes:1');check('1h memes',await e(()=>W.S.times.memes===1));
+ await go('');await display(1);await snap('03-table');await p.reload();await loc('.m-table').waitFor();check('persistent full table',await e(()=>W.S.display===1));await tap('mx','sort|vol');check('sort by volume',await e(()=>W.S.market.home.sort==='vol'));await tap('mx','reset|');
+ await display(2);await snap('04-mini');await go('search?q=eth');check('mini ETH first',await e(()=>document.querySelector('.m-block')?.dataset.coin==='ethereum'));await display(1);
+diff --git a/source/tests/pass9-shopper.mjs b/source/tests/pass9-shopper.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc98847895d8dab65c2d0c3d078bb57ec9679ab4
+--- /dev/null
++++ b/source/tests/pass9-shopper.mjs
+@@ -0,0 +1,182 @@
++// Pass 8. Reuse customer journeys and geometry probes from the Pass 7 offline suite.
++import {chromium} from 'playwright';
++import fs from 'node:fs';
++import path from 'node:path';
++import {pathToFileURL} from 'node:url';
++const width=+(process.argv[2]||390),theme=process.argv[3]||'light',phone=width<720,height=phone?844:900;
++const name=width+'-'+theme, folder='../../screenshots/'+name, checks=[],errors=[],pages=[];
++const url=pathToFileURL(path.resolve('../../pages/home',phone?'phone.html':'desktop.html')).href;
++const check=(label,pass,sample)=>{checks.push({label,pass:!!pass,sample});if(!pass)console.log('FAIL',label,JSON.stringify(sample)?.slice(0,240))};
++const browser=await chromium.launch(),ctx=await browser.newContext({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',hasTouch:phone,isMobile:phone}),p=await ctx.newPage();
++p.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,160))});p.on('pageerror',e=>errors.push(String(e)));p.on('requestfailed',r=>errors.push(r.url().split('/').slice(-2).join('/')));
++p.setDefaultTimeout(9500);fs.mkdirSync(folder,{recursive:true});
++const ev=(f,a)=>p.evaluate(f,a),wait=n=>p.waitForTimeout(n),locator=s=>p.locator(s).filter({visible:true}).first(),click=async s=>{await locator(s).click();await wait(40)};
++const tap=(a,v)=>click('[data-act="'+a+'"]'+(v==null?'':'[data-a="'+v+'"]'));
++const visit=async h=>{await p.goto(url+'#/'+h);await p.waitForFunction(h=>window.W&&document.documentElement.dataset.ready&&W.S.route.name===(h.split('/')[0]||'home')&&(!h.includes('/')||W.S.route.args[0]===h.split('/')[1]),h);await wait(80)};
++const snapshot=async n=>{
++ await ev(async()=>{await document.fonts.ready;await Promise.race([new Promise(done=>setTimeout(done,400)),Promise.all([...document.images].filter(i=>i.getBoundingClientRect().top<innerHeight&&i.getBoundingClientRect().bottom>0&&i.offsetWidth&&i.getBoundingClientRect().left<innerWidth).map(i=>i.decode().catch(()=>{})))])});
++ console.log(n);await p.screenshot({path:folder+'/'+n+'.png'});
++};
++const list=async()=>{await locator('#find').click();await p.locator('#find').fill('sol 100, eth, wif 25');await tap('find.list');await p.waitForFunction(()=>W.S.cart.length===3)};
++const as=async w=>{await tap('demo.people');await tap('who',w);await p.waitForFunction(w=>W.S.who===w,w)};
++async function health(label){
++ const state=await ev(async()=>{
++  const seen=[...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.bottom>=0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth});
++  await Promise.all(seen.map(i=>i.decode().catch(()=>{})));
++  return {overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),broken:[...document.images].filter(i=>(i.complete||seen.includes(i))&&i.getAttribute('src')&&!i.naturalWidth).length,images:seen.length};
++ });
++ check('Health · '+label,!state.overflow&&!state.broken,state);
++}
++const ids=sel=>ev(s=>[...document.querySelectorAll(s)].map(x=>x.dataset.coin),sel);
++const head='.p-picks [data-testid="coin-card"]', hIds=()=>ids(head);
++const modes=['.p-picks','.m-table','.m-blocks'];
++async function mode(n){await tap('display',n);await locator(modes[n]).waitFor()}
++const fold=async who=>{
++ if(!phone)return;
++ const r=await ev(()=>{const q=s=>document.querySelector(s).getBoundingClientRect(),a=q('.w-youb .w-btn--main'),nav=q('.w-tabs').top;
++ return {y:scrollY,top:a.top,bottom:a.bottom,nav,redVisible:Math.max(0,Math.min(nav,a.bottom)-a.top),text:document.querySelector('.w-youb .w-btn--main').innerText}});
++ check('Fund button at y=0 · '+who,r.y===0&&r.text.includes('Check out')&&(r.top>=r.nav||r.bottom<=r.nav),r);
++ await ev(()=>document.querySelector('.w-youb .w-btn--main').scrollIntoView({block:'center'}));await wait(150);
++ const visible=await ev(()=>{const btn=document.querySelector('.w-youb .w-btn--main'),r=btn.getBoundingClientRect();return r.bottom<document.querySelector('.w-tabs').getBoundingClientRect().top&&r.top>document.querySelector('.w-head').getBoundingClientRect().bottom&&btn.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});
++ check('Fund button reached by scrolling · '+who,visible);
++ await ev(()=>scrollTo(0,0));await wait(140);
++};
++try{
++ await visit('');await locator(head).waitFor();
++ const cold=await hIds();check('Initial Home · five ranked cards',cold.length===5,cold);
++ check('Cold tiles omit history',!await p.locator('[data-k="home:keep"]').count()&&!/Keep shopping|The coins you look at wait here/.test(await p.locator('#main').innerText()));
++ check('Shopper copy without override',await locator('.p-picks').getAttribute('aria-label')==='Breakouts today'&&!/Store picks|By score/.test(await p.locator('#main').innerText()));
++ check('First visible tile matches score leader',await ev(()=>Math.abs(parseFloat(getComputedStyle(document.querySelector('.p-picks')).paddingLeft)+document.querySelector('.p-picks').getBoundingClientRect().left-document.querySelector('.p-picks article').getBoundingClientRect().left)<2));
++ if(phone){
++  const geom=await ev(()=>{const el=document.querySelector('.p-picks'),cards=[...el.children].map(e=>e.getBoundingClientRect());return {peek:innerWidth-cards[2].left,secondRight:cards[1].right,w:cards[0].width,addFits:[...el.querySelectorAll('.w-add')].every(b=>b.scrollWidth<=b.clientWidth&&b.offsetHeight>=44)}});
++  check('Home third-card cue and add buttons',geom.peek>=28&&geom.peek<=36&&geom.secondRight<width&&geom.addFits,geom);
++  await ev(()=>{const rail=document.querySelector('.p-picks');rail.scrollTo({left:rail.scrollWidth,behavior:'instant'})});await wait(100);
++  check('Home can reach the fifth full tile',await ev(()=>document.querySelector('.p-picks article:last-child').getBoundingClientRect().right<=innerWidth));
++  await ev(()=>document.querySelector('.p-picks').scrollTo({left:0,behavior:'instant'}));await wait(100);
++ }
++ await snapshot('01-home');await health('initial Home');
++ for(const [q,method] of [['eth','Escape'],['xrp','erase'],['eth','clear']]){
++  await p.locator('#find').click();await p.locator('#find').fill(q);
++  await locator('#find-box .w-find__row').waitFor();
++  check(q+' first',await locator('#find-box .w-find__row').getAttribute('data-coin')===(q==='eth'?'ethereum':'ripple'));
++  if(method==='Escape')await p.keyboard.press('Escape');else if(method==='erase'){await p.locator('#find').press('ControlOrMeta+a');await p.keyboard.press('Backspace')}else await tap('find.clear');
++  await wait(80);
++  const free=await ev(()=>!W.S.find&&!W.S.over&&!document.querySelector('#over .w-over,#find-box')&&document.querySelector('#find').value===''&&document.querySelector('#find').getAttribute('aria-expanded')==='false'&&['.wallet-choice','.w-lolchip','.w-cartbtn'].every(s=>{let el=document.querySelector(s),r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}));
++  check('Unblocked header after '+method,free);
++  await tap('demo.people');await locator('.w-people').waitFor();await p.keyboard.press('Escape');
++ }
++ await mode(1);await snapshot('22-first-table');await mode(2);await snapshot('23-first-blocks');await mode(0);
++ const coins=await ev(()=>W.coins.slice(0,732)),byId=Object.fromEntries(coins.map(c=>[c.id,c])),keys=await ev(()=>['home',...Object.keys(WMarket.rules)]);
++ check('Catalogue and page counts',coins.length===732&&keys.length===24,[coins.length,keys.length]);
++ await locator('#find').fill('spacex');await locator('#find-box .w-find__row').waitFor();
++ const found=await ids('#find-box .w-find__row');
++ const listings=coins.filter(c=>c.stock&&/^spacex/i.test(c.name)).map(c=>c.id);
++ check('Search retains all SpaceX wrappers',listings.length===6&&listings.every(id=>found.includes(id)),found);
++ await snapshot('25-issuers');await p.keyboard.press('Escape');
++ await visit('coin/bitcoin');await visit('');await p.reload();await locator('[data-k="home:keep"]').waitFor();
++ await ev(()=>document.querySelector('[data-k="home:keep"]').scrollIntoView({block:'center'}));await wait(180);
++ check('Returning visitor · BTC in tiles after reload',!!await p.locator('[data-k="home:keep"] [data-coin=bitcoin]').count());await snapshot('21-returning');await mode(1);
++ check('Previously seen BTC persists in table',await p.locator('[data-k="home:keep"]').count()===1&&await ev(()=>W.S.recent.includes('bitcoin')));
++ await mode(0);await as('buyer');await list();check('Add toast present before routing',!!await locator('.w-tray__new').count());await visit('checkout');await locator('.w-cobar [data-testid="pay"],.w-slip [data-testid="pay"]').waitFor();
++ const bar=await ev(()=>{const q=s=>document.querySelector(s),b=q('.w-cobar').getBoundingClientRect(),t=q('.w-tray--note')?.getBoundingClientRect();return {focusInset:getComputedStyle(q('.wl')).scrollPaddingBottom,gap:t?b.top-t.bottom:null,h:b.height,label:q('.w-cobar [data-testid=pay]').textContent.trim(),matching:q('.w-slip [data-testid=pay]').textContent.trim(),reward:q('.w-cobar small').textContent.trim(),padding:getComputedStyle(q('#main')).paddingBottom}});
++ check('Live buyer total and fractional rebate',bar.label===bar.matching&&bar.label==='Check & Buy · $153.75'&&bar.reward.includes('56.25'),bar);
++ check('Entry cleared add toast',bar.gap===null&&await ev(()=>!document.querySelector('.w-tray')&&!W.S.fresh));
++ if(phone)check('Sticky button & scroll padding',bar.h>0&&bar.padding==='156px'&&bar.focusInset==='156px',bar);
++ await health('Checkout');
++ await snapshot('27-checkout');
++ await ev(()=>document.querySelector('#sellgate').scrollIntoView({block:'center'}));await wait(80);
++ if(phone){
++  const g=await ev(()=>{const q=s=>document.querySelector(s).getBoundingClientRect(),bar=q('.w-cobar').top;return {disclosure:bar-q('#sellgate b').bottom,header:q('#sellgate b').top-q('.w-head').bottom,scrollport:bar-q('.wl').bottom}});
++  check('All disclosures clear fixed chrome',Object.values(g).every(n=>n>0),g);
++ }
++ await snapshot('27-checkout-check');
++ if(phone){
++  await ev(()=>document.querySelector('#ck-1').closest('section').querySelector('.m-more summary').scrollIntoView({block:'center'}));await wait(100);
++  const positions=await ev(()=>{const e=document.querySelector('#ck-1').closest('section').querySelector('.m-more summary'),r=e.getBoundingClientRect(),q=s=>document.querySelector(s).getBoundingClientRect();return {visible:e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)),text:e.textContent,gap:q('.w-cobar').top-r.bottom,header:r.top-q('.w-head').bottom}});
++  check('Funding selector remains clickable',positions.text.startsWith('Choose a balance for each coin')&&positions.visible&&positions.gap>0&&positions.header>0,positions);
++  await ev(()=>document.querySelector('.w-slip__paper').scrollIntoView({block:'end'}));await wait(120);
++  const lastBill=await ev(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {above:q('.w-cobar').top-q('.w-slip__paper').bottom,visible:q('.w-slip__paper').bottom-q('.w-head').bottom}});
++  check('Last line of bill is visible above sticky Buy',lastBill.above>0&&lastBill.visible>0,lastBill);
++  await snapshot('27-checkout-bill');
++  await ev(()=>{const pane=document.querySelector('.wl');pane.scrollTop=pane.scrollHeight});await wait(120);
++  const max=await ev(()=>{const pane=document.querySelector('.wl'),q=s=>document.querySelector(s).getBoundingClientRect();return {toEnd:pane.scrollHeight-pane.clientHeight-pane.scrollTop,scrollport:q('.w-cobar').top-q('.wl').bottom,bill:q('.w-cobar').top-q('.w-slip__paper').bottom}});
++  check('Bottom of bill clears sticky bar at max scroll',Math.abs(max.toEnd)<=1&&max.scrollport>0&&max.bill>0,max);
++  await snapshot('27-checkout-end');
++ }
++ await click('.m-more[data-k=sources] summary');
++ const src=locator('.m-source:nth-of-type(2) select');await src.selectOption('usdc-base');await wait(260);
++ const changed=await ev(()=>[...document.querySelectorAll('[data-testid=pay]')].map(c=>c.textContent.trim()));
++ check('Funding change reprices both buttons',changed.length===2&&changed[0]===changed[1]&&changed[0]!==bar.label&&changed[0].includes('Check & Buy'),changed);
++ await visit('portfolio');await locator('.w-lolbox').waitFor();await wait(220);await fold('buyer');await snapshot('28-portfolio-buyer');
++ await visit('');await as('holder');if(!await ev(()=>W.S.cart.length))await list();await visit('portfolio');await locator('.w-lolbox').waitFor();await wait(180);
++ await p.locator('.w-tray__new').waitFor({state:'hidden',timeout:8500});
++ const dock=await ev(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {tray:document.querySelector('.w-tray')?q('.w-tray').top:null,nav:q('.w-tabs').top,card:q('.w-lolbox').bottom,pane:q('.wl').bottom,padding:getComputedStyle(document.querySelector('#main')).paddingBottom}});
++ check('Portfolio keeps original three allocations',await ev(()=>W.S.cart.map(c=>c.usd).join()==='100,25,25'));
++ await health('Portfolio');
++ if(phone)check('Tray suppressed, full allocation visible and header badge retained',dock.tray===null&&dock.card<=dock.nav&&/3/.test(await locator('.w-cartbtn').innerText()),dock);
++ else check('Portfolio padding and intact LOL card',dock.padding==='96px'&&dock.tray>dock.pane&&dock.pane>=dock.card,dock);
++ await fold('holder');await snapshot('28-portfolio-cart');await ev(()=>[...document.querySelectorAll('.w-tree')].find(el=>el.offsetHeight).scrollIntoView({block:'center'}));await wait(130);
++ const tree=await ev(()=>[...document.querySelectorAll('.w-tree')].find(el=>el.offsetHeight).getBoundingClientRect().bottom);
++ check('Treemap clears bottom controls',tree<(phone?dock.nav:dock.tray),{tree,...dock});await snapshot('29-treemap-cart');
++ await click(phone?'.w-cartbtn':'.w-tray__open');check('Portfolio cart shortcut works',await ev(()=>!!W.S.over||W.S.route.name==='cart'));
++ await p.keyboard.press('Escape');await visit('');await as('trouble');await visit('checkout');await wait(220);await health('Trouble checkout');
++ check('Trouble wallet automatically uses a funded balance',await ev(()=>WP.canPay(W.S.pay)),await ev(()=>W.S.pay));
++ await tap('co.pay','usdc-solana');
++ check('Limited wallet recovery',/See what is missing/.test(await locator(phone?'.w-cobar':'.w-slip').innerText()),await locator(phone?'.w-cobar':'.w-slip').innerText());
++ const entry=async()=>ev(()=>document.body.hasAttribute('data-docked')?document.querySelector('.wl').scrollTop:scrollY);
++ check('Wallet change starts checkout at the top',await entry()===0,await entry());
++ await snapshot('29-trouble');
++ await click('#fix [data-act="co.pay"]');check('Suggested balance repairs shortage',await ev(()=>WP.canPay(W.S.pay)&&!document.getElementById('fix')));
++ await ev(()=>document.querySelector('.w-foot').scrollIntoView({block:'end'}));await wait(100);
++ await visit('');await as('buyer');
++ await locator('#find').click();await locator('#find').fill('sol 100, eth, wif 25, link 25');await tap('find.list');
++ await p.waitForFunction(()=>W.S.cart.length===4);await visit('checkout');await locator('.w-cobar [data-testid="pay"],.w-slip [data-testid="pay"]').waitFor();await wait(160);
++ const bill=await locator(phone?'.w-cobar':'.w-slip').innerText();
++ check('Changed order starts at the top with the four-coin total',await entry()===0&&bill.includes('181.64')&&bill.includes('62.5 LOL'),{bill,y:await entry()});
++ await health('Four-coin checkout');await snapshot('32-checkout-four');
++ await visit('cart');await locator('.w-cl').waitFor();
++ await tap('drop','chainlink');
++ const undo=await ev(()=>{const a=document.querySelector('.w-tray--note'),b=document.querySelector('.w-cobar');return b.offsetWidth?b.getBoundingClientRect().top-a.getBoundingClientRect().bottom:100});
++ check('Undo and the cart bar are distinct',undo>0,undo);await snapshot('33-cart-undo');await tap('undo');
++ check('Undo restores the order',await ev(()=>W.S.cart.length===4&&Math.round(WP.order().total)===18164&&WP.order().lol===62.5));
++ await tap('drop','chainlink');await visit('cart');await locator('.w-cl').waitFor();await snapshot('34-cart');
++ await click(phone?'.w-cobar a[href="#/checkout"]':'main a[href="#/checkout"]');await locator('#sellgate').waitFor();
++ check('No practice controls in checkout',await ev(()=>!document.querySelector('main .practice-check, main [data-act="demo.check"], main [data-act="co.scenario"]')));
++ for(const scenario of [0,1,2]){
++   await tap('demo.people');await tap('demo.check',scenario);
++   check('Demo selected '+scenario,await ev(v=>W.S.gateCase===v&&document.querySelector('.practice-check [aria-pressed=true]').dataset.a==v,scenario));
++   await snapshot('35-demo-'+scenario);await p.keyboard.press('Escape');await wait(200);
++   await click('[data-testid=pay]');await locator('#sellgate').waitFor();
++   if(scenario===1){
++    await locator('#sellgate [data-act="co.sign"]').waitFor();
++    check('A timeout blocks signing until retry',await ev(()=>!document.querySelector('#over [data-act="sig.next"]')&&document.querySelector('#sellgate').innerText.includes('Couldn’t check')));
++    await snapshot('36-timeout');await click('#sellgate [data-act="co.sign"]');
++   }
++   if(scenario===2){
++    await locator('#sellgate [data-act="co.removeFail"]').waitFor();
++    check('A failure blocks signing',await ev(()=>!document.querySelector('#over [data-act="sig.next"]')&&/rejected/.test(document.querySelector('#sellgate').innerText)));
++    await tap('co.failure');check('Blocked order points to removal',await ev(()=>document.activeElement.dataset.act==='co.removeFail'));await snapshot('36-failed');await tap('co.removeFail');
++    check('Only failed SOL removed, other lines retained',await ev(()=>W.S.declines.solana&&W.S.cart.map(c=>c.id).join()==='ethereum,dogwifcoin'&&W.S.gateCase===0));
++   }else{
++    await locator('#over [data-act="sig.next"]').waitFor();
++    check('Signing preview after '+(scenario?'retry':'pass'),await ev(()=>/passed/i.test(document.querySelector('#sellgate').innerText)));
++    await snapshot('36-ready-'+scenario);await p.keyboard.press('Escape');await wait(270);
++   }
++ }
++ await visit('coin/floki');await locator('.w-rule7').waitFor();check('FLOKI rules exclude samples',/3 passed · 1 failed · 3 not checked/.test(await locator('.w-rule7').innerText()));
++ await ev(()=>document.querySelector('.w-rule7').scrollIntoView({block:'center'}));await snapshot('37-floki');
++ await visit('coin/arbitrum');await locator('.w-depth').waitFor();await ev(()=>document.querySelector('.w-depth').scrollIntoView({block:'center'}));await snapshot('38-arb');
++ await visit('');await tap('demo.people');await tap('demo.reset');await wait(360);
++ check('Reset clears practice state',await ev(()=>!W.S.gateCase&&!W.S.cart.length&&!W.S.wallet&&!Object.keys(W.S.declines).length));
++ await tap('demo.people');await tap('demo.check',1);await tap('who','buyer');
++ check('Scenario can be picked before funding',await ev(()=>W.S.gateCase===1));
++ await tap('demo.people');await tap('demo.check',0);await p.keyboard.press('Escape');await wait(150);
++ await visit('');await tap('demo.people');await click('[data-k=who-trouble] summary');await tap('demo.try','trouble:poor');await locator('#fix').waitFor();
++ check('Deliberate shortage example stays short',await ev(()=>!WP.canPay(W.S.pay)&&W.S.pay==='usdc-solana'&&document.querySelector('#fix').innerText.includes('not enough')));
++ await health('Demo shortage');
++
++}catch(e){errors.push(e.stack.slice(0,720))}
++await browser.close();
++const fail=checks.filter(c=>!c.pass);console.log(name,checks.length,'checks',fail.length,'failed',errors);
++fs.writeFileSync('../../evidence/checks/shopper-'+name+'.json',JSON.stringify({width,height,theme,checks,errors,pages},null,1));
++if(errors.length||fail.length)process.exitCode=1;
+diff --git a/source/tests/phone-rail.mjs b/source/tests/phone-rail.mjs
+index 5a4d369b36c5d2b3d1be9e61a5cfaef124235f94..391708d14a5814d0265559e244645f67641c62c2 100644
+--- a/source/tests/phone-rail.mjs
++++ b/source/tests/phone-rail.mjs
+@@ -26,7 +26,7 @@ try{
+     for(const amt of [5,10,25,50,100]){
+      W.ACT.amt(amt);W.draw(true);
+      const buttons=[...document.querySelectorAll('.p-picks .w-add')];
+-     sizes.push({amt,n:buttons.length,maxExtra:Math.max(...buttons.map(x=>x.scrollWidth-x.clientWidth)),minHeight:Math.min(...buttons.map(x=>x.offsetHeight)),sample:buttons[0]?.innerText});
++     sizes.push({amt,n:buttons.length,maxExtra:Math.max(...buttons.map(x=>x.scrollWidth-x.clientWidth)),minHeight:Math.min(...buttons.map(x=>x.offsetHeight)),sample:buttons[0]?.getAttribute('aria-label')});
+     }
+     W.ACT.amt(25);W.draw(true);return sizes
+    });

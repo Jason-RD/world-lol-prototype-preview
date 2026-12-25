@@ -1,0 +1,44 @@
+[
+ {
+  "id": "Q1",
+  "line": "BULL, iBULL, BEAR, iBEAR, VOL, iVOL, eaccHYPE, SPACEANT, iSPACEANT, and a chooser",
+  "how": "Pressed It falls and It rises",
+  "ok": true,
+  "saw": "ivol, bull, ibear, vol, ibull, bear, eacchype, spaceant, ispaceant"
+ },
+ {
+  "id": "Q2",
+  "line": "Exposure, vault fees, $10 minimum and the wipe-out risk on all nine pages",
+  "how": "Opened all nine",
+  "ok": true,
+  "saw": "all nine say it"
+ },
+ {
+  "id": "Q3",
+  "line": "Buy a Perp Token in one click, through the vault",
+  "how": "Pressed Buy now, signed",
+  "ok": true,
+  "saw": "1 signature; It’s all in your wallet; r wallet on HyperEVM, so you can sell $0.50 You paid $50.90 Ensemble’s vault keeps $0.05 of this: 0.1% going in. Coming out cost"
+ },
+ {
+  "id": "Q4",
+  "line": "Add a Perp Token to the cart beside coins",
+  "how": "Added VOL, opened the checkout",
+  "ok": true,
+  "saw": "pt-vol $25, aave $50"
+ },
+ {
+  "id": "Q5",
+  "line": "Sell a Perp Token: the vault takes it back",
+  "how": "Sold half of BULL",
+  "ok": true,
+  "saw": "2 signature; Sold. The money is in your wallet; 02 $55.61 Ensemble’s vault keeps $0.1674 of this, 0.3% on the way out. It is inside the price,"
+ },
+ {
+  "id": "tokens errors",
+  "line": "No script error in this part",
+  "how": "",
+  "ok": true,
+  "saw": "0"
+ }
+]

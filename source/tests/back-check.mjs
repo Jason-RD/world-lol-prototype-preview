@@ -1,0 +1,6 @@
+import {chromium} from 'playwright';import path from 'node:path';import {pathToFileURL} from 'node:url';
+let b=await chromium.launch(),p=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+await p.goto(pathToFileURL(path.resolve('../../store/index.html')).href);await p.waitForFunction(()=>document.documentElement.dataset.ready);await p.evaluate(()=>{window.Y=[];for(const e of ['scroll','hashchange','click','popstate'])addEventListener(e,()=>Y.push([e,location.hash,scrollY,Math.round(performance.now())]));const s=window.scrollTo;window.scrollTo=(...args)=>{Y.push(['set',args[0]?.top,scrollY,Math.round(performance.now())]);return s.call(window,...args)}});
+await p.goto(p.url().split('#')[0]+'#/');await p.waitForTimeout(750);
+const wait=t=>p.waitForTimeout(t);
+await p.locator('main .w-rows > .w-row').nth(3).scrollIntoViewIfNeeded(); await wait(500); const l = p.locator('main .w-rows > .w-row .w-tile a[href^="#/coin/"]').nth(6); await l.scrollIntoViewIfNeeded(); await wait(300); const y = await p.evaluate(() => Math.round(scrollY)); await l.click(); await wait(600); const h = await p.evaluate(() => location.hash); await p.goBack(); await wait(700); const z = await p.evaluate(() => [location.hash, Math.round(scrollY),Y.slice(-15)]);console.log(y,h,z);await b.close();

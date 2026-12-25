@@ -1,0 +1,12 @@
+// Does the header of a phone fit, whatever stands in the cart? 17 widths, 20 amounts of LOL, 7 and 20 coins. Logo, LOL and cart may not touch, nothing may leave the page's own margin, the number may not be cut. node headfit.mjs [url]
+import { mkdirSync as folder } from 'node:fs'; for (const d of ['accept', 'st', 'press', 'press2', 'defect', 'chk']) folder('results/' + d, { recursive: true });
+import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+const url = process.argv[2] || 'http://127.0.0.1:8160/index.html', b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })).newPage();
+await p.goto(url); await p.waitForFunction(() => document.documentElement.dataset.ready); await p.evaluate(async () => { await W.run('add', 'solana', document.body); }); await p.waitForTimeout(800);
+const LOL = [0.25, 6.25, 12.5, 25, 56.25, 88.88, 100, 106.25, 243.75, 408.88, 888.88, 999.75, 1000, 1044, 1088.88, 8888, 8888.88, 10000, 88888, 500000], WIDTHS = [320, 344, 359, 360, 375, 379, 380, 384, 390, 393, 402, 412, 430, 540, 719, 720, 820]; let bad = 0, n = 0;
+for (const w of WIDTHS) { await p.setViewportSize({ width: w, height: 844 }); await p.waitForTimeout(120);
+  const r = await p.evaluate((L) => { const q = (s) => document.querySelector(s), chip = q('.w-lolchip'), num = chip.querySelector('b'), box = q('.w-head__in'), pad = parseFloat(getComputedStyle(box).paddingRight), out = []; let n = 0;
+    for (const v of L) for (const k of ['7', '20']) { n++; num.textContent = '+' + W.lolText(v); q('.w-cartbtn__n').textContent = k; chip.classList.toggle('is-long', v >= 1000); const R = (e) => e.getBoundingClientRect(), c = R(chip), t = R(num), over = R(q('.w-head__cart')).right - (R(box).right - pad), gap = c.left - R(q('.store-brand')).right;
+      if (over > .5) out.push(`${num.textContent} and ${k} coins: ${over.toFixed(0)} px too wide`); if (gap < 2) out.push(`${num.textContent} and ${k} coins: touches the logo`); if (t.right > c.right + .5 || t.left < c.left || t.top > c.bottom - 5) out.push(`${num.textContent} and ${k} coins: the number is cut`); }
+    return { out, n }; }, LOL); n += r.n; bad += r.out.length; if (r.out.length) console.log(w, r.out.slice(0, 5).join(' | ')); }
+console.log(n, 'headers at', WIDTHS.length, 'widths, not good:', bad); await b.close(); process.exit(bad ? 1 : 0);

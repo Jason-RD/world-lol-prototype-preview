@@ -1,0 +1,669 @@
+[
+  {
+    "contract": "api.home",
+    "field": "rows[].coins[].identity",
+    "change": "new",
+    "type": "{assetId:string,issuerId?:string,underlyingId?:string,form:string,logoLocalPath:string,listed:CoinRef[],deliveryVerified:boolean}",
+    "unit": "per asset, deployment and issuer",
+    "lane": "L2",
+    "untilItExists": "Show the original name, contract and chain. Never infer a native destination.",
+    "purpose": "Group records without collapsing representations.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.home",
+    "field": "rows[].coins[].evidence",
+    "change": "new",
+    "type": "Read<{chain,address,method,provider,observedAt,validUntil,block?,sizeMinor?,outcome,restrictionCodes:string[],reason?}>[]",
+    "unit": "UTC, USD cents",
+    "lane": "L7 → L2",
+    "untilItExists": "Show an unavailable check and withhold transactional actions.",
+    "purpose": "External checks, simulations and actual proofs differ.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.home",
+    "field": "rows[].coins[].marketView",
+    "change": "new",
+    "type": "{changeBps:Read<decimal>,marketCap:Read<decimal>,volumeAll:Read<decimal>,series:Read<Point[]>,observedLiquidity:Read<decimal>,flags:string[]}",
+    "unit": "bps, USD decimal strings and UTC points",
+    "lane": "L5 → L2",
+    "untilItExists": "Hide series and absent rank. Show missing fact with cause.",
+    "purpose": "Distinguish global volume, observed liquidity and exit depth.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.home",
+    "field": "rows[].coins[].eligibility",
+    "change": "new",
+    "type": "{browse:boolean,feature:boolean,transact:boolean,blocks:string[],reviewedAt:UTC}",
+    "unit": "policy per chain+address, quote rechecked",
+    "lane": "L2",
+    "untilItExists": "Research only. No purchase, upsell or featured rank.",
+    "purpose": "Support stage-specific restrictions and counsel holds.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.search",
+    "field": "results[].identity",
+    "change": "new",
+    "type": "{assetId:string,issuerId?:string,underlyingId?:string,form:string,logoLocalPath:string,listed:CoinRef[],deliveryVerified:boolean}",
+    "unit": "per asset, deployment and issuer",
+    "lane": "L2",
+    "untilItExists": "Show the original name, contract and chain. Never infer a native destination.",
+    "purpose": "Group records without collapsing representations.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.search",
+    "field": "results[].evidence",
+    "change": "new",
+    "type": "Read<{chain,address,method,provider,observedAt,validUntil,block?,sizeMinor?,outcome,restrictionCodes:string[],reason?}>[]",
+    "unit": "UTC, USD cents",
+    "lane": "L7 → L2",
+    "untilItExists": "Show an unavailable check and withhold transactional actions.",
+    "purpose": "External checks, simulations and actual proofs differ.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.search",
+    "field": "results[].marketView",
+    "change": "new",
+    "type": "{changeBps:Read<decimal>,marketCap:Read<decimal>,volumeAll:Read<decimal>,series:Read<Point[]>,observedLiquidity:Read<decimal>,flags:string[]}",
+    "unit": "bps, USD decimal strings and UTC points",
+    "lane": "L5 → L2",
+    "untilItExists": "Hide series and absent rank. Show missing fact with cause.",
+    "purpose": "Distinguish global volume, observed liquidity and exit depth.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.search",
+    "field": "results[].eligibility",
+    "change": "new",
+    "type": "{browse:boolean,feature:boolean,transact:boolean,blocks:string[],reviewedAt:UTC}",
+    "unit": "policy per chain+address, quote rechecked",
+    "lane": "L2",
+    "untilItExists": "Research only. No purchase, upsell or featured rank.",
+    "purpose": "Support stage-specific restrictions and counsel holds.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.coin",
+    "field": "facts.identity",
+    "change": "new",
+    "type": "{assetId:string,issuerId?:string,underlyingId?:string,form:string,logoLocalPath:string,listed:CoinRef[],deliveryVerified:boolean}",
+    "unit": "per asset, deployment and issuer",
+    "lane": "L2",
+    "untilItExists": "Show the original name, contract and chain. Never infer a native destination.",
+    "purpose": "Group records without collapsing representations.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.coin",
+    "field": "facts.evidence",
+    "change": "new",
+    "type": "Read<{chain,address,method,provider,observedAt,validUntil,block?,sizeMinor?,outcome,restrictionCodes:string[],reason?}>[]",
+    "unit": "UTC, USD cents",
+    "lane": "L7 → L2",
+    "untilItExists": "Show an unavailable check and withhold transactional actions.",
+    "purpose": "External checks, simulations and actual proofs differ.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.coin",
+    "field": "facts.marketView",
+    "change": "new",
+    "type": "{changeBps:Read<decimal>,marketCap:Read<decimal>,volumeAll:Read<decimal>,series:Read<Point[]>,observedLiquidity:Read<decimal>,flags:string[]}",
+    "unit": "bps, USD decimal strings and UTC points",
+    "lane": "L5 → L2",
+    "untilItExists": "Hide series and absent rank. Show missing fact with cause.",
+    "purpose": "Distinguish global volume, observed liquidity and exit depth.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.coin",
+    "field": "facts.eligibility",
+    "change": "new",
+    "type": "{browse:boolean,feature:boolean,transact:boolean,blocks:string[],reviewedAt:UTC}",
+    "unit": "policy per chain+address, quote rechecked",
+    "lane": "L2",
+    "untilItExists": "Research only. No purchase, upsell or featured rank.",
+    "purpose": "Support stage-specific restrictions and counsel holds.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.search",
+    "field": "catalogMatches",
+    "change": "new",
+    "type": "{id:string,label:string,ticker:string,networks:string[],issuerLabel?:string,exposure?:string,reason:string}[]",
+    "unit": "outside six CoinRef enum",
+    "lane": "L2",
+    "untilItExists": "Separate no-result state from unknown support.",
+    "purpose": "Avoid shoehorning XRP into a six-chain reference.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.search",
+    "field": "matchKind",
+    "change": "new",
+    "type": "{id:string,tier:uint,selectedContract?:CoinRef}[]",
+    "unit": "tiers 0–6",
+    "lane": "L2",
+    "untilItExists": "Skip highlights. Keep deterministic results.",
+    "purpose": "Return identical typeahead and full order.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.coin",
+    "field": "facts.insights",
+    "change": "new",
+    "type": "Read<signals.coin@2>",
+    "unit": "scores 0–100, UTC",
+    "lane": "L6 → L2",
+    "untilItExists": "No public badges. Show reasons on detail.",
+    "purpose": "Reuse nose, crowd, heat, certified and sellTest. No UI arithmetic.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "signals.coin",
+    "field": "coverage",
+    "change": "new",
+    "type": "Read<{passed:int,required:int,ageDays:int,venueCount:int,poolUsd:decimal,pegDeviationPct?:decimal,adjTop10Pct?:decimal,hold7Pct?:decimal,washPct?:decimal,new24Pct?:decimal,strongWalletCount?:int,positivePct?:decimal,authors?:int,posts?:int,onShelf:boolean,shelfHours:int,pegged:boolean,eligible:boolean}>",
+    "unit": "percent 0–100, counts, whole days, decimal USD",
+    "lane": "L6",
+    "untilItExists": "Scores withheld. No fabricated substitutions.",
+    "purpose": "Optional, versioned L6 audit trace. Use the oldest input timestamp and scope to the exact deployment. Shelf hours count completed hours since admission, ageDays counts on-chain days. Authors and posts refer to the same 24h. Withhold unsupported calculations.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.coin",
+    "field": "facts.poolRows",
+    "change": "new",
+    "type": "Read<{chain,pool,dex,pair,liquidityUsd,volume24hUsd,priceOff:boolean}[]>",
+    "unit": "decimal USD, UTC",
+    "lane": "L5 → L2",
+    "untilItExists": "Do not show fabricated venue shares.",
+    "purpose": "Matched trading pools.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.coin",
+    "field": "facts.holderContext",
+    "change": "new",
+    "type": "Read<{chain,address,adjustedTop10Bps:int,excluded:string[]}>",
+    "unit": "bps and attribution",
+    "lane": "L9 → L2",
+    "untilItExists": "Adjusted figure not read. Never substitute raw.",
+    "purpose": "Exclude identified service wallets.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "pages.template",
+    "field": "surfaceSlots",
+    "change": "new",
+    "type": "{surface:string,slots:Slot[]}[]",
+    "unit": "additional store modules",
+    "lane": "L11",
+    "untilItExists": "Use in-repo Shop and LOL composition.",
+    "purpose": "v1 kind enum has neither shop nor lol. No kind mutation.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.cart",
+    "field": "cart.draftRevision",
+    "change": "new",
+    "type": "string",
+    "unit": "opaque revision",
+    "lane": "L2",
+    "untilItExists": "Reload on conflicts. Reconfirm after an early tap.",
+    "purpose": "Use an atomic revision check and one operation ID per edit.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.cart",
+    "field": "cart.destinations",
+    "change": "new",
+    "type": "{lineId:string,recipient:string,chain:Chain,assetForm:string}[]",
+    "unit": "validated wallet address, never analytic",
+    "lane": "L2",
+    "untilItExists": "Address needed. No signing.",
+    "purpose": "Bind shipping independently from payer.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.quote",
+    "field": "quote.protection",
+    "change": "new",
+    "type": "{pay:CoinRef,maxDebitAtoms:string,additionalGas:Amount[],approvals:Approval[],bridgeMinor:int,networkMinor:int,delivery:LineProtection[],reviewHash:string}",
+    "unit": "base units and cents",
+    "lane": "L3 → L2",
+    "untilItExists": "Show missing costs. Never infer zero, approval count or total.",
+    "purpose": "One summary that binds exact line protections. Gas and bridge reconcile to existing networkCost where included.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.quote",
+    "field": "quote.protection.delivery[]",
+    "change": "new",
+    "type": "{lineId,receive:CoinRef,form,recipient,expectedAtoms,minAtoms,impactBps,taxBps,poolEvidence:Read<PoolCap[]>,etaSeconds,expiresAt,routeSteps:Step[],fallback:Outcome,bridgeMinor,gasMinor}",
+    "unit": "integer token atoms as strings, bps, UTC, seconds, cents",
+    "lane": "L3",
+    "untilItExists": "No minimum or signing. Route must specify the failure asset, owner, network and costs.",
+    "purpose": "Never rewrite the existing tokenAmount or infer a minimum.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.quote",
+    "field": "quote.rewardEstimate",
+    "change": "new",
+    "type": "Read<{microLol:string,qualifyingFeeMicroUsd:string,era:uint}>",
+    "unit": "micro-LOL, micro-USD",
+    "lane": "L17 → L2",
+    "untilItExists": "Closed explainer or unavailable estimate.",
+    "purpose": "Show estimated rewards only after activation.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.buy",
+    "field": "order.deliveries",
+    "change": "new",
+    "type": "{lineId,state,recipient,expected:CoinRef,actual?:Amount,at:UTC,depositTx?,fillTx?,returnTx?,recovery?,action?,attemptId}[]",
+    "unit": "recipient per network, token atoms, UTC",
+    "lane": "L3 → L2",
+    "untilItExists": "No multi-output readiness claim. Query pending order, suppress retries.",
+    "purpose": "Per-item evidence augments singular receipt.filled. Never present an aggregate success for an unresolved order.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.buy",
+    "field": "receipt.credits",
+    "change": "new",
+    "type": "{lineId:string,feeMicroUsd:string,shopperMicroLol:string,referralMicroLol:string,era:uint,status,tx?:string}[]",
+    "unit": "integer micro-units",
+    "lane": "L8 + L17 → L2",
+    "untilItExists": "Pending if confirmed, otherwise not read.",
+    "purpose": "Confirmed rewards and replay protection.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.coin",
+    "field": "programPublic",
+    "change": "new",
+    "type": "Read<{status,era,eraIssuedMicroLol,rate,entries:LockEntry[],pool,ledgerUrl,companySales:SaleEntry[],waiting}>",
+    "unit": "UTC, micro-LOL and atomic SOL",
+    "lane": "L17 + L18 → L2",
+    "untilItExists": "Show the closed version without numeric values.",
+    "purpose": "Expose through a separate program read, never attach LOL to a random coin identity.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "signals.coin",
+    "field": "crowdPoints",
+    "change": "new",
+    "type": "Read<int 0..100>",
+    "unit": "points",
+    "lane": "L6",
+    "untilItExists": "Keep the supplied band and its explanation if current. Show missing coverage when unavailable.",
+    "purpose": "Optional numeric display only. Preserve crowdedness enum exactly.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.quote",
+    "field": "quote.lines[].appliedRate",
+    "change": "new",
+    "type": "{lineId:string,bps:25|50|100,category:string,reasonCode:string,feeMinor:int}",
+    "unit": "basis points and settlement minor units",
+    "lane": "L3 → L2",
+    "untilItExists": "Block any rate unrepresentable in quote v1. Never fall through to 25 or silently double the fee.",
+    "purpose": "New version only. The negotiated fee schedule must authorize the Solana non-meme fallback. Do not emit 50 in v1 or add any field to a strict v1 response.",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.home",
+    "field": "discoveryViews[]",
+    "type": "{id,ruleVersion,eligibleCount,orderedAssetIds[],asOf:UTC,nextCursor?}",
+    "unit": "asset identifiers, count, UTC",
+    "lane": "L2",
+    "untilItExists": "Keep the default qualified shelves. Disable unavailable filters.",
+    "purpose": "Stable rank and criteria shared with Shop. Client never creates an independent score.",
+    "change": "new",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.coin",
+    "field": "facts.hourlyHistory",
+    "type": "Read<{assetId,end:UTC,intervalSeconds:3600,prices:decimal[],scope:market|deployment}>",
+    "unit": "USD per unit, UTC",
+    "lane": "L5 → L2",
+    "untilItExists": "Show missing chart, retain supported facts.",
+    "purpose": "Unsmoothed hourly data. Same identity, interval and as-of rules across surfaces.",
+    "change": "new",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.home",
+    "field": "rows[].coins[].history24",
+    "type": "Read<{assetId,end:UTC,prices:decimal[25],change24Bps:int,scope:market|deployment}>",
+    "unit": "USD per unit, bps, UTC",
+    "lane": "L5 → L2",
+    "untilItExists": "No line. A change badge needs independent time and source.",
+    "purpose": "25 observations for the 24h period. L2 supplies both the signed provider move and recent actual samples.",
+    "change": "new",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.cart",
+    "field": "draftMutation",
+    "type": "{revision,operationId,edits:[{operation:set|remove,coin:CoinRef,amountMinor?:int}],allOrNone:true}",
+    "unit": "USD cents, maximum 20 final lines",
+    "lane": "L2",
+    "untilItExists": "Keep an unsaved local draft. Retry only the same operation. Never signal checkout readiness.",
+    "purpose": "Save cart edits atomically by revision. Never trigger settlement, wallet actions or bridge calls.",
+    "change": "new",
+    "compatibility": "Versioned opt-in response or sibling contract. Preserve old validator, old body and all consumer locks until both sides accept it."
+  },
+  {
+    "contract": "api.home",
+    "field": "rows[].discovery",
+    "change": "new",
+    "type": "{ruleId:string,version:string,sort:string,category?:string,network?:Chain,volumeMinUsd?:decimal,asOf:UTC,coverage:integer,source:string}",
+    "unit": "USD, UTC, distinct assets",
+    "lane": "L2",
+    "untilItExists": "Fallback to factual cap rank. Hide unsupported choices. No synthetic activity."
+  },
+  {
+    "contract": "data.coin",
+    "field": "discoveryPools[]",
+    "change": "new",
+    "type": "{chain:Chain,pool:string,dex:string,tokenIsBase:boolean,priceOff:boolean,liquidityUsd:decimal,volume:{h24:decimal},buysSells:{h24:{buys:int|null,sells:int|null}},createdAtMs:int64|null,readAt:UTC,source:string}",
+    "unit": "USD, trades, UTC milliseconds",
+    "lane": "L5",
+    "untilItExists": "Hide count and creation rows. Unknown remains unknown."
+  },
+  {
+    "contract": "api.home",
+    "field": "rows[].coins[].activity",
+    "change": "new",
+    "type": "{network?:Chain,trades24h?:int,createdAtMs?:int64,venue?:string,observedPairs:int,readAt:UTC,source:string}",
+    "unit": "per asset and scope",
+    "lane": "L2",
+    "untilItExists": "No Most traded or New pools. An undated archived reading is for fixture review only."
+  },
+  {
+    "contract": "api.search",
+    "field": "categoryScope",
+    "change": "new",
+    "type": "{id:string,memberRule:string,revision:string,asOf:UTC,source:string,total:int,up:int,down:int,flat:int,unknown:int,filtered:int,cursor?:string}",
+    "unit": "distinct listings before controls and matching total",
+    "lane": "L2",
+    "untilItExists": "Hide aggregate, retain eligible plain results and Reset."
+  },
+  {
+    "contract": "pages.template",
+    "field": "categorySlots",
+    "change": "new",
+    "type": "{slug:string,ruleId:string,coverIds:string[],facets:string[],optInRows:string[]}",
+    "unit": "published slot and rule IDs",
+    "lane": "L11",
+    "untilItExists": "Use reviewed static map. Hide unknown slugs. No purchase permission from slot membership."
+  },
+  {
+    "contract": "api.quote",
+    "field": "quote.rewardEstimate.lines[]",
+    "change": "new",
+    "type": "Read<{lineId:string,feeTierBps:uint,feeBasisMicroUsd:string,estimatedShopperMicroLol:string,eraStart:uint,eraEnd:uint,asOf:UTC,validUntil:UTC,revision:string}[]>",
+    "unit": "positive integer micro-USD and micro-LOL as decimal strings, rates in bps",
+    "lane": "L17 + L3 → L2",
+    "untilItExists": "No production estimate. Display unavailable. Private rehearsal uses separately labeled policy math.",
+    "purpose": "Explain line tier, preserve order and reconcile to quote.rewardEstimate. Recompute on any material edit. Expire together with the quote. Arrival evidence alone updates receipt.credits.",
+    "compatibility": "Strict v1 is unchanged. Negotiate an explicit new version before exposing any extension."
+  },
+  {
+    "contract": "api.home",
+    "field": "rows[].signalWindow",
+    "lane": "L5",
+    "type": "Read<{buys24h:uint,sells24h:uint,volumeToMcap:decimal,oldestPoolReadDaysAgo:decimal,distinctChainDexVenues:uint,poolMoneyUsd:decimal,proxyPoolFor2pct_at250:bool,volumeLooksOdd:bool,asOf:UTC,scope:string}>",
+    "unit": "trades,ratio,days,USD",
+    "untilItExists": "Remove signal and sort. Never infer a launch or depth.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.home",
+    "field": "rows[].paint",
+    "lane": "L2",
+    "type": "{logoId:string,integrity:string,shortEdge:uint,paintIndex:0..13,backing:light_or_dark}",
+    "unit": "source pixels",
+    "untilItExists": "Local original, neutral ring and explicit name.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.coin",
+    "field": "seriesWindows",
+    "lane": "L5",
+    "type": "Read<{period:24H_or_7D_or_30D_or_1Y,points:PricePoint[],ohlcv?:Candle[],pool?:CoinRef,asOf:UTC,provider:string}>[]",
+    "unit": "UTC and decimal USD",
+    "untilItExists": "Keep chosen period. No borrowed plot.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.coin",
+    "field": "protocolContext",
+    "lane": "L5",
+    "type": "Read<{protocolId:string,tvlUsd:decimal,fees24h:decimal,revenue24h:decimal,chainTvlUsd?:decimal,unlock?:Read<Unlock>}>",
+    "unit": "USD and UTC",
+    "untilItExists": "No ratio on missing denominators.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.coin",
+    "field": "whaleContext",
+    "lane": "L9",
+    "type": "Read<{market:string,venue:string,side:string,openUsd:decimal,observedAt:UTC,method:string}>[]",
+    "unit": "USD",
+    "untilItExists": "Omit unavailable or stale evidence. No spot claims.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.coin",
+    "field": "flowContext",
+    "lane": "L9",
+    "type": "Read<{chain:string,address:string,holders:uint,top10PctRaw:decimal,clusters?:Cluster[],growth24h?:decimal,source:string,block:uint}>",
+    "unit": "accounts,percent",
+    "untilItExists": "Hide unavailable metrics. Label raw figures.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.search",
+    "field": "resolutionBatch",
+    "lane": "L2",
+    "type": "{items:Resolution[],ambiguities:string[],revision:string}",
+    "unit": "ordered inputs",
+    "untilItExists": "Use single-item search. Never auto-select same symbol.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.coin",
+    "field": "deploymentChecks",
+    "lane": "L7",
+    "type": "Read<{token:CoinRef,trial:passed_or_failed_or_unknown,observedAt:UTC,expiresAt:UTC,sizeUsd:decimal,buyTaxPct?:decimal,sellTaxPct?:decimal,reasons:string[],sameTickerOtherIds:string[]}>",
+    "unit": "USD,percent,UTC",
+    "untilItExists": "Not checked yet. Withhold Add.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.quote",
+    "field": "fundingPlan",
+    "lane": "L3",
+    "type": "{quoteId:string,expiresAt:UTC,sources:Spend[],paths:Leg[],minimums:Amount[],signatures:SignRequest[],slippageBps:uint}",
+    "unit": "minor units,bps",
+    "untilItExists": "Disable live review until every amount and route is bound.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.quote",
+    "field": "boxPlan",
+    "lane": "L16",
+    "type": "{mode:Turtle_or_Fox,chain:string,intervalSec:uint,slices:uint,spendLimit:Amount,decoyCapBps?:uint}",
+    "unit": "seconds,minor units,bps",
+    "untilItExists": "No new slow order. Existing cancel remains.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.buy",
+    "field": "legJournal",
+    "lane": "L8",
+    "type": "{orderId:string,legId:string,sequence:uint,state:string,refundable:Amount,txRef?:string,retryKey?:string}[]",
+    "unit": "minor units",
+    "untilItExists": "No success message before reconciliation. Never resend settled lines.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.buy",
+    "field": "boxProgress",
+    "lane": "L16",
+    "type": "Read<{boxId:string,completed:uint,nextAt:UTC,average:decimal,remaining:Amount,cancelAllowed:bool,receipts:Leg[]}>",
+    "unit": "UTC,USD,minor units",
+    "untilItExists": "Last confirmed progress, preserve cancel action.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.buy",
+    "field": "earnedReconciliation",
+    "lane": "L17",
+    "type": "Read<{payer:string,legId:string,era:uint,feeReceivedMicroUsd:uint64,netEligibleMicroUsd:uint64,microLol:uint64,collectState:string}>",
+    "unit": "six decimals",
+    "untilItExists": "State pending, never substitute estimate.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.coin",
+    "field": "privatePositions",
+    "lane": "L9",
+    "type": "Read<{network:string,contract:string,units:decimal,basisUsd?:decimal,pnlUsd?:decimal,observedAt:UTC}>[]",
+    "unit": "USD and units",
+    "untilItExists": "Do not infer zero or show synthetic balances outside demo.",
+    "change": "new",
+    "compatibility": "Proposal for opt-in sibling revision. Contract owner and L0 sign before integration."
+  },
+  {
+    "contract": "api.quote",
+    "field": "quote.outputByLeg",
+    "type": "{assetId,chain,address,recipient,outputAtomic,minAtomic,priceImpactBps,quoteId,expiresAt}",
+    "change": "new",
+    "lane": "L3",
+    "untilItExists": "Block confirmation. Never divide by a displayed price.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.cart",
+    "field": "lines[].delivery",
+    "type": "{kind:spot|hypercoreMargin|erc4626,assetId,chainId,receiver,contract,amountUsdMicros}",
+    "change": "new",
+    "lane": "L2",
+    "untilItExists": "Keep a draft only. Never silently substitute a form or receiver.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.history",
+    "field": "series.coverage",
+    "type": "{marketId,window,source,points,observedThrough,sampled,conflict}",
+    "change": "new",
+    "lane": "L5",
+    "untilItExists": "Try covered pool closes or the designed absent state.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.whales",
+    "field": "market.positioning",
+    "type": "{marketId,liveAt,archiveThrough,all,winners,losers,related,rights}",
+    "change": "new",
+    "lane": "L5",
+    "untilItExists": "Hide unknown and unlicensed panels.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.whales",
+    "field": "baskets.byType",
+    "type": "{key,ranked,active,winnersLongUsd,winnersShortUsd,asOf,tierMix}",
+    "change": "new",
+    "lane": "L6",
+    "untilItExists": "Show no exposure for zero, omit missing records.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.perps",
+    "field": "builder.authority",
+    "type": "{builder,agentScope,approvedMaxTenthsBp,feeTenthsBp,validUntil,revoked}",
+    "change": "new",
+    "lane": "L3",
+    "untilItExists": "No real order. Require main-wallet consent and a verified cap.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.perps",
+    "field": "ticket.risk",
+    "type": "{market,venueMax,mark,markAt,maintenanceTier,liquidation,breakeven,netStop,netWin,funding}",
+    "change": "new",
+    "lane": "L7",
+    "untilItExists": "Reject stale opens, preserve close.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.perps",
+    "field": "funding.status",
+    "type": "{transferId,sourceChain,sourceAsset,expectedUSDC,actualUSDC,destination,eta,bridgeState,refundId}",
+    "change": "new",
+    "lane": "L8",
+    "untilItExists": "Pending until confirmed. Retry only an unpaid amount.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.ensemble",
+    "field": "vault.preview",
+    "type": "{shareAddress,chainId:999,nav,navAt,cash,paused,limits,feeTable,depositPreview,redeemPreview,eligibility}",
+    "change": "new",
+    "lane": "L3",
+    "untilItExists": "Hold when incomplete. Enforce geography and counsel status.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.orders",
+    "field": "delivery.settlement",
+    "type": "{deliveryId,route,chargedFee,units,shareAmount,marginCredit,refund,txRef}",
+    "change": "new",
+    "lane": "L8",
+    "untilItExists": "Retain pending leg, never double credit.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.lol",
+    "field": "perps.credit",
+    "type": "{fillId,builderFeeReceived,era,volumeWindow,boostBps,earnedMicroLol,recipient}",
+    "change": "new",
+    "lane": "L17",
+    "untilItExists": "No paper credits. No multiplier until approved.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  },
+  {
+    "contract": "api.assets",
+    "field": "identity.mark",
+    "type": "{assetId,digest,background,license,verifiedAt,themeChecks}",
+    "change": "new",
+    "lane": "L1",
+    "untilItExists": "Stop promotion on an unresolved mark. No invented letters.",
+    "compatibility": "Proposed opt-in. A local simulation cannot open the release gate."
+  }
+]

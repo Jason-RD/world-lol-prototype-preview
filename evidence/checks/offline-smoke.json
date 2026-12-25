@@ -1,0 +1,54 @@
+[
+  {
+    "width": 390,
+    "theme": "light",
+    "errors": [],
+    "leader": "ENA",
+    "cta": "Check & Buy \u00b7 $153.75",
+    "tabToFunding": {
+      "label": "Choose a balance for each coin",
+      "top": 450.484375,
+      "below": 215.765625,
+      "exposed": true
+    }
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "errors": [],
+    "leader": "ENA",
+    "cta": "Check & Buy \u00b7 $153.75",
+    "tabToFunding": {
+      "label": "Choose a balance for each coin",
+      "top": 450.484375,
+      "below": 215.765625,
+      "exposed": true
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "errors": [],
+    "leader": "ENA",
+    "cta": "Check & Buy \u00b7 $153.75",
+    "tabToFunding": {
+      "label": "Choose a balance for each coin",
+      "top": 559.0625,
+      "below": 295.1875,
+      "exposed": true
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "errors": [],
+    "leader": "ENA",
+    "cta": "Check & Buy \u00b7 $153.75",
+    "tabToFunding": {
+      "label": "Choose a balance for each coin",
+      "top": 559.0625,
+      "below": 295.1875,
+      "exposed": true
+    }
+  }
+]

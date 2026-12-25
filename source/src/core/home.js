@@ -1,0 +1,37 @@
+import {front} from './pulse.js';
+// Home: six coins to tap beside a bill that adds up, then the rows, then the sixteen categories.
+import { S, VIEW, href, lines, part } from './state.js';
+import { byId, coins, cents, exact, usd, int, share, lolText } from './data.js';
+import { t, w, at, ico, go, esc, each, isle, pic, pile, pill, SPAN, lolPic, amounts, chainPic, btn, link, actIsle } from './parts.js';
+import { tapTile } from './tile.js';
+import { rows, layout, lens, whalesOf } from './rows.js';
+import { CATS, catOf, allOf } from './rules.js';
+import { indexOf, fill, dirOf } from './chart.js';
+import { total, mixBar, chainsText } from './cart.js';
+import { CHAINS } from './data.js';
+const HERO = ['solana', 'ethereum', 'hyperliquid', 'shiba-inu', 'aave', 'bitcoin'];
+const taps = () => `<div class="w-taps">${each(HERO, (id) => tapTile(byId[id]))}</div>`;
+part('taps', taps);
+/** the bill beside the coins: it is the same paper as in the checkout */
+export function slip() {
+  const s = total(), l = [...S.cart].reverse().slice(0, 4), rest = S.cart.length - l.length;
+  if (!s.n) return `<div class="w-slip w-slip--empty"><div class="w-slip__paper">${w('h2', 'w-slip__t', 'slip.title|Your order')}${w('p', '', 'slip.none|Tap a coin. It lands here with its fee and the LOL it earns.')}<dl class="w-bill">${each(['solana', 'ethereum'], (id) => `<div><dt>${pic(byId[id], 24, { on: byId[id].home })}${esc(byId[id].sym)}</dt><dd>$50</dd></div>`)}<div class="is-rule"><dt>${esc(t('bill.fee|Store fee'))}</dt><dd>${cents(25)}</dd></div></dl><div class="w-earn">${lolPic(40)}<p><b>+25 LOL</b>${w('span', '', 'slip.ex.lol|come back to you')}</p></div>${btn('main', 'slip.try|Try a $100 cart', go('addMany.ex'), null, { cls: 'w-btn--full' })}</div></div>`;
+  return `<div class="w-slip"><div class="w-slip__paper">${w('h2', 'w-slip__t', 'slip.title|Your order')}<p class="w-slip__s">${esc(chainsText(s))}</p>${mixBar(S.cart)}<dl class="w-bill">${each(l, (x) => { const c = byId[x.id]; return `<div data-k="s-${c.id}"><dt>${pic(c, 24, { on: c.home })}${esc(c.sym)}</dt><dd>${usd(x.usd)}</dd></div>`; })}${rest > 0 ? `<div><dt>${esc(t('slip.more|{n} more', { n: String(rest) }))}</dt><dd>${usd(S.cart.slice(0, rest).reduce((a, x) => a + x.usd, 0))}</dd></div>` : ''}<div class="is-rule"><dt>${esc(t('bill.fee|Store fee'))}</dt><dd>${exact(s.fee)}</dd></div><div class="is-sum"><dt>${esc(t('bill.sofar|So far'))}</dt><dd>${cents(s.total)}</dd></div></dl><div class="w-earn">${lolPic(40)}<p><b>+${lolText(s.lol)} LOL</b>${w('span', '', 'slip.earn|estimated reward for this order')}</p></div>${link('main', 'slip.go|Check out', 'checkout', null, { cls: 'w-btn--full' })}${w('p', 'w-slip__n', 'slip.later|Network and bridge costs are added once you pick what you pay with.')}</div></div>`;
+}
+part('slip', slip);
+part('amounts', () => amounts(S.amt, 'amt'));
+const INDEX = new Map();
+/** the change of a category: the plain average of its shelf coins that have a price line */
+export function indexFor(k, span = 'w') { const id = k + span; if (!INDEX.has(id)) { const l = coins.filter((c) => c.cats.includes(k) && c.on && (k === 'stablecoins' || !c.pegged)); INDEX.set(id, l.length ? indexOf(l, span) : null); } return INDEX.get(id); }
+export const catCount = (k) => coins.filter((c) => c.cats.includes(k) && (k === 'stocks' ? c.stock : c.on && c.id !== 'test-3')).length;
+export function catTile(k) {
+  const [s, , p] = catOf(k), x = indexFor(k), top = (k === 'stocks' ? allOf('stocks') : allOf('size')).filter((c) => c.cats.includes(k)).slice(0, 3);
+  return `<a class="w-cat w-paint--${p}" href="${href('c/' + k)}" data-k="cat-${k}">${x ? fill(x.p, { dir: dirOf(x.change), peg: k === 'stablecoins', top: 44, bot: 80, end: 97, max: 40 }) : ''}<span class="w-cat__top"><b>${esc(t(s))}</b><small>${esc(k === 'stocks' ? t('cat.look|{n} to look at', { n: int(catCount(k)) }) : t('cat.n|{n} coins', { n: int(catCount(k)) }))}</small></span><span class="w-cat__foot">${pile(top, 32, 3)}${x ? pill(x.change, t(SPAN.w)) : k === 'stocks' ? `<span class="w-pill">${esc(t('act.view|View only'))}</span>` : ''}</span></a>`;
+}
+export const cats = () => `<section class="w-sec w-cats" aria-labelledby="h-cats"><header class="w-sec__head"><div>${w('h2', 'w-h2', 'cats.title|Sixteen ways in', null, 'id="h-cats"')}${w('p', 'w-row__why', 'cats.sub|Ten kinds of coins and six chains. The line is the average of the coins on each shelf over 7 days.')}</div></header><div class="w-cats__grid">${each(Object.keys(CATS), catTile)}</div></section>`;
+const STEPS = [['cart', 'step.1|Fill one cart', 'step.1.t|From any of six chains, up to 20 coins. Each has its own amount.'], ['wallet', 'step.2|Pay with what you have', 'step.2.t|USDC, SOL, ETH or USDT, on one chain or several. We bridge and swap.'], ['receipt', 'step.3|See the whole bill', 'step.3.t|Fee, network, bridge and the least you get, before you sign anything.'], ['lol', 'step.4|Get coins and LOL', 'step.4.t|Coins land in your own wallet. Each $1 of fee earns 100 LOL.']];
+export const steps = () => `<section class="w-sec w-steps" aria-labelledby="h-how"><header class="w-sec__head">${w('h2', 'w-h2', 'home.how|How one order works', null, 'id="h-how"')}<a class="w-txtbtn" href="${href('how')}">${w('span', '', 'home.how.go|The long answer')}${ico('right')}</a></header><ol>${each(STEPS, ([i, a, b], n) => `<li><span class="w-steps__i">${ico(i)}</span><b>${n + 1}. ${esc(t(a))}</b>${w('p', '', b)}</li>`)}</ol></section>`;
+export const lolBand = () => `<section class="w-sec w-lolband" aria-labelledby="h-lol"><div class="w-lolband__in"><span class="w-lolband__coin">${lolPic(120)}</span><div>${w('h2', 'w-h2', 'band.title|Every fee comes back as LOL', null, 'id="h-lol"')}${w('p', '', 'band.text|In Era 1 each $1 of fee earns 100 LOL. Buy $100 of SOL and $100 of SHIB: the fees are $0.25 and $1.00, and 125 LOL are yours.')}<div class="w-lolband__row">${btn('light', 'band.try|Put that order in my cart', go('addMany.lol'), null, { icon: 'plus' })}${link('ghost', 'band.how|How LOL works', 'lol')}</div></div><dl><div><dt>${esc(t('band.a|SOL, $100 at 0.25%'))}</dt><dd>25 LOL</dd></div><div><dt>${esc(t('band.b|SHIB, $100 at 1%'))}</dt><dd>100 LOL</dd></div><div class="is-sum"><dt>${esc(t('band.c|This order'))}</dt><dd>125 LOL</dd></div></dl></div></section>`;
+const hero = () => `<section class="w-hero" aria-labelledby="h-hero"><div class="w-hero__txt"><h1 class="w-h1" id="h-hero">${esc(t('hero.title|Buy coins from six chains in one order.'))}</h1>${w('p', 'w-lead', 'hero.text|Tap a few. The bill adds up beside them, and so does the LOL each fee earns you.')}<p class="w-hero__chains">${each(CHAINS, (k) => chainPic(k, '', 1))}<span>${esc(t('hero.chains|Solana, Ethereum, BNB Chain, HyperEVM, Base, Robinhood Chain'))}</span></p><div class="w-hero__amt">${w('b', '', 'amt.label|Each tap adds')}${isle('amounts', null, amounts(S.amt, 'amt'))}</div><button type="button" class="w-hero__list" ${go('find.try', 'sol 100, eth, wif 25')}>${ico('list')}<span>${esc(t('hero.list|Or type a list:'))} <b>sol 100, eth, wif 25</b></span>${ico('right')}</button></div>${isle('taps', null, taps(), 'div', 'w-hero__taps')}${isle('slip', null, slip(), 'div', 'w-hero__slip')}</section>`;
+VIEW.home = { isles: 1, title: () => t('title.home|world.lol: buy coins from six chains in one order'), html: () => { return `${front('home')}${isle('lens', null, lens(), 'div', 'w-lensbox')}${isle('rows', 'home', rows('home'))}${cats()}${hero()}${steps()}${lolBand()}`; } };
+export { layout, share, actIsle, whalesOf, lines };

@@ -1,0 +1,37 @@
+[
+ {
+  "id": "M1",
+  "line": "Home: What whales are doing, by dollars, with time and source",
+  "how": "Read the row",
+  "ok": true,
+  "saw": "What whales are doing Dollars that 3,275 large Hyperliquid wallets hold in perps, long against short All whales BTC $1.38B in perps 63% short $506M long $875M short Winners 84% sho"
+ },
+ {
+  "id": "M2",
+  "line": "Winners by trader type, all nine baskets",
+  "how": "Pressed all nine",
+  "ok": true,
+  "saw": "day_trader: 56% long $116M long $91.5M short All of them Even $286M long $257M sho; swing: Too few wallets to say All of them 100% long $200K long $0 short 6 wal; holder: 59% long $422M long $294M short All of them 57% long $900M long $690M ; hl_punter: 70% sh"
+ },
+ {
+  "id": "M3",
+  "line": "Categories: a whale summary in the overview and no lean chips",
+  "how": "Read DeFi",
+  "ok": true,
+  "saw": "Whales here 24 markets on Hyperliquid Even $573M long $615M short Winners 63% long See all whales; 0 chips"
+ },
+ {
+  "id": "M4",
+  "line": "Whales page: every market, nine baskets, and one wallet with its card",
+  "how": "Pressed a wallet",
+  "ok": true,
+  "saw": "0x87f9…e2cf Dormant capital, $25M to $100M $103M account value 0 open positions Its single positions come live "
+ },
+ {
+  "id": "whales errors",
+  "line": "No script error in this part",
+  "how": "",
+  "ok": true,
+  "saw": "0"
+ }
+]

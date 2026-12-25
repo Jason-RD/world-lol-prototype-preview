@@ -1,0 +1,12 @@
+// Three rows of the start page that bring data of their own: winners by kind of trader, perp markets, and Perp Tokens. The page loads them when they come near.
+import { S, ACT, SPECIAL, head, track, whaleCredit, need, draw, bones, t, w, ico, esc, each, href, ptoks, coins, lensCat, linesHere } from '../core/api.js';
+import { markets, mcard, open, sumOf, coinOf, ptCard, kindCard, kindChips, kindMarkets, kindMarket, PW } from '../shared/perp.js';
+const wait = (...files) => { const l = files.filter((f) => !PW[f.replace('data/', '')]); if (!l.length) return false; Promise.all(l.map(need)).then(() => draw()); return true; };
+ACT['wh.kind'] = (k) => { S.kind = k; };
+Object.assign(SPECIAL.winners, { sig: () => S.kind + !!PW.whales + !!PW.perps, html: (page) => { const h = head(page, 'winners', null, { all: ['perps/whales', 'row.whale.all|All whales'] }); if (wait('data/perps', 'data/whales')) return h + bones(); return `${h}${kindChips(S.kind, 'wh.kind')}${track(`${kindCard(S.kind)}${each(kindMarkets(S.kind), kindMarket)}`, 'w-row__track--kinds')}${whaleCredit()}`; } });
+/** the largest perp markets, narrowed by the lens of the page */
+Object.assign(SPECIAL.perps, { sig: () => !!PW.perps + S.lens, html: (page) => {
+  const all = ['perps', 'row.perps.all|All markets'], h = (o) => head(page, 'perps', null, o); if (wait('data/perps')) return h({ all }) + bones(); const k = lensCat(), l = markets().filter((x) => open(x) && (!k || coinOf(x)?.cats.includes(k))).sort((a, b) => sumOf(b) - sumOf(a)).slice(0, 14);
+  return `${h({ all })}${track(`<a class="w-tile w-tile--all w-tile--play" href="${href('perps/BTC')}"><span class="w-tile__ico">${ico('candle')}</span>${w('b', '', 'perps.play|Practice with $10,000')}${w('span', '', 'perps.play.y|Play money, recorded prices. Nothing to sign')}<em>${w('span', '', 'perps.play.go|Start')}${ico('right')}</em></a>${each(l, mcard)}`)}<p class="w-credit">${esc(t('px.risk.s|Leverage multiplies losses. At 20x a move of about 5% against you can liquidate a position.'))}</p>`; } });
+Object.assign(SPECIAL.ptoks, { sig: () => linesHere(), html: (page) => `${head(page, 'ptoks', null, { all: ['perps/tokens', 'row.ptoks.all|All nine'] })}${track(each(['iVOL', 'BULL', 'iBEAR', 'VOL', 'iBULL', 'BEAR', 'eaccHYPE'].map((s) => ptoks.find((p) => p.sym === s)), (p) => ptCard(p)))}<p class="w-credit">${esc(t('pt.sub|Leveraged views held as one token in your wallet. No margin account, no liquidation price to watch.'))} ${esc(t('pt.lose|Each of them can still fall to nothing.'))}</p>` });
+export { coins };

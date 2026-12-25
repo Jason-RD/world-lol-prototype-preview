@@ -1,0 +1,30 @@
+[
+ {
+  "id": "I1",
+  "line": "Turtle: 2, 4 or 8 slices, 5, 15, 30 or 60 minutes apart",
+  "how": "Pressed all three numbers with the shortest and the longest wait",
+  "ok": true,
+  "saw": "2 slices of about $125 a coin, one every 5 min. The last one goes out after 5 minutes. / 8 slices of about $31.25 a coin, one every 1 hour. The last one goes out after 7 hours."
+ },
+ {
+  "id": "I2",
+  "line": "Turtle order: a receipt for each slice, pause, cancel with the rest back",
+  "how": "Signed, jumped to two slices, opened a slice receipt, paused, went on, cancelled",
+  "ok": true,
+  "saw": "1 signatures; 2 slice receipts; the receipt says Receipt of slice 1 S-1053 When Dec 23, 9:23 AM MT Spent $62.50 Bought 206.97 VIRTUAL Store; $125.40 came back"
+ },
+ {
+  "id": "I3",
+  "line": "Fox: sell-back cap of 10, 20 or 35%, price cap, slice receipts",
+  "how": "Pressed every cap, signed, jumped to two slices",
+  "ok": true,
+  "saw": "1 signatures; 20; s, any time LOL so far +125 Lands with each slice Sold back $27.97 of $87.50 allowed. That has cost $0.59 so far, and s"
+ },
+ {
+  "id": "slow errors",
+  "line": "No script error in this part",
+  "how": "",
+  "ok": true,
+  "saw": "0"
+ }
+]

@@ -1,0 +1,385 @@
+{
+ "width": 390,
+ "height": 844,
+ "theme": "light",
+ "checks": [
+  {
+   "label": "Initial Home · five ranked cards",
+   "pass": true,
+   "sample": [
+    "ethena",
+    "bitcoin",
+    "solana",
+    "ondo-finance",
+    "ethereum"
+   ]
+  },
+  {
+   "label": "Cold tiles omit history",
+   "pass": true
+  },
+  {
+   "label": "Shopper copy without override",
+   "pass": true
+  },
+  {
+   "label": "First visible tile matches score leader",
+   "pass": true
+  },
+  {
+   "label": "Home third-card cue and add buttons",
+   "pass": true,
+   "sample": {
+    "peek": 32,
+    "secondRight": 348,
+    "w": 161,
+    "addFits": true
+   }
+  },
+  {
+   "label": "Home can reach the fifth full tile",
+   "pass": true
+  },
+  {
+   "label": "Health · initial Home",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 9
+   }
+  },
+  {
+   "label": "eth first",
+   "pass": true
+  },
+  {
+   "label": "Unblocked header after Escape",
+   "pass": true
+  },
+  {
+   "label": "xrp first",
+   "pass": true
+  },
+  {
+   "label": "Unblocked header after erase",
+   "pass": true
+  },
+  {
+   "label": "eth first",
+   "pass": true
+  },
+  {
+   "label": "Unblocked header after clear",
+   "pass": true
+  },
+  {
+   "label": "Catalogue and page counts",
+   "pass": true,
+   "sample": [
+    732,
+    24
+   ]
+  },
+  {
+   "label": "Search retains all SpaceX wrappers",
+   "pass": true,
+   "sample": [
+    "spacex-bstocks-tokenized-stock",
+    "spacex-xstocks",
+    "spacex-reality-protocol",
+    "spacex-backpack-securities",
+    "spacex-robinhood-tokenized-stock",
+    "spacex-coinbase-tokenized-stock"
+   ]
+  },
+  {
+   "label": "Returning visitor · BTC in tiles after reload",
+   "pass": true
+  },
+  {
+   "label": "Previously seen BTC persists in table",
+   "pass": true
+  },
+  {
+   "label": "Add toast present before routing",
+   "pass": true
+  },
+  {
+   "label": "Live buyer total and fractional rebate",
+   "pass": true,
+   "sample": {
+    "focusInset": "156px",
+    "gap": null,
+    "h": 64,
+    "label": "Check & Buy · $153.75",
+    "matching": "Check & Buy · $153.75",
+    "reward": "+56.25 LOL",
+    "padding": "156px"
+   }
+  },
+  {
+   "label": "Entry cleared add toast",
+   "pass": true
+  },
+  {
+   "label": "Sticky button & scroll padding",
+   "pass": true,
+   "sample": {
+    "focusInset": "156px",
+    "gap": null,
+    "h": 64,
+    "label": "Check & Buy · $153.75",
+    "matching": "Check & Buy · $153.75",
+    "reward": "+56.25 LOL",
+    "padding": "156px"
+   }
+  },
+  {
+   "label": "Health · Checkout",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 15
+   }
+  },
+  {
+   "label": "All disclosures clear fixed chrome",
+   "pass": true,
+   "sample": {
+    "disclosure": 389.390625,
+    "header": 246.3125,
+    "scrollport": 10
+   }
+  },
+  {
+   "label": "Funding selector remains clickable",
+   "pass": true,
+   "sample": {
+    "visible": true,
+    "text": "Choose a balance for each coin",
+    "gap": 376.765625,
+    "header": 233.484375
+   }
+  },
+  {
+   "label": "Last line of bill is visible above sticky Buy",
+   "pass": true,
+   "sample": {
+    "above": 165.859375,
+    "visible": 490.140625
+   }
+  },
+  {
+   "label": "Bottom of bill clears sticky bar at max scroll",
+   "pass": true,
+   "sample": {
+    "toEnd": 0,
+    "scrollport": 10,
+    "bill": 1471.859375
+   }
+  },
+  {
+   "label": "Funding change reprices both buttons",
+   "pass": true,
+   "sample": [
+    "Check & Buy · $153.77",
+    "Check & Buy · $153.77"
+   ]
+  },
+  {
+   "label": "Fund button at y=0 · buyer",
+   "pass": true,
+   "sample": {
+    "y": 0,
+    "top": 796.046875,
+    "bottom": 844.046875,
+    "nav": 783,
+    "redVisible": 0,
+    "text": "Check out · 3 coins"
+   }
+  },
+  {
+   "label": "Fund button reached by scrolling · buyer",
+   "pass": true
+  },
+  {
+   "label": "Portfolio keeps original three allocations",
+   "pass": true
+  },
+  {
+   "label": "Health · Portfolio",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 3
+   }
+  },
+  {
+   "label": "Tray suppressed, full allocation visible and header badge retained",
+   "pass": true,
+   "sample": {
+    "tray": null,
+    "nav": 783,
+    "card": 779.84375,
+    "pane": 6919.59375,
+    "padding": "40px"
+   }
+  },
+  {
+   "label": "Fund button at y=0 · holder",
+   "pass": true,
+   "sample": {
+    "y": 0,
+    "top": 813.59375,
+    "bottom": 861.59375,
+    "nav": 783,
+    "redVisible": 0,
+    "text": "Check out · 3 coins"
+   }
+  },
+  {
+   "label": "Fund button reached by scrolling · holder",
+   "pass": true
+  },
+  {
+   "label": "Treemap clears bottom controls",
+   "pass": true,
+   "sample": {
+    "tree": 555.5,
+    "tray": null,
+    "nav": 783,
+    "card": 779.84375,
+    "pane": 6919.59375,
+    "padding": "40px"
+   }
+  },
+  {
+   "label": "Portfolio cart shortcut works",
+   "pass": true
+  },
+  {
+   "label": "Health · Trouble checkout",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 14
+   }
+  },
+  {
+   "label": "Trouble wallet automatically uses a funded balance",
+   "pass": true,
+   "sample": "usdt-bnb"
+  },
+  {
+   "label": "Limited wallet recovery",
+   "pass": true,
+   "sample": "$101.74\n+62.5 LOL\nSee what is missing"
+  },
+  {
+   "label": "Wallet change starts checkout at the top",
+   "pass": true,
+   "sample": 0
+  },
+  {
+   "label": "Suggested balance repairs shortage",
+   "pass": true
+  },
+  {
+   "label": "Changed order starts at the top with the four-coin total",
+   "pass": true,
+   "sample": {
+    "bill": "$181.64\n+62.5 LOL\nCheck & Buy · $181.64",
+    "y": 0
+   }
+  },
+  {
+   "label": "Health · Four-coin checkout",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 15
+   }
+  },
+  {
+   "label": "Undo and the cart bar are distinct",
+   "pass": true,
+   "sample": 12
+  },
+  {
+   "label": "Undo restores the order",
+   "pass": true
+  },
+  {
+   "label": "No practice controls in checkout",
+   "pass": true
+  },
+  {
+   "label": "Demo selected 0",
+   "pass": true
+  },
+  {
+   "label": "Signing preview after pass",
+   "pass": true
+  },
+  {
+   "label": "Demo selected 1",
+   "pass": true
+  },
+  {
+   "label": "A timeout blocks signing until retry",
+   "pass": true
+  },
+  {
+   "label": "Signing preview after retry",
+   "pass": true
+  },
+  {
+   "label": "Demo selected 2",
+   "pass": true
+  },
+  {
+   "label": "A failure blocks signing",
+   "pass": true
+  },
+  {
+   "label": "Blocked order points to removal",
+   "pass": true
+  },
+  {
+   "label": "Only failed SOL removed, other lines retained",
+   "pass": true
+  },
+  {
+   "label": "FLOKI rules exclude samples",
+   "pass": true
+  },
+  {
+   "label": "Reset clears practice state",
+   "pass": true
+  },
+  {
+   "label": "Scenario can be picked before funding",
+   "pass": true
+  },
+  {
+   "label": "Deliberate shortage example stays short",
+   "pass": true
+  },
+  {
+   "label": "Health · Demo shortage",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 11
+   }
+  }
+ ],
+ "errors": [],
+ "pages": []
+}

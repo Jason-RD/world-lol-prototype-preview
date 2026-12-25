@@ -1,0 +1,86 @@
+[
+ {
+  "id": "Z1",
+  "line": "The chart of a coin",
+  "how": "Moved the mouse over the line, then over the candles",
+  "ok": true,
+  "saw": "Mar 26, 10:41 PM MT: $85.15 | Oct 2, 11:41 PM MT: $118.77 | Sep 24: open $114.99, high $117.76, low $112.49, close $117.03"
+ },
+ {
+  "id": "Z2",
+  "line": "The chart of a perp market",
+  "how": "Rested the mouse on it, then dragged it to the right",
+  "ok": true,
+  "saw": "starts at 2:00 PM, then at 3:30 AM"
+ },
+ {
+  "id": "Z3",
+  "line": "The keys of the trade screen: U, D, 1 to 5, Enter, F, Esc",
+  "how": "Pressed U, 4, Enter for a moment, held Enter, F once, F again, D, Esc",
+  "ok": true,
+  "saw": "{\"lev\":10,\"short\":0,\"held\":1,\"F\":1,\"FF\":0}"
+ },
+ {
+  "id": "Z5",
+  "line": "Drag the Win and the Stop line",
+  "how": "Dragged Win up, then Stop above the price",
+  "ok": true,
+  "saw": "Win 1544.61 to 1550.14. Stop stays at 1491.2: “For Long, set Win above entry and Stop below. Reverse them for Short.”"
+ },
+ {
+  "id": "Z7",
+  "line": "The slash key opens the search, arrows and Enter choose, Esc closes",
+  "how": "Typed / aav, arrow down, Enter. Then / and Esc",
+  "ok": true,
+  "saw": "#/coin/aave"
+ },
+ {
+  "id": "Z8",
+  "line": "The slider of Sell",
+  "how": "Pressed it at a third of its length, then the right arrow key",
+  "ok": true,
+  "saw": "30% to 31%"
+ },
+ {
+  "id": "Z9",
+  "line": "The Back button of the browser",
+  "how": "Opened a coin from a row, then went back",
+  "ok": true,
+  "saw": "left at 460, back at 460"
+ },
+ {
+  "id": "Z10",
+  "line": "Load the page again",
+  "how": "Loaded the checkout again",
+  "ok": true,
+  "saw": "the cart and the wallet are still there: dogwifcoin $50, aave $100, aero $50, pancakeswap-token $50"
+ },
+ {
+  "id": "Z11",
+  "line": "The device switches to dark, and back",
+  "how": "Switched the device",
+  "ok": true,
+  "saw": "#FBFAF6 to #131118"
+ },
+ {
+  "id": "Z12",
+  "line": "Close a window without its X",
+  "how": "Pressed Esc, opened it again, pressed beside it",
+  "ok": true,
+  "saw": "the cursor is back on the button that opened it (rows.arrange)"
+ },
+ {
+  "id": "Z13",
+  "line": "Move a row sideways",
+  "how": "Pressed the arrow at its right end, then the one at its left end",
+  "ok": true,
+  "saw": "0 to 1150 to 0"
+ },
+ {
+  "id": "hands errors",
+  "line": "No script error in this part",
+  "how": "",
+  "ok": true,
+  "saw": "0"
+ }
+]

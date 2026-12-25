@@ -1,0 +1,836 @@
+{
+  "errors": [],
+  "badTop": [
+    "XUSD",
+    "TUSD",
+    "ULTIMA",
+    "Q",
+    "USDQ",
+    "TLM",
+    "USYC",
+    "USDF",
+    "USDAT",
+    "PROM",
+    "WM",
+    "CX"
+  ],
+  "changes": [
+    [
+      "USDT",
+      "solana",
+      "ethereum",
+      634357
+    ],
+    [
+      "HTX",
+      "ethereum",
+      "bnb",
+      3036
+    ]
+  ],
+  "openings": [
+    {
+      "k": "home",
+      "window": 0,
+      "items": [
+        "ENA",
+        "BTC",
+        "SOL",
+        "ONDO",
+        "ETH"
+      ]
+    },
+    {
+      "k": "home",
+      "window": 1,
+      "items": [
+        "LDO",
+        "ENA",
+        "USELESS",
+        "LINK",
+        "VIRTUAL"
+      ]
+    },
+    {
+      "k": "home",
+      "window": 2,
+      "items": [
+        "SOL",
+        "ETH",
+        "BTC",
+        "PUMP",
+        "LINK"
+      ]
+    },
+    {
+      "k": "blue-chips",
+      "window": 0,
+      "items": [
+        "BTC",
+        "ETH",
+        "ENA",
+        "SOL",
+        "HYPE"
+      ]
+    },
+    {
+      "k": "blue-chips",
+      "window": 1,
+      "items": [
+        "ENA",
+        "LINK",
+        "MORPHO",
+        "BTC",
+        "ETH"
+      ]
+    },
+    {
+      "k": "blue-chips",
+      "window": 2,
+      "items": [
+        "SOL",
+        "ETH",
+        "BTC",
+        "LINK",
+        "UNI"
+      ]
+    },
+    {
+      "k": "layer-1",
+      "window": 0,
+      "items": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "HYPE",
+        "AIOZ"
+      ]
+    },
+    {
+      "k": "layer-1",
+      "window": 1,
+      "items": [
+        "AIOZ",
+        "BTC",
+        "ETH",
+        "SOL",
+        "HYPE"
+      ]
+    },
+    {
+      "k": "layer-1",
+      "window": 2,
+      "items": [
+        "SOL",
+        "ETH",
+        "BTC",
+        "AIOZ",
+        "INJ"
+      ]
+    },
+    {
+      "k": "memes",
+      "window": 0,
+      "items": [
+        "B",
+        "TRUMP",
+        "WIF",
+        "PENGU",
+        "BONK"
+      ]
+    },
+    {
+      "k": "memes",
+      "window": 1,
+      "items": [
+        "BIRB",
+        "SPX",
+        "MARSCOIN",
+        "TRUMP",
+        "SHIB"
+      ]
+    },
+    {
+      "k": "memes",
+      "window": 2,
+      "items": [
+        "TRUMP",
+        "BROCCOLI",
+        "SHIB",
+        "WIF",
+        "PENGU"
+      ]
+    },
+    {
+      "k": "memes",
+      "window": 3,
+      "items": [
+        "TRUMP",
+        "WIF",
+        "PENGU",
+        "SHIB",
+        "BONK"
+      ]
+    },
+    {
+      "k": "ai",
+      "window": 0,
+      "items": [
+        "VVV",
+        "RENDER",
+        "VIRTUAL",
+        "AIOZ",
+        "VELVET"
+      ]
+    },
+    {
+      "k": "ai",
+      "window": 1,
+      "items": [
+        "AIOZ",
+        "VIRTUAL",
+        "VVV",
+        "RENDER",
+        "VELVET"
+      ]
+    },
+    {
+      "k": "ai",
+      "window": 2,
+      "items": [
+        "VVV",
+        "RENDER",
+        "VIRTUAL",
+        "AIOZ",
+        "VELVET"
+      ]
+    },
+    {
+      "k": "defi",
+      "window": 0,
+      "items": [
+        "HYPE",
+        "LINK",
+        "ENA",
+        "ONDO",
+        "JTO"
+      ]
+    },
+    {
+      "k": "defi",
+      "window": 1,
+      "items": [
+        "LDO",
+        "ENA",
+        "LINK",
+        "MORPHO",
+        "JTO"
+      ]
+    },
+    {
+      "k": "defi",
+      "window": 2,
+      "items": [
+        "PUMP",
+        "LINK",
+        "COMP",
+        "UNI",
+        "JUP"
+      ]
+    },
+    {
+      "k": "rwa",
+      "window": 0,
+      "items": [
+        "XAUT",
+        "PAXG",
+        "ONDO",
+        "LINK",
+        "QNT"
+      ]
+    },
+    {
+      "k": "rwa",
+      "window": 1,
+      "items": [
+        "LINK",
+        "ONDO",
+        "INJ",
+        "QNT",
+        "SYRUP"
+      ]
+    },
+    {
+      "k": "rwa",
+      "window": 2,
+      "items": [
+        "LINK",
+        "ONDO",
+        "QNT",
+        "INJ",
+        "SYRUP"
+      ]
+    },
+    {
+      "k": "stocks",
+      "window": 0,
+      "items": [
+        "BNCB",
+        "ANTB",
+        "SPCXC",
+        "COINX",
+        "MSTRC"
+      ]
+    },
+    {
+      "k": "stocks",
+      "window": 1,
+      "items": [
+        "ANTB",
+        "BNCB",
+        "SPCXB",
+        "MSTRC",
+        "CRCLB"
+      ]
+    },
+    {
+      "k": "stocks",
+      "window": 2,
+      "items": [
+        "ANTB",
+        "BNCB",
+        "SPCXB",
+        "COINX",
+        "CRCLB"
+      ]
+    },
+    {
+      "k": "gaming",
+      "window": 0,
+      "items": [
+        "SUPER",
+        "CHZ",
+        "DOOD",
+        "HUNT"
+      ]
+    },
+    {
+      "k": "gaming",
+      "window": 1,
+      "items": [
+        "DOOD",
+        "HUNT",
+        "SUPER",
+        "CHZ"
+      ]
+    },
+    {
+      "k": "gaming",
+      "window": 2,
+      "items": [
+        "DOOD",
+        "HUNT",
+        "SUPER",
+        "CHZ"
+      ]
+    },
+    {
+      "k": "solana",
+      "window": 0,
+      "items": [
+        "SOL",
+        "PUMP",
+        "JTO",
+        "USELESS",
+        "RENDER"
+      ]
+    },
+    {
+      "k": "solana",
+      "window": 1,
+      "items": [
+        "USELESS",
+        "JTO",
+        "SOL",
+        "PUMP",
+        "JUP"
+      ]
+    },
+    {
+      "k": "solana",
+      "window": 2,
+      "items": [
+        "SOL",
+        "PUMP",
+        "TRUMP",
+        "JUP",
+        "RAY"
+      ]
+    },
+    {
+      "k": "base",
+      "window": 0,
+      "items": [
+        "VVV",
+        "MORPHO",
+        "VIRTUAL",
+        "BIO",
+        "ZEN"
+      ]
+    },
+    {
+      "k": "base",
+      "window": 1,
+      "items": [
+        "VIRTUAL",
+        "MORPHO",
+        "VVV",
+        "BIO",
+        "DRV"
+      ]
+    },
+    {
+      "k": "base",
+      "window": 2,
+      "items": [
+        "VVV",
+        "MORPHO",
+        "DRV",
+        "ZEN",
+        "VIRTUAL"
+      ]
+    },
+    {
+      "k": "stablecoins",
+      "window": 0,
+      "items": [
+        "USDT",
+        "USDC",
+        "USD1",
+        "RLUSD",
+        "USDS"
+      ]
+    },
+    {
+      "k": "infrastructure",
+      "window": 0,
+      "items": [
+        "LINK",
+        "QNT",
+        "STRK",
+        "LDO",
+        "RENDER"
+      ]
+    },
+    {
+      "k": "infrastructure",
+      "window": 1,
+      "items": [
+        "AIOZ",
+        "LDO",
+        "LINK",
+        "B2",
+        "STRK"
+      ]
+    },
+    {
+      "k": "infrastructure",
+      "window": 2,
+      "items": [
+        "LINK",
+        "B2",
+        "DRV",
+        "STRK",
+        "LDO"
+      ]
+    },
+    {
+      "k": "ethereum",
+      "window": 0,
+      "items": [
+        "ETH",
+        "LINK",
+        "ENA",
+        "ONDO",
+        "LDO"
+      ]
+    },
+    {
+      "k": "ethereum",
+      "window": 1,
+      "items": [
+        "AIOZ",
+        "LDO",
+        "ENA",
+        "LINK",
+        "ETH"
+      ]
+    },
+    {
+      "k": "ethereum",
+      "window": 2,
+      "items": [
+        "ETH",
+        "LINK",
+        "COMP",
+        "UNI",
+        "ENA"
+      ]
+    },
+    {
+      "k": "bnb",
+      "window": 0,
+      "items": [
+        "ASTER",
+        "CAKE",
+        "BROCCOLI",
+        "B2",
+        "TWT"
+      ]
+    },
+    {
+      "k": "bnb",
+      "window": 1,
+      "items": [
+        "B2",
+        "ASTER",
+        "CAKE",
+        "BROCCOLI",
+        "TWT"
+      ]
+    },
+    {
+      "k": "bnb",
+      "window": 2,
+      "items": [
+        "B2",
+        "MUBARAK",
+        "CAKE",
+        "ASTER",
+        "TWT"
+      ]
+    },
+    {
+      "k": "hyperevm",
+      "window": 0,
+      "items": [
+        "HYPE",
+        "DRV",
+        "PURR"
+      ]
+    },
+    {
+      "k": "hyperevm",
+      "window": 1,
+      "items": [
+        "HYPE",
+        "DRV",
+        "PURR"
+      ]
+    },
+    {
+      "k": "hyperevm",
+      "window": 2,
+      "items": [
+        "HYPE",
+        "DRV",
+        "PURR"
+      ]
+    },
+    {
+      "k": "robinhood",
+      "window": 0,
+      "items": [
+        "VIRTUAL",
+        "PONS",
+        "AI",
+        "UNI",
+        "LIT"
+      ]
+    },
+    {
+      "k": "robinhood",
+      "window": 1,
+      "items": [
+        "VIRTUAL",
+        "PONS",
+        "AI",
+        "UNI",
+        "LIT"
+      ]
+    },
+    {
+      "k": "robinhood",
+      "window": 2,
+      "items": [
+        "UNI",
+        "PONS",
+        "AI",
+        "LIT",
+        "VIRTUAL"
+      ]
+    },
+    {
+      "k": "solana-memes",
+      "window": 0,
+      "items": [
+        "TRUMP",
+        "WIF",
+        "PENGU",
+        "BONK",
+        "USELESS"
+      ]
+    },
+    {
+      "k": "solana-memes",
+      "window": 1,
+      "items": [
+        "BIRB",
+        "TRUMP",
+        "WIF",
+        "PENGU",
+        "BONK"
+      ]
+    },
+    {
+      "k": "solana-memes",
+      "window": 2,
+      "items": [
+        "TRUMP",
+        "WIF",
+        "PENGU",
+        "BONK",
+        "USELESS"
+      ]
+    },
+    {
+      "k": "solana-memes",
+      "window": 3,
+      "items": [
+        "TRUMP",
+        "WIF",
+        "PENGU",
+        "BONK",
+        "FARTCOIN"
+      ]
+    },
+    {
+      "k": "layer-2",
+      "window": 0,
+      "items": [
+        "STRK",
+        "DRV",
+        "B2",
+        "MERL",
+        "FHE"
+      ]
+    },
+    {
+      "k": "layer-2",
+      "window": 1,
+      "items": [
+        "B2",
+        "STRK",
+        "DRV",
+        "MERL",
+        "FHE"
+      ]
+    },
+    {
+      "k": "layer-2",
+      "window": 2,
+      "items": [
+        "B2",
+        "DRV",
+        "STRK",
+        "MERL",
+        "FHE"
+      ]
+    },
+    {
+      "k": "dex",
+      "window": 0,
+      "items": [
+        "HYPE",
+        "UNI",
+        "PUMP",
+        "CAKE",
+        "LIT"
+      ]
+    },
+    {
+      "k": "dex",
+      "window": 1,
+      "items": [
+        "HYPE",
+        "UNI",
+        "PUMP",
+        "ASTER",
+        "LIT"
+      ]
+    },
+    {
+      "k": "dex",
+      "window": 2,
+      "items": [
+        "PUMP",
+        "UNI",
+        "JUP",
+        "RAY",
+        "CAKE"
+      ]
+    },
+    {
+      "k": "perp-dexs",
+      "window": 0,
+      "items": [
+        "HYPE",
+        "ASTER",
+        "CAKE",
+        "LIT",
+        "RAY"
+      ]
+    },
+    {
+      "k": "perp-dexs",
+      "window": 1,
+      "items": [
+        "HYPE",
+        "ASTER",
+        "LIT",
+        "JUP",
+        "CAKE"
+      ]
+    },
+    {
+      "k": "perp-dexs",
+      "window": 2,
+      "items": [
+        "JUP",
+        "RAY",
+        "DRV",
+        "CAKE",
+        "ASTER"
+      ]
+    },
+    {
+      "k": "lending",
+      "window": 0,
+      "items": [
+        "MORPHO",
+        "AAVE",
+        "COMP",
+        "SYRUP",
+        "KMNO"
+      ]
+    },
+    {
+      "k": "lending",
+      "window": 1,
+      "items": [
+        "MORPHO",
+        "COMP",
+        "SYRUP",
+        "KMNO",
+        "OHM"
+      ]
+    },
+    {
+      "k": "lending",
+      "window": 2,
+      "items": [
+        "COMP",
+        "MORPHO",
+        "SYRUP",
+        "KMNO",
+        "OHM"
+      ]
+    },
+    {
+      "k": "ai-agents",
+      "window": 0,
+      "items": [
+        "VVV",
+        "VIRTUAL",
+        "COOKIE",
+        "KITE",
+        "TRAC"
+      ]
+    },
+    {
+      "k": "ai-agents",
+      "window": 1,
+      "items": [
+        "VIRTUAL",
+        "COOKIE",
+        "VVV",
+        "KITE",
+        "TRAC"
+      ]
+    },
+    {
+      "k": "ai-agents",
+      "window": 2,
+      "items": [
+        "VVV",
+        "COOKIE",
+        "VIRTUAL",
+        "KITE",
+        "TRAC"
+      ]
+    },
+    {
+      "k": "depin",
+      "window": 0,
+      "items": [
+        "RENDER",
+        "GEOD",
+        "AIOZ",
+        "TRAC"
+      ]
+    },
+    {
+      "k": "depin",
+      "window": 1,
+      "items": [
+        "AIOZ",
+        "RENDER",
+        "GEOD",
+        "TRAC"
+      ]
+    },
+    {
+      "k": "depin",
+      "window": 2,
+      "items": [
+        "RENDER",
+        "AIOZ",
+        "GEOD",
+        "TRAC"
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "source": "usdt-bnb",
+      "canPay": true,
+      "amount": 10000,
+      "total": 10171,
+      "problem": false
+    },
+    {
+      "source": "mix",
+      "canPay": true,
+      "amount": 10000,
+      "total": 10171,
+      "problem": false
+    },
+    {
+      "source": "usdc-solana",
+      "canPay": true,
+      "amount": 3700,
+      "total": 3780,
+      "problem": false
+    }
+  ]
+}

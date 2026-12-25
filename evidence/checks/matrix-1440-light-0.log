@@ -1,0 +1,4 @@
+parts/1440-light-0.json { tile: 46, quick: 46, search: 46, cart: 46, coin: 46 } 0 0 0
+parts/1440-light-4.json { tile: 46, quick: 46, search: 46, cart: 46, coin: 46 } 0 0 0
+parts/1440-light-8.json { tile: 46, quick: 46, search: 46, cart: 46, coin: 46 } 0 0 0
+parts/1440-light-12.json { tile: 45, quick: 45, search: 45, cart: 45, coin: 45 } 0 0 0

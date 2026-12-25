@@ -1,0 +1,50 @@
+/* the tray: the cart in reach on every page of the shop. Dark in both themes, so it never reads as part of the page */
+.w-tray { position: fixed; z-index: 25; right: 0; bottom: 20px; left: 0; width: max-content; min-width: 520px; max-width: calc(100% - 32px); margin: 0 auto; border-radius: 28px; background: var(--tray); color: var(--tray-ink); --pile-ring: var(--tray); --ring: var(--highlight); box-shadow: 0 18px 44px var(--tray-lift), 0 0 0 1px var(--tray-edge); } .w-tray__row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 10px 10px 14px; } .w-tray__open { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 0; border: 0; border-radius: 24px; background: transparent; color: inherit; text-align: left; } .w-tray .w-pile__n { background: var(--tray-2); color: var(--tray-ink); } .w-tray__sum { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; } .w-tray__sum b { font: 800 1.375rem/1.1 var(--font-display); letter-spacing: -.02em; } .w-tray__sum small { color: var(--tray-soft); font-size: var(--t-13); white-space: nowrap; } .w-tray__sum .w-tray__short { display: none; }
+.w-tray__lol { display: flex; align-items: center; gap: 8px; padding: 0 4px 0 14px; border-left: 1px solid var(--tray-2); line-height: 1.1; } .w-tray__lol b { display: block; font: 800 1.125rem/1.1 var(--font-display); } .w-tray__lol small { color: var(--tray-soft); font-size: var(--t-13); white-space: nowrap; }
+.w-tray__new { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 8px 0 18px; border-bottom: 1px solid var(--tray-2); font-size: 15px; font-weight: 600; } .w-tray__new > .w-i { color: var(--up-night); } .w-tray__new > span { flex: 1; min-width: 0; padding: 10px 0; } .w-tray__new button { min-height: 44px; padding: 0 14px; border: 0; background: transparent; color: var(--highlight); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } .w-tray__new:last-child { border: 0; }
+@media (prefers-reduced-motion: no-preference) { .w-tray { animation: w-tray .28s cubic-bezier(.2, 1.2, .4, 1); } @keyframes w-tray { from { transform: translateY(120%); } } }
+@container wl (max-width: 719px) { .w-tray { right: 8px; bottom: calc(68px + env(safe-area-inset-bottom)); left: 8px; width: auto; min-width: 0; max-width: none; border-radius: 24px; } .w-tray__row { gap: 8px; padding: 8px; } .w-tray__open { gap: 10px; min-width: 0; } .w-tray .w-pile > .w-coin, .w-tray .w-pile__n { --cs: 32px; } .w-tray .w-pile > :nth-child(n + 3) { display: none; } .w-tray .w-pile > * + * { margin-left: -14px; } .w-tray__sum b { font-size: 1.125rem; } .w-tray__sum .w-tray__long { display: none; } .w-tray__sum .w-tray__short { display: block; } .w-tray__lol { padding: 0 2px 0 8px; gap: 5px; } .w-tray__lol .w-lolpic { width: 20px; height: 20px; } .w-tray__lol b { font-size: 1rem; } .w-tray__lol small { font-size: .72rem; } .w-tray .w-btn--main { padding: 0 14px; } .w-mix--tray { margin: 8px 14px 0; } .w-tray__new { padding: 0 4px 0 14px; font-size: var(--t-14); } }
+@container wl (max-width: 384px) { .w-tray__lol .w-lolpic { display: none; } .w-tray__open { gap: 6px; } } @container wl (max-width: 339px) { .w-tray .w-pile { display: none; } .w-tray__open { padding-left: 6px; } }
+/* on the cart, the checkout and the trading pages only the line with Undo comes up, above whatever stands at the bottom there */
+.w-tray--note { min-width: 0; border-radius: 23px; } @container wl (max-width: 719px) { body:is([data-page="cart"], [data-page="sell"], [data-page="swap"], [data-page="rebalance"], [data-page="perp"]) .w-tray--note { bottom: calc(144px + env(safe-area-inset-bottom)); } }
+:root[data-shot="full"] .w-tray { position: static; }
+/* Reserve real scroll space as well as focus clearance at the dock. */
+body:has(.w-tray:not(.w-tray--note)) #main{padding-bottom:96px}
+html:has(.w-tray){scroll-padding-bottom:calc(152px + env(safe-area-inset-bottom))}
+@container wl (max-width:719px){
+ body:is([data-page=checkout],[data-page=cart]) #main{padding-bottom:156px}
+ body[data-page=cart]:has(.w-cobar) .w-tray--note{animation:none}
+ body[data-page=cart]:has(.w-tray--note) #main{padding-bottom:210px}
+ body[data-page=checkout] .w-cobar{gap:6px;padding-left:12px}
+ body[data-page=checkout] .w-cobar .w-btn{padding:0 12px;min-height:48px;font-size:14px}
+ body[data-page=checkout] .w-cobar:has([data-testid=pay]) small{white-space:nowrap}
+ body[data-page=checkout] .w-cobar:has([data-testid=pay]) b{font-size:16px}
+ #sellgate{scroll-margin-block:16px}
+}
+/* The scrollport ends above the dock. Nothing scrolls behind its rounded corners. */
+html:not([data-shot=full]) body[data-docked] .wl{
+ min-height:0;height:calc(100dvh - var(--dock));overflow-y:auto;scroll-padding-block:78px 16px
+}
+body[data-docked]{background:var(--paper)}
+body[data-docked] .w-tabs{position:fixed;left:0;right:0}
+body[data-docked] .w-foot::after{display:none!important}
+@container wl (max-width:719px){
+ body[data-docked] .balance-card,body[data-docked] .w-ck--you .w-lolbox{padding:14px}
+ body[data-docked] .balance-fig li{padding-block:3px}
+ body[data-docked] .balance-fig{margin-top:6px}
+ body[data-docked] .balance-number{margin-top:4px}
+ body[data-docked] .w-ck--you .w-lolbox{gap:8px}
+ body[data-docked] .w-lolbox .rebate-details{padding-top:6px}
+ body[data-docked][data-page=portfolio] .w-crumbs{display:none}
+ body[data-docked][data-page=portfolio] #main{padding-top:14px}
+}
+body[data-docked] .w-tray{animation:none}
+@container wl (max-width:719px){
+ body[data-docked][data-page=portfolio] .w-youb{margin-top:clamp(18px,6vh,54px)}
+}
+/* A scroll container cannot query its own inline size. Keep focus navigation
+   clear of the phone purchase bar as well as reserving the end of the bill. */
+@media(max-width:719px){
+ html:not([data-shot=full]) body[data-docked]:is([data-page=cart],[data-page=checkout]) .wl{scroll-padding-bottom:156px}
+ body[data-docked][data-page=cart]:has(.w-tray--note) .wl{scroll-padding-bottom:210px}
+}

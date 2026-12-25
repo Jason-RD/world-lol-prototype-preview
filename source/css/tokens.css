@@ -1,0 +1,78 @@
+/* world.lol design v3: every color and size. Names that the store already has (packages/ui/src/tokens.ts) are kept and
+   only their values change. New names are listed at the end of tokens.json. Light is the default. Dark shows only when the
+   shopper's device is dark, or when the shopper picks it in the footer. There is no orange in either. */
+:root {
+  color-scheme: light;
+  --paper: #FBFAF6; --surface: #FFFFFF; --paper-2: #F3F0EA; --shelf: #F3F0EA; --shelf-2: #EAE4D7; --idle: #DAD8D4; --idle-ink: #4A4752;
+  --line: #E3DED2; --edge: #77737F; --slip: #1B1A1F;
+  --ink: #1B1A1F; --muted: #585561; --subtle: #636070;
+  --rail: #E5203F; --ball: #E5203F; --action: #CC1A36; --action-press: #A8142C; --action-ink: #FFFFFF;
+  --chip: #FFFFFF;
+  --up: #0B6B39; --up-wash: #E0F3E7; --down: #A3155A; --down-wash: #FBE4EF; --good: #0B6B39; --bad: #A3155A;
+  --warn: #961831; --warn-wash: #FCE8ED; --warn-edge: #BC314D;
+  --highlight: #F3F0EA; --highlight-ink: #1B1A1F; --cream: #F3F0EA;
+  --flip: #1B1A1F; --flip-ink: #FFFFFF; --flip-soft: #C9C6D1; --seg: #FFFFFF; --seg-ink: #1B1A1F;
+  --scrim: rgba(27, 26, 31, .46); --pop-shadow-color: rgba(27, 26, 31, .16);
+  --stage: #F3F0EA; --stage-ink: #3C3A44; --tile-backing: #FFFFFF;
+  /* new names */
+  --demo: #2B2735; --demo-ink: #FFFFFF; --demo-line: #6B6679;
+  --rail-plate: #1B1A1F; --rail-ink: #FFFFFF; --rail-soft: #C9C6D1;
+  --bill-paper: #FFFFFF; --bill-ink: #1B1A1F; --bill-muted: #585561; --bill-line: #CFC9BC; --bill-wash: #F7F4EE; --bill-warn: #961831; --bill-warn-wash: #FCE8ED; --bill-good: #0B6B39; --lol-ring: rgba(27, 26, 31, 0);
+  --card-shadow: rgba(27, 26, 31, .07); --coin-in: rgba(27, 26, 31, .12); --night: #131118; --night-2: #1F1C27; --night-ink: #FFFFFF; --night-soft: #C9C6D1; --up-night: #63D491; --down-night: #FF85AA;
+  --ring: #1B1A1F;
+  /* the same in light and dark: the fourteen paints of the coins, the white plates that lie on them, the tray, the candles, the wall */
+  --grape-1: #7C3AED; --grape-2: #4A1D9E; --indigo-1: #4B57E3; --indigo-2: #262C93; --cobalt-1: #1B5CFF; --cobalt-2: #0A2E9E; --teal-1: #0A7F78; --teal-2: #054642;
+  --leaf-1: #1C8141; --leaf-2: #0B4723; --plum-1: #A82F86; --plum-2: #5E1450; --graphite-1: #55515F; --graphite-2: #24212C; --sun-1: #FAE6EE; --sun-2: #F3F0EA;
+  --mint-1: #C6F8E3; --mint-2: #74E6C1; --lime-1: #C4F5E5; --lime-2: #83DBCE; --sky-1: #CDEBFF; --sky-2: #82CBFF; --lilac-1: #E8DEFF; --lilac-2: #BFA8FF;
+  --blush-1: #FFDCE9; --blush-2: #FF9FC4; --sand-1: #E9ECEF; --sand-2: #B4C4DB;
+  --plate: #FFFFFF; --plate-ink: #1B1A1F; --plate-soft: #585561; --plate-up: #0B6B39; --plate-down: #A3155A; --glass: rgba(255, 255, 255, .2); --glass-dark: rgba(0, 0, 0, .2); --lift-1: rgba(27, 26, 31, .15);
+  --tray: #1B1A1F; --tray-ink: #FFFFFF; --tray-soft: #C9C6D1; --tray-2: #3A3743; --tray-edge: rgba(255, 255, 255, .16); --tray-lift: rgba(0, 0, 0, .34); --lol-ring-night: #6E6878;
+  /* the line of a chart takes the color of the number beside it. On the seven dark paints it is light, on the seven light ones dark: 3.2 to 1 or better on all fourteen */
+  --line-up-dark: #8DF7B8; --line-down-dark: #FFC4DA; --line-up-light: #0B6B39; --line-down-light: #A3155A;
+  --long: #0B6B39; --short: #A3155A; --long-night: #2FA866; --short-night: #D83A86;
+  --candle-up: #0E8A4A; --candle-down: #C2246F; --flow-rest-ink: rgba(27, 26, 31, .24); --flow-rest-white: rgba(255, 255, 255, .34);
+  --wall-up-1: #1A5A38; --wall-up-2: #177142; --wall-up-3: #0E8648; --wall-down-1: #7A2350; --wall-down-2: #9C1F5C; --wall-down-3: #BE1B68; --wall-flat: #4A4655;
+  --font-display: "Bricolage Grotesque", "Arial Black", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-body: Figtree, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --t-13: .8125rem; --t-14: .875rem; --t-16: 1rem; --t-18: 1.125rem; --t-22: 1.375rem; --t-28: 1.75rem; --t-44: 2.75rem;
+  --r-1: 10px; --r-2: 16px; --r-3: 24px; --r-pill: 999px;
+  --tap: 44px; --page: 1312px; --pad: 16px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #131118; --surface: #1F1C27; --paper-2: #1A1821; --shelf: #1A1821; --shelf-2: #2B2735;
+  --line: #35303F; --edge: #918BA0; --slip: #918BA0;
+  --ink: #F3F0EA; --muted: #BDB7C9; --subtle: #ADA7BA;
+  --rail: #E5203F; --ball: #E5203F; --action: #CC1A36; --action-press: #E5203F; --action-ink: #FFFFFF;
+  --chip: #1F1C27;
+  --up: #63D491; --up-wash: #143222; --down: #FF85AA; --down-wash: #3C182A; --good: #63D491; --bad: #FF85AA;
+  --warn: #F3F0EA; --warn-wash: #371B27; --warn-edge: #CA657C;
+  --highlight: #F3F0EA; --highlight-ink: #1B1A1F; --cream: #2B2735; --idle: #45414F; --idle-ink: #D8D4E2;
+  --flip: #F3F0EA; --flip-ink: #131118; --flip-soft: #585561; --seg: #F3F0EA; --seg-ink: #131118;
+  --scrim: rgba(0, 0, 0, .62); --pop-shadow-color: rgba(0, 0, 0, .5);
+  --stage: #0C0B10; --stage-ink: #BDB7C9; --tile-backing: #1F1C27;
+  --rail-plate: #131118; --rail-ink: #FFFFFF; --rail-soft: #BDB7C9;
+  --bill-paper: #F3F0EA; --bill-ink: #1B1A1F; --bill-muted: #55525E; --bill-line: #C6BFB0; --bill-wash: #E8E3D8; --bill-warn: #6B4100; --bill-warn-wash: #FCE8ED; --bill-good: #0B6335; --lol-ring: #6E6878;
+  --card-shadow: rgba(0, 0, 0, .3); --coin-in: rgba(255, 255, 255, .22); --night: #0C0B10; --night-2: #1A1821; --night-ink: #FFFFFF; --night-soft: #C9C6D1; --up-night: #63D491; --down-night: #FF85AA;
+  --ring: #F3F0EA;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #131118; --surface: #1F1C27; --paper-2: #1A1821; --shelf: #1A1821; --shelf-2: #2B2735;
+    --line: #35303F; --edge: #918BA0; --slip: #918BA0;
+    --ink: #F3F0EA; --muted: #BDB7C9; --subtle: #ADA7BA;
+    --rail: #E5203F; --ball: #E5203F; --action: #CC1A36; --action-press: #E5203F; --action-ink: #FFFFFF;
+    --chip: #1F1C27;
+    --up: #63D491; --up-wash: #143222; --down: #FF85AA; --down-wash: #3C182A; --good: #63D491; --bad: #FF85AA;
+    --warn: #F3F0EA; --warn-wash: #371B27; --warn-edge: #CA657C;
+    --highlight: #F3F0EA; --highlight-ink: #1B1A1F; --cream: #2B2735; --idle: #45414F; --idle-ink: #D8D4E2;
+    --flip: #F3F0EA; --flip-ink: #131118; --flip-soft: #585561; --seg: #F3F0EA; --seg-ink: #131118;
+    --scrim: rgba(0, 0, 0, .62); --pop-shadow-color: rgba(0, 0, 0, .5);
+    --stage: #0C0B10; --stage-ink: #BDB7C9; --tile-backing: #1F1C27;
+    --rail-plate: #131118; --rail-ink: #FFFFFF; --rail-soft: #BDB7C9;
+    --bill-paper: #F3F0EA; --bill-ink: #1B1A1F; --bill-muted: #55525E; --bill-line: #C6BFB0; --bill-wash: #E8E3D8; --bill-warn: #6B4100; --bill-warn-wash: #FCE8ED; --bill-good: #0B6335; --lol-ring: #6E6878;
+    --card-shadow: rgba(0, 0, 0, .3); --coin-in: rgba(255, 255, 255, .22); --night: #0C0B10; --night-2: #1A1821; --night-ink: #FFFFFF; --night-soft: #C9C6D1; --up-night: #63D491; --down-night: #FF85AA;
+    --ring: #F3F0EA;
+  }
+}

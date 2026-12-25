@@ -1,0 +1,65 @@
+[
+ {
+  "id": "D1",
+  "line": "Network choice",
+  "how": "Chose each network of Aave",
+  "ok": true,
+  "saw": "solana Raydium; ethereum Uniswap; bnb Uniswap; base Uniswap"
+ },
+ {
+  "id": "D2",
+  "line": "Amounts, preset and your own",
+  "how": "Pressed all presets, typed 137, then 3",
+  "ok": true,
+  "saw": "$10 gives 0.1115, $25 gives 0.2788, $50 gives 0.5577, $100 gives 1.12, $250 gives 2.79; $137 gives 1.53; 3 becomes 5, the least"
+ },
+ {
+  "id": "D2b",
+  "line": "The estimate comes from the quote, never from dollars divided by the price",
+  "how": "Typed 250 on HOT, whose pools hold $50,184",
+  "ok": true,
+  "saw": "the quote says 887,452, dollars divided by the price would say 894,582: 0.8% less, and at least 883,015"
+ },
+ {
+  "id": "D3",
+  "line": "Price history 24H, 7D, 30D, 1Y and candles",
+  "how": "Pressed all five",
+  "ok": true,
+  "saw": "62,62,62,62,2"
+ },
+ {
+  "id": "D4",
+  "line": "Whales tab: long and short dollars of all whales and of the winners, with source and time",
+  "how": "Pressed Whales",
+  "ok": true,
+  "saw": "All whales 55% short $14.8M long 77 wallets $18.2M short 69 wallets Winners, the best tenth over 30 days 76% short $3.64M long 10 "
+ },
+ {
+  "id": "D5",
+  "line": "Link to the perp",
+  "how": "Pressed it",
+  "ok": true,
+  "saw": "Trade AAVE perp 55% short opens /perps/AAVE"
+ },
+ {
+  "id": "D6",
+  "line": "Add to cart, and Learn more on a tile",
+  "how": "Pressed both",
+  "ok": true,
+  "saw": "aave $5; Learn more opens #/coin/hyperliquid"
+ },
+ {
+  "id": "D7",
+  "line": "No Whales tab where Hyperliquid has no such market",
+  "how": "Opened a coin without a market",
+  "ok": true,
+  "saw": "tether: 0 tabs; CAKE: 1 tab"
+ },
+ {
+  "id": "coin errors",
+  "line": "No script error in this part",
+  "how": "",
+  "ok": true,
+  "saw": "0"
+ }
+]

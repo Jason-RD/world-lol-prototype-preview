@@ -1,0 +1,290 @@
+{
+ "width": 1440,
+ "height": 900,
+ "theme": "dark",
+ "checks": [
+  {
+   "label": "Initial Home · five ranked cards",
+   "pass": true,
+   "sample": [
+    "ethena",
+    "bitcoin",
+    "solana",
+    "ondo-finance",
+    "ethereum"
+   ]
+  },
+  {
+   "label": "Cold tiles omit history",
+   "pass": true
+  },
+  {
+   "label": "Shopper copy without override",
+   "pass": true
+  },
+  {
+   "label": "First visible tile matches score leader",
+   "pass": true
+  },
+  {
+   "label": "Health · initial Home",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 29
+   }
+  },
+  {
+   "label": "eth first",
+   "pass": true
+  },
+  {
+   "label": "Unblocked header after Escape",
+   "pass": true
+  },
+  {
+   "label": "xrp first",
+   "pass": true
+  },
+  {
+   "label": "Unblocked header after erase",
+   "pass": true
+  },
+  {
+   "label": "eth first",
+   "pass": true
+  },
+  {
+   "label": "Unblocked header after clear",
+   "pass": true
+  },
+  {
+   "label": "Catalogue and page counts",
+   "pass": true,
+   "sample": [
+    732,
+    24
+   ]
+  },
+  {
+   "label": "Search retains all SpaceX wrappers",
+   "pass": true,
+   "sample": [
+    "spacex-bstocks-tokenized-stock",
+    "spacex-xstocks",
+    "spacex-reality-protocol",
+    "spacex-backpack-securities",
+    "spacex-robinhood-tokenized-stock",
+    "spacex-coinbase-tokenized-stock"
+   ]
+  },
+  {
+   "label": "Returning visitor · BTC in tiles after reload",
+   "pass": true
+  },
+  {
+   "label": "Previously seen BTC persists in table",
+   "pass": true
+  },
+  {
+   "label": "Add toast present before routing",
+   "pass": true
+  },
+  {
+   "label": "Live buyer total and fractional rebate",
+   "pass": true,
+   "sample": {
+    "focusInset": "auto",
+    "gap": null,
+    "h": 0,
+    "label": "Check & Buy · $153.75",
+    "matching": "Check & Buy · $153.75",
+    "reward": "+56.25 LOL",
+    "padding": "72px"
+   }
+  },
+  {
+   "label": "Entry cleared add toast",
+   "pass": true
+  },
+  {
+   "label": "Health · Checkout",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 26
+   }
+  },
+  {
+   "label": "Funding change reprices both buttons",
+   "pass": true,
+   "sample": [
+    "Check & Buy · $153.77",
+    "Check & Buy · $153.77"
+   ]
+  },
+  {
+   "label": "Portfolio keeps original three allocations",
+   "pass": true
+  },
+  {
+   "label": "Health · Portfolio",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 19
+   }
+  },
+  {
+   "label": "Portfolio padding and intact LOL card",
+   "pass": true,
+   "sample": {
+    "tray": 796,
+    "nav": 0,
+    "card": 591.234375,
+    "pane": 786,
+    "padding": "96px"
+   }
+  },
+  {
+   "label": "Treemap clears bottom controls",
+   "pass": true,
+   "sample": {
+    "tree": 646.90625,
+    "tray": 796,
+    "nav": 0,
+    "card": 591.234375,
+    "pane": 786,
+    "padding": "96px"
+   }
+  },
+  {
+   "label": "Portfolio cart shortcut works",
+   "pass": true
+  },
+  {
+   "label": "Health · Trouble checkout",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 23
+   }
+  },
+  {
+   "label": "Trouble wallet automatically uses a funded balance",
+   "pass": true,
+   "sample": "usdt-bnb"
+  },
+  {
+   "label": "Limited wallet recovery",
+   "pass": true,
+   "sample": "Your bill\n\n1 order, 1 signature\n\nCoins\n$100.00\nStore fee\n1% on $50 of memes: $0.50\n0.25% on $50 of other coins: $0.125\n$0.63\nNetwork\nSolana $0.02, Base $0.03\n$0.05\nBridge\nSolana to Base, once\n$0.38\nSOL left for later\nStays in your wallet on Solana, so you can sell\n$0.38\nETH left for later\nStays in your wallet on Base, so you can sell\n$0.30\nYou pay\n$101.74\n\n+62.5 LOL\nestimated reward for this order\n\nSee what is missing\n\nA demo. Nothing real is signed or paid."
+  },
+  {
+   "label": "Wallet change starts checkout at the top",
+   "pass": true,
+   "sample": 0
+  },
+  {
+   "label": "Suggested balance repairs shortage",
+   "pass": true
+  },
+  {
+   "label": "Changed order starts at the top with the four-coin total",
+   "pass": true,
+   "sample": {
+    "bill": "Your bill\n\n1 order, 1 signature\n\nCoins\n$175.00\nStore fee\n1% on $25 of memes: $0.25\n0.25% on $150 of other coins: $0.375\n$0.63\nNetwork\nSolana $0.03, Ethereum $5.60\n$5.63\nBridge\nSolana to Ethereum, once\n$0.38\nYou pay\n$181.64\n\n+62.5 LOL\nestimated reward for this order\n\nCheck & Buy · $181.64\n\nA demo. Nothing real is signed or paid.",
+    "y": 0
+   }
+  },
+  {
+   "label": "Health · Four-coin checkout",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 27
+   }
+  },
+  {
+   "label": "Undo and the cart bar are distinct",
+   "pass": true,
+   "sample": 100
+  },
+  {
+   "label": "Undo restores the order",
+   "pass": true
+  },
+  {
+   "label": "No practice controls in checkout",
+   "pass": true
+  },
+  {
+   "label": "Demo selected 0",
+   "pass": true
+  },
+  {
+   "label": "Signing preview after pass",
+   "pass": true
+  },
+  {
+   "label": "Demo selected 1",
+   "pass": true
+  },
+  {
+   "label": "A timeout blocks signing until retry",
+   "pass": true
+  },
+  {
+   "label": "Signing preview after retry",
+   "pass": true
+  },
+  {
+   "label": "Demo selected 2",
+   "pass": true
+  },
+  {
+   "label": "A failure blocks signing",
+   "pass": true
+  },
+  {
+   "label": "Blocked order points to removal",
+   "pass": true
+  },
+  {
+   "label": "Only failed SOL removed, other lines retained",
+   "pass": true
+  },
+  {
+   "label": "FLOKI rules exclude samples",
+   "pass": true
+  },
+  {
+   "label": "Reset clears practice state",
+   "pass": true
+  },
+  {
+   "label": "Scenario can be picked before funding",
+   "pass": true
+  },
+  {
+   "label": "Deliberate shortage example stays short",
+   "pass": true
+  },
+  {
+   "label": "Health · Demo shortage",
+   "pass": true,
+   "sample": {
+    "overflow": 0,
+    "broken": 0,
+    "images": 22
+   }
+  }
+ ],
+ "errors": [],
+ "pages": []
+}
