@@ -31,14 +31,14 @@
 @container wl (max-width: 379px) { .w-tile__lean { margin-top: 11px; } } @container wl (max-width: 345px) { .w-grid .w-tile__sig { flex-wrap: wrap; gap: 3px; height: auto; min-height: 26px; } .w-grid .w-odd { flex-basis: 100%; } .w-grid .w-tile__px.is-long b { font-size: .9375rem; } .w-grid .w-tile__px.is-xl b { font-size: .8125rem; } .w-grid .w-add--no { font-size: var(--t-13); letter-spacing: -.01em; } .w-grid .w-add--no > .w-i { display: none; } .w-grid .w-add { flex-direction: column; justify-content: center; gap: 0; line-height: 1.2; } .w-grid .w-add__lol { margin: 0; } }
 /* Chart canvas, a single identity line, two price cues and the three readings. */
 .w-tile.p-card{height:300px;border-radius:21px;position:relative;box-shadow:inset 0 0 0 1px #1b1a1f0b;--inset:14px;--plate-tone:var(--pi)}
-.p-picks .w-tile.p-card{height:318px}
+:is(.p-picks,.p-activity) .w-tile.p-card{height:318px}
 .w-tile.p-card::before{opacity:.16;background:repeating-linear-gradient(to bottom,currentColor 0 1px,transparent 1px 33.3%);inset:38% 0 22%;mask-image:linear-gradient(to right,transparent,black 24%,black 76%,transparent)}
 .w-tile.p-card::after{content:'';position:absolute;inset:71% 0 0;background:linear-gradient(transparent,var(--p2) 59%);pointer-events:none}
 .p-card .w-tile__look{cursor:pointer;z-index:2}
 .p-card .w-spark__l{stroke-width:2.75px;opacity:1}
 .p-card .w-spark__a{opacity:.22}
 .p-card .w-spark__e{stroke-width:8px}
-.p-card .two-prices .w-spark__l{stroke-dasharray:5 6}
+
 .p-card .w-new{padding:0;place-content:center;top:14%}
 .p-id,.p-quote,.p-window,.p-stats{position:relative;z-index:1;display:flex;align-items:center;pointer-events:none;margin:0 var(--inset)}
 .p-id{gap:11px;margin-top:13px;margin-right:52px;min-height:36px}
@@ -69,7 +69,7 @@
 .p-stats dd.tight{font-size:12px}
 .p-stats>div:last-child{text-align:right}
 @media(max-width:719px){
- .w-tile.p-card,.p-picks .w-tile.p-card{height:271px;--inset:10px;border-radius:18px}
+ .w-tile.p-card,:is(.p-picks,.p-activity) .w-tile.p-card{height:271px;--inset:10px;border-radius:18px}
  .p-id{margin-top:9px;gap:8px;margin-right:41px;min-height:31px}
  .p-id .w-coin{--cs:26px}
  .p-id h3{font-size:14px}.p-id h3.small{font-size:11px}

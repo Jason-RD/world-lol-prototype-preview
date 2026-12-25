@@ -11,11 +11,11 @@ for theme in light dark; do (
  if [ "$theme" = dark ];then export NODE_OPTIONS="--require=$PWD/evidence/dark-context.cjs";fi
  log=evidence/checks/accept-$theme.log
  code=0
- node pass9-acceptance.js http://127.0.0.1:8765 >"$log" 2>&1 || code=$?
+ P10_CAPTURE=1 node pass10-acceptance.js http://127.0.0.1:8765 >"$log" 2>&1 || code=$?
  echo "$code" >"$log.exit"
  echo "$theme exit $code"
  tail -n 2 "$log"
- [ "$code" = 0 ] && grep -q '^70 of 70 checks passed$' "$log" || exit 1
+ [ "$code" = 0 ] && grep -q '^98 of 98 checks passed$' "$log" || exit 1
 ) & if [ "$theme" = light ];then light=$!;else dark=$!;fi;done
 rc=0
 wait "$light" || rc=1

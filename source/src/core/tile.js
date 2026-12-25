@@ -21,10 +21,23 @@ function mini(id){
 ISL.mini={sig:id=>actSig(id)+':'+S.amt+':'+!!S.declines?.[id]+':'+listingOn(byId[id]),html:mini};
 // Do not substitute the ranking model's guessed pace for a volume measurement.
 const medians=new Map();
-function relative(c,span,p){
+const pace=(c,s)=>s==='d'?c.x1:s==='w'?c.x7:c['pace_'+s];
+export function deck(l,s='w'){
+ const a=l.map(c=>({c,s:short.includes(s)?s:spanFor(c,s)}));
+ const median=!a.slice(0,5).every(x=>Number.isFinite(pace(x.c,x.s)));
+ const tags=['3× volume','2× volume','Heavy buying','Whales long','Volume rising'];
+ const d=a.map(({c,s},i)=>{
+  const p=short.includes(s)?c.intra?.[short.indexOf(s)]:changeOf(c,s),r=pace(c,s),n=c.buys+c.sells;
+  const rank=!(p>0)?9:r>=3?0:r>=2?1:s==='d'&&n>=500&&c.buys/n>=.7?2:s==='d'&&globalThis.W?.whaleOf(c)?.window==='24h'&&globalThis.W.whaleOf(c).lean>=.7?3:r>=1.5?4:9;
+  return {median,rank,r,i,cue:tags[rank]}
+ });
+ d.slice(0,5).sort((a,b)=>a.rank-b.rank||(b.r||0)-(a.r||0)).slice(3).forEach(x=>x.cue='');
+ return d
+}
+function relative(c,span,p,median){
  const ratio=span==='d'?c.x1:span==='w'?c.x7:c['pace_'+span];
- if(Number.isFinite(ratio)&&ratio>=0)return ['Pace',ratio===0?'0×':ratio<.01?'<.01×':ratio>=1000?big(ratio,'')+'×':+ratio.toFixed(ratio<10?2:1)+'×'];
- if(p==null)return ['Pace','—'];
+ if(!median&&Number.isFinite(ratio)&&ratio>=0)return ['Pace',ratio===0?'0×':ratio<.01?'<.01×':ratio>=1000?big(ratio,'')+'×':+ratio.toFixed(ratio<10?2:1)+'×'];
+ if(median&&p==null)return ["vs mkt","—"];if(p==null)return ['Pace','—'];
  const i=short.indexOf(span);
  if(!medians.has(span)){
   const vals=coins.filter(o=>o.on&&!o.stock&&!o.pegged).map(o=>i<0?changeOf(o,span):o.intra?.[i]).filter(Number.isFinite).sort((a,b)=>a-b);
@@ -37,7 +50,7 @@ function relative(c,span,p){
 }
 export function tile(c,o={}){
  const wanted=o.span||'w',i=short.indexOf(wanted),isShort=i>=0&&c.intra?.[i]!=null;
- const span=isShort||i<0&&c.line&&changeOf(c,wanted)!=null?wanted:spanFor(c,i<0?wanted:'d');
+ const span=isShort?wanted:spanFor(c,i<0?wanted:'d');
  const label=windows[span],p=isShort?c.intra[i]:changeOf(c,span);
  const net=listingOn(c),pool=landPool(c,net),now=c.px,prev=p!=null&&p>-100&&now>0?now/(1+p/100):null;
  const before=prev==null?'':price(prev),px=price(now),delta=signed(p,Math.abs(p)<1?2:1)+(p==null?'':'%');
@@ -46,19 +59,19 @@ export function tile(c,o={}){
  if(isShort||c.line&&prev!=null&&!hasLine(c,span)){
   const fine=c.intra?.[3],data=i>0&&fine?fine.slice(i===1?-(fine.length-1)/6-1:0):[prev,now];
   paired=data.length===2;
-  picture=fill(data.map((v,j)=>[j/(data.length-1),v]),{...opt,cls:paired?'two-prices':''});
+  picture=paired?`<svg class="w-spark s-points" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="2 prices"><circle cx="6" cy="${p>0?72:47}" r="1.8"/><circle cx="94" cy="${p>0?47:72}" r="1.8"/></svg>`:fill(data.map((v,j)=>[j/(data.length-1),v]),{...opt,cls:paired?'two-prices':''});
  }else picture=spark(c,span,opt);
  const quote=isShort?c['usd_'+span]:c.vol,volLabel=isShort?'Vol '+label:'Vol 24h';
- const metrics=[[volLabel,compact(quote)],['Pool',compact(pool)],relative(c,span,p)];
- const name=nm(c),sym=c.sym,h=holdingOf(c),extra=h&&h.usd>=1?'Held '+usd(Math.round(h.usd)):name;
+ const metrics=[[volLabel,compact(quote)],['Pool',(pool?'~':'')+compact(pool)],relative(c,span,p,o.median)];
+ const name=nm(c),sym=c.sym,h=holdingOf(c.id),extra=h&&h.usd>=1?'Held '+usd(Math.round(h.usd)):name;
  const title=name+' · '+px+' · '+label+' '+delta+(before?' · from ≈'+before:'')+(paired?' · two endpoints':'')+(net?' · '+(net==='bnb'?'BNB Chain':net):'');
  const url=(c.pt?'perps/tokens/'+sym:'coin/'+c.id);
- return `<article class="w-tile p-card w-paint--${c.paint}" data-coin="${c.id}" data-k="t-${c.id}" data-span="${span}" data-move="${p??''}" data-testid="coin-card">
+ return `<article class="w-tile p-card w-paint--${c.paint}" data-coin="${c.id}" data-k="t-${c.id}" data-cue="${o.cue||''}" data-span="${span}" data-move="${p??''}" data-testid="coin-card">
  ${picture}<a class="w-tile__look" aria-keyshortcuts="Space" href="${href(url)}" data-look="${c.id}" title="${esc(title)}" aria-label="Learn more about ${esc(title)}"></a>
- <div class="p-id">${pic(c,32,{on:net})}<div class="p-idtext"><h3 class="${sym.length>7?'small':''}">${esc(sym)}</h3><span>${esc(extra)}</span></div></div>
+ <div class="p-id">${pic(c,32,{on:net})}<div class="p-idtext"><h3 class="${sym.length>7?'small':''}">${esc(sym)}</h3><span class="s-caption"><span>${esc(o.cue||sym.length<=2?name:extra)}</span>${o.cue?`<b class="s-cue ${sym.length<=2?'s-short':''}">${o.cue}</b>`:''}</span></div></div>
  ${isle('mini',c.id,mini(c.id),'div','p-buy')}
  <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="${px.length>12?'xl':px.length>=10?'l':px.length>7?'m':''}">${esc(px)}</span><strong class="p-change ${direction}" data-testid="tile-change">${delta}</strong></div>
- <div class="p-window"><span>${label}</span>${before?'<small>from '+esc(before)+'</small>':''}${paired?'<i>2 pts</i>':''}</div>
+ <div class="p-window"><span>${label}</span>${before?'<small>from '+esc(before)+'</small>':''}${paired?'<i>2 prices</i>':''}</div>
  <dl class="p-stats">${metrics.map(([key,value])=>'<div><dt>'+key+'</dt><dd class="'+(value.length>7?'tight':'')+'">'+esc(value)+'</dd></div>').join('')}</dl></article>`;
 }
 export const bones = (n = 6) => `<div class="w-bones" aria-hidden="true">${'<i></i>'.repeat(n)}</div>`;

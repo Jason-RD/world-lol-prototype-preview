@@ -1,29 +1,41 @@
-# Pass 9 · What Claude should review
+# Pass 10 · Design rationale
 
-**Start on Home.** Compare the same two tiles over 1D and 7D. On a phone, tap the graph to inspect a coin, hold it for a preview, then use the plus to put money in the cart. These three actions should feel different without requiring a row of buttons.
+**Scope.** This is a local candidate built on the supplied Pass 9 archive. I accepted the later build brief embedded in `claude-pass10-agreement.md`. I used its product marks and exposures as a dated demo input. Neither its market observations nor the terms of a commercial agreement were verified live.
 
-## What gets the space
+## One glance, one decision
 
-1. **One header for the shelf.** The aisle name, interval, display mode and chart settings replace the single-coin hero. Desktop uses one line. Phone keeps the time buttons in a second line so they stay easy to press. The first chart starts 204 px down at 1440 × 900 and 271 px down at 390 × 844. The category overview and whale summary expand below the shelf. Research links and the cold-visitor store promise stay below the first five.
-2. **One reading order across coins.** At top left the real logo, delivery badge and symbol identify the instrument. The current snapshot price and signed move share a baseline. The interval sits beside the implied starting price. The three footer columns show volume, pool size at the delivery destination, and pace or relative change. Aligned labels let the eye move across five desktop cards or two phone cards with a 32 px glimpse of the next.
-3. **An unobstructed graph.** The SVG covers the whole tile. The price trace has a dedicated clear band between 38% and 78% of tile height, three faint guides, a 2.75 px opaque stroke, end dot and shaded area. The top and bottom hold the numbers that explain the picture. I treated 90% as a priority for charts and metrics together. I did not measure or claim 90% ink coverage.
-4. **One purchase control.** The visible circle is 30 px on phone with a 44 × 44 px hit area on both sizes. The label and tooltip include the amount, instrument and estimated marginal LOL. After Add, the plus turns red and shows the cart amount. The next tap increments the same line. Undo remains in the tray. Read-only cards keep the detail link and omit the plus. Enter opens details. Space, hover or a 500 ms hold brings up Quick View. Swiping cancels the hold.
-5. **Facts at the decision.** The delivery network remains on the logo. The detail buy box shows the chosen network, received asset and rate. The risk section explains pause and wallet restrictions. Checkout repeats those facts at the relevant line and puts rate, amount and LOL under its route disclosure. The practice sell controls remain in Demo.
+The Market chart stays first. Price, period and signed move stay together. The pool estimate gets a tilde. The third metric is consistent across the opening cards. Measured pace wins when every card has it. Otherwise the row uses percentage points versus the market median. A missing reading never becomes zero. At most three of five get a short cue. Only positive moves qualify, using matched observations. Volume thresholds precede buy counts, then a matching whale window and rising volume. A current position snapshot alone cannot establish what whales bought over a day.
 
-## What the numbers mean
+A shorter ticker on phone keeps its name to distinguish a coin such as AI from the category. A compact plus has its own target. Tapping the rest opens details. Desktop hover, keyboard Space and a phone hold reveal Quick View. Contract facts stay at the decision point. Hard stops still block purchase. See `source/src/core/tile.js`, `chart.js`, `pulse.js` and `source/src/lazy/quick.js`.
 
-- Prices are USD from the supplied Dec 23 snapshot. The start cue uses current price divided by one plus the period change expressed as a fraction. Each displayed price is rounded independently. A missing monthly move can be derived from the first price of a complete 31-point daily path. ANTB is one example. This is a chart cue, never a swap quote.
-- Volume is the reported 24-hour number unless a short pool window is explicitly labeled. The destination pool figure uses the inherited per-chain order-room proxy, equal to 100 times room. It does not guarantee exit liquidity.
-- Pace uses the measured volume ratio for that period. For 24H it uses the prior seven-day daily average. For 7D it uses the weekly daily average against the prior 30-day daily average. Short windows use their own pool ratios. Where pace is absent, “vs mkt” is the signed percentage-point difference from the same-window median of measured, shelf-enabled, non-pegged, non-stock records. Short-window medians cover only the available meme sample. No reading is shown as a dash.
-- The meme dataset has 53 records with 37 measured five-minute moves and 50 usable intraday series. The five-minute move is the volume-weighted median among positive-volume, base-token pools without a price outlier flag. The 1H and 6H plots use the trailing portion of the fine daily line when available. A dashed “2 pts” plot links two endpoints when only a change exists. The same rule applies to Artificial Inu on Robinhood at 30D. No intermediate path is generated. Fourteen catalog records still have no history and retain the explicit unavailable state.
+## What comes after Market
 
-## Ranking decisions
-
-| Scope | Pass 9 rule | Result here |
+| Order | Shelf | Reason |
 |---|---|---|
-| Home and aisles | An otherwise excluded listing may pass the administrative exception only with sole reason trap, only pause, freeze or blacklist powers, at least $100M cap, 365 days and 10K holders. The volume, depth and quality filters still apply. | ONDO replaces ETH at #4 and ETH moves to #5. No ticker pin. |
-| Chain openings | In the first five, allow one 100 bps listing at most. Continue scanning for eligible alternatives. Apply to every time tab. | TWT replaces MUBARAK on BNB. |
-| Stablecoins | Use existing peg, volume, pool and eligibility screens. Replace a single-letter entry with the highest-volume eligible known USD instrument outside the first five, with pool depth as tie-breaker. | USDS replaces U. This is a demo selection. No real test sell is recorded. |
-| Safety | Keep blocked and failed sells out. Restrict missing contract reads to the inherited own-chain exception, age at least 90 days, never #1. Keep stocks view-only. | PURR, PONS and Artificial Inu retain explicit missing-read facts at decision time. |
+| 2 | Most swapped in 24 hours / Popular · not in your wallet yet | Broaden discovery beyond the opening five. The eligible pool comes from the snapshot, with a $50 average trade minimum, falling to $25 only if fewer than five remain. Exclude $1+ held across networks and the initial cart. Sort by swap count, DEX dollars, depth and ID. Freeze while adding so a repeat tap hits the same coin. |
+| 3 | Perp Tokens | Explain exposure before the ticker. Omit the entire shelf in Restricted. |
+| 4 | Keep shopping | Returning shoppers only. No empty heading. |
+| 5 | Buy 3 as a pack | A priced, editable cart saves three separate searches. Includes spot assets only. |
+| 6–10 | The meme board, Moving both ways, A faster week, What whales are doing, Blue chips | Alternate themes and chart formats without another hero. Existing shopper customization takes precedence. |
 
-Review the first group in screenshots/index.html. The most important distinction is whether someone can tell a reported trajectory, an inferred start and two endpoints apart without opening the guide. See Pass9-OPEN-ITEMS.md in the handoff or OPEN-ITEMS.md inside this package.
+The Home pack ceiling applies to the estimated cost of an independent $100 order. The pack stays at $100 when the single-coin amount changes. The editor allows $50, $100, $250, custom dollars, equal weights and removal. Whole-dollar splits allocate any remainder to the first asset. Cart merges preview the incremental cost. Eligibility, destinations, capacity and line limits are checked before committing the combined change. Undo restores the prior amounts and destinations in one action.
+
+### How the pack is chosen
+
+The viewed asset starts at $50. Two $25 companion slots prioritize compatible, unheld products with measured history, sufficient room and destination gas at most $0.25 per line. The cap uses destination gas. The complete quote includes shared gas, bridges and other applicable costs. BTC’s ETH-on-Base candidate fails the snapshot chain check. ETH only has an Ethereum listing here, so HYPE fills the slot. No route is fabricated.
+
+The engine in `source/src/shared/quote.js` supplies the estimate and the checkout amounts, including fractional cents. Net change to a cart can differ from a standalone pack because funding and shared routes change. The funded buyer can get the AI trio for $100.71 where the disconnected estimate is $100.72. Quotes are recomputed. No API call or real transfer is made.
+
+Under cart lines the order of preference is a missing Home pack coin, then a BTC long after demonstrated Perps interest, then a compatible companion for the biggest line. Never stack the offers. Checkout is reserved for funding, the agreed order, costs, safety and delivery. Small orders can show unchanged gas only after re-quoting the $100 alternative. The bridge remains a separate, variable cost.
+
+## Perp Tokens
+
+The six exposures come from the Dec 25 brief. Tick direction cannot be inferred from the names. iBEAR is 2× long BTC, ETH and SOL. iBULL is 3× short BTC and HYPE. A measured BTC path with an explicit BTC period is context only. NAV and its date are printed separately. No fake NAV series, current product return or invented vault size is shown. The available 30-day marks are clearly labeled. The first intent to add or buy each exposure includes a direction example, the 30-day and since-Sep-30 changes, and the possibility of total loss.
+
+The BTC hedge requires actual wallet BTC of $120 or more. The suggested amount equals one twelfth of the holding, rounded to $5. At the stated 6× target this approximates half the initial exposure in the opposite direction. The copy makes the short horizon and drift explicit. The cart is excluded. No blanket VOL pitch is used. A Perp Token earns no LOL under the supplied zero store fee. The Ensemble deposit cost is inside the quoted shares. Slow spot orders have a separate-order path.
+
+New components and actions live in `source/src/lazy/shop.js`. Paint and responsive behavior live in `source/css/zshop.css`. The new module loads after the initial Home render or on demand for a dependent route. This keeps the pre-rendered opening independent of the quote and product modules.
+
+## What to measure on a later preview
+
+Track unique sessions that open a pack, edit, add, undo, reach review, and settle all lines. Separate repeat plus taps from unique orders. Check abandonment after the first loss sheet, error recovery, route price drift and accidental removals. Segment by wallet state, device and region. No conversion lift or revenue is claimed from a local simulation.

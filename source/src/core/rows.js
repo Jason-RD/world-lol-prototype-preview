@@ -4,18 +4,18 @@ import { S, ACT, ISL, href, draw, need, inPage, AFTER, lines, linesHere, part } 
 import { RULES, filtersOf, PROGRAM, PACKS, LENS, lensCat, rowOf, CATS, catOf, allOf } from './rules.js';
 import { byId, coins, big, whaleOf, clock, WHALES_AT, share, lolText } from './data.js';
 import { t, w, at, ico, go, esc, each, isle, cls, pic, pile, btn, seg, SPAN, SPANS, pill, usd, int, nm, lolPic, select, actIsle, minus, leanChip } from './parts.js';
-import { tile, bones } from './tile.js';
+import { deck,tile, bones } from './tile.js';
 import { changeOf, spark, spanFor, dirOf } from './chart.js';
 import { fit, lolFor } from './money.js';
 const LOOK = (S.look = { open: {}, up: new Set(), all: false });       // which filter lines are open, and which rows are drawn already
 /** the start page keeps one order of rows for each lens, so a shopper's own order is never overwritten by another lens */
 const bookOf = (page) => (page === 'home' && S.lens ? 'home~' + S.lens : page);
-const programOf = (page) => { const P = PROGRAM[page] || { on: [], more: [] }; if (page !== 'home' || !S.lens) return P; const on = LENS[S.lens][2]; return { on, more: [...P.on, ...P.more].filter((id) => !on.includes(id)) }; };
+const programOf = (page) => { const P = PROGRAM[page] || { on: [], more: [] }; if (page !== 'home' || !S.lens) return P; const on = [...new Set(["popular","ptoks","keep","trios",...LENS[S.lens][2]])]; return { on, more: [...P.on, ...P.more].filter((id) => !on.includes(id)) }; };
 /** few: rows with less than three coins today. They stay away until the market fills them again, and the next rows of the page's own list take their places, so a category always opens with three */
 export const layout = (page) => {
   const L = S.layout[bookOf(page)] || {}, P = programOf(page), base = [...P.on, ...S.own.filter((o) => o.page === page).map((o) => o.id), ...P.more], order = [...(L.order || []).filter((id) => base.includes(id)), ...base.filter((id) => !(L.order || []).includes(id))], few = order.filter((id) => (id === 'bars' && S.down) || (!SPECIAL[id] && !LATE.includes(id) && !ownOf(id) && !Object.values(L.cfg?.[id]?.f || {}).some(Boolean) && rowOf(page, id).all.length < (RULES[id]?.market?1:3)) || (id === 'whale' && whaleCoins(page).length < 3));
   const gaps = P.on.filter((id) => few.includes(id)).length, fill = P.more.filter((id) => !few.includes(id)).slice(0, gaps), hide = L.hide || P.more.filter((id) => !fill.includes(id));
-  return { order, few, hide, cfg: L.cfg || {}, show: order.filter((id) => !hide.includes(id) && !few.includes(id)) };
+  if(S.restricted){const i=order.indexOf("ptoks");if(i>=0)order.splice(i,1)} return { order, few, hide, cfg: L.cfg || {}, show: order.filter((id) => !hide.includes(id) && !few.includes(id)) };
 };
 /** rows whose file comes later: the page knows their names before */
 const LATE = ['tug', 'bars', 'ruler', 'issuers'];
@@ -31,12 +31,12 @@ export const SPECIAL = {
   packs: { t: 'row.packs|Baskets by rule', y: 'row.packs.y|Each basket is a rule, not a pick of ours. Take out what you don’t want', html: (page) => packRow(page) },
   winners: { t: 'row.winners|Winners, by kind of trader', y: 'row.winners.y|The best tenth over 30 days: what they hold now against everybody', late: 1 },
   perps: { t: 'row.perps|Trade perps', y: 'row.perps.y|Go long or short with leverage. Practice with $10,000 of play money first', late: 1 },
-  ptoks: { t: 'row.ptoks|Perp Tokens', y: 'row.ptoks.y|Leveraged views held as one token in your wallet', late: 1 },
+  ...Object.fromEntries([['popular','Most swapped in 24 hours','Across the pools we track · Dec 23'],['ptoks','Perp Tokens','Several times the move, up or down. By Ensemble.'],['trios','Buy 3 as a pack','Three coins, one tap'],['week','A faster week','Trading more this week than in the month before']].map(([id,name,sub])=>[id,{t:'s.'+id+'|'+name,y:'y.'+id+'|'+sub,html:p=>globalThis.SH?.row(p,id)??bones()}])),
 };
-for (const k of ['winners', 'perps', 'ptoks']) SPECIAL[k].html = () => { if (inPage) need('js/extra').then(() => draw(true)); return bones(); };
-export const titleOf = (page, id) => ownOf(id)?.name || t(SPECIAL[id] ? (id === 'wall' && page !== 'home' ? 'row.wall.cat|All of them on one wall' : SPECIAL[id].t) : RULES[id]?.t || 'row.other|More');
+for (const k of ['winners', 'perps']) SPECIAL[k].html = () => { if (inPage) need('js/extra').then(() => draw(true)); return bones(); };
+export const titleOf = (page, id) => id==='popular'&&S.wallet?'Popular · not in your wallet yet':ownOf(id)?.name || t(SPECIAL[id] ? (id === 'wall' && page !== 'home' ? 'row.wall.cat|All of them on one wall' : SPECIAL[id].t) : RULES[id]?.t || 'row.other|More');
 /** with a lens on, a row says what it was narrowed to */
-const whyOf = (page, id, x) => { const y = SPECIAL[id] ? t(SPECIAL[id].y) : ownOf(id) ? t('row.own.y|Your own row') : t(x.R.y), k = page === 'home' && !ownOf(id) && (x || ['bubbles', 'wall', 'whale'].includes(id)) ? lensCat() : ''; return k ? t('row.lens|Only {cat}. {why}', { cat: t(CATS[k][0]), why: y }) : y; };
+const whyOf = (page, id, x) => { const raw = SPECIAL[id] ? t(SPECIAL[id].y) : ownOf(id) ? t('row.own.y|Your own row') : t(x.R.y), k = page === 'home' && !ownOf(id) && (x || ['bubbles', 'wall', 'whale'].includes(id)) ? lensCat() : '';const y=(id==='popular'&&S.wallet?'Most swapped in 24 hours across the pools we track · Dec 23':globalThis.SH?.subtitle(titleOf(page,id),raw)??raw);return k ? t('row.lens|Only {cat}. {why}', { cat: t(CATS[k][0]), why: y }) : y; };
 /** the head of a row: grip, title, why, and the tools */
 export function head(page, id, x, o = {}) {
   const k = page + ':' + id, on = x ? Object.values(x.f).filter(Boolean).length : 0, open = LOOK.open[k];
@@ -56,23 +56,23 @@ export function row(k) {
   const [page, id] = cut(k), cfg = layout(page).cfg[id] || {};
   if (!LOOK.all && !LOOK.up.has(k)) return `${id === 'keep' ? '' : `<header class="w-row__head"><div class="w-row__txt"><h2 class="w-h2">${esc(titleOf(page, id))}</h2></div></header>`}${bones()}`;
   if (SPECIAL[id]) return SPECIAL[id].html(page, cfg);
-  const x = rowOf(page, id, cfg, ownOf(id)), l = x.list.slice(0, MAX); if (id === 'year') lines('y');
-  return `${head(page, id, x)}${x.list.length ? track(`${each(l, (c) => tile(c, { opening:x.R.lead?page:null, span: x.span, hook: x.R.h(c, spanFor(c, x.span)), bar: x.R.bar }))}${x.list.length > MAX ? `<a class="w-tile w-tile--all" href="${href('row/' + id + (x.cat && !ownOf(id) ? '/' + x.cat : ''))}">${pile(x.list.slice(MAX, MAX + 4), 40)}${w('b', '', 'row.more|{n} more', { n: int(x.list.length - MAX) })}${w('span', '', 'row.more.t|See them all')}</a>` : ''}${id === 'fresh' ? tooNew() : ''}`) : `<div class="w-none">${w('p', '', 'row.none|No coin passes these filters today.')}${btn('line', 'row.none.clear|Clear the filters', go('filter.clear', k))}</div>`}`;
+  const x = rowOf(page, id, cfg, ownOf(id)), l = x.list.filter(c=>page!=="home"||c.line).sort((a,b)=>!!b.line-!!a.line).slice(0, MAX),opts=deck(l,x.span); if (id === 'year') lines('y');
+  return `${head(page, id, x)}${x.list.length ? track(`${each(l, (c,i) => tile(c, { ...opts[i],opening:x.R.lead?page:null, span: x.span, hook: x.R.h(c, spanFor(c, x.span)), bar: x.R.bar }))}${x.list.length > MAX ? `<a class="w-tile w-tile--all" href="${href('row/' + id + (x.cat && !ownOf(id) ? '/' + x.cat : ''))}">${pile(x.list.slice(MAX, MAX + 4), 40)}${w('b', '', 'row.more|{n} more', { n: int(x.list.length - MAX) })}${w('span', '', 'row.more.t|See them all')}</a>` : ''}${id === 'fresh' ? tooNew() : ''}`) : `<div class="w-none">${w('p', '', 'row.none|No coin passes these filters today.')}${btn('line', 'row.none.clear|Clear the filters', go('filter.clear', k))}</div>`}`;
 }
 /** new coins that may not stand on a shelf are said, not hidden */
 function tooNew() { const l = coins.filter((c) => c.seen != null && c.seen <= 30 && !c.on && c.sale && !c.stock).sort((a, b) => a.seen - b.seen); return l.length ? `<div class="w-tile w-tile--note"><span class="w-tile__ico">${ico('warn')}</span>${w('b', '', 'fresh.off|{n} more are new, but fail our shelf rule', { n: String(l.length) })}${each(l.slice(0, 3), (c) => `<a href="${href('coin/' + c.id)}">${pic(c, 24)}<span>${esc(nm(c))}</span>${ico('right')}</a>`)}</div>` : ''; }
-const lately = () => uniqueSymbols([...new Set([...S.recent,...S.saved])].map(i=>byId[i]).filter(Boolean)).map(c=>c.id);
+const lately = () => uniqueSymbols([...new Set([...S.recent,...S.saved])].map(i=>byId[i]).filter(c=>c?.line)).map(c=>c.id);
 /** the same coins at the foot of every other shopping page, so the way back is never far. not: the coin whose page it is */
 export function kept(not) {
   const l = lately().filter((i) => i !== not).slice(0, 12).map((i) => byId[i]); if (!l.length) return '';
-  return `<header class="w-row__head"><div class="w-row__txt"><h2 class="w-h2">${esc(t('row.keep|Keep shopping'))}</h2><p class="w-row__why">${esc(t('row.keep.y|What you looked at last. Only you see this'))}</p></div><div class="w-row__tools"><button type="button" class="w-tool" ${go('keep.clear')}>${ico('x')}${w('span', '', 'keep.wipe|Clear')}</button></div></header>${track(each(l, (c) => tile(c, { hook: keepHook(c) })))}`;
+  return `<header class="w-row__head"><div class="w-row__txt"><h2 class="w-h2">${esc(t('row.keep|Keep shopping'))}</h2><p class="w-row__why">${esc(t('row.keep.y|What you looked at last. Only you see this'))}</p></div><div class="w-row__tools"><button type="button" class="w-tool" ${go('keep.clear')}>${ico('x')}${w('span', '', 'keep.wipe|Clear')}</button></div></header>${track(each(l, (c) => tile(c, { median:deck(l.slice(0,5),'w')[0]?.median,hook: keepHook(c) })))}`;
 }
 ISL.kept = { sig: () => JSON.stringify([S.recent, S.saved, S.cart.map((x) => x.id), S.amt, linesHere()]), html: kept };
 export const keptFoot = (not = '') => isle('kept', not, kept(not), 'div', 'w-row w-kept');
 const keepHook = (c) => (S.cart.some((x) => x.id === c.id) ? t('keep.cart|In your cart') : S.saved.includes(c.id) ? t('keep.saved|Saved') : c.mcap ? t('hook.cap|{n} market cap', { n: big(c.mcap) }) : '');
 function keepRow(page) {
-  const ids = lately().slice(0, 16);
-  return `${head(page, 'keep', null)}${ids.length ? track(each(ids.map((i) => byId[i]), (c) => tile(c, { hook: keepHook(c) }))) : `<div class="w-keep0">${pile([byId.bitcoin, byId.pepe, byId.aave], 48)}<div>${w('b', '', 'keep.none|The coins you look at wait here')}${w('p', '', 'keep.none.t|Open any coin, or rest on its chart. It stays in this row until you clear it, on every visit.')}</div></div>`}`;
+  const ids = lately().slice(0, 16),opt=deck(ids.map(i=>byId[i]),'w');
+  return `${head(page, 'keep', null)}${ids.length ? track(each(ids.map((i) => byId[i]).filter(c=>c.line), (c,i) => tile(c, { ...opt[i],hook: keepHook(c) }))) : `<div class="w-keep0">${pile([byId.bitcoin, byId.pepe, byId.aave], 48)}<div>${w('b', '', 'keep.none|The coins you look at wait here')}${w('p', '', 'keep.none.t|Open any coin, or rest on its chart. It stays in this row until you clear it, on every visit.')}</div></div>`}`;
 }
 const inRow = (page) => (page === 'home' ? lensCat() : page);
 /** a field for each coin, as large as the coin, in four steps so the small ones can still be read. Green is up, pink is down, and each says so in numbers */
@@ -116,13 +116,13 @@ export function whalesOf(list) { const seen = new Set(), o = { long: 0, short: 0
 function packRow(page) {
   return `${head(page, 'packs', null)}${track(each(PACKS.filter((p) => p.l().length), (p) => { const l = p.l(), m = l.filter((c) => !S.cart.some((x) => x.id === c.id)), sum = m.reduce((a, c) => a + fit(c, S.amt), 0), lol = m.reduce((a, c) => a + lolFor(c, fit(c, S.amt)), 0); return `<article class="w-pack w-paint--${p.paint}" data-k="p-${p.id}"><h3 class="w-h3">${esc(t(p.t))}</h3><p>${esc(t(p.y))}</p><ul>${each(l, (c) => `<li><a href="${href('coin/' + c.id)}">${pic(c, 32, { on: c.home })}<b>${esc(c.sym)}</b></a>${pill(c.d1, t(SPAN.d))}</li>`)}</ul><button type="button" class="w-add" ${go('pack', p.id)}${m.length ? '' : ' disabled'}>${ico(m.length ? 'plus' : 'check')}${!m.length ? w('b', '', 'pack.in|All in your cart') : w('b', '', m.length === l.length ? 'pack.add|Add all {n}, {sum}' : m.length > 1 ? 'pack.rest|Add {n} more, {sum}' : 'pack.last|Add 1 more, {sum}', { n: String(m.length), sum: usd(sum) })}${m.length ? `<span class="w-add__lol">${lolPic(16)}${w('span', '', 'act.lol|+{n} LOL', { n: lolText(lol) })}</span>` : ''}</button></article>`; }), 'w-row__track--packs')}`;
 }
-ISL.row = { sig: (k) => { const [page, id] = cut(k); return JSON.stringify([S.declines,S.land,layout(page).cfg[id], LOOK.open[k], LOOK.menu === k, LOOK.all || LOOK.up.has(k), S.who, ownOf(id), id === 'keep' ? [S.recent, S.saved, S.cart.map((x) => x.id)] : 0, id === 'packs' ? [S.cart.map((x) => x.id), S.amt] : 0, layout(page).show.indexOf(id), page === 'home' ? S.lens : 0, SPECIAL[id]?.sig?.() ?? 0, linesHere()]); }, html: row };
+ISL.row = { sig: (k) => { const [page, id] = cut(k); return JSON.stringify([!!globalThis.SH,S.restricted,["trios","popular","ptoks"].includes(id)?[S.cart,S.amt,S.orders?.length,S.ptSpan]:null,S.declines,S.land,layout(page).cfg[id], LOOK.open[k], LOOK.menu === k, LOOK.all || LOOK.up.has(k), S.who, ownOf(id), id === 'keep' ? [S.recent, S.saved, S.cart.map((x) => x.id)] : 0, id === 'packs' ? [S.cart.map((x) => x.id), S.amt] : 0, layout(page).show.indexOf(id), page === 'home' ? S.lens : 0, SPECIAL[id]?.sig?.() ?? 0, linesHere()]); }, html: row };
 /** all rows of a page, in the shopper's order. Only the first ones are drawn at once, the others when they come near */
 export function rows(page, first = 3) {
-  const L = layout(page); if(page==="home"&&!S.recent.some(id=>byId[id]))L.show=L.show.filter(id=>id!=="keep"); L.show.slice(0, first).forEach((id) => LOOK.up.add(page + ':' + id));
-  return `<div class="w-rows" data-rows="${page}">${each(L.show, (id) => isle('row', page + ':' + id, row(page + ':' + id), 'section', `w-row w-row--${ownOf(id) ? 'own' : id}`, `aria-labelledby="h-${page}-${id}" data-testid="home-shelf"`))}</div><div class="w-rows__end">${btn('line', 'rows.customize|Customize rows', go('rows.arrange', page + ':'), null, { icon: 'list' })}${btn('line', 'rows.build|Make your own row', go('rows.build', page), null, { icon: 'plus' })}<span class="w-rows__n">${esc(t('rows.on|{a} of {b} rows are on', { a: String(L.show.length), b: String(L.order.length) }))}</span></div>`;
+  const L = layout(page); if(S.restricted)L.show=L.show.filter(id=>id!=='ptoks'); if(page==="home"&&!S.recent.some(id=>byId[id]?.line))L.show=L.show.filter(id=>id!=="keep"); L.show.slice(0, first).forEach((id) => LOOK.up.add(page + ':' + id));
+  return `<div class="w-rows" data-rows="${page}">${each(L.show, (id,i) => (page==='home'&&i===Math.min(1,L.show.length-1)?isle('lens',null,lens(),'div','w-lensbox'):'')+isle('row', page + ':' + id, row(page + ':' + id), 'section', `w-row w-row--${ownOf(id) ? 'own' : id}`, `aria-labelledby="h-${page}-${id}" data-testid="home-shelf"`))}</div><div class="w-rows__end">${btn('line', 'rows.customize|Customize rows', go('rows.arrange', page + ':'), null, { icon: 'list' })}${btn('line', 'rows.build|Make your own row', go('rows.build', page), null, { icon: 'plus' })}<span class="w-rows__n">${esc(t('rows.on|{a} of {b} rows are on', { a: String(L.show.length), b: String(L.order.length) }))}</span></div>`;
 }
-ISL.rows = { sig: (page) => JSON.stringify([S.display,S.recent.some(id=>byId[id]),layout(page).show, layout(page).hide.length, page === 'home' ? S.lens : 0]), html: (page) => rows(page) };
+ISL.rows = { sig: (page) => JSON.stringify([S.display,S.recent.some(id=>byId[id]?.line),layout(page).show, layout(page).hide.length, page === 'home' ? S.lens : 0]), html: (page) => rows(page) };
 /** six kinds of shoppers in one strip: a tap puts their rows first and narrows them */
 export const lens = () => `<div class="w-lens"><b class="w-lens__t">${esc(t('lens.title|I came for'))}</b><div class="w-lens__in" role="group" ${at('aria-label', 'lens.label|What do you want to see first?')}>${each([['', ['lens.all|Everything']], ...Object.entries(LENS)], ([k, [s]]) => `<button type="button" aria-pressed="${S.lens === k}" ${go('lens', k)}>${w('span', '', s)}</button>`)}</div><button type="button" class="w-tool w-lens__c" ${go('rows.arrange', 'home:')}>${ico('list')}${w('span', '', 'lens.custom|Customize')}</button></div>`;
 part('lens', lens);

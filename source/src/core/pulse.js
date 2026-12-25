@@ -3,7 +3,7 @@ import {coins,byId,CHAIN,big,price,nm} from './data.js';
 import {S,ACT,draw,need,ISL,visit,href,save} from './state.js';
 import {esc,t,go,ico,isle} from './h.js';
 import {breakout} from './breakouts.js';
-import {tile} from './tile.js';
+import {tile,deck} from './tile.js';
 import {catOf,lensCat} from './rules.js';
 import {fit,listingOn,shelfLand,landPool} from './money.js';
 import observations from '../../gen/pulse.json' with {type:'json'};
@@ -32,11 +32,11 @@ export function pulse(k){
  const after=k==='home'&&!S.wallet&&!S.cart.length&&!S.recent.length?'<div class="p-promise">Buy coins from six chains in one order.</div>':links();
  if(S.display)return controls+(globalThis.WMarket?globalThis.WMarket.board(k,scope(k)):'')+after;
  if(!head)return controls+'<p>No matches for this selection.</p>'+after;
- return controls+`<section class="p-picks" aria-label="${esc(order)}" data-count="${Math.min(5,list.length)}" data-k="lead-${page}-${idx}-${head.id}">${list.slice(0,5).map(c=>tile(c,{opening:page,span})).join('')}</section>`+after;
+ const opts=deck(list.slice(0,5),span);return controls+`<section class="${span==='m5'?'p-activity':'p-picks'}" aria-label="${span==='m5'?'5m activity · two recorded prices':esc(order)}" data-count="${Math.min(5,list.length)}" data-k="lead-${page}-${idx}-${head.id}">${list.slice(0,5).map((c,i)=>tile(c,{...opts[i],opening:page,span})).join('')}</section>`+after+(k!=='home'&&globalThis.SH?globalThis.SH.aisle(k,list,span):'');
 }
 export const front=k=>isle('pulse',k,pulse(k));
-ISL.pulse={sig:k=>JSON.stringify([k,S.amt,S.declines,S.times,S.display,S.lens,S.who,S.wallet?.accounts,S.cart,S.land,S.recent.length,S.market,globalThis.WD.l1?1:0,globalThis.WD.m?1:0,!!globalThis.WMarket]),html:pulse};
+ISL.pulse={sig:k=>JSON.stringify([k,S.amt,S.declines,S.times,S.display,S.lens,S.who,S.wallet?.accounts,S.cart,S.land,S.recent.length,S.market,!!globalThis.SH,S.restricted,globalThis.WD.l1?1:0,globalThis.WD.m?1:0,!!globalThis.WMarket]),html:pulse};
 ACT.display=async a=>{if(+a)await need('js/market');S.display=+a;draw(true)};
 ACT.pulse=async a=>{let [k,i]=a.split(':');if(isMeme(k))await need('js/market');S.times[k==='home'&&lensCat()||k]=+i;draw(true)};
 ACT.direct=(a)=>{let [id,n]=a.split(':'),c=byId[id];if(!c?.sale||globalThis.WRank9.blocked(c)||S.declines?.[id]){ACT.whynot(id);return}if(!S.heldCart)S.heldCart=S.cart;if(listingOn(c))S.land={...S.land,[id]:shelfLand(c)};S.cart=[{id,usd:fit(c,+n||S.amt)}];S.fresh=null;S.over=null;S.payPlan={};S.mode='now';save();visit('checkout')};
-ACT.resumeCart=()=>{if(S.heldCart)S.cart=S.heldCart;S.heldCart=null;S.payPlan={};save();visit('cart')};
+ACT.resumeCart=()=>{if(S.savedMode){S.mode=S.savedMode;delete S.savedMode}if(S.heldCart)S.cart=S.heldCart;S.heldCart=null;S.payPlan={};save();visit('cart')};

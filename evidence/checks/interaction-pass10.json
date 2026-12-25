@@ -1,0 +1,62 @@
+[
+  {
+    "emulated": "iPhone 13",
+    "theme": "light",
+    "engine": "Chromium",
+    "scrollCancelledPreview": true,
+    "holdOpenedPreview": true,
+    "systemMenuEventsPrevented": [],
+    "noTextSelection": true,
+    "perTokenConsent": true,
+    "splitAndReturn": [
+      "turtle",
+      "fox"
+    ],
+    "physicalDevice": false
+  },
+  {
+    "emulated": "iPhone 13",
+    "theme": "dark",
+    "engine": "Chromium",
+    "scrollCancelledPreview": true,
+    "holdOpenedPreview": true,
+    "systemMenuEventsPrevented": [],
+    "noTextSelection": true,
+    "perTokenConsent": true,
+    "splitAndReturn": [
+      "turtle",
+      "fox"
+    ],
+    "physicalDevice": false
+  },
+  {
+    "emulated": "Pixel 5",
+    "theme": "light",
+    "engine": "Chromium",
+    "scrollCancelledPreview": true,
+    "holdOpenedPreview": true,
+    "systemMenuEventsPrevented": [],
+    "noTextSelection": true,
+    "perTokenConsent": true,
+    "splitAndReturn": [
+      "turtle",
+      "fox"
+    ],
+    "physicalDevice": false
+  },
+  {
+    "emulated": "Pixel 5",
+    "theme": "dark",
+    "engine": "Chromium",
+    "scrollCancelledPreview": true,
+    "holdOpenedPreview": true,
+    "systemMenuEventsPrevented": [],
+    "noTextSelection": true,
+    "perTokenConsent": true,
+    "splitAndReturn": [
+      "turtle",
+      "fox"
+    ],
+    "physicalDevice": false
+  }
+]

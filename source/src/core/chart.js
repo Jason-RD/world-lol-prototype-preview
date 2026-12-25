@@ -49,11 +49,11 @@ const r1 = (x) => +x.toFixed(1);
 /** the picture behind a tile: the line lives between top and bot (percent of the tile), the wash under it runs to the floor. dir: up, down or flat, the same as the number beside it. gap: nothing was recorded before the last point, so the way to it is dashed */
 export function fill(p, { dir = '', peg = false, top = 24, bot = 60, end = 94, max = 48, cls = '', gap = 0 } = {}) {
   if (p.length < 2) return `<svg class="w-spark ${cls}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>`;
-  const q = thin(p, max), [lo, hi] = scale(q.map((x) => x[1]), peg), P = q.map(([x, v]) => r1(x * end) + ' ' + r1(bot - (v - lo) / (hi - lo) * (bot - top))), line = 'M' + P.join('L');
+  gap=0;const q = thin(p, max), [lo, hi] = scale(q.map((x) => x[1]), peg), P = q.map(([x, v]) => r1(x * end) + ' ' + r1(bot - (v - lo) / (hi - lo) * (bot - top))), line = 'M' + P.join('L');
   return `<svg class="w-spark${dir ? ' is-' + dir : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="${line}H100V100H0Z"/><path class="w-spark__l" d="${gap ? 'M' + P.slice(0, -1).join('L') : line}"/>${gap ? `<path class="w-spark__l w-spark__gap" d="M${P.at(-2)}L${P.at(-1)}"/>` : ''}<path class="w-spark__e" d="M${P.at(-1)}h.01"/></svg>`;
 }
 /** a coin without one recorded price: plain words only, never a synthetic line */
-export const freshState = (c, small) => `<span class="w-new${small?' w-new--s':''}" data-history="unread" role="img" aria-label="Price history unavailable for this period"><b>No history</b><span>for this period</span></span>`;
+export const freshState = (c, small) => `<span class="w-new${small?' w-new--s':''}" data-history="unread" role="img" aria-label="Price history unavailable for this period"><b>Price history unavailable</b></span>`;
 /** the picture of a coin over a span. Its points can still be on their way: then the field says nothing for a moment and is drawn when they are here */
 export function spark(c, span = 'w', o = {}) {
   if (c.pt) { span = 'y'; o = { ...o, gap: 1 }; if (!G.ptok) { lines('ptok'); return '<span class="w-wait" aria-hidden="true"></span>'; } }

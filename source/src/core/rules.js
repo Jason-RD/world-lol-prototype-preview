@@ -73,7 +73,7 @@ export const sift = (l, f = {}) => { const on = Object.entries(f).filter(([, v])
 
 // ---- which rows stand on which page. on: what a new visitor sees, more: what can be switched on under Customize. A category opens with three
 export const PROGRAM = {
-  home: { on: ['keep', 'memes', 'blue', 'bubbles', 'whale', 'hot', 'packs', 'perps', 'ptoks', 'winners', 'up', 'down'], more: ['heat', 'wall', 'flow', 'earn', 'fresh', 'ai', 'spread', 'crowd', 'proven', 'unlock', 'high', 'low', 'world'] },
+  home: { on: ['popular','ptoks','keep','trios','memes','bubbles','week','whale','blue','hot','packs','perps','winners','up','down'], more: ['heat', 'wall', 'flow', 'earn', 'fresh', 'ai', 'spread', 'crowd', 'proven', 'unlock', 'high', 'low', 'world'] },
   'blue-chips': { on: ['size', 'year', 'reach'], more: ['wall', 'proven', 'exits', 'vol', 'high', 'low'], span: 'y' },
   'layer-1': { on: ['size', 'high', 'reach'], more: ['wall', 'vol', 'proven', 'low', 'unlock'], span: 'm' },
   memes: { on: ['tug', 'hot', 'heat'], more: ['bubbles', 'flow', 'sold', 'fresh', 'spread', 'crowd', 'zoo', 'up', 'down', 'cent'], span: 'd' },
@@ -138,7 +138,7 @@ function grouped(input,cat){
 }
 export function rowOf(page, id, cfg = {}, own) {
   const rule = own ? own.rule : id, R = RULES[rule], cat = own ? own.cat : page === 'home' ? lensCat() : page === 'all' ? '' : page; const {raw:l,all}=R.lead?grouped(R.lead(cat||'home'),''):grouped(allOf(rule),cat);
-  const f = { ...(own?.f || {}), ...(cfg.f || {}) }; const safe=xs=>xs.filter(c=>!S.declines?.[c.id]&&!globalThis.WRank9.blocked(c));
+  const f = { ...(own?.f || {}), ...(cfg.f || {}) }; const safe=xs=>xs.filter(c=>(page!=="home"||c.line)&&!S.declines?.[c.id]&&!globalThis.WRank9.blocked(c));
  return { rule, R, cat, all:safe(all), list:safe(Object.values(f).some(Boolean)?uniqueSymbols(sift(l, f)):all), f, span: cfg.span || own?.span || (page !== 'home' && PROGRAM[page]?.span) || R.span || 'w' };
 }
 export const PACKS = [

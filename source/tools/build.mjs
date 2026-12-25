@@ -18,6 +18,9 @@ for (const [to, l] of SHEETS) { const min = await esbuild.transform(asked(l.map(
 // brand marks, chain marks and fonts: from static/ when it is there
 for (const [a, b] of [['static/brand', 'brand'], ['static/chains', 'chains'], ['static/fonts', 'fonts']]) if (fs.existsSync(a)) for (const f of fs.readdirSync(a)) if (/\.(svg|png|webp|woff2|txt)$/.test(f)) { fs.mkdirSync(`${PUB}/${b}`, { recursive: true }); fs.copyFileSync(path.join(a, f), `${PUB}/${b}/${f}`); }
 if (process.argv.includes('--logos')) { fs.rmSync(PUB + '/logos', { recursive: true, force: true }); fs.mkdirSync(PUB + '/logos'); execFileSync('python3', ['tools/sheets.py'], { stdio: 'inherit' }); }
+// An empty NAV tape is intentional. A BTC price path is never fed to the share estimator.
+fs.mkdirSync(PUB+'/data',{recursive:true});
+fs.writeFileSync(PUB+'/data/ptok.js','globalThis.WD.ptok='+fs.readFileSync('gen/ptok.json','utf8')+';');
 // Pre-render the shell. Generate the opening from the local snapshot once, using the saved view.
 const G = (globalThis.WD = {}); for (const [k, f] of [['coins', 'coins'], ['l0', 'lines-0'], ['facts', 'facts']]) G[k] = JSON.parse(fs.readFileSync(`gen/${f}.json`, 'utf8'));
 const readChunk=name=>{

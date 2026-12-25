@@ -31,13 +31,20 @@ for (const l of Object.values(SYM)) if (l.length > 1) for (const c of l) { const
 // ---- Perp Tokens: nine shares of vaults that trade perps. They are bought and sold through the vault, not on a DEX, so they are no coins of the snapshot and stand on no ordinary shelf.
 // Name, exposure, net asset value and address as in the brief (section 7, ensemble.io on Dec 23, 7:02 PM MT). lev: how many times, side: 1 up -1 down, of: what moves it, open: may it be bought here
 const PT = [
-  ['BULL', 'Bull', 'sun', 3, 1, [['bitcoin', 50], ['hyperliquid', 50]], .62, 2.6, 15, '0x2d561B24e754B105bb0DF34A3345AAC1fe805210', 1], ['iBULL', 'Inverse Bull', 'plum', 3, -1, [['bitcoin', 50], ['hyperliquid', 50]], 4.84, -3.6, 15, '0xD2778440c4c1934185a2F8CB7E09A9a7A7CC21f0', 1],
-  ['BEAR', 'Bear', 'graphite', 2, -1, [['bitcoin', 34], ['ethereum', 33], ['solana', 33]], 7.43, -.7, 15, '0xE12f47589a272665203ce727854Cf3FEF8A8ED94', 1], ['iBEAR', 'Inverse Bear', 'sky', 2, 1, [['bitcoin', 34], ['ethereum', 33], ['solana', 33]], .78, .4, 15, '0xb0808Ffd220541568f70eFe9774c795cD0c310Aa', 1],
-  ['VOL', 'Volatility', 'indigo', 6, -1, [['bitcoin', 100]], 11.26, .1, 45, '0xEb22eC1b402dcc4155B9D8d2E1db2f2d229162CC', 1], ['iVOL', 'Inverse Volatility', 'cobalt', 6, 1, [['bitcoin', 100]], .02, -2, 45, '0x59A72A4b8D632005112f7D2bc0D035E06bE043D9', 1],
-  ['eaccHYPE', 'Kinetiq eaccHYPE', 'mint', 1.55, 1, [['hyperliquid', 100]], .81, 1.2, 15, null, 1], ['SPACEANT', 'SpaceAnt', 'lilac', 3, 1, [['xyz:SPCX', 50], ['xyz:ANT', 50]], 3.14, 21.9, 15, '0xEb82430638fBf47d491774562ba96d26168f1F06', 0], ['iSPACEANT', 'Inverse SpaceAnt', 'blush', null, -1, [['xyz:SPCX', 50], ['xyz:ANT', 50]], .49, -18.7, 15, null, 0],
+  ['BULL', 'Bull', 'sun', 3, 1, [['bitcoin', 50], ['hyperliquid', 50]], .70, 8.8, 15, '0x2d561B24e754B105bb0DF34A3345AAC1fe805210', 1], ['iBULL', 'Inverse Bull', 'plum', 3, -1, [['bitcoin', 50], ['hyperliquid', 50]], 4.24, -8.8, 15, '0xD2778440c4c1934185a2F8CB7E09A9a7A7CC21f0', 1],
+  ['BEAR', 'Bear', 'graphite', 2, -1, [['bitcoin', 34], ['ethereum', 33], ['solana', 33]], 6.8, -6.5, 15, '0xE12f47589a272665203ce727854Cf3FEF8A8ED94', 1], ['iBEAR', 'Inverse Bear', 'sky', 2, 1, [['bitcoin', 34], ['ethereum', 33], ['solana', 33]], .84, 5.6, 15, '0xb0808Ffd220541568f70eFe9774c795cD0c310Aa', 1],
+  ['VOL', 'Volatility', 'indigo', 6, -1, [['bitcoin', 100]], 7.95, -23.5, 45, '0xEb22eC1b402dcc4155B9D8d2E1db2f2d229162CC', 1], ['iVOL', 'Inverse Volatility', 'cobalt', 6, 1, [['bitcoin', 100]], .02, 24.3, 45, '0x59A72A4b8D632005112f7D2bc0D035E06bE043D9', 1],
+  ['eaccHYPE', 'Kinetiq eaccHYPE', 'mint', 1.55, 1, [['hyperliquid', 100]], null, null, 15, null, 0], ['SPACEANT', 'SpaceAnt', 'lilac', 3, 1, [['xyz:SPCX', 50], ['xyz:ANT', 50]], null, null, 15, '0xEb82430638fBf47d491774562ba96d26168f1F06', 0], ['iSPACEANT', 'Inverse SpaceAnt', 'blush', null, -1, [['xyz:SPCX', 50], ['xyz:ANT', 50]], null, null, 15, null, 0],
 ];
-export const PT_AT = Date.parse('2026-12-24T02:02:00Z');
+export const PT_AT = Date.parse('2026-12-25T07:22:00Z');
 export const ptoks = PT.map(([sym, name, paint, lev, side, of, px, d1, cash, addr, open]) => ({ id: 'pt-' + sym.toLowerCase(), pt: 1, sym, name: sym, alt: name.toLowerCase(), paint, logo: -2, aisle: 'perp', kind: 'pt', cats: [], chains: ['hyperevm'], home: 'hyperevm', px, d1, d7: null, d30: null, mcap: null, fdv: null, vol: null, dex: null, pool: null, room: 25000, buys: null, sells: null, venues: null, top: null, holders: null, top10: null, flags: [], trap: [], bt: null, st: null, hp: null, age: null, seen: null, rank: null, same: 0, pack: 0, on: false, sale: !!open, why: open ? 0 : 'counsel', fee: 0, bps: 0, line: 0, backed: 0, stock: 0, x2: null, ondex: null, oddv: 0, read: 0, odd: 0, days: 0, flow: null, tvm: null, pegged: false, follows: '', meme: false, lev, side, of, cash, addr, counsel: !open }));
+const marks={"iVOL": [0.02, 24.3, -90.4, -99.2], "VOL": [7.95, -23.5, -5.6, 174.2], "BULL": [0.7, 8.8, -13.8, -75.8], "BEAR": [6.8, -6.5, 8.3, 134.8], "iBEAR": [0.84, 5.6, -21.6, -70.9], "iBULL": [4.24, -8.8, -28.6, 46.3]};
+for(const c of ptoks){
+ const a=marks[c.sym];c.sale=!!a;c.counsel=!a;[c.px,c.d1,c.d30,c.since]=a||[null,null,null,null];
+ c.exposure=a?c.lev+'× '+(c.side>0?'long ':'short ')+c.of.map(([id])=>({bitcoin:'BTC',hyperliquid:'HYPE',ethereum:'ETH',solana:'SOL'})[id]).join(' + '):'View only';
+ c.name=c.exposure+' · '+c.sym;
+}
+ptoks.sort((a,b)=>Object.keys(marks).concat('SPACEANT','iSPACEANT','eaccHYPE').indexOf(a.sym)-Object.keys(marks).concat('SPACEANT','iSPACEANT','eaccHYPE').indexOf(b.sym));
 /** money for perps as a thing in the cart: USDC that lands in the shopper's own Hyperliquid account, beside the coins of the same order */
 export const FUND = { ...ptoks[0], id: 'perp-usdc', pt: 0, fund: 1, sym: 'USDC', name: 'Money for perps', paint: 'mint', logo: 0, kind: 'fund', px: 1, d1: null, pegged: true, sale: true, why: 0, lev: 0, of: [], cash: 0, addr: null, counsel: false };
 /** the contract of a coin on a chain, once the address file is here */
@@ -54,7 +61,7 @@ export const CHAINS = ['solana', 'ethereum', 'bnb', 'hyperevm', 'base', 'robinho
 const NONE = { protocols: {}, unlocks: {}, whales: {} };
 export const facts = () => (G.down || !G.facts ? NONE : G.facts);
 /** what lands in the wallet. Bitcoin does not live on any of our chains: it comes in a wrapper */
-export const got = (c) => (c.id === 'bitcoin' ? 'WBTC' : c.sym);
+export const got = (c) => (c.pt?c.name:c.id === 'bitcoin' ? 'WBTC' : c.sym);
 /** the name a shopper knows */
 export const nm = (c) => c.name.replace(/ \(prev\. .*\)$/, '');
 /** a stock coin carries its issuer in its name: "NVIDIA (bStocks Tokenized Stock)". Six NVIDIAs in one list differ only there, so lists name the company first and the issuer beside the ticker */

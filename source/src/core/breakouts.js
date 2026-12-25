@@ -83,12 +83,12 @@ function special(page,group,index){
  return {list,hits,kinds:list.map((c,i)=>i<hits?'mover':'fill')};
 }
 export function breakout(page,group=coins,index){
- const set=group.filter(c=>!S.declines?.[c.id]&&!globalThis.WRank9.blocked(c));
+ const set=group.filter(c=>(c.line&((page==="memes"||page==="solana-memes")?8:[8,1,2][index??0]))&&!S.declines?.[c.id]&&!globalThis.WRank9.blocked(c));
  if(page==='stablecoins'||page==='stocks')return special(page,set,index);
  const meme=page==='memes'||page==='solana-memes';
  const tab=meme?['m5','h1','h6','day'][index??3]:['day','week','month'][index??0];
  const short=['m5','h1','h6'].indexOf(tab);
- const eligible=short>=0?set.filter(c=>c.intra?.[short]!=null):set;
+ const eligible=short>=0?set.filter(c=>c.intra?.[short]!=null&&(short===0||c.intra?.[3]?.length>7)):set;
  const r=globalThis.WRank9.opening(page,eligible,roomOn,tab,60);
  return {...r,kinds:r.slot,hits:r.slot.filter(x=>['network','leader','mover'].includes(x)).length,meme,chain:CHAINS.includes(page)};
 }

@@ -26,3 +26,4 @@
 
 @container wl (min-width: 720px) and (max-width: 939px) { .w-row__head .w-h2 { font-size: 1.5rem; } .w-row__tools .w-tool:not(.w-tool--all):not(.w-tool--i) > span:not(.w-tool__n) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .w-row__tools .w-seg button { min-width: 0; padding: 0 11px; } }
 @container wl (max-width: 339px) { .w-row__tools { gap: 2px; } .w-row__tools .w-seg button { padding: 0 4px; } .w-row__tools .w-tool { padding: 0 7px; } }
+.w-rows{grid-template-columns:minmax(0,1fr)}.w-rows>.w-lensbox{min-width:0}

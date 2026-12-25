@@ -60,7 +60,7 @@ let barAt = ''; AFTER.push(() => { const a = document.querySelector('.w-aisles [
 const start = B.start ? JSON.parse(B.start) : null;
 if (!start) restore(); else { api.setQuiet(true); Object.assign(S, start.s || {}); if (start.who) { ACT.who(start.who); Object.assign(S, start.s || {}); } }
 look();
-goTo(start?.at && !location.hash ? '#/' + start.at : location.hash || '#/', 'stay').then(async () => { document.documentElement.dataset.ready = '1'; allEnds(); if (!start) setTimeout(() => { api.need('css/later'); api.lines('d', { id: '' }); if (Object.keys(S.land).length) api.lines('rooms'); }, 400); for (const [n, a] of start?.do || []) await run(n, a, document.body); if (start) document.documentElement.dataset.done = '1'; });
+goTo(start?.at && !location.hash ? '#/' + start.at : location.hash || '#/', 'stay').then(async () => { document.documentElement.dataset.ready = '1'; allEnds(); requestAnimationFrame(()=>api.need('js/shop').then(()=>draw(true))); if (!start) setTimeout(() => { api.need('css/later'); api.lines('d', { id: '' }); if (Object.keys(S.land).length) api.lines('rooms'); }, 400); for (const [n, a] of start?.do || []) await run(n, a, document.body); if (start) document.documentElement.dataset.done = '1'; });
 export { api };
 
 // Use the actual dock rectangle, including the device inset and wrapped copy.
@@ -99,7 +99,7 @@ document.addEventListener('touchmove',e=>{
 },{passive:true});
 document.addEventListener('touchcancel',clearPeek);
 document.addEventListener('touchend',e=>{if(peekTouch?.shown&&e.cancelable)e.preventDefault();clearPeek()},{passive:false});
-document.addEventListener('contextmenu',e=>{if(peekTouch?.a===e.target)e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(e.target.closest?.('a.w-tile__look'))e.preventDefault()});
 document.addEventListener('keydown',e=>{
  const a=e.target.closest?.('a.w-tile__look[data-look]');
  if(a&&e.key===' '&&!e.repeat){e.preventDefault();run('qv.open',a.dataset.look,a)}

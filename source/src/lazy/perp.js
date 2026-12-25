@@ -125,9 +125,9 @@ function whales(x) {
 }
 // ---- the vault tokens that follow this market, for shoppers who don't want a margin account
 const NEAR = { bitcoin: ['iVOL', 'VOL'], ethereum: ['iBEAR', 'BEAR'], solana: ['iBEAR', 'BEAR'], hyperliquid: ['BULL', 'iBULL'] };
-function tokens(x) {
+function tokens(x) { if(S.restricted)return "";
   const l = (NEAR[x.c] || []).map(ptOf).filter(Boolean); if (!l.length) return ''; const m = tick(x);
-  return `<section class="w-pnt"><h2 class="w-h3">${esc(t('nt.t|No margin account? Hold {m} as one token', { m }))}</h2><div>${each(l, (p) => `<a class="w-pnt__c w-paint--${p.paint}" href="${href('perps/tokens/' + p.sym)}">${pic(p, 48)}<span><b>${esc(p.side > 0 ? t('nt.up|Want {m} upside without managing leverage? {s}', { m, s: p.sym }) : t('nt.down|Inverse exposure to {m} · {s}', { m, s: p.sym }))}</b><small>${esc(ptSay(p) + '. ' + ptRisk(p))}</small></span>${ico('right')}</a>`)}</div></section>`;
+  return `<section class="w-pnt"><h2 class="w-h3">${esc(t('nt.t|No margin account? Hold {m} as one token', { m }))}</h2><div>${each(l, (p) => `<a class="w-pnt__c w-paint--${p.paint}" href="${href('perps/tokens/' + p.sym)}">${pic(p, 48)}<span><b>${esc(p.side > 0 ? t('nt.up|Want {m} upside without managing leverage? {s}', { m, s: p.name }) : t('nt.down|Inverse exposure to {m} · {s}', { m, s: p.name }))}</b><small>${esc(ptSay(p) + '. ' + ptRisk(p))}</small></span>${ico('right')}</a>`)}</div></section>`;
 }
 function related(x) { const l = (x.mv || []).map(market).filter(Boolean); return l.length ? `<section class="w-pmv"><h2 class="w-h3">${esc(t('mv.t|Moves with {m}', { m: tick(x) }))}</h2><div>${each(l, (y) => `<a class="w-pmv__c w-paint--${coinOf(y).paint}" href="${href('perps/' + encodeURIComponent(y.m))}">${secOf(y) === 'stock' ? '' : mline(y, { top: 30, bot: 62 })}<span>${pic(coinOf(y), 32)}<b>${esc(tick(y))}</b></span>${y.d1 == null ? '' : pill(y.d1, t(SPAN.d))}</a>`)}</div></section>` : ''; }
 // ---- behind More: how deep the market is, what funding did, lines for the chart
