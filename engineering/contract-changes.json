@@ -1,7 +1,0 @@
-[
- {"scope":"market","owner":"L2","key":["assetId","chainId","poolId","endUtc","span"],"fields":["volumeUsd","baseMeanUsd","baseDays","spikeRatio","priceChangePct","makerCount","source","sampleCount","isComplete"],"fallback":"Unknown fields stay null. No implied zero or invented price change."},
- {"scope":"research","owner":"L2","key":["groupId","memberId","asOfUtc"],"fields":["metric","unit","value","denominator","isPartial","provider","assetId","issuerId"],"fallback":"Do not link an ambiguous symbol to an asset."},
- {"scope":"checkout","owner":"L4","key":["quoteId","lineId","fundingId"],"fields":["tokenIn","chainIn","amountAtoms","recipient","chainOut","tokenOut","estimatedAtoms","minimumAtoms","routeLegIds","signatureIds","feeMicroUsd","rewardMicroLol","expiresAt","beforeAtoms","afterAtoms"],"fallback":"Any changed line invalidates the review. No real debit."},
- {"scope":"sellCheck","owner":"L7","key":["quoteId","lineId","assetId","chainId","contract","sizeAtoms"],"fields":["block","provider","result","checkedAt","expiresAt","reason","demo"],"states":["pass","fail","unread"],"fallback":"No real signature on missing, stale or failed proof."},
- {"scope":"recovery","owner":"L4","key":["orderId","legId","attemptId"],"fields":["providerStatus","deliveredAsset","deliveredAtoms","location","feePaidMicroUsd","rewardMicroLol","retryAllowed","refundAllowed","refundAsset","refundAtoms","txId"],"fallback":"Require a confirmed nonterminal leg before retry or refund."}
-]

@@ -1,0 +1,19 @@
+{
+  "id": "cart-pay-from-several-balances",
+  "section": "Cart and checkout",
+  "name": "Checkout",
+  "howToReachIt": "pages/checkout/phone.html",
+  "shows": "Checkout · Lane 48 design reference.",
+  "verdict": "changed",
+  "reason": "Updated for the Lane 48 design review.",
+  "baseline": "changed",
+  "picture": "pictures/checkout-default-390-light.png",
+  "page": "checkout",
+  "route": "/checkout",
+  "pictures": [
+    "pictures/checkout-default-390-light.png",
+    "pictures/checkout-default-390-dark.png",
+    "pictures/checkout-default-1440-light.png",
+    "pictures/checkout-default-1440-dark.png"
+  ]
+}

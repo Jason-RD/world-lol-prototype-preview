@@ -1,0 +1,19 @@
+{
+  "id": "search-results",
+  "section": "Shop and search",
+  "name": "ETH search",
+  "howToReachIt": "pages/search/phone.html",
+  "shows": "ETH search · Lane 48 design reference.",
+  "verdict": "changed",
+  "reason": "Updated for the Lane 48 design review.",
+  "baseline": "kept",
+  "picture": "pictures/search-default-390-light.png",
+  "page": "search",
+  "route": "/search?q=eth",
+  "pictures": [
+    "pictures/search-default-390-light.png",
+    "pictures/search-default-390-dark.png",
+    "pictures/search-default-1440-light.png",
+    "pictures/search-default-1440-dark.png"
+  ]
+}

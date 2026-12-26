@@ -1,0 +1,33 @@
+{
+  "id": "perps-sui",
+  "route": "/perps/SUI",
+  "path": "/perps/SUI",
+  "canonical": "/perps/SUI",
+  "title": "SUI · Advanced",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/perps-sui/desktop.html",
+  "phone": "pages/perps-sui/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/perps-sui-default-390-light.png",
+    "pictures/perps-sui-default-390-dark.png",
+    "pictures/perps-sui-default-1440-light.png",
+    "pictures/perps-sui-default-1440-dark.png"
+  ]
+}

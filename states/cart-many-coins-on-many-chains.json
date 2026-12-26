@@ -1,0 +1,19 @@
+{
+  "id": "cart-many-coins-on-many-chains",
+  "section": "Cart and checkout",
+  "name": "Cart",
+  "howToReachIt": "pages/cart/phone.html",
+  "shows": "Cart · Lane 48 design reference.",
+  "verdict": "changed",
+  "reason": "Updated for the Lane 48 design review.",
+  "baseline": "changed",
+  "picture": "pictures/cart-default-390-light.png",
+  "page": "cart",
+  "route": "/cart",
+  "pictures": [
+    "pictures/cart-default-390-light.png",
+    "pictures/cart-default-390-dark.png",
+    "pictures/cart-default-1440-light.png",
+    "pictures/cart-default-1440-dark.png"
+  ]
+}

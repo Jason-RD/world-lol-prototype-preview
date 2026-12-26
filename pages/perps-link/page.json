@@ -1,0 +1,33 @@
+{
+  "id": "perps-link",
+  "route": "/perps/LINK",
+  "path": "/perps/LINK",
+  "canonical": "/perps/LINK",
+  "title": "LINK · Advanced",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/perps-link/desktop.html",
+  "phone": "pages/perps-link/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/perps-link-default-390-light.png",
+    "pictures/perps-link-default-390-dark.png",
+    "pictures/perps-link-default-1440-light.png",
+    "pictures/perps-link-default-1440-dark.png"
+  ]
+}

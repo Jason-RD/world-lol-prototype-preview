@@ -1,0 +1,35 @@
+{
+  "id": "not-offered-tokens",
+  "route": "/perp-tokens?state=not-offered",
+  "path": "/perp-tokens?state=not-offered",
+  "canonical": "/perp-tokens?state=not-offered",
+  "title": "Perp Tokens unavailable",
+  "owner": "B08",
+  "lane": "B08",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/not-offered-tokens/desktop.html",
+  "phone": "pages/not-offered-tokens/phone.html",
+  "mode": "Demo",
+  "hidden": true,
+  "publicRoute": false,
+  "component": "Views",
+  "pictures": [
+    "pictures/not-offered-tokens-default-390-light.png",
+    "pictures/not-offered-tokens-default-390-dark.png",
+    "pictures/not-offered-tokens-default-1440-light.png",
+    "pictures/not-offered-tokens-default-1440-dark.png"
+  ],
+  "flag": "geoBlock",
+  "default": false
+}

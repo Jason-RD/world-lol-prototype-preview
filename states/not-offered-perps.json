@@ -1,0 +1,19 @@
+{
+  "id": "not-offered-perps",
+  "page": "not-offered-perps",
+  "section": "Rev2",
+  "name": "Perps unavailable",
+  "verdict": "changed",
+  "route": "/perps?state=not-offered",
+  "howToReachIt": "pages/not-offered-perps/phone.html",
+  "shows": "Perps unavailable",
+  "reason": "Hidden review specimen. No active region check.",
+  "picture": "pictures/not-offered-perps-default-390-light.png",
+  "pictures": [
+    "pictures/not-offered-perps-default-390-light.png",
+    "pictures/not-offered-perps-default-390-dark.png",
+    "pictures/not-offered-perps-default-1440-light.png",
+    "pictures/not-offered-perps-default-1440-dark.png"
+  ],
+  "hidden": true
+}

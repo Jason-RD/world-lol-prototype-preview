@@ -1,3 +1,0 @@
-Input world-lol-R4-Pass9-candidate.zip SHA256 8ca51df007d91138f279b8773a004f8e226314a9ed15a0eb10a97f238b9cf01b
-Applied to clean archive. 140 source files match.
-1372 store, asset, token and page files reproduced byte for byte.

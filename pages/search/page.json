@@ -1,6 +1,11 @@
 {
   "id": "search",
-  "route": "#/",
+  "route": "/search?q=eth",
+  "path": "/search?q=eth",
+  "canonical": "/search?q=eth",
+  "title": "ETH search",
+  "owner": "B06",
+  "lane": "B06",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/search/desktop.html",
+  "phone": "pages/search/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/search-default-390-light.png",
+    "pictures/search-default-390-dark.png",
+    "pictures/search-default-1440-light.png",
+    "pictures/search-default-1440-dark.png"
+  ]
 }

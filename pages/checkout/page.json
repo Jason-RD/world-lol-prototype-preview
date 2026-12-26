@@ -1,6 +1,11 @@
 {
   "id": "checkout",
-  "route": "#/checkout",
+  "route": "/checkout",
+  "path": "/checkout",
+  "canonical": "/checkout",
+  "title": "Checkout",
+  "owner": "B02",
+  "lane": "B02",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/checkout/desktop.html",
+  "phone": "pages/checkout/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/checkout-default-390-light.png",
+    "pictures/checkout-default-390-dark.png",
+    "pictures/checkout-default-1440-light.png",
+    "pictures/checkout-default-1440-dark.png"
+  ]
 }

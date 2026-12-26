@@ -1,0 +1,33 @@
+{
+  "id": "perps-doge",
+  "route": "/perps/DOGE",
+  "path": "/perps/DOGE",
+  "canonical": "/perps/DOGE",
+  "title": "DOGE · Advanced",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/perps-doge/desktop.html",
+  "phone": "pages/perps-doge/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/perps-doge-default-390-light.png",
+    "pictures/perps-doge-default-390-dark.png",
+    "pictures/perps-doge-default-1440-light.png",
+    "pictures/perps-doge-default-1440-dark.png"
+  ]
+}

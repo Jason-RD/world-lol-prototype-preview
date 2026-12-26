@@ -1,0 +1,18 @@
+{
+  "id": "rev2-help",
+  "section": "help",
+  "name": "Help",
+  "howToReachIt": "pages/help/phone.html",
+  "shows": "Help · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/help-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "help",
+  "route": "/how",
+  "pictures": [
+    "pictures/help-default-390-light.png",
+    "pictures/help-default-390-dark.png",
+    "pictures/help-default-1440-light.png",
+    "pictures/help-default-1440-dark.png"
+  ]
+}

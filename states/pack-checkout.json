@@ -1,0 +1,19 @@
+{
+  "id": "pack-checkout",
+  "page": "pack-checkout",
+  "section": "Rev2",
+  "name": "Spot pack checkout",
+  "verdict": "changed",
+  "route": "/checkout?example=pack",
+  "howToReachIt": "pages/pack-checkout/phone.html",
+  "shows": "Spot pack checkout",
+  "reason": "New rendered design state.",
+  "picture": "pictures/pack-checkout-default-390-light.png",
+  "pictures": [
+    "pictures/pack-checkout-default-390-light.png",
+    "pictures/pack-checkout-default-390-dark.png",
+    "pictures/pack-checkout-default-1440-light.png",
+    "pictures/pack-checkout-default-1440-dark.png"
+  ],
+  "hidden": false
+}

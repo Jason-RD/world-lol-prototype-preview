@@ -1,0 +1,19 @@
+{
+  "id": "fees",
+  "page": "fees",
+  "section": "Rev2",
+  "name": "Perp Token fees",
+  "verdict": "changed",
+  "route": "/perp-tokens/fees",
+  "howToReachIt": "pages/fees/phone.html",
+  "shows": "Perp Token fees",
+  "reason": "New rendered design state.",
+  "picture": "pictures/fees-default-390-light.png",
+  "pictures": [
+    "pictures/fees-default-390-light.png",
+    "pictures/fees-default-390-dark.png",
+    "pictures/fees-default-1440-light.png",
+    "pictures/fees-default-1440-dark.png"
+  ],
+  "hidden": false
+}

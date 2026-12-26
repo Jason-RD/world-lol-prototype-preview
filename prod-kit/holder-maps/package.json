@@ -1,9 +1,0 @@
-{
- "name":"world-lol-lane5-holder-maps",
- "version":"1.0.0",
- "private":true,
- "type":"module",
- "engines":{"node":">=22.15"},
- "scripts":{"build":"node src/build.mjs && node src/offline.mjs","start":"node src/server.mjs","refresh":"node src/refresh.mjs","schedule":"node src/refresh.mjs --watch","unit":"node --test tests/unit.test.mjs","browser":"node tests/browser.cjs","test":"npm run build && npm run unit && npm run browser"},
- "devDependencies":{"playwright":"1.62.1"}
-}

@@ -1,0 +1,1227 @@
+[
+  {
+    "id": "all-coins",
+    "route": "/all",
+    "path": "/all",
+    "canonical": "/all",
+    "title": "All coins",
+    "owner": "B06",
+    "lane": "B06",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/all-coins/desktop.html",
+    "phone": "pages/all-coins/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/all-coins-default-390-light.png",
+      "pictures/all-coins-default-390-dark.png",
+      "pictures/all-coins-default-1440-light.png",
+      "pictures/all-coins-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "bear",
+    "route": "/perp-tokens/BEAR",
+    "path": "/perp-tokens/BEAR",
+    "canonical": "/perp-tokens/BEAR",
+    "title": "BEAR",
+    "owner": "B03",
+    "lane": "B03",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/bear/desktop.html",
+    "phone": "pages/bear/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/bear-default-390-light.png",
+      "pictures/bear-default-390-dark.png",
+      "pictures/bear-default-1440-light.png",
+      "pictures/bear-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "cart",
+    "route": "/cart",
+    "path": "/cart",
+    "canonical": "/cart",
+    "title": "Cart",
+    "owner": "B02",
+    "lane": "B02",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/cart/desktop.html",
+    "phone": "pages/cart/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/cart-default-390-light.png",
+      "pictures/cart-default-390-dark.png",
+      "pictures/cart-default-1440-light.png",
+      "pictures/cart-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "category",
+    "route": "/c/blue-chips",
+    "path": "/c/blue-chips",
+    "canonical": "/c/blue-chips",
+    "title": "Blue chips",
+    "owner": "B06",
+    "lane": "B06",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/category/desktop.html",
+    "phone": "pages/category/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/category-default-390-light.png",
+      "pictures/category-default-390-dark.png",
+      "pictures/category-default-1440-light.png",
+      "pictures/category-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "checkout",
+    "route": "/checkout",
+    "path": "/checkout",
+    "canonical": "/checkout",
+    "title": "Checkout",
+    "owner": "B02",
+    "lane": "B02",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/checkout/desktop.html",
+    "phone": "pages/checkout/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/checkout-default-390-light.png",
+      "pictures/checkout-default-390-dark.png",
+      "pictures/checkout-default-1440-light.png",
+      "pictures/checkout-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "coin",
+    "route": "/coin/ethereum",
+    "path": "/coin/ethereum",
+    "canonical": "/coin/ethereum",
+    "title": "Ethereum",
+    "owner": "B05",
+    "lane": "B05",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/coin/desktop.html",
+    "phone": "pages/coin/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/coin-default-390-light.png",
+      "pictures/coin-default-390-dark.png",
+      "pictures/coin-default-1440-light.png",
+      "pictures/coin-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "explore",
+    "route": "/perps/explore",
+    "path": "/perps/explore",
+    "canonical": "/perps/explore",
+    "title": "Explore markets",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/explore/desktop.html",
+    "phone": "pages/explore/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/explore-default-390-light.png",
+      "pictures/explore-default-390-dark.png",
+      "pictures/explore-default-1440-light.png",
+      "pictures/explore-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "help",
+    "route": "/how",
+    "path": "/how",
+    "canonical": "/how",
+    "title": "Help",
+    "owner": "B08",
+    "lane": "B08",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/help/desktop.html",
+    "phone": "pages/help/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/help-default-390-light.png",
+      "pictures/help-default-390-dark.png",
+      "pictures/help-default-1440-light.png",
+      "pictures/help-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "home",
+    "route": "/",
+    "path": "/",
+    "canonical": "/",
+    "title": "Home",
+    "owner": "B06",
+    "lane": "B06",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/home/desktop.html",
+    "phone": "pages/home/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/home-default-390-light.png",
+      "pictures/home-default-390-dark.png",
+      "pictures/home-default-1440-light.png",
+      "pictures/home-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "ivol",
+    "route": "/perp-tokens/iVOL",
+    "path": "/perp-tokens/iVOL",
+    "canonical": "/perp-tokens/iVOL",
+    "title": "iVOL",
+    "owner": "B03",
+    "lane": "B03",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/ivol/desktop.html",
+    "phone": "pages/ivol/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/ivol-default-390-light.png",
+      "pictures/ivol-default-390-dark.png",
+      "pictures/ivol-default-1440-light.png",
+      "pictures/ivol-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "limit",
+    "route": "/perps/BTC?type=limit",
+    "path": "/perps/BTC?type=limit",
+    "canonical": "/perps/BTC?type=limit",
+    "title": "BTC · Limit",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/limit/desktop.html",
+    "phone": "pages/limit/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/limit-default-390-light.png",
+      "pictures/limit-default-390-dark.png",
+      "pictures/limit-default-1440-light.png",
+      "pictures/limit-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "lol",
+    "route": "/lol",
+    "path": "/lol",
+    "canonical": "/lol",
+    "title": "Lol",
+    "owner": "B07",
+    "lane": "B07",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/lol/desktop.html",
+    "phone": "pages/lol/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/lol-default-390-light.png",
+      "pictures/lol-default-390-dark.png",
+      "pictures/lol-default-1440-light.png",
+      "pictures/lol-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "markets",
+    "route": "/perps/markets",
+    "path": "/perps/markets",
+    "canonical": "/perps/markets",
+    "title": "Markets · volume order",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/markets/desktop.html",
+    "phone": "pages/markets/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/markets-default-390-light.png",
+      "pictures/markets-default-390-dark.png",
+      "pictures/markets-default-1440-light.png",
+      "pictures/markets-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "order-and-receipt",
+    "route": "/orders",
+    "path": "/orders",
+    "canonical": "/orders",
+    "title": "Order history",
+    "owner": "B02",
+    "lane": "B02",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/order-and-receipt/desktop.html",
+    "phone": "pages/order-and-receipt/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/order-and-receipt-default-390-light.png",
+      "pictures/order-and-receipt-default-390-dark.png",
+      "pictures/order-and-receipt-default-1440-light.png",
+      "pictures/order-and-receipt-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "perp-tokens",
+    "route": "/perp-tokens",
+    "path": "/perp-tokens",
+    "canonical": "/perp-tokens",
+    "title": "Perp Tokens",
+    "owner": "B03",
+    "lane": "B03",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/perp-tokens/desktop.html",
+    "phone": "pages/perp-tokens/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/perp-tokens-default-390-light.png",
+      "pictures/perp-tokens-default-390-dark.png",
+      "pictures/perp-tokens-default-1440-light.png",
+      "pictures/perp-tokens-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "perps",
+    "route": "/perps/BTC",
+    "path": "/perps/BTC",
+    "canonical": "/perps/BTC",
+    "title": "BTC · Advanced",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/perps/desktop.html",
+    "phone": "pages/perps/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/perps-default-390-light.png",
+      "pictures/perps-default-390-dark.png",
+      "pictures/perps-default-1440-light.png",
+      "pictures/perps-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "positions",
+    "route": "/perps/BTC?tab=orders",
+    "path": "/perps/BTC?tab=orders",
+    "canonical": "/perps/BTC?tab=orders",
+    "title": "BTC · Open orders",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/positions/desktop.html",
+    "phone": "pages/positions/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/positions-default-390-light.png",
+      "pictures/positions-default-390-dark.png",
+      "pictures/positions-default-1440-light.png",
+      "pictures/positions-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "search",
+    "route": "/search?q=eth",
+    "path": "/search?q=eth",
+    "canonical": "/search?q=eth",
+    "title": "ETH search",
+    "owner": "B06",
+    "lane": "B06",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/search/desktop.html",
+    "phone": "pages/search/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/search-default-390-light.png",
+      "pictures/search-default-390-dark.png",
+      "pictures/search-default-1440-light.png",
+      "pictures/search-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "solana",
+    "route": "/coin/solana",
+    "path": "/coin/solana",
+    "canonical": "/coin/solana",
+    "title": "Solana",
+    "owner": "B05",
+    "lane": "B05",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/solana/desktop.html",
+    "phone": "pages/solana/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/solana-default-390-light.png",
+      "pictures/solana-default-390-dark.png",
+      "pictures/solana-default-1440-light.png",
+      "pictures/solana-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "swing",
+    "route": "/perps/BTC?mode=swing",
+    "path": "/perps/BTC?mode=swing",
+    "canonical": "/perps/BTC?mode=swing",
+    "title": "BTC · Swing",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/swing/desktop.html",
+    "phone": "pages/swing/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/swing-default-390-light.png",
+      "pictures/swing-default-390-dark.png",
+      "pictures/swing-default-1440-light.png",
+      "pictures/swing-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "vol",
+    "route": "/perp-tokens/VOL",
+    "path": "/perp-tokens/VOL",
+    "canonical": "/perp-tokens/VOL",
+    "title": "VOL",
+    "owner": "B03",
+    "lane": "B03",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/vol/desktop.html",
+    "phone": "pages/vol/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/vol-default-390-light.png",
+      "pictures/vol-default-390-dark.png",
+      "pictures/vol-default-1440-light.png",
+      "pictures/vol-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "wallet-pack",
+    "route": "/wallet/solana/demo-sol-demo-whale",
+    "path": "/wallet/solana/demo-sol-demo-whale",
+    "canonical": "/wallet/solana/demo-sol-demo-whale",
+    "title": "Two wallet picks + Solana trend",
+    "owner": "B05",
+    "lane": "B05",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/wallet-pack/desktop.html",
+    "phone": "pages/wallet-pack/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Lane 42 static HTML",
+    "pictures": [
+      "pictures/wallet-pack-default-390-light.png",
+      "pictures/wallet-pack-default-390-dark.png",
+      "pictures/wallet-pack-default-1440-light.png",
+      "pictures/wallet-pack-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "your-coins",
+    "route": "/portfolio",
+    "path": "/portfolio",
+    "canonical": "/portfolio",
+    "title": "Portfolio",
+    "owner": "B01",
+    "lane": "B01",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/your-coins/desktop.html",
+    "phone": "pages/your-coins/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Views",
+    "pictures": [
+      "pictures/your-coins-default-390-light.png",
+      "pictures/your-coins-default-390-dark.png",
+      "pictures/your-coins-default-1440-light.png",
+      "pictures/your-coins-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "market-grid",
+    "route": "/perps",
+    "path": "/perps",
+    "canonical": "/perps",
+    "title": "Perp markets",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/market-grid/desktop.html",
+    "phone": "pages/market-grid/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/market-grid-default-390-light.png",
+      "pictures/market-grid-default-390-dark.png",
+      "pictures/market-grid-default-1440-light.png",
+      "pictures/market-grid-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "partial-stop",
+    "route": "/perps/BTC?state=partly-filled",
+    "path": "/perps/BTC?state=partly-filled",
+    "canonical": "/perps/BTC?state=partly-filled",
+    "title": "BTC · Stop pending",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/partial-stop/desktop.html",
+    "phone": "pages/partial-stop/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/partial-stop-default-390-light.png",
+      "pictures/partial-stop-default-390-dark.png",
+      "pictures/partial-stop-default-1440-light.png",
+      "pictures/partial-stop-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "perps-eth",
+    "route": "/perps/ETH",
+    "path": "/perps/ETH",
+    "canonical": "/perps/ETH",
+    "title": "ETH · Advanced",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/perps-eth/desktop.html",
+    "phone": "pages/perps-eth/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/perps-eth-default-390-light.png",
+      "pictures/perps-eth-default-390-dark.png",
+      "pictures/perps-eth-default-1440-light.png",
+      "pictures/perps-eth-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "perps-hype",
+    "route": "/perps/HYPE",
+    "path": "/perps/HYPE",
+    "canonical": "/perps/HYPE",
+    "title": "HYPE · Advanced",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/perps-hype/desktop.html",
+    "phone": "pages/perps-hype/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/perps-hype-default-390-light.png",
+      "pictures/perps-hype-default-390-dark.png",
+      "pictures/perps-hype-default-1440-light.png",
+      "pictures/perps-hype-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "perps-sol",
+    "route": "/perps/SOL",
+    "path": "/perps/SOL",
+    "canonical": "/perps/SOL",
+    "title": "SOL · Advanced",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/perps-sol/desktop.html",
+    "phone": "pages/perps-sol/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/perps-sol-default-390-light.png",
+      "pictures/perps-sol-default-390-dark.png",
+      "pictures/perps-sol-default-1440-light.png",
+      "pictures/perps-sol-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "perps-xrp",
+    "route": "/perps/XRP",
+    "path": "/perps/XRP",
+    "canonical": "/perps/XRP",
+    "title": "XRP · Advanced",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/perps-xrp/desktop.html",
+    "phone": "pages/perps-xrp/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/perps-xrp-default-390-light.png",
+      "pictures/perps-xrp-default-390-dark.png",
+      "pictures/perps-xrp-default-1440-light.png",
+      "pictures/perps-xrp-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "perps-doge",
+    "route": "/perps/DOGE",
+    "path": "/perps/DOGE",
+    "canonical": "/perps/DOGE",
+    "title": "DOGE · Advanced",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/perps-doge/desktop.html",
+    "phone": "pages/perps-doge/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/perps-doge-default-390-light.png",
+      "pictures/perps-doge-default-390-dark.png",
+      "pictures/perps-doge-default-1440-light.png",
+      "pictures/perps-doge-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "perps-link",
+    "route": "/perps/LINK",
+    "path": "/perps/LINK",
+    "canonical": "/perps/LINK",
+    "title": "LINK · Advanced",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/perps-link/desktop.html",
+    "phone": "pages/perps-link/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/perps-link-default-390-light.png",
+      "pictures/perps-link-default-390-dark.png",
+      "pictures/perps-link-default-1440-light.png",
+      "pictures/perps-link-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "perps-sui",
+    "route": "/perps/SUI",
+    "path": "/perps/SUI",
+    "canonical": "/perps/SUI",
+    "title": "SUI · Advanced",
+    "owner": "B04",
+    "lane": "B04",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/perps-sui/desktop.html",
+    "phone": "pages/perps-sui/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "PerpsDesk",
+    "pictures": [
+      "pictures/perps-sui-default-390-light.png",
+      "pictures/perps-sui-default-390-dark.png",
+      "pictures/perps-sui-default-1440-light.png",
+      "pictures/perps-sui-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "pack-cart",
+    "route": "/cart?example=pack",
+    "path": "/cart?example=pack",
+    "canonical": "/cart?example=pack",
+    "title": "Spot pack cart",
+    "owner": "B02",
+    "lane": "B02",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/pack-cart/desktop.html",
+    "phone": "pages/pack-cart/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Views",
+    "pictures": [
+      "pictures/pack-cart-default-390-light.png",
+      "pictures/pack-cart-default-390-dark.png",
+      "pictures/pack-cart-default-1440-light.png",
+      "pictures/pack-cart-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "pack-checkout",
+    "route": "/checkout?example=pack",
+    "path": "/checkout?example=pack",
+    "canonical": "/checkout?example=pack",
+    "title": "Spot pack checkout",
+    "owner": "B02",
+    "lane": "B02",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/pack-checkout/desktop.html",
+    "phone": "pages/pack-checkout/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Views",
+    "pictures": [
+      "pictures/pack-checkout-default-390-light.png",
+      "pictures/pack-checkout-default-390-dark.png",
+      "pictures/pack-checkout-default-1440-light.png",
+      "pictures/pack-checkout-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "fees",
+    "route": "/perp-tokens/fees",
+    "path": "/perp-tokens/fees",
+    "canonical": "/perp-tokens/fees",
+    "title": "Perp Token fees",
+    "owner": "B03",
+    "lane": "B03",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/fees/desktop.html",
+    "phone": "pages/fees/phone.html",
+    "mode": "Demo",
+    "hidden": false,
+    "publicRoute": true,
+    "component": "Views",
+    "pictures": [
+      "pictures/fees-default-390-light.png",
+      "pictures/fees-default-390-dark.png",
+      "pictures/fees-default-1440-light.png",
+      "pictures/fees-default-1440-dark.png"
+    ]
+  },
+  {
+    "id": "not-offered-perps",
+    "route": "/perps?state=not-offered",
+    "path": "/perps?state=not-offered",
+    "canonical": "/perps?state=not-offered",
+    "title": "Perps unavailable",
+    "owner": "B08",
+    "lane": "B08",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/not-offered-perps/desktop.html",
+    "phone": "pages/not-offered-perps/phone.html",
+    "mode": "Demo",
+    "hidden": true,
+    "publicRoute": false,
+    "component": "Views",
+    "pictures": [
+      "pictures/not-offered-perps-default-390-light.png",
+      "pictures/not-offered-perps-default-390-dark.png",
+      "pictures/not-offered-perps-default-1440-light.png",
+      "pictures/not-offered-perps-default-1440-dark.png"
+    ],
+    "flag": "geoBlock",
+    "default": false
+  },
+  {
+    "id": "not-offered-tokens",
+    "route": "/perp-tokens?state=not-offered",
+    "path": "/perp-tokens?state=not-offered",
+    "canonical": "/perp-tokens?state=not-offered",
+    "title": "Perp Tokens unavailable",
+    "owner": "B08",
+    "lane": "B08",
+    "sizes": [
+      390,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "entry": [
+      "desktop.html",
+      "phone.html"
+    ],
+    "desktop": "pages/not-offered-tokens/desktop.html",
+    "phone": "pages/not-offered-tokens/phone.html",
+    "mode": "Demo",
+    "hidden": true,
+    "publicRoute": false,
+    "component": "Views",
+    "pictures": [
+      "pictures/not-offered-tokens-default-390-light.png",
+      "pictures/not-offered-tokens-default-390-dark.png",
+      "pictures/not-offered-tokens-default-1440-light.png",
+      "pictures/not-offered-tokens-default-1440-dark.png"
+    ],
+    "flag": "geoBlock",
+    "default": false
+  }
+]

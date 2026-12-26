@@ -1,0 +1,18 @@
+{
+  "id": "rev2-category",
+  "section": "category",
+  "name": "Blue chips",
+  "howToReachIt": "pages/category/phone.html",
+  "shows": "Blue chips · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/category-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "category",
+  "route": "/c/blue-chips",
+  "pictures": [
+    "pictures/category-default-390-light.png",
+    "pictures/category-default-390-dark.png",
+    "pictures/category-default-1440-light.png",
+    "pictures/category-default-1440-dark.png"
+  ]
+}

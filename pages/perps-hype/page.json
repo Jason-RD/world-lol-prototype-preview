@@ -1,0 +1,33 @@
+{
+  "id": "perps-hype",
+  "route": "/perps/HYPE",
+  "path": "/perps/HYPE",
+  "canonical": "/perps/HYPE",
+  "title": "HYPE · Advanced",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/perps-hype/desktop.html",
+  "phone": "pages/perps-hype/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/perps-hype-default-390-light.png",
+    "pictures/perps-hype-default-390-dark.png",
+    "pictures/perps-hype-default-1440-light.png",
+    "pictures/perps-hype-default-1440-dark.png"
+  ]
+}

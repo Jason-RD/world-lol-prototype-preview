@@ -1,0 +1,18 @@
+{
+  "id": "rev2-explore",
+  "section": "explore",
+  "name": "Explore markets",
+  "howToReachIt": "pages/explore/phone.html",
+  "shows": "Explore markets · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/explore-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "explore",
+  "route": "/perps/explore",
+  "pictures": [
+    "pictures/explore-default-390-light.png",
+    "pictures/explore-default-390-dark.png",
+    "pictures/explore-default-1440-light.png",
+    "pictures/explore-default-1440-dark.png"
+  ]
+}

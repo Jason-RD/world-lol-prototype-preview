@@ -1,0 +1,37 @@
+{
+  "id": "market-picker",
+  "name": "MarketPicker",
+  "source": "components/market-picker/MarketPicker.tsx",
+  "replaces": "new",
+  "props": {
+    "items": "readonly Market[]",
+    "selected?": "string",
+    "path": "(symbol:string) => string",
+    "root": "string"
+  },
+  "states": [
+    "all markets",
+    "selected market"
+  ],
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Enter toggles the list. Tab reaches the sorted links. Escape closes it and returns focus.",
+  "pictures": [
+    "pictures/market-picker-index-390-light.png",
+    "pictures/market-picker-index-390-dark.png",
+    "pictures/market-picker-index-1440-light.png",
+    "pictures/market-picker-index-1440-dark.png",
+    "pictures/market-picker-states-390-light.png",
+    "pictures/market-picker-states-390-dark.png",
+    "pictures/market-picker-states-1440-light.png",
+    "pictures/market-picker-states-1440-dark.png"
+  ]
+}

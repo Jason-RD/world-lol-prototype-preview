@@ -1,0 +1,37 @@
+{
+  "id": "shop-header",
+  "name": "ShopHeader",
+  "source": "components/shop-header/ShopHeader.tsx",
+  "replaces": "new",
+  "props": {
+    "root": "string",
+    "view": "Spot / Perps / Perp Tokens / Cart / Portfolio",
+    "size?": "phone / desktop"
+  },
+  "states": [
+    "spot",
+    "perps",
+    "tokens"
+  ],
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Tab to a section or the theme toggle. Enter follows the selected route.",
+  "pictures": [
+    "pictures/shop-header-index-390-light.png",
+    "pictures/shop-header-index-390-dark.png",
+    "pictures/shop-header-index-1440-light.png",
+    "pictures/shop-header-index-1440-dark.png",
+    "pictures/shop-header-states-390-light.png",
+    "pictures/shop-header-states-390-dark.png",
+    "pictures/shop-header-states-1440-light.png",
+    "pictures/shop-header-states-1440-dark.png"
+  ]
+}

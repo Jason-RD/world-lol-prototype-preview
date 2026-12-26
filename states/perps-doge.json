@@ -1,0 +1,19 @@
+{
+  "id": "perps-doge",
+  "page": "perps-doge",
+  "section": "Rev2",
+  "name": "DOGE · Advanced",
+  "verdict": "changed",
+  "route": "/perps/DOGE",
+  "howToReachIt": "pages/perps-doge/phone.html",
+  "shows": "DOGE · Advanced",
+  "reason": "New rendered design state.",
+  "picture": "pictures/perps-doge-default-390-light.png",
+  "pictures": [
+    "pictures/perps-doge-default-390-light.png",
+    "pictures/perps-doge-default-390-dark.png",
+    "pictures/perps-doge-default-1440-light.png",
+    "pictures/perps-doge-default-1440-dark.png"
+  ],
+  "hidden": false
+}

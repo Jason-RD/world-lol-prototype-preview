@@ -1,0 +1,33 @@
+{
+  "id": "vol",
+  "route": "/perp-tokens/VOL",
+  "path": "/perp-tokens/VOL",
+  "canonical": "/perp-tokens/VOL",
+  "title": "VOL",
+  "owner": "B03",
+  "lane": "B03",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/vol/desktop.html",
+  "phone": "pages/vol/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/vol-default-390-light.png",
+    "pictures/vol-default-390-dark.png",
+    "pictures/vol-default-1440-light.png",
+    "pictures/vol-default-1440-dark.png"
+  ]
+}

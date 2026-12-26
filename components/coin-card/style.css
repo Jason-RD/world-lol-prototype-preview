@@ -1,1 +1,2 @@
-body{margin:0;font:16px system-ui}a{display:inline-block;padding:1em}iframe{width:100%;height:90vh;border:0}
+/* CoinCard uses the shared assets/design.css stylesheet. */
+.show48>section{padding:12px;border:1px solid var(--rule48);border-radius:18px;background:var(--sheet48)}

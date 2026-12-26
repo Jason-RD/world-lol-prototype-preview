@@ -1,472 +1,4724 @@
 [
   {
     "id": "weighted",
+    "lane": "B06",
+    "version": "rev2.42",
     "inputs": [
       "rank0",
+      "n",
       "volume",
       "move",
       "affinity"
     ],
+    "weights": {
+      "rank": 0.53,
+      "volume": 0.24,
+      "change": 0.17,
+      "affinity": 0.06
+    },
     "steps": [
-      "Use finite signals, 45% breadth with a three-card minimum. Deduplicate identifiers before ranking.",
-      "0.53 × (1 − rank0/max(1,n−1)) + 0.24 × min(1,ln(1+volume)/24) + 0.17 × impact + 0.06 × affinity. For change use min(1,ln(1+abs(move))/4). Other metrics use 65% of that plus 35% for positive direction.",
-      "Break ties by volume, depth and ID."
+      "Sort the finite metric descending, then volume, depth and ID. Index from zero.",
+      "A = 1 − rank0 / max(1,n−1). B = min(1,ln(1+volume)/24). C = min(1,ln(1+abs(move))/4). For metrics other than change use 0.65C + 0.35 if positive, 0.65C otherwise.",
+      "Score = 0.53A + 0.24B + 0.17C + 0.06 affinity."
     ],
-    "rounding": "Keep full precision",
-    "whenMissing": "Prefer same window. Label any fallback.",
-    "gates": "Eligibility before sort. See prod-kit/formula-engine.js.",
-    "lane": "L6",
+    "rounding": "Keep full precision for ranking",
+    "whenMissing": "Omit missing observations",
+    "gates": [
+      "At least three cards",
+      "Examples sort the 12 observed changes for a guest"
+    ],
     "examples": [
       {
-        "metric": "change",
-        "rank0": 0,
-        "n": 6,
-        "volume": 12000,
-        "move": -10,
-        "affinity": 0.0,
-        "score": 0.7258380016802451
+        "symbol": "ENA",
+        "inputs": {
+          "rank0": 0,
+          "n": 12,
+          "volume": 322200000,
+          "move": 5.562,
+          "affinity": 0
+        },
+        "steps": [
+          0.53,
+          0.19590683031810813,
+          0.07995505596790367,
+          0
+        ],
+        "result": 0.8058618862860119
       },
       {
-        "metric": "change",
-        "rank0": 1,
-        "n": 6,
-        "volume": 24000,
-        "move": -8,
-        "affinity": 0.4,
-        "score": 0.6422405522880765
+        "symbol": "HYPE",
+        "inputs": {
+          "rank0": 1,
+          "n": 12,
+          "volume": 898700000,
+          "move": 3.374,
+          "affinity": 0
+        },
+        "steps": [
+          0.4818181818181818,
+          0.2061645983374132,
+          0.0627163116958195,
+          0
+        ],
+        "result": 0.7506990918514145
       },
       {
-        "metric": "change",
-        "rank0": 2,
-        "n": 6,
-        "volume": 36000,
-        "move": -6,
-        "affinity": 0.0,
-        "score": 0.5056142012831532
+        "symbol": "BTC",
+        "inputs": {
+          "rank0": 2,
+          "n": 12,
+          "volume": 34365000000,
+          "move": 3.285,
+          "affinity": 0
+        },
+        "steps": [
+          0.43363636363636365,
+          0.24,
+          0.06184262346211409,
+          0
+        ],
+        "result": 0.7354789870984777
       },
       {
-        "metric": "change",
-        "rank0": 3,
-        "n": 6,
-        "volume": 48000,
-        "move": -4,
-        "affinity": 0.4,
-        "score": 0.4121908825085128
+        "symbol": "SOL",
+        "inputs": {
+          "rank0": 3,
+          "n": 12,
+          "volume": 3786700000,
+          "move": 2.322,
+          "affinity": 0
+        },
+        "steps": [
+          0.3854545454545455,
+          0.22054760764613546,
+          0.051024097975621886,
+          0
+        ],
+        "result": 0.6570262510763029
       },
       {
-        "metric": "change",
-        "rank0": 4,
-        "n": 6,
-        "volume": 60000,
-        "move": -2,
-        "affinity": 0.0,
-        "score": 0.26271218734571483
+        "symbol": "ETH",
+        "inputs": {
+          "rank0": 4,
+          "n": 12,
+          "volume": 11638000000,
+          "move": 2.116,
+          "affinity": 0
+        },
+        "steps": [
+          0.3372727272727273,
+          0.23177541443266814,
+          0.04830338044036133,
+          0
+        ],
+        "result": 0.6173515221457567
       },
       {
-        "metric": "change",
-        "rank0": 5,
-        "n": 6,
-        "volume": 72000,
-        "move": 0,
-        "affinity": 0.4,
-        "score": 0.1358443528679063
+        "symbol": "PEPE",
+        "inputs": {
+          "rank0": 5,
+          "n": 12,
+          "volume": 287420000,
+          "move": 0.1033,
+          "affinity": 0
+        },
+        "steps": [
+          0.28909090909090907,
+          0.19476455122089603,
+          0.004177991773325242,
+          0
+        ],
+        "result": 0.4880334520851303
       },
       {
-        "metric": "change",
-        "rank0": 0,
-        "n": 6,
-        "volume": 84000,
-        "move": 2,
-        "affinity": 0.0,
-        "score": 0.6900768620935596
+        "symbol": "U",
+        "inputs": {
+          "rank0": 6,
+          "n": 12,
+          "volume": 309110000,
+          "move": 0.0099,
+          "affinity": 0
+        },
+        "steps": [
+          0.24090909090909093,
+          0.1954920776180377,
+          0.0004186809321409028,
+          0
+        ],
+        "result": 0.43681984945926955
       },
       {
-        "metric": "change",
-        "rank0": 1,
-        "n": 6,
-        "volume": 96000,
-        "move": 4,
-        "affinity": 0.4,
-        "score": 0.6311222501490732
+        "symbol": "USDG",
+        "inputs": {
+          "rank0": 7,
+          "n": 12,
+          "volume": 275150000,
+          "move": -0.0132,
+          "affinity": 0
+        },
+        "steps": [
+          0.19272727272727275,
+          0.1943282696510442,
+          0.000557329663678782,
+          0
+        ],
+        "result": 0.38761287204199574
       },
       {
-        "metric": "change",
-        "rank0": 2,
-        "n": 6,
-        "volume": 108000,
-        "move": 6,
-        "affinity": 0.0,
-        "score": 0.5166001389880783
+        "symbol": "RLUSD",
+        "inputs": {
+          "rank0": 8,
+          "n": 12,
+          "volume": 421730000,
+          "move": -0.01754,
+          "affinity": 0
+        },
+        "steps": [
+          0.14454545454545453,
+          0.19859875859178894,
+          0.0007389878580521507,
+          0
+        ],
+        "result": 0.3438832009952956
       },
       {
-        "metric": "change",
-        "rank0": 3,
-        "n": 6,
-        "volume": 120000,
-        "move": 8,
-        "affinity": 0.4,
-        "score": 0.4463345980874173
+        "symbol": "USDT",
+        "inputs": {
+          "rank0": 9,
+          "n": 12,
+          "volume": 50445000000,
+          "move": -0.01804,
+          "affinity": 0
+        },
+        "steps": [
+          0.09636363636363635,
+          0.24,
+          0.0007598664287075584,
+          0
+        ],
+        "result": 0.3371235027923439
       },
       {
-        "metric": "change",
-        "rank0": 4,
-        "n": 6,
-        "volume": 132000,
-        "move": 10,
-        "affinity": 0.0,
-        "score": 0.3258161968669046
+        "symbol": "USDC",
+        "inputs": {
+          "rank0": 10,
+          "n": 12,
+          "volume": 14583000000,
+          "move": -0.02396,
+          "affinity": 0
+        },
+        "steps": [
+          0.0481818181818182,
+          0.2340312230374641,
+          0.0010062921925601607,
+          0
+        ],
+        "result": 0.28321933341184247
       },
       {
-        "metric": "change",
-        "rank0": 5,
-        "n": 6,
-        "volume": 144000,
-        "move": 12,
-        "affinity": 0.4,
-        "score": 0.2517861029219
+        "symbol": "USD1",
+        "inputs": {
+          "rank0": 11,
+          "n": 12,
+          "volume": 587840000,
+          "move": -0.07857,
+          "affinity": 0
+        },
+        "steps": [
+          0,
+          0.20191965361692177,
+          0.0032145338123108443,
+          0
+        ],
+        "result": 0.20513418742923262
       }
     ]
   },
   {
     "id": "nav",
+    "lane": "B03",
+    "version": "rev2.42",
     "inputs": [
       "below",
-      "size",
+      "n",
+      "vaultSize",
       "move",
       "preferred"
     ],
+    "weights": {
+      "signal": 0.64,
+      "move": 0.2,
+      "size": 0.1,
+      "preferred": 0.06
+    },
     "steps": [
-      "0.64 × below/n + 0.20 × impact(move) + 0.10 × strength(size) + 0.06 × preferred. Same log scaling as weighted.",
-      "Lag offset uses at most 14 days per step."
+      "Count strictly smaller signals in the current group.",
+      "0.64 × below/n + 0.20 × min(1,ln(1+abs(move))/4) + 0.10 × min(1,ln(1+vaultSize)/24) + 0.06 × preferred."
     ],
-    "rounding": "No score rounding",
-    "whenMissing": "Skip missing intervals",
-    "gates": "Dated Ensemble NAV observations only",
-    "lane": "L6",
+    "rounding": "Keep full precision for ranking",
+    "whenMissing": "Omit missing observations",
+    "gates": [
+      "Same six observed changes with and without preference"
+    ],
     "examples": [
       {
-        "below": 0,
-        "n": 6,
-        "vaultSize": 12000,
-        "move": -10,
-        "preferred": 1,
-        "score": 0.21903120221754954
+        "symbol": "iVOL",
+        "inputs": {
+          "symbol": "iVOL",
+          "preferred": 0,
+          "move": 3.8,
+          "vaultSize": 28878.9,
+          "n": 6,
+          "below": 5
+        },
+        "steps": [
+          0.5333333333333333,
+          0.07843079589569227,
+          0.04279542137665371,
+          0
+        ],
+        "result": 0.6545595506056793
       },
       {
-        "below": 1,
-        "n": 6,
-        "vaultSize": 24000,
-        "move": -8,
-        "preferred": 0,
-        "score": 0.2585522737631807
+        "symbol": "VOL",
+        "inputs": {
+          "symbol": "VOL",
+          "preferred": 0,
+          "move": -7.23,
+          "vaultSize": 76437.24,
+          "n": 6,
+          "below": 0
+        },
+        "steps": [
+          0,
+          0.10538930073444892,
+          0.04685099322289453,
+          0
+        ],
+        "result": 0.15224029395734345
       },
       {
-        "below": 2,
-        "n": 6,
-        "vaultSize": 36000,
-        "move": -6,
-        "preferred": 0,
-        "score": 0.3543425990978916
+        "symbol": "BULL",
+        "inputs": {
+          "symbol": "BULL",
+          "preferred": 0,
+          "move": 0.78,
+          "vaultSize": 38777.2,
+          "n": 6,
+          "below": 4
+        },
+        "steps": [
+          0.4266666666666667,
+          0.02883066821519969,
+          0.04402338963350508,
+          0
+        ],
+        "result": 0.49952072451537144
       },
       {
-        "below": 3,
-        "n": 6,
-        "vaultSize": 48000,
-        "move": -4,
-        "preferred": 0,
-        "score": 0.44538430030089815
+        "symbol": "BEAR",
+        "inputs": {
+          "symbol": "BEAR",
+          "preferred": 0,
+          "move": -1.03,
+          "vaultSize": 22129.59,
+          "n": 6,
+          "below": 2
+        },
+        "steps": [
+          0.21333333333333335,
+          0.035401789652684805,
+          0.04168631705554737,
+          0
+        ],
+        "result": 0.29042144004156556
       },
       {
-        "below": 4,
-        "n": 6,
-        "vaultSize": 60000,
-        "move": -2,
-        "preferred": 0,
-        "score": 0.5274394332156223
+        "symbol": "iBULL",
+        "inputs": {
+          "symbol": "iBULL",
+          "preferred": 0,
+          "move": -1.3,
+          "vaultSize": 53094.56,
+          "n": 6,
+          "below": 1
+        },
+        "steps": [
+          0.10666666666666667,
+          0.0416454561467552,
+          0.0453327024496451,
+          0
+        ],
+        "result": 0.19364482526306698
       },
       {
-        "below": 5,
-        "n": 6,
-        "vaultSize": 72000,
-        "move": 0,
-        "preferred": 0,
-        "score": 0.5799351470282943
+        "symbol": "iBEAR",
+        "inputs": {
+          "symbol": "iBEAR",
+          "preferred": 0,
+          "move": 0.67,
+          "vaultSize": 25108.69,
+          "n": 6,
+          "below": 3
+        },
+        "steps": [
+          0.32,
+          0.025641181321433188,
+          0.04221253794331838,
+          0
+        ],
+        "result": 0.38785371926475154
       },
       {
-        "below": 0,
-        "n": 6,
-        "vaultSize": 84000,
-        "move": 2,
-        "preferred": 0,
-        "score": 0.10217471436055754
+        "symbol": "iVOL",
+        "inputs": {
+          "symbol": "iVOL",
+          "preferred": 1,
+          "move": 3.8,
+          "vaultSize": 28878.9,
+          "n": 6,
+          "below": 5
+        },
+        "steps": [
+          0.5333333333333333,
+          0.07843079589569227,
+          0.04279542137665371,
+          0.06
+        ],
+        "result": 0.7145595506056792
       },
       {
-        "below": 1,
-        "n": 6,
-        "vaultSize": 96000,
-        "move": 4,
-        "preferred": 0,
-        "score": 0.23493903681779832
+        "symbol": "VOL",
+        "inputs": {
+          "symbol": "VOL",
+          "preferred": 1,
+          "move": -7.23,
+          "vaultSize": 76437.24,
+          "n": 6,
+          "below": 0
+        },
+        "steps": [
+          0,
+          0.10538930073444892,
+          0.04685099322289453,
+          0.06
+        ],
+        "result": 0.21224029395734345
       },
       {
-        "below": 2,
-        "n": 6,
-        "vaultSize": 108000,
-        "move": 6,
-        "preferred": 0,
-        "score": 0.35892007314161045
+        "symbol": "BULL",
+        "inputs": {
+          "symbol": "BULL",
+          "preferred": 1,
+          "move": 0.78,
+          "vaultSize": 38777.2,
+          "n": 6,
+          "below": 4
+        },
+        "steps": [
+          0.4266666666666667,
+          0.02883066821519969,
+          0.04402338963350508,
+          0.06
+        ],
+        "result": 0.5595207245153715
       },
       {
-        "below": 3,
-        "n": 6,
-        "vaultSize": 120000,
-        "move": 8,
-        "preferred": 0,
-        "score": 0.478591459512906
+        "symbol": "BEAR",
+        "inputs": {
+          "symbol": "BEAR",
+          "preferred": 1,
+          "move": -1.03,
+          "vaultSize": 22129.59,
+          "n": 6,
+          "below": 2
+        },
+        "steps": [
+          0.21333333333333335,
+          0.035401789652684805,
+          0.04168631705554737,
+          0.06
+        ],
+        "result": 0.35042144004156556
       },
       {
-        "below": 4,
-        "n": 6,
-        "vaultSize": 132000,
-        "move": 10,
-        "preferred": 0,
-        "score": 0.5956887835453243
+        "symbol": "iBULL",
+        "inputs": {
+          "symbol": "iBULL",
+          "preferred": 1,
+          "move": -1.3,
+          "vaultSize": 53094.56,
+          "n": 6,
+          "below": 1
+        },
+        "steps": [
+          0.10666666666666667,
+          0.0416454561467552,
+          0.0453327024496451,
+          0.06
+        ],
+        "result": 0.253644825263067
       },
       {
-        "below": 5,
-        "n": 6,
-        "vaultSize": 144000,
-        "move": 12,
-        "preferred": 0,
-        "score": 0.7110706992188205
-      }
-    ]
-  },
-  {
-    "id": "hourly",
-    "inputs": [
-      "pace",
-      "usd"
-    ],
-    "steps": [
-      "Both pace ≥ 1.5 and hourly USD ≥ 10000."
-    ],
-    "rounding": "No threshold rounding",
-    "whenMissing": "Exclude",
-    "gates": "No other time window",
-    "lane": "L6",
-    "examples": [
-      {
-        "pace": 1,
-        "usd": 9999,
-        "show": false
-      },
-      {
-        "pace": 1,
-        "usd": 10000,
-        "show": false
-      },
-      {
-        "pace": 1,
-        "usd": 10001,
-        "show": false
-      },
-      {
-        "pace": 1.49,
-        "usd": 9999,
-        "show": false
-      },
-      {
-        "pace": 1.49,
-        "usd": 10000,
-        "show": false
-      },
-      {
-        "pace": 1.49,
-        "usd": 10001,
-        "show": false
-      },
-      {
-        "pace": 1.5,
-        "usd": 9999,
-        "show": false
-      },
-      {
-        "pace": 1.5,
-        "usd": 10000,
-        "show": true
-      },
-      {
-        "pace": 1.5,
-        "usd": 10001,
-        "show": true
-      },
-      {
-        "pace": 2,
-        "usd": 9999,
-        "show": false
-      },
-      {
-        "pace": 2,
-        "usd": 10000,
-        "show": true
-      },
-      {
-        "pace": 2,
-        "usd": 10001,
-        "show": true
-      }
-    ]
-  },
-  {
-    "id": "share",
-    "inputs": [
-      "raw top10 pct"
-    ],
-    "steps": [
-      "Below 30 spread out. Below 50 somewhat concentrated. Otherwise concentrated."
-    ],
-    "rounding": "Two decimals for display only",
-    "whenMissing": "Use holder count independently",
-    "gates": "Never infer insider identity from share",
-    "lane": "L9",
-    "examples": [
-      {
-        "coin": "USDT",
-        "pct": 60.24,
-        "label": "Concentrated"
-      },
-      {
-        "coin": "BTC",
-        "pct": 55.09,
-        "label": "Concentrated"
-      },
-      {
-        "coin": "USDC",
-        "pct": 25.59,
-        "label": "Spread out"
-      },
-      {
-        "coin": "ETH",
-        "pct": 60.25,
-        "label": "Concentrated"
-      },
-      {
-        "coin": "USD1",
-        "pct": 93.54,
-        "label": "Concentrated"
-      },
-      {
-        "coin": "RLUSD",
-        "pct": 75.89,
-        "label": "Concentrated"
-      },
-      {
-        "coin": "ENA",
-        "pct": 58.35,
-        "label": "Concentrated"
-      },
-      {
-        "coin": "U",
-        "pct": 98.17,
-        "label": "Concentrated"
-      },
-      {
-        "coin": "PEPE",
-        "pct": 38.54,
-        "label": "Somewhat concentrated"
-      },
-      {
-        "coin": "USDG",
-        "pct": 67.4,
-        "label": "Concentrated"
-      },
-      {
-        "coin": "STRK",
-        "pct": 59.22,
-        "label": "Concentrated"
-      },
-      {
-        "coin": "USDS",
-        "pct": 90.87,
-        "label": "Concentrated"
+        "symbol": "iBEAR",
+        "inputs": {
+          "symbol": "iBEAR",
+          "preferred": 1,
+          "move": 0.67,
+          "vaultSize": 25108.69,
+          "n": 6,
+          "below": 3
+        },
+        "steps": [
+          0.32,
+          0.025641181321433188,
+          0.04221253794331838,
+          0.06
+        ],
+        "result": 0.44785371926475154
       }
     ]
   },
   {
     "id": "vol-limit",
+    "lane": "B03",
+    "version": "rev2.42",
     "inputs": [
       "size",
-      "requested"
+      "held",
+      "pending",
+      "inCart"
     ],
+    "weights": {},
     "steps": [
-      "min(requested,10 × floor(size / 100))"
+      "10 × floor(size / 100) is the upper bound. Subtract the held USD basis or marked value, whichever is larger, pending mints and other cart units. Floor remaining dollars."
     ],
-    "rounding": "USD ceiling rounded down to tens",
-    "whenMissing": "Hide",
-    "gates": "Only an eligible BTC idea with known snapshot",
-    "lane": "L1",
+    "rounding": "Floor cap to $10, then remaining USD to whole dollars",
+    "whenMissing": "Capacity 0",
+    "gates": [
+      "Use the tighter route limit",
+      "Examples use a $0 or $50 prior reservation"
+    ],
     "examples": [
       {
-        "size": 100,
-        "requested": 25,
-        "maximum": 10
+        "symbol": "iVOL",
+        "inputs": {
+          "size": 28878.9,
+          "held": 0,
+          "pending": 0,
+          "inCart": 0
+        },
+        "steps": [
+          288,
+          2880,
+          0
+        ],
+        "result": 2880
       },
       {
-        "size": 100,
-        "requested": 6235,
-        "maximum": 10
+        "symbol": "VOL",
+        "inputs": {
+          "size": 76437.24,
+          "held": 0,
+          "pending": 0,
+          "inCart": 0
+        },
+        "steps": [
+          764,
+          7640,
+          0
+        ],
+        "result": 7640
       },
       {
-        "size": 100,
-        "requested": 12000,
-        "maximum": 10
+        "symbol": "BULL",
+        "inputs": {
+          "size": 38777.2,
+          "held": 0,
+          "pending": 0,
+          "inCart": 0
+        },
+        "steps": [
+          387,
+          3870,
+          0
+        ],
+        "result": 3870
       },
       {
-        "size": 1010,
-        "requested": 25,
-        "maximum": 25
+        "symbol": "BEAR",
+        "inputs": {
+          "size": 22129.59,
+          "held": 0,
+          "pending": 0,
+          "inCart": 0
+        },
+        "steps": [
+          221,
+          2210,
+          0
+        ],
+        "result": 2210
       },
       {
-        "size": 1010,
-        "requested": 6235,
-        "maximum": 100
+        "symbol": "iBULL",
+        "inputs": {
+          "size": 53094.56,
+          "held": 0,
+          "pending": 0,
+          "inCart": 0
+        },
+        "steps": [
+          530,
+          5300,
+          0
+        ],
+        "result": 5300
       },
       {
-        "size": 1010,
-        "requested": 12000,
-        "maximum": 100
+        "symbol": "iBEAR",
+        "inputs": {
+          "size": 25108.69,
+          "held": 0,
+          "pending": 0,
+          "inCart": 0
+        },
+        "steps": [
+          251,
+          2510,
+          0
+        ],
+        "result": 2510
       },
       {
-        "size": 7500,
-        "requested": 25,
-        "maximum": 25
+        "symbol": "iVOL",
+        "inputs": {
+          "size": 28878.9,
+          "held": 0,
+          "pending": 50,
+          "inCart": 0
+        },
+        "steps": [
+          288,
+          2880,
+          50
+        ],
+        "result": 2830
       },
       {
-        "size": 7500,
-        "requested": 6235,
-        "maximum": 750
+        "symbol": "VOL",
+        "inputs": {
+          "size": 76437.24,
+          "held": 0,
+          "pending": 50,
+          "inCart": 0
+        },
+        "steps": [
+          764,
+          7640,
+          50
+        ],
+        "result": 7590
       },
       {
-        "size": 7500,
-        "requested": 12000,
-        "maximum": 750
+        "symbol": "BULL",
+        "inputs": {
+          "size": 38777.2,
+          "held": 0,
+          "pending": 50,
+          "inCart": 0
+        },
+        "steps": [
+          387,
+          3870,
+          50
+        ],
+        "result": 3820
       },
       {
-        "size": 76437.24,
-        "requested": 25,
-        "maximum": 25
+        "symbol": "BEAR",
+        "inputs": {
+          "size": 22129.59,
+          "held": 0,
+          "pending": 50,
+          "inCart": 0
+        },
+        "steps": [
+          221,
+          2210,
+          50
+        ],
+        "result": 2160
       },
       {
-        "size": 76437.24,
-        "requested": 6235,
-        "maximum": 6235
+        "symbol": "iBULL",
+        "inputs": {
+          "size": 53094.56,
+          "held": 0,
+          "pending": 50,
+          "inCart": 0
+        },
+        "steps": [
+          530,
+          5300,
+          50
+        ],
+        "result": 5250
       },
       {
-        "size": 76437.24,
-        "requested": 12000,
-        "maximum": 7640.0
+        "symbol": "iBEAR",
+        "inputs": {
+          "size": 25108.69,
+          "held": 0,
+          "pending": 50,
+          "inCart": 0
+        },
+        "steps": [
+          251,
+          2510,
+          50
+        ],
+        "result": 2460
       }
     ]
+  },
+  {
+    "id": "shop-credit",
+    "lane": "B07",
+    "version": "rev2.42",
+    "inputs": [
+      "usd",
+      "bps",
+      "product"
+    ],
+    "weights": {
+      "spot": 1,
+      "ensemble": 2
+    },
+    "steps": [
+      "For a paid shop amount, preserve sub-cent precision until the last step. Fee cents = principal cents × basis points / 10000.",
+      "Era 1 Demo LOL = fee cents × 2 for Ensemble and fee cents × 1 otherwise. Exclude external fees."
+    ],
+    "rounding": "Round at each line to 0.01 LOL",
+    "whenMissing": "Credit 0 pending receipt",
+    "gates": [
+      "Era 1 Demo",
+      "Snapshot products, example sizes"
+    ],
+    "examples": [
+      {
+        "symbol": "USDT",
+        "inputs": {
+          "usd": 25,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          2500,
+          6.25,
+          1
+        ],
+        "result": 6.25
+      },
+      {
+        "symbol": "BTC",
+        "inputs": {
+          "usd": 50,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          5000,
+          12.5,
+          1
+        ],
+        "result": 12.5
+      },
+      {
+        "symbol": "USDC",
+        "inputs": {
+          "usd": 100,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          10000,
+          25,
+          1
+        ],
+        "result": 25
+      },
+      {
+        "symbol": "ETH",
+        "inputs": {
+          "usd": 25,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          2500,
+          6.25,
+          1
+        ],
+        "result": 6.25
+      },
+      {
+        "symbol": "SOL",
+        "inputs": {
+          "usd": 50,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          5000,
+          12.5,
+          1
+        ],
+        "result": 12.5
+      },
+      {
+        "symbol": "HYPE",
+        "inputs": {
+          "usd": 100,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          10000,
+          25,
+          1
+        ],
+        "result": 25
+      },
+      {
+        "symbol": "USD1",
+        "inputs": {
+          "usd": 25,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          2500,
+          6.25,
+          1
+        ],
+        "result": 6.25
+      },
+      {
+        "symbol": "RLUSD",
+        "inputs": {
+          "usd": 50,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          5000,
+          12.5,
+          1
+        ],
+        "result": 12.5
+      },
+      {
+        "symbol": "ENA",
+        "inputs": {
+          "usd": 100,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          10000,
+          25,
+          1
+        ],
+        "result": 25
+      },
+      {
+        "symbol": "U",
+        "inputs": {
+          "usd": 25,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          2500,
+          6.25,
+          1
+        ],
+        "result": 6.25
+      },
+      {
+        "symbol": "PEPE",
+        "inputs": {
+          "usd": 50,
+          "bps": 100,
+          "product": "spot"
+        },
+        "steps": [
+          5000,
+          50,
+          1
+        ],
+        "result": 50
+      },
+      {
+        "symbol": "USDG",
+        "inputs": {
+          "usd": 100,
+          "bps": 25,
+          "product": "spot"
+        },
+        "steps": [
+          10000,
+          25,
+          1
+        ],
+        "result": 25
+      },
+      {
+        "symbol": "iVOL",
+        "inputs": {
+          "usd": 25,
+          "bps": 25,
+          "product": "ensemble"
+        },
+        "steps": [
+          2500,
+          6.25,
+          2
+        ],
+        "result": 12.5
+      },
+      {
+        "symbol": "VOL",
+        "inputs": {
+          "usd": 25,
+          "bps": 25,
+          "product": "ensemble"
+        },
+        "steps": [
+          2500,
+          6.25,
+          2
+        ],
+        "result": 12.5
+      },
+      {
+        "symbol": "BULL",
+        "inputs": {
+          "usd": 25,
+          "bps": 25,
+          "product": "ensemble"
+        },
+        "steps": [
+          2500,
+          6.25,
+          2
+        ],
+        "result": 12.5
+      },
+      {
+        "symbol": "BEAR",
+        "inputs": {
+          "usd": 25,
+          "bps": 25,
+          "product": "ensemble"
+        },
+        "steps": [
+          2500,
+          6.25,
+          2
+        ],
+        "result": 12.5
+      },
+      {
+        "symbol": "iBULL",
+        "inputs": {
+          "usd": 25,
+          "bps": 25,
+          "product": "ensemble"
+        },
+        "steps": [
+          2500,
+          6.25,
+          2
+        ],
+        "result": 12.5
+      },
+      {
+        "symbol": "iBEAR",
+        "inputs": {
+          "usd": 25,
+          "bps": 25,
+          "product": "ensemble"
+        },
+        "steps": [
+          2500,
+          6.25,
+          2
+        ],
+        "result": 12.5
+      }
+    ]
+  },
+  {
+    "id": "perp-fill",
+    "lane": "B04",
+    "version": "rev2.42",
+    "inputs": [
+      "budget",
+      "leverage",
+      "builderF",
+      "maxLeverage"
+    ],
+    "weights": {
+      "builderF": 100
+    },
+    "steps": [
+      "r = 100/100000 = 0.001. L starts at min(5, market max).",
+      "Size = floor6(budget × L / (1 + r × L)). Builder = ceil6(size × r). Margin = budget − builder.",
+      "Each completed entry or ordinary exit credits round(builder × 10000)/100 Demo LOL. Reversing closes, then opens."
+    ],
+    "rounding": "USD to 6 places. UI shows cents.",
+    "whenMissing": "Disable entry if market metadata is missing",
+    "gates": [
+      "Exclude funding, penalties and third-party fees",
+      "Live accounting reads collected fees from receipts"
+    ],
+    "examples": [
+      {
+        "symbol": "BTC",
+        "inputs": {
+          "budget": 250,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 40
+        },
+        "steps": [
+          0.001,
+          1243.781094,
+          1.243782,
+          248.756218
+        ],
+        "result": 124.38
+      },
+      {
+        "symbol": "HYPE",
+        "inputs": {
+          "budget": 100,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 10
+        },
+        "steps": [
+          0.001,
+          497.512437,
+          0.497513,
+          99.502487
+        ],
+        "result": 49.75
+      },
+      {
+        "symbol": "ETH",
+        "inputs": {
+          "budget": 250,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 25
+        },
+        "steps": [
+          0.001,
+          1243.781094,
+          1.243782,
+          248.756218
+        ],
+        "result": 124.38
+      },
+      {
+        "symbol": "SOL",
+        "inputs": {
+          "budget": 100,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 20
+        },
+        "steps": [
+          0.001,
+          497.512437,
+          0.497513,
+          99.502487
+        ],
+        "result": 49.75
+      },
+      {
+        "symbol": "ZEC",
+        "inputs": {
+          "budget": 250,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 10
+        },
+        "steps": [
+          0.001,
+          1243.781094,
+          1.243782,
+          248.756218
+        ],
+        "result": 124.38
+      },
+      {
+        "symbol": "NEAR",
+        "inputs": {
+          "budget": 100,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 10
+        },
+        "steps": [
+          0.001,
+          497.512437,
+          0.497513,
+          99.502487
+        ],
+        "result": 49.75
+      },
+      {
+        "symbol": "PUMP",
+        "inputs": {
+          "budget": 250,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 10
+        },
+        "steps": [
+          0.001,
+          1243.781094,
+          1.243782,
+          248.756218
+        ],
+        "result": 124.38
+      },
+      {
+        "symbol": "XRP",
+        "inputs": {
+          "budget": 100,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 20
+        },
+        "steps": [
+          0.001,
+          497.512437,
+          0.497513,
+          99.502487
+        ],
+        "result": 49.75
+      },
+      {
+        "symbol": "AAVE",
+        "inputs": {
+          "budget": 250,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 10
+        },
+        "steps": [
+          0.001,
+          1243.781094,
+          1.243782,
+          248.756218
+        ],
+        "result": 124.38
+      },
+      {
+        "symbol": "ENA",
+        "inputs": {
+          "budget": 100,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 10
+        },
+        "steps": [
+          0.001,
+          497.512437,
+          0.497513,
+          99.502487
+        ],
+        "result": 49.75
+      },
+      {
+        "symbol": "LINK",
+        "inputs": {
+          "budget": 250,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 10
+        },
+        "steps": [
+          0.001,
+          1243.781094,
+          1.243782,
+          248.756218
+        ],
+        "result": 124.38
+      },
+      {
+        "symbol": "WLD",
+        "inputs": {
+          "budget": 100,
+          "leverage": 5,
+          "builderF": 100,
+          "maxLeverage": 10
+        },
+        "steps": [
+          0.001,
+          497.512437,
+          0.497513,
+          99.502487
+        ],
+        "result": 49.75
+      }
+    ]
+  },
+  {
+    "id": "isolated-estimate",
+    "lane": "B04",
+    "version": "rev2.42",
+    "inputs": [
+      "mark",
+      "size",
+      "margin",
+      "maxLeverage",
+      "side"
+    ],
+    "weights": {},
+    "steps": [
+      "r = 0.5 / maxLeverage. Long side = 1. Short = −1.",
+      "max(0, entry × (1 − side × margin / entryNotional) / (1 − side × r)). Cross adds the other equity buffer to margin."
+    ],
+    "rounding": "Truncate quantity to 8 decimals",
+    "whenMissing": "Display unavailable",
+    "gates": [
+      "Simulation only. Live tiers require venue data."
+    ],
+    "examples": [
+      {
+        "symbol": "BTC",
+        "inputs": {
+          "mark": 46789.2,
+          "size": 497.51237095199997,
+          "margin": 99.502487,
+          "maxLeverage": 40,
+          "side": -1
+        },
+        "steps": [
+          0.0125,
+          1.2000000257472996,
+          1.0125
+        ],
+        "result": 55453.86785648943
+      },
+      {
+        "symbol": "HYPE",
+        "inputs": {
+          "mark": 66.721,
+          "size": 497.51243644461005,
+          "margin": 99.502487,
+          "maxLeverage": 10,
+          "side": 1
+        },
+        "steps": [
+          0.05,
+          0.8000000005807333,
+          0.95
+        ],
+        "result": 56.18610530394432
+      },
+      {
+        "symbol": "ETH",
+        "inputs": {
+          "mark": 1502.12,
+          "size": 497.512433522,
+          "margin": 99.502487,
+          "maxLeverage": 25,
+          "side": -1
+        },
+        "steps": [
+          0.02,
+          1.200000000594156,
+          1.02
+        ],
+        "result": 1767.2000008749935
+      },
+      {
+        "symbol": "SOL",
+        "inputs": {
+          "mark": 58.71,
+          "size": 497.51243658269993,
+          "margin": 99.502487,
+          "maxLeverage": 20,
+          "side": 1
+        },
+        "steps": [
+          0.025,
+          0.8000000006362453,
+          0.975
+        ],
+        "result": 48.17230773061945
+      },
+      {
+        "symbol": "ZEC",
+        "inputs": {
+          "mark": 699.63,
+          "size": 497.5124340696,
+          "margin": 99.502487,
+          "maxLeverage": 10,
+          "side": -1
+        },
+        "steps": [
+          0.05,
+          1.2000000003740208,
+          1.05
+        ],
+        "result": 799.5771431063581
+      },
+      {
+        "symbol": "NEAR",
+        "inputs": {
+          "mark": 2.151,
+          "size": 497.51243699859,
+          "margin": 99.502487,
+          "maxLeverage": 10,
+          "side": 1
+        },
+        "steps": [
+          0.05,
+          0.8000000008034331,
+          0.95
+        ],
+        "result": 1.8113684228717732
+      },
+      {
+        "symbol": "PUMP",
+        "inputs": {
+          "mark": 0.002586,
+          "size": 497.51243699998156,
+          "margin": 99.502487,
+          "maxLeverage": 10,
+          "side": -1
+        },
+        "steps": [
+          0.05,
+          1.1999999991960073,
+          1.05
+        ],
+        "result": 0.0029554285694484528
+      },
+      {
+        "symbol": "XRP",
+        "inputs": {
+          "mark": 0.7629,
+          "size": 497.512436993937,
+          "margin": 99.502487,
+          "maxLeverage": 20,
+          "side": 1
+        },
+        "steps": [
+          0.025,
+          0.8000000008015626,
+          0.975
+        ],
+        "result": 0.6259692313964227
+      },
+      {
+        "symbol": "AAVE",
+        "inputs": {
+          "mark": 89.76,
+          "size": 497.51243694240003,
+          "margin": 99.502487,
+          "maxLeverage": 10,
+          "side": -1
+        },
+        "steps": [
+          0.05,
+          1.1999999992191552,
+          1.05
+        ],
+        "result": 102.58285707610608
+      },
+      {
+        "symbol": "ENA",
+        "inputs": {
+          "mark": 0.12236,
+          "size": 497.5124369997348,
+          "margin": 99.502487,
+          "maxLeverage": 10,
+          "side": 1
+        },
+        "steps": [
+          0.05,
+          0.8000000008038934,
+          0.95
+        ],
+        "result": 0.10304000010354149
+      },
+      {
+        "symbol": "LINK",
+        "inputs": {
+          "mark": 7.641,
+          "size": 497.51243694855,
+          "margin": 99.502487,
+          "maxLeverage": 10,
+          "side": -1
+        },
+        "steps": [
+          0.05,
+          1.199999999216683,
+          1.05
+        ],
+        "result": 8.732571422871118
+      },
+      {
+        "symbol": "WLD",
+        "inputs": {
+          "mark": 0.2535,
+          "size": 497.512436998395,
+          "margin": 99.502487,
+          "maxLeverage": 10,
+          "side": 1
+        },
+        "steps": [
+          0.05,
+          0.8000000008033548,
+          0.95
+        ],
+        "result": 0.2134736844248952
+      }
+    ]
+  },
+  {
+    "id": "breakout",
+    "lane": "B06",
+    "version": "rev2.42",
+    "inputs": [
+      "x1",
+      "x7",
+      "volume",
+      "d1"
+    ],
+    "weights": {
+      "paceCap": 2,
+      "normal": 4
+    },
+    "steps": [
+      "P = min(2,max(1,x1,x7)). V = log10(max(1.5,volume/1000000)). M = 1 + min(15,max(0,d1))/4.",
+      "Score = P × V × M. Use the Solana breakout list in order. Keep the first qualifying spot outside owned and cart assets."
+    ],
+    "rounding": "Keep full precision for ranking",
+    "whenMissing": "Default missing pace ratios to 1. Failed eligibility advances to the next asset.",
+    "gates": [
+      "Worked examples isolate missing-pace fallback. Pack eligibility is evaluated separately."
+    ],
+    "examples": [
+      {
+        "symbol": "USDT",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 50445000000,
+          "d1": -0.01804
+        },
+        "steps": [
+          1,
+          4.702818126370317,
+          1
+        ],
+        "result": 4.702818126370317
+      },
+      {
+        "symbol": "BTC",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 34365000000,
+          "d1": 3.285
+        },
+        "steps": [
+          1,
+          4.536116348245079,
+          1.82125
+        ],
+        "result": 8.26140189924135
+      },
+      {
+        "symbol": "USDC",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 14583000000,
+          "d1": -0.02396
+        },
+        "steps": [
+          1,
+          4.163846875794205,
+          1
+        ],
+        "result": 4.163846875794205
+      },
+      {
+        "symbol": "ETH",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 11638000000,
+          "d1": 2.116
+        },
+        "steps": [
+          1,
+          4.065878352857392,
+          1.529
+        ],
+        "result": 6.216728001518952
+      },
+      {
+        "symbol": "SOL",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 3786700000,
+          "d1": 2.322
+        },
+        "steps": [
+          1,
+          3.5782608996533165,
+          1.5805
+        ],
+        "result": 5.655441351902067
+      },
+      {
+        "symbol": "HYPE",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 898700000,
+          "d1": 3.374
+        },
+        "steps": [
+          1,
+          2.9536147416906404,
+          1.8435000000000001
+        ],
+        "result": 5.444988776306696
+      },
+      {
+        "symbol": "USD1",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 587840000,
+          "d1": -0.07857
+        },
+        "steps": [
+          1,
+          2.7692591346257145,
+          1
+        ],
+        "result": 2.7692591346257145
+      },
+      {
+        "symbol": "RLUSD",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 421730000,
+          "d1": -0.01754
+        },
+        "steps": [
+          1,
+          2.6250344958952034,
+          1
+        ],
+        "result": 2.6250344958952034
+      },
+      {
+        "symbol": "ENA",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 322200000,
+          "d1": 5.562
+        },
+        "steps": [
+          1,
+          2.5081255360831993,
+          2.3905000000000003
+        ],
+        "result": 5.995674094006889
+      },
+      {
+        "symbol": "U",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 309110000,
+          "d1": 0.0099
+        },
+        "steps": [
+          1,
+          2.490113055126615,
+          1.002475
+        ],
+        "result": 2.4962760849380534
+      },
+      {
+        "symbol": "PEPE",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 287420000,
+          "d1": 0.1033
+        },
+        "steps": [
+          1,
+          2.45851698504883,
+          1.025825
+        ],
+        "result": 2.522008186187716
+      },
+      {
+        "symbol": "USDG",
+        "inputs": {
+          "x1": null,
+          "x7": null,
+          "volume": 275150000,
+          "d1": -0.0132
+        },
+        "steps": [
+          1,
+          2.4395695171471754,
+          1
+        ],
+        "result": 2.4395695171471754
+      }
+    ]
+  },
+  {
+    "id": "copy-pack",
+    "lane": "B03",
+    "version": "rev2.42",
+    "inputs": [
+      "budgetCents",
+      "first",
+      "second",
+      "third"
+    ],
+    "weights": {
+      "first": 0.5,
+      "second": 0.25,
+      "third": 0.25
+    },
+    "steps": [
+      "At $100 use $50, $25 and $25. For selectable integer budgets use ceil(budgetCents/200) × 100 for the first and floor(budgetCents/400) × 100 for the second. Give the remainder to the third.",
+      "The result is the allocation subtotal. Use the same cart total in cents for the button, cart and checkout after network costs and fees. See wallet-preview."
+    ],
+    "rounding": "Cents, no residual",
+    "whenMissing": "Hide when three unique eligible assets are unavailable",
+    "gates": [
+      "Examples show split arithmetic only. When two picks qualify, use the first eligible unowned Solana trend, excluding both wallet lists and duplicates.",
+      "If no eligible third asset exists, show the two remaining coins explicitly."
+    ],
+    "examples": [
+      {
+        "symbol": "USDT",
+        "inputs": {
+          "budgetCents": 2500,
+          "first": "USDT",
+          "second": "BTC",
+          "third": "USDC"
+        },
+        "steps": [
+          1300,
+          600,
+          600
+        ],
+        "result": 2500
+      },
+      {
+        "symbol": "BTC",
+        "inputs": {
+          "budgetCents": 5000,
+          "first": "BTC",
+          "second": "USDC",
+          "third": "ETH"
+        },
+        "steps": [
+          2500,
+          1200,
+          1300
+        ],
+        "result": 5000
+      },
+      {
+        "symbol": "USDC",
+        "inputs": {
+          "budgetCents": 10000,
+          "first": "USDC",
+          "second": "ETH",
+          "third": "SOL"
+        },
+        "steps": [
+          5000,
+          2500,
+          2500
+        ],
+        "result": 10000
+      },
+      {
+        "symbol": "ETH",
+        "inputs": {
+          "budgetCents": 2500,
+          "first": "ETH",
+          "second": "SOL",
+          "third": "HYPE"
+        },
+        "steps": [
+          1300,
+          600,
+          600
+        ],
+        "result": 2500
+      },
+      {
+        "symbol": "SOL",
+        "inputs": {
+          "budgetCents": 5000,
+          "first": "SOL",
+          "second": "HYPE",
+          "third": "USD1"
+        },
+        "steps": [
+          2500,
+          1200,
+          1300
+        ],
+        "result": 5000
+      },
+      {
+        "symbol": "HYPE",
+        "inputs": {
+          "budgetCents": 10000,
+          "first": "HYPE",
+          "second": "USD1",
+          "third": "RLUSD"
+        },
+        "steps": [
+          5000,
+          2500,
+          2500
+        ],
+        "result": 10000
+      },
+      {
+        "symbol": "USD1",
+        "inputs": {
+          "budgetCents": 2500,
+          "first": "USD1",
+          "second": "RLUSD",
+          "third": "ENA"
+        },
+        "steps": [
+          1300,
+          600,
+          600
+        ],
+        "result": 2500
+      },
+      {
+        "symbol": "RLUSD",
+        "inputs": {
+          "budgetCents": 5000,
+          "first": "RLUSD",
+          "second": "ENA",
+          "third": "U"
+        },
+        "steps": [
+          2500,
+          1200,
+          1300
+        ],
+        "result": 5000
+      },
+      {
+        "symbol": "ENA",
+        "inputs": {
+          "budgetCents": 10000,
+          "first": "ENA",
+          "second": "U",
+          "third": "PEPE"
+        },
+        "steps": [
+          5000,
+          2500,
+          2500
+        ],
+        "result": 10000
+      },
+      {
+        "symbol": "U",
+        "inputs": {
+          "budgetCents": 2500,
+          "first": "U",
+          "second": "PEPE",
+          "third": "USDG"
+        },
+        "steps": [
+          1300,
+          600,
+          600
+        ],
+        "result": 2500
+      },
+      {
+        "symbol": "PEPE",
+        "inputs": {
+          "budgetCents": 5000,
+          "first": "PEPE",
+          "second": "USDG",
+          "third": "USDT"
+        },
+        "steps": [
+          2500,
+          1200,
+          1300
+        ],
+        "result": 5000
+      },
+      {
+        "symbol": "USDG",
+        "inputs": {
+          "budgetCents": 10000,
+          "first": "USDG",
+          "second": "USDT",
+          "third": "BTC"
+        },
+        "steps": [
+          5000,
+          2500,
+          2500
+        ],
+        "result": 10000
+      }
+    ]
+  },
+  {
+    "id": "perp-volume",
+    "lane": "B04",
+    "version": "rev2.42",
+    "inputs": [
+      "hourly close USD",
+      "hourly quantity in units",
+      "UTC cutoff minute"
+    ],
+    "weights": {},
+    "steps": [
+      "Take 24 complete hourly candles preceding cutoff. Verify consecutive UTC hours.",
+      "Multiply each hour’s close by its volume. Sum the 24 products. Order descending, then symbol ascending.",
+      "Tile change is 100 × (last close / first close − 1) in the displayed interval."
+    ],
+    "rounding": "Round turnover once to whole USD. Display compact USD and two decimals for change.",
+    "whenMissing": "Show an em dash. Place unmeasured markets after ranked markets.",
+    "gates": [
+      "Use all 24 completed observations per market from data/markets.json. The historical output is an estimate."
+    ],
+    "examples": [
+      {
+        "symbol": "BTC",
+        "inputs": {
+          "endMinute": 29970720,
+          "hourlyCloseAndQuantity": [
+            [
+              49325,
+              1510.12985
+            ],
+            [
+              49542,
+              1592.06866
+            ],
+            [
+              49353,
+              1664.04368
+            ],
+            [
+              49348,
+              1179.14538
+            ],
+            [
+              49340,
+              759.59298
+            ],
+            [
+              49688,
+              1371.35772
+            ],
+            [
+              49721,
+              1219.59985
+            ],
+            [
+              49823,
+              5344.85596
+            ],
+            [
+              50057,
+              2398.24363
+            ],
+            [
+              50352,
+              5451.4439
+            ],
+            [
+              50390,
+              2369.87365
+            ],
+            [
+              50322,
+              2633.50497
+            ],
+            [
+              50247,
+              862.53168
+            ],
+            [
+              49747,
+              5066.33171
+            ],
+            [
+              49457,
+              2928.54693
+            ],
+            [
+              49450,
+              3446.95249
+            ],
+            [
+              49525,
+              1309.91873
+            ],
+            [
+              49381,
+              1342.43945
+            ],
+            [
+              49477,
+              894.24631
+            ],
+            [
+              49446,
+              962.65519
+            ],
+            [
+              49381,
+              2005.54643
+            ],
+            [
+              49804,
+              6817.42177
+            ],
+            [
+              49932,
+              4550.53292
+            ],
+            [
+              49879,
+              1459.72568
+            ]
+          ]
+        },
+        "steps": [
+          74487154.85125001,
+          78874265.55372,
+          82125547.73904,
+          58188466.212239996,
+          37478317.6332,
+          68140022.39136,
+          60639724.14185,
+          266296758.49508,
+          120048881.38690999,
+          274491103.2528,
+          119417933.2235,
+          132523237.10034,
+          43339629.32496,
+          252034803.57737002,
+          144837145.51701,
+          170451800.63050002,
+          64873725.103250004,
+          66291002.480450004,
+          44244624.67987,
+          47599448.524739996,
+          99035888.25983,
+          339534873.83308,
+          227217209.76143998,
+          72809657.19272
+        ],
+        "result": 2944981221
+      },
+      {
+        "symbol": "BTC",
+        "inputs": {
+          "endMinute": 29969280,
+          "hourlyCloseAndQuantity": [
+            [
+              47015,
+              1014.4342
+            ],
+            [
+              47102,
+              1035.12528
+            ],
+            [
+              47157,
+              990.76167
+            ],
+            [
+              47154,
+              834.62303
+            ],
+            [
+              47186,
+              433.22494
+            ],
+            [
+              47728,
+              2735.17889
+            ],
+            [
+              47610,
+              1590.60945
+            ],
+            [
+              47819,
+              911.71896
+            ],
+            [
+              48076,
+              2482.44937
+            ],
+            [
+              48234,
+              1214.51292
+            ],
+            [
+              48214,
+              1334.67684
+            ],
+            [
+              48299,
+              1074.21743
+            ],
+            [
+              48491,
+              1158.72241
+            ],
+            [
+              48576,
+              2200.65625
+            ],
+            [
+              49048,
+              5494.09758
+            ],
+            [
+              49364,
+              7129.00115
+            ],
+            [
+              49783,
+              3901.46774
+            ],
+            [
+              49577,
+              2506.95338
+            ],
+            [
+              48672,
+              4821.18803
+            ],
+            [
+              48343,
+              2254.70941
+            ],
+            [
+              48581,
+              2191.32636
+            ],
+            [
+              48581,
+              1855.68836
+            ],
+            [
+              49030,
+              5377.23038
+            ],
+            [
+              49194,
+              1783.28348
+            ]
+          ]
+        },
+        "steps": [
+          47693623.913,
+          48756470.93856,
+          46721348.07219,
+          39355814.35662,
+          20442152.01884,
+          130544618.06192,
+          75728915.9145,
+          43597488.948240004,
+          119346235.91211998,
+          58580816.18328,
+          64350109.16376001,
+          51883627.65157,
+          56187608.383310005,
+          106899078,
+          269474498.10384,
+          351916012.7686,
+          194226768.50042,
+          124287227.72026,
+          234656863.79616,
+          108999417.00762999,
+          106456825.89516,
+          90151196.21716,
+          263645605.5314,
+          87726847.51512
+        ],
+        "result": 2741629171
+      },
+      {
+        "symbol": "ETH",
+        "inputs": {
+          "endMinute": 29970720,
+          "hourlyCloseAndQuantity": [
+            [
+              1560.1,
+              8447.2026
+            ],
+            [
+              1568.8,
+              8699.0083
+            ],
+            [
+              1562.7,
+              5411.6228
+            ],
+            [
+              1564.1,
+              4189.9306
+            ],
+            [
+              1563.3,
+              4705.0053
+            ],
+            [
+              1573.4,
+              12164.72
+            ],
+            [
+              1572.8,
+              4748.27
+            ],
+            [
+              1576.9,
+              18129.9759
+            ],
+            [
+              1592.3,
+              24327.6105
+            ],
+            [
+              1596.1,
+              21343.4601
+            ],
+            [
+              1610.8,
+              35619.8862
+            ],
+            [
+              1609.6,
+              16827.0146
+            ],
+            [
+              1608.1,
+              6495.3689
+            ],
+            [
+              1588.3,
+              62139.9331
+            ],
+            [
+              1575,
+              29428.2324
+            ],
+            [
+              1573.8,
+              26766.4478
+            ],
+            [
+              1577.2,
+              17045.9777
+            ],
+            [
+              1569.9,
+              12340.5119
+            ],
+            [
+              1575.7,
+              10724.2572
+            ],
+            [
+              1576.3,
+              6858.5849
+            ],
+            [
+              1573.2,
+              2952.5759
+            ],
+            [
+              1586.9,
+              18781.3169
+            ],
+            [
+              1588.2,
+              25198.3938
+            ],
+            [
+              1588.5,
+              4541.5702
+            ]
+          ]
+        },
+        "steps": [
+          13178480.77626,
+          13647004.22104,
+          8456742.94956,
+          6553470.451459999,
+          7355334.78549,
+          19139970.448,
+          7468079.056000001,
+          28589158.996710002,
+          38736854.199149996,
+          34066296.66561,
+          57376512.69096,
+          27084762.700159997,
+          10445202.72809,
+          98696855.74273,
+          46349466.03,
+          42125035.54764,
+          26884916.02844,
+          19373369.631810002,
+          16898212.07004,
+          10811187.377869999,
+          4644992.4058799995,
+          29804071.788610004,
+          40020089.03316,
+          7214284.2627
+        ],
+        "result": 614920351
+      },
+      {
+        "symbol": "ETH",
+        "inputs": {
+          "endMinute": 29969280,
+          "hourlyCloseAndQuantity": [
+            [
+              1524.7,
+              12635.9899
+            ],
+            [
+              1530.7,
+              12794.0516
+            ],
+            [
+              1534.1,
+              12430.1387
+            ],
+            [
+              1529.4,
+              8694.9546
+            ],
+            [
+              1531.4,
+              8871.5473
+            ],
+            [
+              1544.2,
+              16596.0718
+            ],
+            [
+              1540.6,
+              12075.2316
+            ],
+            [
+              1553.2,
+              10995.7878
+            ],
+            [
+              1567.2,
+              25045.0913
+            ],
+            [
+              1572.9,
+              9770.7972
+            ],
+            [
+              1566.9,
+              8547.3031
+            ],
+            [
+              1563.3,
+              12580.6864
+            ],
+            [
+              1568.7,
+              12998.89
+            ],
+            [
+              1567.4,
+              15398.5603
+            ],
+            [
+              1574.5,
+              36423.8112
+            ],
+            [
+              1577.5,
+              74832.216
+            ],
+            [
+              1581.5,
+              19914.8238
+            ],
+            [
+              1572,
+              20359.8275
+            ],
+            [
+              1545.3,
+              43148.5575
+            ],
+            [
+              1533.2,
+              17447.1388
+            ],
+            [
+              1545.1,
+              23586.4833
+            ],
+            [
+              1548.1,
+              7136.4596
+            ],
+            [
+              1556.5,
+              25280.4613
+            ],
+            [
+              1560.5,
+              8359.093
+            ]
+          ]
+        },
+        "steps": [
+          19266093.80053,
+          19583854.78412,
+          19069075.779669996,
+          13298063.56524,
+          13585887.53522,
+          25627654.073560003,
+          18603101.802959997,
+          17078657.61096,
+          39250667.08536,
+          15368486.915880002,
+          13392769.227389999,
+          19667387.04912,
+          20391358.743,
+          24135703.41422,
+          57349290.7344,
+          118047820.74,
+          31495293.8397,
+          32005648.83,
+          66677465.904750004,
+          26749953.20816,
+          36443475.346829996,
+          11047953.106759999,
+          39349038.01345,
+          13044364.626500001
+        ],
+        "result": 710529066
+      },
+      {
+        "symbol": "SOL",
+        "inputs": {
+          "endMinute": 29970720,
+          "hourlyCloseAndQuantity": [
+            [
+              61.251,
+              52026.06
+            ],
+            [
+              61.475,
+              136937.85
+            ],
+            [
+              61.334,
+              111664.85
+            ],
+            [
+              61.488,
+              67386.31
+            ],
+            [
+              61.323,
+              64982.48
+            ],
+            [
+              61.712,
+              32580.74
+            ],
+            [
+              61.689,
+              20778.26
+            ],
+            [
+              61.868,
+              100018.04
+            ],
+            [
+              62.023,
+              66180.96
+            ],
+            [
+              62.041,
+              116792.1
+            ],
+            [
+              62.324,
+              79970.57
+            ],
+            [
+              62.34,
+              45945
+            ],
+            [
+              62.221,
+              25356.27
+            ],
+            [
+              61.623,
+              327272.4
+            ],
+            [
+              61.065,
+              149680.68
+            ],
+            [
+              60.967,
+              215772.66
+            ],
+            [
+              61.022,
+              107879.45
+            ],
+            [
+              60.84,
+              98745.31
+            ],
+            [
+              61.031,
+              37634.51
+            ],
+            [
+              60.98,
+              13678.86
+            ],
+            [
+              60.864,
+              41984.2
+            ],
+            [
+              61.235,
+              99684.91
+            ],
+            [
+              61.335,
+              142181.51
+            ],
+            [
+              61.354,
+              42783.87
+            ]
+          ]
+        },
+        "steps": [
+          3186648.20106,
+          8418254.328750001,
+          6848851.9099,
+          4143449.42928,
+          3984920.62104,
+          2010622.62688,
+          1281790.08114,
+          6187916.09872,
+          4104741.6820800006,
+          7245898.6761,
+          4984085.80468,
+          2864211.3000000003,
+          1577692.4756699998,
+          20167507.1052,
+          9140250.7242,
+          13155011.76222,
+          6583019.7979,
+          6007664.6604,
+          2296871.77981,
+          834136.8828,
+          2555326.3488,
+          6104205.46385,
+          8720702.91585,
+          2624961.55998
+        ],
+        "result": 135028742
+      },
+      {
+        "symbol": "SOL",
+        "inputs": {
+          "endMinute": 29969280,
+          "hourlyCloseAndQuantity": [
+            [
+              58.912,
+              46590.49
+            ],
+            [
+              59.071,
+              36624.71
+            ],
+            [
+              59.094,
+              23059.3
+            ],
+            [
+              59.078,
+              20431.5
+            ],
+            [
+              59.117,
+              8140
+            ],
+            [
+              59.594,
+              35383.03
+            ],
+            [
+              59.536,
+              41544.48
+            ],
+            [
+              59.762,
+              24165.62
+            ],
+            [
+              60.199,
+              116775.54
+            ],
+            [
+              60.422,
+              70566.02
+            ],
+            [
+              60.324,
+              28082.81
+            ],
+            [
+              60.461,
+              31386.55
+            ],
+            [
+              60.652,
+              54154.16
+            ],
+            [
+              60.443,
+              98638.45
+            ],
+            [
+              61.033,
+              143730.06
+            ],
+            [
+              61.35,
+              338571.86
+            ],
+            [
+              61.477,
+              99299.23
+            ],
+            [
+              61.134,
+              164286.16
+            ],
+            [
+              60.154,
+              256333.86
+            ],
+            [
+              59.76,
+              145945.03
+            ],
+            [
+              60.268,
+              162753.12
+            ],
+            [
+              60.354,
+              115200.27
+            ],
+            [
+              60.889,
+              275141.15
+            ],
+            [
+              61.2,
+              63929.19
+            ]
+          ]
+        },
+        "steps": [
+          2744738.9468799997,
+          2163458.24441,
+          1362666.2741999999,
+          1207052.1570000001,
+          481212.38,
+          2108616.28982,
+          2473392.16128,
+          1444185.78244,
+          7029770.73246,
+          4263740.06044,
+          1694067.43044,
+          1897662.19955,
+          3284558.1123200003,
+          5962003.83335,
+          8772276.75198,
+          20771383.611,
+          6104618.762709999,
+          10043470.10544,
+          15419507.01444,
+          8721674.9928,
+          9808805.03616,
+          6952797.09558,
+          16753069.482350003,
+          3912466.4280000003
+        ],
+        "result": 145377194
+      },
+      {
+        "symbol": "HYPE",
+        "inputs": {
+          "endMinute": 29970720,
+          "hourlyCloseAndQuantity": [
+            [
+              70.073,
+              127813.78
+            ],
+            [
+              70.229,
+              80762.72
+            ],
+            [
+              70.44,
+              58424.55
+            ],
+            [
+              70.357,
+              112484.56
+            ],
+            [
+              70.369,
+              50936.97
+            ],
+            [
+              70.757,
+              32495.8
+            ],
+            [
+              70.571,
+              61898.98
+            ],
+            [
+              70.262,
+              97511.46
+            ],
+            [
+              70.357,
+              63514.02
+            ],
+            [
+              70.156,
+              57955.48
+            ],
+            [
+              69.795,
+              150144.86
+            ],
+            [
+              69.934,
+              87973.14
+            ],
+            [
+              69.818,
+              84131.79
+            ],
+            [
+              69.412,
+              176261.98
+            ],
+            [
+              68.909,
+              120384.86
+            ],
+            [
+              68.83,
+              143138.11
+            ],
+            [
+              69.033,
+              69597.14
+            ],
+            [
+              68.802,
+              49519.16
+            ],
+            [
+              69.302,
+              164259.09
+            ],
+            [
+              69.128,
+              34397.27
+            ],
+            [
+              69.629,
+              47492.29
+            ],
+            [
+              69.973,
+              115242.74
+            ],
+            [
+              70.204,
+              132741.38
+            ],
+            [
+              69.929,
+              63724.33
+            ]
+          ]
+        },
+        "steps": [
+          8956295.00594,
+          5671885.06288,
+          4115425.302,
+          7914076.1879199995,
+          3584383.64193,
+          2299305.3206,
+          4368272.91758,
+          6851350.202520001,
+          4468655.905139999,
+          4065924.6548800007,
+          10479360.5037,
+          6152313.57276,
+          5873913.314219999,
+          12234696.555760002,
+          8295600.317740001,
+          9852196.111299999,
+          4804499.36562,
+          3407017.2463200004,
+          11383483.45518,
+          2377814.4805599996,
+          3306840.6604100005,
+          8063880.24602,
+          9318975.84152,
+          4456178.67257
+        ],
+        "result": 152302345
+      },
+      {
+        "symbol": "HYPE",
+        "inputs": {
+          "endMinute": 29969280,
+          "hourlyCloseAndQuantity": [
+            [
+              68.413,
+              75221.55
+            ],
+            [
+              68.341,
+              141058.18
+            ],
+            [
+              68.124,
+              55787.64
+            ],
+            [
+              68.211,
+              42238.03
+            ],
+            [
+              68.545,
+              38949.81
+            ],
+            [
+              69.297,
+              159081.45
+            ],
+            [
+              69.182,
+              156658.39
+            ],
+            [
+              69.081,
+              40520.94
+            ],
+            [
+              69.673,
+              172878.28
+            ],
+            [
+              69.621,
+              144353.11
+            ],
+            [
+              69.62,
+              129428.72
+            ],
+            [
+              68.972,
+              207386.46
+            ],
+            [
+              69.219,
+              121840.71
+            ],
+            [
+              69.107,
+              168084.31
+            ],
+            [
+              69.151,
+              231881.57
+            ],
+            [
+              69.011,
+              503634.12
+            ],
+            [
+              69.556,
+              194561.77
+            ],
+            [
+              69.142,
+              204071.96
+            ],
+            [
+              68.468,
+              271604.68
+            ],
+            [
+              68.353,
+              131393.24
+            ],
+            [
+              69.105,
+              124344.45
+            ],
+            [
+              69.504,
+              139133.74
+            ],
+            [
+              70.046,
+              636866.31
+            ],
+            [
+              70.352,
+              140767.34
+            ]
+          ]
+        },
+        "steps": [
+          5146131.90015,
+          9640057.079379998,
+          3800477.18736,
+          2881098.2643299997,
+          2669814.72645,
+          11023867.24065,
+          10837940.73698,
+          2799227.0561400005,
+          12044948.40244,
+          10050007.871309998,
+          9010827.4864,
+          14303858.919119999,
+          8433692.105489999,
+          11615802.41117,
+          16034842.447069999,
+          34756294.25532,
+          13532938.474119999,
+          14109943.45832,
+          18596229.230240002,
+          8981122.13372,
+          8592823.21725,
+          9670351.46496,
+          44609937.55026001,
+          9903263.90368
+        ],
+        "result": 293045498
+      },
+      {
+        "symbol": "XRP",
+        "inputs": {
+          "endMinute": 29970720,
+          "hourlyCloseAndQuantity": [
+            [
+              0.81069,
+              1613200
+            ],
+            [
+              0.81634,
+              1498081
+            ],
+            [
+              0.81105,
+              868838
+            ],
+            [
+              0.81031,
+              1254631
+            ],
+            [
+              0.81001,
+              511578
+            ],
+            [
+              0.81654,
+              4179594
+            ],
+            [
+              0.81752,
+              3548875
+            ],
+            [
+              0.81851,
+              2057356
+            ],
+            [
+              0.82023,
+              3702571
+            ],
+            [
+              0.82176,
+              2149524
+            ],
+            [
+              0.82492,
+              3129642
+            ],
+            [
+              0.82988,
+              1281703
+            ],
+            [
+              0.82791,
+              1623705
+            ],
+            [
+              0.81865,
+              1858101
+            ],
+            [
+              0.8145,
+              1603721
+            ],
+            [
+              0.81035,
+              4388383
+            ],
+            [
+              0.81323,
+              1647855
+            ],
+            [
+              0.80957,
+              2144978
+            ],
+            [
+              0.8142,
+              3360685
+            ],
+            [
+              0.81451,
+              663849
+            ],
+            [
+              0.81227,
+              2944477
+            ],
+            [
+              0.81713,
+              1915239
+            ],
+            [
+              0.81661,
+              2912975
+            ],
+            [
+              0.81854,
+              1092896
+            ]
+          ]
+        },
+        "steps": [
+          1307805.108,
+          1222943.44354,
+          704671.0599,
+          1016640.0456099999,
+          414383.29578,
+          3412805.68476,
+          2901276.29,
+          1683966.4595599999,
+          3036959.81133,
+          1766392.8422400001,
+          2581704.27864,
+          1063659.68564,
+          1344281.6065500001,
+          1521134.38365,
+          1306230.7545,
+          3556126.1640500003,
+          1340085.12165,
+          1736509.83946,
+          2736269.727,
+          540711.64899,
+          2391710.3327900004,
+          1564999.24407,
+          2378764.5147499996,
+          894579.09184
+        ],
+        "result": 42424610
+      },
+      {
+        "symbol": "XRP",
+        "inputs": {
+          "endMinute": 29969280,
+          "hourlyCloseAndQuantity": [
+            [
+              0.77287,
+              838980
+            ],
+            [
+              0.77411,
+              1000031
+            ],
+            [
+              0.77566,
+              2126166
+            ],
+            [
+              0.77882,
+              3908815
+            ],
+            [
+              0.78117,
+              1788359
+            ],
+            [
+              0.78501,
+              2033721
+            ],
+            [
+              0.78487,
+              1638329
+            ],
+            [
+              0.78953,
+              1463669
+            ],
+            [
+              0.79101,
+              2854982
+            ],
+            [
+              0.78861,
+              2311633
+            ],
+            [
+              0.78561,
+              1690380
+            ],
+            [
+              0.78839,
+              756314
+            ],
+            [
+              0.78774,
+              678687
+            ],
+            [
+              0.79341,
+              2059040
+            ],
+            [
+              0.81128,
+              6880489
+            ],
+            [
+              0.81978,
+              10134247
+            ],
+            [
+              0.81844,
+              4018739
+            ],
+            [
+              0.81599,
+              2720503
+            ],
+            [
+              0.80341,
+              2865195
+            ],
+            [
+              0.79726,
+              1270678
+            ],
+            [
+              0.79944,
+              4958868
+            ],
+            [
+              0.79754,
+              967967
+            ],
+            [
+              0.80759,
+              7085657
+            ],
+            [
+              0.8105,
+              2677945
+            ]
+          ]
+        },
+        "steps": [
+          648422.4726,
+          774133.99741,
+          1649181.91956,
+          3044263.2983,
+          1397012.4000300001,
+          1596491.32221,
+          1285875.28223,
+          1155610.5855699999,
+          2258319.31182,
+          1822976.90013,
+          1327979.4318000001,
+          596270.39446,
+          534628.89738,
+          1633662.9264,
+          5582003.11592,
+          8307853.005659999,
+          3289096.74716,
+          2219903.24297,
+          2301926.31495,
+          1013060.74228,
+          3964317.43392,
+          771992.40118,
+          5722305.73663,
+          2170474.4225
+        ],
+        "result": 55067762
+      },
+      {
+        "symbol": "DOGE",
+        "inputs": {
+          "endMinute": 29970720,
+          "hourlyCloseAndQuantity": [
+            [
+              0.049996,
+              2511744
+            ],
+            [
+              0.050241,
+              1473968
+            ],
+            [
+              0.05007,
+              2253687
+            ],
+            [
+              0.050115,
+              1344026
+            ],
+            [
+              0.050022,
+              3398356
+            ],
+            [
+              0.05051,
+              2063480
+            ],
+            [
+              0.050399,
+              1603596
+            ],
+            [
+              0.050579,
+              6469416
+            ],
+            [
+              0.050718,
+              3302731
+            ],
+            [
+              0.050788,
+              9477309
+            ],
+            [
+              0.050949,
+              6220685
+            ],
+            [
+              0.05096,
+              2123786
+            ],
+            [
+              0.050957,
+              1808356
+            ],
+            [
+              0.050446,
+              5330565
+            ],
+            [
+              0.05012,
+              2630665
+            ],
+            [
+              0.050034,
+              5861077
+            ],
+            [
+              0.050119,
+              5159632
+            ],
+            [
+              0.049751,
+              19625875
+            ],
+            [
+              0.049979,
+              4698961
+            ],
+            [
+              0.049968,
+              2804383
+            ],
+            [
+              0.049754,
+              2811825
+            ],
+            [
+              0.050097,
+              2682770
+            ],
+            [
+              0.050187,
+              7334400
+            ],
+            [
+              0.050267,
+              885648
+            ]
+          ]
+        },
+        "steps": [
+          125577.153024,
+          74053.626288,
+          112842.10809000001,
+          67355.86299,
+          169992.56383199999,
+          104226.3748,
+          80819.634804,
+          327216.591864,
+          167507.910858,
+          481333.569492,
+          316937.680065,
+          108228.13455999999,
+          92148.39669200001,
+          268905.68199,
+          131848.92979999998,
+          293253.12661800004,
+          258595.59620799997,
+          976406.9071249999,
+          234849.37181900002,
+          140129.409744,
+          139899.54105,
+          134398.72869000002,
+          368091.53280000004,
+          44518.868016
+        ],
+        "result": 5219137
+      },
+      {
+        "symbol": "DOGE",
+        "inputs": {
+          "endMinute": 29969280,
+          "hourlyCloseAndQuantity": [
+            [
+              0.049533,
+              3354615
+            ],
+            [
+              0.049741,
+              1778931
+            ],
+            [
+              0.049863,
+              1474817
+            ],
+            [
+              0.049929,
+              1739276
+            ],
+            [
+              0.049991,
+              1988945
+            ],
+            [
+              0.050119,
+              4887583
+            ],
+            [
+              0.049951,
+              1554588
+            ],
+            [
+              0.050151,
+              3233342
+            ],
+            [
+              0.050469,
+              14529338
+            ],
+            [
+              0.05049,
+              8672667
+            ],
+            [
+              0.050124,
+              3754743
+            ],
+            [
+              0.05019,
+              4005146
+            ],
+            [
+              0.050178,
+              2540875
+            ],
+            [
+              0.050329,
+              4323018
+            ],
+            [
+              0.050613,
+              12338574
+            ],
+            [
+              0.050875,
+              11543357
+            ],
+            [
+              0.050832,
+              5307455
+            ],
+            [
+              0.050483,
+              2834839
+            ],
+            [
+              0.0497,
+              9457638
+            ],
+            [
+              0.049306,
+              2757373
+            ],
+            [
+              0.049508,
+              3565178
+            ],
+            [
+              0.049715,
+              3119014
+            ],
+            [
+              0.04989,
+              8950852
+            ],
+            [
+              0.050188,
+              2702770
+            ]
+          ]
+        },
+        "steps": [
+          166164.144795,
+          88485.80687100001,
+          73538.80007099999,
+          86840.31140400001,
+          99429.349495,
+          244960.772377,
+          77653.225188,
+          162155.334642,
+          733281.159522,
+          437882.95683,
+          188202.738132,
+          201018.27774,
+          127496.02575,
+          217573.172922,
+          624492.2458619999,
+          587268.287375,
+          269788.55256000004,
+          143111.177237,
+          470044.60860000004,
+          135955.033138,
+          176504.83242400002,
+          155061.78101,
+          446558.00628,
+          135646.62076000002
+        ],
+        "result": 6049113
+      },
+      {
+        "symbol": "LINK",
+        "inputs": {
+          "endMinute": 29970720,
+          "hourlyCloseAndQuantity": [
+            [
+              7.9252,
+              10015.6
+            ],
+            [
+              7.9659,
+              2365.7
+            ],
+            [
+              7.9133,
+              13220.7
+            ],
+            [
+              7.9075,
+              4993.2
+            ],
+            [
+              7.9047,
+              2016.5
+            ],
+            [
+              7.9331,
+              4395.7
+            ],
+            [
+              7.9262,
+              2860.1
+            ],
+            [
+              7.9457,
+              16355.7
+            ],
+            [
+              7.9951,
+              7505.7
+            ],
+            [
+              7.9798,
+              19070.4
+            ],
+            [
+              8.0243,
+              19519.6
+            ],
+            [
+              8.0124,
+              32251.9
+            ],
+            [
+              7.9822,
+              60665.5
+            ],
+            [
+              7.9129,
+              67258.2
+            ],
+            [
+              7.859,
+              11138.3
+            ],
+            [
+              7.8461,
+              13951
+            ],
+            [
+              7.8601,
+              61303.6
+            ],
+            [
+              7.8027,
+              8231.9
+            ],
+            [
+              7.8295,
+              26563.3
+            ],
+            [
+              7.8449,
+              2999.1
+            ],
+            [
+              7.8283,
+              2435.7
+            ],
+            [
+              7.9013,
+              13904.9
+            ],
+            [
+              7.9182,
+              11565.8
+            ],
+            [
+              7.9461,
+              3989
+            ]
+          ]
+        },
+        "steps": [
+          79375.63312,
+          18844.92963,
+          104619.36531,
+          39483.729,
+          15939.82755,
+          34871.527669999996,
+          22669.724619999997,
+          129957.48549,
+          60008.822069999995,
+          152177.97792,
+          156631.12628,
+          258415.12356,
+          484244.1541,
+          532207.4107799999,
+          87535.8997,
+          109460.9411,
+          481852.42636,
+          64231.046129999995,
+          207977.35735,
+          23527.63959,
+          19067.39031,
+          109866.78637,
+          91580.31756,
+          31696.9929
+        ],
+        "result": 3316244
+      },
+      {
+        "symbol": "LINK",
+        "inputs": {
+          "endMinute": 29969280,
+          "hourlyCloseAndQuantity": [
+            [
+              7.7076,
+              19033.4
+            ],
+            [
+              7.7666,
+              15322.1
+            ],
+            [
+              7.7814,
+              8491.8
+            ],
+            [
+              7.7431,
+              4438.3
+            ],
+            [
+              7.7416,
+              2494
+            ],
+            [
+              7.7707,
+              10171.3
+            ],
+            [
+              7.7543,
+              5299.4
+            ],
+            [
+              7.8187,
+              29860.3
+            ],
+            [
+              7.8595,
+              26257.5
+            ],
+            [
+              7.894,
+              16591.1
+            ],
+            [
+              7.8737,
+              21915
+            ],
+            [
+              7.8935,
+              6425.2
+            ],
+            [
+              7.9097,
+              23664.9
+            ],
+            [
+              7.8686,
+              7956.3
+            ],
+            [
+              7.9297,
+              27562
+            ],
+            [
+              8.0313,
+              70527
+            ],
+            [
+              7.9939,
+              7880.6
+            ],
+            [
+              7.9584,
+              11654.3
+            ],
+            [
+              7.8395,
+              43261.7
+            ],
+            [
+              7.7692,
+              5825
+            ],
+            [
+              7.8121,
+              17573.2
+            ],
+            [
+              7.8582,
+              9613.2
+            ],
+            [
+              7.9057,
+              34252
+            ],
+            [
+              7.9255,
+              4564.1
+            ]
+          ]
+        },
+        "steps": [
+          146701.83384,
+          119000.62186000001,
+          66078.09251999999,
+          34366.200730000004,
+          19307.5504,
+          79038.12091,
+          41093.13742,
+          233468.72761,
+          206370.82124999998,
+          130970.14339999999,
+          172552.1355,
+          50717.3162,
+          187182.25953,
+          62604.94218,
+          218558.39140000002,
+          566423.4951,
+          62996.72834,
+          92749.58112,
+          339150.09715,
+          45255.59,
+          137283.59572,
+          75542.44824000001,
+          270786.03640000004,
+          36172.77455
+        ],
+        "result": 3394371
+      },
+      {
+        "symbol": "SUI",
+        "inputs": {
+          "endMinute": 29970720,
+          "hourlyCloseAndQuantity": [
+            [
+              0.58105,
+              203917.1
+            ],
+            [
+              0.58485,
+              159277.1
+            ],
+            [
+              0.58261,
+              215848.5
+            ],
+            [
+              0.58374,
+              220406.3
+            ],
+            [
+              0.58454,
+              23611.4
+            ],
+            [
+              0.58929,
+              82825.9
+            ],
+            [
+              0.5882,
+              32166.8
+            ],
+            [
+              0.59136,
+              450296.5
+            ],
+            [
+              0.59548,
+              327311.1
+            ],
+            [
+              0.59775,
+              469699.5
+            ],
+            [
+              0.59864,
+              442135.2
+            ],
+            [
+              0.59824,
+              255380.9
+            ],
+            [
+              0.59713,
+              190574.8
+            ],
+            [
+              0.59229,
+              291498
+            ],
+            [
+              0.58564,
+              285823.5
+            ],
+            [
+              0.58248,
+              509700.5
+            ],
+            [
+              0.58361,
+              240561.9
+            ],
+            [
+              0.58031,
+              249287.7
+            ],
+            [
+              0.582,
+              80153.6
+            ],
+            [
+              0.5813,
+              40251.3
+            ],
+            [
+              0.57945,
+              179816.5
+            ],
+            [
+              0.58531,
+              162174.3
+            ],
+            [
+              0.58549,
+              391025.6
+            ],
+            [
+              0.58765,
+              55738.9
+            ]
+          ]
+        },
+        "steps": [
+          118486.030955,
+          93153.211935,
+          125755.494585,
+          128659.973562,
+          13801.807756,
+          48808.474611,
+          18920.511759999998,
+          266287.33824,
+          194907.21382799998,
+          280762.876125,
+          264679.816128,
+          152779.069616,
+          113797.930324,
+          172651.35042,
+          167389.67454,
+          296890.34724,
+          140394.330459,
+          144664.14518700002,
+          46649.3952,
+          23398.080690000003,
+          104194.670925,
+          94922.239533,
+          228941.57854399996,
+          32754.964585
+        ],
+        "result": 3273651
+      },
+      {
+        "symbol": "SUI",
+        "inputs": {
+          "endMinute": 29969280,
+          "hourlyCloseAndQuantity": [
+            [
+              0.56969,
+              118575.2
+            ],
+            [
+              0.57098,
+              60598.8
+            ],
+            [
+              0.56975,
+              56458.6
+            ],
+            [
+              0.57021,
+              46357.8
+            ],
+            [
+              0.56882,
+              12689.7
+            ],
+            [
+              0.5731,
+              107133.2
+            ],
+            [
+              0.57184,
+              119771.3
+            ],
+            [
+              0.57452,
+              47662.2
+            ],
+            [
+              0.57917,
+              175872.6
+            ],
+            [
+              0.58065,
+              230146.1
+            ],
+            [
+              0.58037,
+              75891.4
+            ],
+            [
+              0.58122,
+              93133.5
+            ],
+            [
+              0.57976,
+              96930.5
+            ],
+            [
+              0.57936,
+              119654
+            ],
+            [
+              0.58441,
+              396300.4
+            ],
+            [
+              0.59082,
+              688965
+            ],
+            [
+              0.58713,
+              399321.8
+            ],
+            [
+              0.58553,
+              398405.8
+            ],
+            [
+              0.57522,
+              269059.5
+            ],
+            [
+              0.57197,
+              160134.9
+            ],
+            [
+              0.57488,
+              139703.6
+            ],
+            [
+              0.57579,
+              33604.4
+            ],
+            [
+              0.58158,
+              275151.7
+            ],
+            [
+              0.58353,
+              85098.6
+            ]
+          ]
+        },
+        "steps": [
+          67551.105688,
+          34600.70282400001,
+          32167.28735,
+          26433.681138,
+          7218.155154,
+          61398.036920000006,
+          68490.020192,
+          27382.887144,
+          101860.13374199999,
+          133634.332965,
+          44045.091818,
+          54131.05287,
+          56196.426680000004,
+          69322.74144,
+          231601.916764,
+          407054.3013,
+          234453.808434,
+          233278.548074,
+          154768.40558999998,
+          91592.358753,
+          80312.805568,
+          19349.077476000002,
+          160022.725686,
+          49657.586058
+        ],
+        "result": 2446523
+      }
+    ]
+  },
+  {
+    "id": "ensemble-fees",
+    "lane": "B07",
+    "version": "48.0",
+    "inputs": [
+      "basisUsd",
+      "side"
+    ],
+    "steps": [
+      "Shop amount = basis × 0.0025 on each side. Deposit = basis × 0.001. Withdrawal = basis × 0.003.",
+      "Buy debit = basis + shop, before network costs. Mint basis = basis − deposit. Sell proceeds = basis − withdrawal − shop.",
+      "Era 1 Demo LOL = shop fee in USD × 100 × 2. Never include Ensemble fees."
+    ],
+    "rounding": "Retain exact line values. Round the final payable amount half up to cents once.",
+    "whenMissing": "Show a dash. No estimate without basis.",
+    "gates": [
+      "All six Ensemble products",
+      "Examples omit network costs and changes in price."
+    ],
+    "examples": [
+      {
+        "symbol": "VOL",
+        "inputs": {
+          "basisUsd": 100.0,
+          "side": "deposit"
+        },
+        "steps": [
+          "100 × 0.0025 = 0.2500",
+          "100 × 0.001 = 0.100",
+          "0.2500 × 100 × 2 = 50.0000"
+        ],
+        "result": {
+          "worldFee": 0.25,
+          "ensembleFee": 0.1,
+          "creditLOL": 50.0,
+          "shopperDebit": 100.25,
+          "netMintBasis": 99.9
+        }
+      },
+      {
+        "symbol": "VOL",
+        "inputs": {
+          "basisUsd": 100.0,
+          "side": "withdrawal"
+        },
+        "steps": [
+          "100 × 0.0025 = 0.2500",
+          "100 × 0.003 = 0.300",
+          "0.2500 × 100 × 2 = 50.0000"
+        ],
+        "result": {
+          "worldFee": 0.25,
+          "ensembleFee": 0.3,
+          "creditLOL": 50.0,
+          "netProceeds": 99.45
+        }
+      },
+      {
+        "symbol": "iVOL",
+        "inputs": {
+          "basisUsd": 25.0,
+          "side": "deposit"
+        },
+        "steps": [
+          "25 × 0.0025 = 0.0625",
+          "25 × 0.001 = 0.025",
+          "0.0625 × 100 × 2 = 12.5000"
+        ],
+        "result": {
+          "worldFee": 0.0625,
+          "ensembleFee": 0.025,
+          "creditLOL": 12.5,
+          "shopperDebit": 25.0625,
+          "netMintBasis": 24.975
+        }
+      },
+      {
+        "symbol": "iVOL",
+        "inputs": {
+          "basisUsd": 25.0,
+          "side": "withdrawal"
+        },
+        "steps": [
+          "25 × 0.0025 = 0.0625",
+          "25 × 0.003 = 0.075",
+          "0.0625 × 100 × 2 = 12.5000"
+        ],
+        "result": {
+          "worldFee": 0.0625,
+          "ensembleFee": 0.075,
+          "creditLOL": 12.5,
+          "netProceeds": 24.8625
+        }
+      },
+      {
+        "symbol": "BEAR",
+        "inputs": {
+          "basisUsd": 50.0,
+          "side": "deposit"
+        },
+        "steps": [
+          "50 × 0.0025 = 0.1250",
+          "50 × 0.001 = 0.050",
+          "0.1250 × 100 × 2 = 25.0000"
+        ],
+        "result": {
+          "worldFee": 0.125,
+          "ensembleFee": 0.05,
+          "creditLOL": 25.0,
+          "shopperDebit": 50.125,
+          "netMintBasis": 49.95
+        }
+      },
+      {
+        "symbol": "BEAR",
+        "inputs": {
+          "basisUsd": 50.0,
+          "side": "withdrawal"
+        },
+        "steps": [
+          "50 × 0.0025 = 0.1250",
+          "50 × 0.003 = 0.150",
+          "0.1250 × 100 × 2 = 25.0000"
+        ],
+        "result": {
+          "worldFee": 0.125,
+          "ensembleFee": 0.15,
+          "creditLOL": 25.0,
+          "netProceeds": 49.725
+        }
+      },
+      {
+        "symbol": "iBEAR",
+        "inputs": {
+          "basisUsd": 10.0,
+          "side": "deposit"
+        },
+        "steps": [
+          "10 × 0.0025 = 0.0250",
+          "10 × 0.001 = 0.010",
+          "0.0250 × 100 × 2 = 5.0000"
+        ],
+        "result": {
+          "worldFee": 0.025,
+          "ensembleFee": 0.01,
+          "creditLOL": 5.0,
+          "shopperDebit": 10.025,
+          "netMintBasis": 9.99
+        }
+      },
+      {
+        "symbol": "iBEAR",
+        "inputs": {
+          "basisUsd": 10.0,
+          "side": "withdrawal"
+        },
+        "steps": [
+          "10 × 0.0025 = 0.0250",
+          "10 × 0.003 = 0.030",
+          "0.0250 × 100 × 2 = 5.0000"
+        ],
+        "result": {
+          "worldFee": 0.025,
+          "ensembleFee": 0.03,
+          "creditLOL": 5.0,
+          "netProceeds": 9.945
+        }
+      },
+      {
+        "symbol": "BULL",
+        "inputs": {
+          "basisUsd": 100.0,
+          "side": "deposit"
+        },
+        "steps": [
+          "100 × 0.0025 = 0.2500",
+          "100 × 0.001 = 0.100",
+          "0.2500 × 100 × 2 = 50.0000"
+        ],
+        "result": {
+          "worldFee": 0.25,
+          "ensembleFee": 0.1,
+          "creditLOL": 50.0,
+          "shopperDebit": 100.25,
+          "netMintBasis": 99.9
+        }
+      },
+      {
+        "symbol": "BULL",
+        "inputs": {
+          "basisUsd": 100.0,
+          "side": "withdrawal"
+        },
+        "steps": [
+          "100 × 0.0025 = 0.2500",
+          "100 × 0.003 = 0.300",
+          "0.2500 × 100 × 2 = 50.0000"
+        ],
+        "result": {
+          "worldFee": 0.25,
+          "ensembleFee": 0.3,
+          "creditLOL": 50.0,
+          "netProceeds": 99.45
+        }
+      },
+      {
+        "symbol": "iBULL",
+        "inputs": {
+          "basisUsd": 250.0,
+          "side": "deposit"
+        },
+        "steps": [
+          "250 × 0.0025 = 0.6250",
+          "250 × 0.001 = 0.250",
+          "0.6250 × 100 × 2 = 125.0000"
+        ],
+        "result": {
+          "worldFee": 0.625,
+          "ensembleFee": 0.25,
+          "creditLOL": 125.0,
+          "shopperDebit": 250.625,
+          "netMintBasis": 249.75
+        }
+      },
+      {
+        "symbol": "iBULL",
+        "inputs": {
+          "basisUsd": 250.0,
+          "side": "withdrawal"
+        },
+        "steps": [
+          "250 × 0.0025 = 0.6250",
+          "250 × 0.003 = 0.750",
+          "0.6250 × 100 × 2 = 125.0000"
+        ],
+        "result": {
+          "worldFee": 0.625,
+          "ensembleFee": 0.75,
+          "creditLOL": 125.0,
+          "netProceeds": 248.625
+        }
+      }
+    ],
+    "weights": {}
+  },
+  {
+    "id": "wallet-preview",
+    "lane": "B01",
+    "version": "48.0",
+    "inputs": [
+      "availableCents",
+      "subtotalCents",
+      "networkCents",
+      "bridgeCents",
+      "reserveCents",
+      "ensembleCents",
+      "displayField"
+    ],
+    "steps": [
+      "Shop cents = subtotalCents × 0.0025. Extra cents = bridge + reserve. Total = subtotal + shop + network + extras.",
+      "After = available − total. Demo LOL = shop cents + ensembleCents × 0.0025. The extra term doubles eligible credit."
+    ],
+    "rounding": "Integer total cents, round once half up. Keep fractional-cent credits.",
+    "whenMissing": "Show unavailable.",
+    "gates": [
+      "Six displayed fields for each recorded cart. No transaction."
+    ],
+    "examples": [
+      {
+        "symbol": "SOL / JUP / PUMP",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 3,
+          "bridgeCents": 0,
+          "reserveCents": 0,
+          "ensembleCents": 0,
+          "displayField": "shopCents"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 3 + 0 = 10028",
+          "414000 − 10028 = 403972",
+          "25 + 0 = 25 LOL"
+        ],
+        "result": 25
+      },
+      {
+        "symbol": "SOL / JUP / PUMP",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 3,
+          "bridgeCents": 0,
+          "reserveCents": 0,
+          "ensembleCents": 0,
+          "displayField": "networkCents"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 3 + 0 = 10028",
+          "414000 − 10028 = 403972",
+          "25 + 0 = 25 LOL"
+        ],
+        "result": 3
+      },
+      {
+        "symbol": "SOL / JUP / PUMP",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 3,
+          "bridgeCents": 0,
+          "reserveCents": 0,
+          "ensembleCents": 0,
+          "displayField": "extraCents"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 3 + 0 = 10028",
+          "414000 − 10028 = 403972",
+          "25 + 0 = 25 LOL"
+        ],
+        "result": 0
+      },
+      {
+        "symbol": "SOL / JUP / PUMP",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 3,
+          "bridgeCents": 0,
+          "reserveCents": 0,
+          "ensembleCents": 0,
+          "displayField": "totalCents"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 3 + 0 = 10028",
+          "414000 − 10028 = 403972",
+          "25 + 0 = 25 LOL"
+        ],
+        "result": 10028
+      },
+      {
+        "symbol": "SOL / JUP / PUMP",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 3,
+          "bridgeCents": 0,
+          "reserveCents": 0,
+          "ensembleCents": 0,
+          "displayField": "afterCents"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 3 + 0 = 10028",
+          "414000 − 10028 = 403972",
+          "25 + 0 = 25 LOL"
+        ],
+        "result": 403972
+      },
+      {
+        "symbol": "SOL / JUP / PUMP",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 3,
+          "bridgeCents": 0,
+          "reserveCents": 0,
+          "ensembleCents": 0,
+          "displayField": "demoLOL"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 3 + 0 = 10028",
+          "414000 − 10028 = 403972",
+          "25 + 0 = 25 LOL"
+        ],
+        "result": 25
+      },
+      {
+        "symbol": "SOL / ETH / VOL",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 17,
+          "bridgeCents": 36,
+          "reserveCents": 50,
+          "ensembleCents": 2500,
+          "displayField": "shopCents"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 17 + 86 = 10128",
+          "414000 − 10128 = 403872",
+          "25 + 6.25 = 31.25 LOL"
+        ],
+        "result": 25
+      },
+      {
+        "symbol": "SOL / ETH / VOL",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 17,
+          "bridgeCents": 36,
+          "reserveCents": 50,
+          "ensembleCents": 2500,
+          "displayField": "networkCents"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 17 + 86 = 10128",
+          "414000 − 10128 = 403872",
+          "25 + 6.25 = 31.25 LOL"
+        ],
+        "result": 17
+      },
+      {
+        "symbol": "SOL / ETH / VOL",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 17,
+          "bridgeCents": 36,
+          "reserveCents": 50,
+          "ensembleCents": 2500,
+          "displayField": "extraCents"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 17 + 86 = 10128",
+          "414000 − 10128 = 403872",
+          "25 + 6.25 = 31.25 LOL"
+        ],
+        "result": 86
+      },
+      {
+        "symbol": "SOL / ETH / VOL",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 17,
+          "bridgeCents": 36,
+          "reserveCents": 50,
+          "ensembleCents": 2500,
+          "displayField": "totalCents"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 17 + 86 = 10128",
+          "414000 − 10128 = 403872",
+          "25 + 6.25 = 31.25 LOL"
+        ],
+        "result": 10128
+      },
+      {
+        "symbol": "SOL / ETH / VOL",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 17,
+          "bridgeCents": 36,
+          "reserveCents": 50,
+          "ensembleCents": 2500,
+          "displayField": "afterCents"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 17 + 86 = 10128",
+          "414000 − 10128 = 403872",
+          "25 + 6.25 = 31.25 LOL"
+        ],
+        "result": 403872
+      },
+      {
+        "symbol": "SOL / ETH / VOL",
+        "inputs": {
+          "availableCents": 414000,
+          "subtotalCents": 10000,
+          "networkCents": 17,
+          "bridgeCents": 36,
+          "reserveCents": 50,
+          "ensembleCents": 2500,
+          "displayField": "demoLOL"
+        },
+        "steps": [
+          "10000 × 0.0025 = 25",
+          "10000 + 25 + 17 + 86 = 10128",
+          "414000 − 10128 = 403872",
+          "25 + 6.25 = 31.25 LOL"
+        ],
+        "result": 31.25
+      }
+    ],
+    "weights": {}
+  },
+  {
+    "id": "chart-indicators",
+    "lane": "B04",
+    "version": "48.0",
+    "inputs": [
+      "close",
+      "volume",
+      "window"
+    ],
+    "steps": [
+      "EMA starts at first visible close. EMA12 = previous + (close − previous) × 2/13.",
+      "MA20 = latest twenty displayed closes summed / 20, starting at observation twenty. Volume bars are scaled to the largest displayed quantity."
+    ],
+    "rounding": "Full precision for geometry. Use the displayed market precision for price labels.",
+    "whenMissing": "Hide a line without enough bars.",
+    "gates": [
+      "Day has 60 minute bars. Swing has 96 hourly bars. All UTC."
+    ],
+    "examples": [
+      {
+        "symbol": "BTC",
+        "inputs": {
+          "window": "day",
+          "last": 50042.0,
+          "previousEMA": 50020.32879010514,
+          "sumLast20": 1000184.0
+        },
+        "steps": [
+          "50020.32879010514 + (50042.0 − 50020.32879010514) × 2/13 = 50023.662822396655",
+          "1000184.0 / 20 = 50009.2"
+        ],
+        "result": {
+          "ema12": 50023.662822396655,
+          "ma20": 50009.2
+        }
+      },
+      {
+        "symbol": "BTC",
+        "inputs": {
+          "window": "swing",
+          "last": 49879.0,
+          "previousEMA": 49656.234910822306,
+          "sumLast20": 995419.0
+        },
+        "steps": [
+          "49656.234910822306 + (49879.0 − 49656.234910822306) × 2/13 = 49690.50646300349",
+          "995419.0 / 20 = 49770.95"
+        ],
+        "result": {
+          "ema12": 49690.50646300349,
+          "ma20": 49770.95
+        }
+      },
+      {
+        "symbol": "ETH",
+        "inputs": {
+          "window": "day",
+          "last": 1592.7,
+          "previousEMA": 1591.9512851928705,
+          "sumLast20": 31832.8
+        },
+        "steps": [
+          "1591.9512851928705 + (1592.7 − 1591.9512851928705) × 2/13 = 1592.066472086275",
+          "31832.8 / 20 = 1591.6399999999999"
+        ],
+        "result": {
+          "ema12": 1592.066472086275,
+          "ma20": 1591.6399999999999
+        }
+      },
+      {
+        "symbol": "ETH",
+        "inputs": {
+          "window": "swing",
+          "last": 1588.5,
+          "previousEMA": 1581.1747235586088,
+          "sumLast20": 31676.3
+        },
+        "steps": [
+          "1581.1747235586088 + (1588.5 − 1581.1747235586088) × 2/13 = 1582.3016891649766",
+          "31676.3 / 20 = 1583.815"
+        ],
+        "result": {
+          "ema12": 1582.3016891649766,
+          "ma20": 1583.815
+        }
+      },
+      {
+        "symbol": "HYPE",
+        "inputs": {
+          "window": "day",
+          "last": 70.072,
+          "previousEMA": 70.0421036041277,
+          "sumLast20": 1400.608
+        },
+        "steps": [
+          "70.0421036041277 + (70.072 − 70.0421036041277) × 2/13 = 70.04670304964652",
+          "1400.608 / 20 = 70.0304"
+        ],
+        "result": {
+          "ema12": 70.04670304964652,
+          "ma20": 70.0304
+        }
+      },
+      {
+        "symbol": "HYPE",
+        "inputs": {
+          "window": "swing",
+          "last": 69.929,
+          "previousEMA": 69.60426811116201,
+          "sumLast20": 1395.17
+        },
+        "steps": [
+          "69.60426811116201 + (69.929 − 69.60426811116201) × 2/13 = 69.65422686329093",
+          "1395.17 / 20 = 69.7585"
+        ],
+        "result": {
+          "ema12": 69.65422686329093,
+          "ma20": 69.7585
+        }
+      },
+      {
+        "symbol": "SOL",
+        "inputs": {
+          "window": "day",
+          "last": 61.472,
+          "previousEMA": 61.46765473148016,
+          "sumLast20": 1229.208
+        },
+        "steps": [
+          "61.46765473148016 + (61.472 − 61.46765473148016) × 2/13 = 61.46832323432937",
+          "1229.208 / 20 = 61.46040000000001"
+        ],
+        "result": {
+          "ema12": 61.46832323432937,
+          "ma20": 61.46040000000001
+        }
+      },
+      {
+        "symbol": "SOL",
+        "inputs": {
+          "window": "swing",
+          "last": 61.354,
+          "previousEMA": 61.23596022615999,
+          "sumLast20": 1229.857
+        },
+        "steps": [
+          "61.23596022615999 + (61.354 − 61.23596022615999) × 2/13 = 61.25412019136614",
+          "1229.857 / 20 = 61.49285"
+        ],
+        "result": {
+          "ema12": 61.25412019136614,
+          "ma20": 61.49285
+        }
+      },
+      {
+        "symbol": "XRP",
+        "inputs": {
+          "window": "day",
+          "last": 0.81913,
+          "previousEMA": 0.8191933346374991,
+          "sumLast20": 16.38374
+        },
+        "steps": [
+          "0.8191933346374991 + (0.81913 − 0.8191933346374991) × 2/13 = 0.8191835908471147",
+          "16.38374 / 20 = 0.819187"
+        ],
+        "result": {
+          "ema12": 0.8191835908471147,
+          "ma20": 0.819187
+        }
+      },
+      {
+        "symbol": "XRP",
+        "inputs": {
+          "window": "swing",
+          "last": 0.81854,
+          "previousEMA": 0.8153926765110201,
+          "sumLast20": 16.34684
+        },
+        "steps": [
+          "0.8153926765110201 + (0.81854 − 0.8153926765110201) × 2/13 = 0.8158768801247093",
+          "16.34684 / 20 = 0.817342"
+        ],
+        "result": {
+          "ema12": 0.8158768801247093,
+          "ma20": 0.817342
+        }
+      },
+      {
+        "symbol": "DOGE",
+        "inputs": {
+          "window": "day",
+          "last": 0.050345,
+          "previousEMA": 0.050340985270822695,
+          "sumLast20": 1.006894
+        },
+        "steps": [
+          "0.050340985270822695 + (0.050345 − 0.050340985270822695) × 2/13 = 0.050341602921465355",
+          "1.006894 / 20 = 0.0503447"
+        ],
+        "result": {
+          "ema12": 0.050341602921465355,
+          "ma20": 0.0503447
+        }
+      },
+      {
+        "symbol": "DOGE",
+        "inputs": {
+          "window": "swing",
+          "last": 0.050267,
+          "previousEMA": 0.05013544972533568,
+          "sumLast20": 1.006604
+        },
+        "steps": [
+          "0.05013544972533568 + (0.050267 − 0.05013544972533568) × 2/13 = 0.05015568822913019",
+          "1.006604 / 20 = 0.050330200000000005"
+        ],
+        "result": {
+          "ema12": 0.05015568822913019,
+          "ma20": 0.050330200000000005
+        }
+      },
+      {
+        "symbol": "LINK",
+        "inputs": {
+          "window": "day",
+          "last": 7.9774,
+          "previousEMA": 7.97995665485668,
+          "sumLast20": 159.5305
+        },
+        "steps": [
+          "7.97995665485668 + (7.9774 − 7.97995665485668) × 2/13 = 7.979563323340267",
+          "159.5305 / 20 = 7.976525"
+        ],
+        "result": {
+          "ema12": 7.979563323340267,
+          "ma20": 7.976525
+        }
+      },
+      {
+        "symbol": "LINK",
+        "inputs": {
+          "window": "swing",
+          "last": 7.9461,
+          "previousEMA": 7.883616205052311,
+          "sumLast20": 158.2526
+        },
+        "steps": [
+          "7.883616205052311 + (7.9461 − 7.883616205052311) × 2/13 = 7.893229096582725",
+          "158.2526 / 20 = 7.91263"
+        ],
+        "result": {
+          "ema12": 7.893229096582725,
+          "ma20": 7.91263
+        }
+      },
+      {
+        "symbol": "SUI",
+        "inputs": {
+          "window": "day",
+          "last": 0.59036,
+          "previousEMA": 0.5907471362929777,
+          "sumLast20": 11.81433
+        },
+        "steps": [
+          "0.5907471362929777 + (0.59036 − 0.5907471362929777) × 2/13 = 0.5906875768632889",
+          "11.81433 / 20 = 0.5907165"
+        ],
+        "result": {
+          "ema12": 0.5906875768632889,
+          "ma20": 0.5907165
+        }
+      },
+      {
+        "symbol": "SUI",
+        "inputs": {
+          "window": "swing",
+          "last": 0.58765,
+          "previousEMA": 0.5850163044078759,
+          "sumLast20": 11.76616
+        },
+        "steps": [
+          "0.5850163044078759 + (0.58765 − 0.5850163044078759) × 2/13 = 0.5854214883451258",
+          "11.76616 / 20 = 0.5883079999999999"
+        ],
+        "result": {
+          "ema12": 0.5854214883451258,
+          "ma20": 0.5883079999999999
+        }
+      }
+    ],
+    "weights": {}
   }
 ]

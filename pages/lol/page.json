@@ -1,6 +1,11 @@
 {
   "id": "lol",
-  "route": "#/lol",
+  "route": "/lol",
+  "path": "/lol",
+  "canonical": "/lol",
+  "title": "Lol",
+  "owner": "B07",
+  "lane": "B07",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/lol/desktop.html",
+  "phone": "pages/lol/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/lol-default-390-light.png",
+    "pictures/lol-default-390-dark.png",
+    "pictures/lol-default-1440-light.png",
+    "pictures/lol-default-1440-dark.png"
+  ]
 }

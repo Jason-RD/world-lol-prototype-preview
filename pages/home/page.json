@@ -1,6 +1,11 @@
 {
   "id": "home",
-  "route": "#/",
+  "route": "/",
+  "path": "/",
+  "canonical": "/",
+  "title": "Home",
+  "owner": "B06",
+  "lane": "B06",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/home/desktop.html",
+  "phone": "pages/home/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/home-default-390-light.png",
+    "pictures/home-default-390-dark.png",
+    "pictures/home-default-1440-light.png",
+    "pictures/home-default-1440-dark.png"
+  ]
 }

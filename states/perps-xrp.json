@@ -1,0 +1,19 @@
+{
+  "id": "perps-xrp",
+  "page": "perps-xrp",
+  "section": "Rev2",
+  "name": "XRP · Advanced",
+  "verdict": "changed",
+  "route": "/perps/XRP",
+  "howToReachIt": "pages/perps-xrp/phone.html",
+  "shows": "XRP · Advanced",
+  "reason": "New rendered design state.",
+  "picture": "pictures/perps-xrp-default-390-light.png",
+  "pictures": [
+    "pictures/perps-xrp-default-390-light.png",
+    "pictures/perps-xrp-default-390-dark.png",
+    "pictures/perps-xrp-default-1440-light.png",
+    "pictures/perps-xrp-default-1440-dark.png"
+  ],
+  "hidden": false
+}

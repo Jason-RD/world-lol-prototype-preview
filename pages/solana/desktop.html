@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en" data-page="coin" data-scene="coin-sol-rev2" data-width="1440" data-at="coin/solana">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>world.lol · Solana</title><link rel="icon" href="../../assets/brand/favicon-16.svg"><link rel="stylesheet" href="../../assets/store.css"><link rel="stylesheet" href="../../assets/css/later.css"><link rel="stylesheet" href="../../assets/css/perps.css"><link rel="stylesheet" href="../../assets/design.css"><link rel="stylesheet" href="../../assets/legacy.css">
+
+
+
+
+
+
+
+
+</head>
+<body data-root="../../assets/" data-page="coin"><div id="rev-initial" style="display:contents">
+<svg class="w-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><symbol id="i-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.900L12 16.900l-5.3 2.8 1.1-5.900L3.5 9.700l5.9-.800Z"></path></g></symbol><symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="M12 1.500v4M12 18.500v4M1.5 12h4M18.5 12h4"></path></g></symbol><symbol id="i-fast" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 7 6-7 6ZM13 6l7 6-7 6Z"></path></g></symbol><symbol id="i-flip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V5m0 0L3.5 8.500M7 5l3.5 3.500M17 4v15m0 0 3.5-3.500M17 19l-3.5-3.5"></path></g></symbol><symbol id="i-keyb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"></path></g></symbol><symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></g></symbol><symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.500h2.700l2.3 11.200h10.600l2.2-8.200H6"></path><circle cx="8.7" cy="19.3" r="1.4"></circle><circle cx="17" cy="19.3" r="1.4"></circle></g></symbol><symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S3.5 15 3.5 8.900A4.6 4.6 0 0 1 12 6.500a4.6 4.6 0 0 1 8.5 2.400C20.5 15 12 20 12 20Z"></path></g></symbol><symbol id="i-heart-on" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21S2.5 15.6 2.5 8.900A5.6 5.6 0 0 1 12 5a5.6 5.6 0 0 1 9.5 3.900C21.5 15.6 12 21 12 21Z"></path></symbol><symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></g></symbol><symbol id="i-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path></g></symbol><symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"></path></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"></path></g></symbol><symbol id="i-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8 2.7 19.800h18.600Z"></path><path d="M12 10v4.200M12 17v.01"></path></g></symbol><symbol id="i-stop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 2.800h7.400l5.5 5.500v7.400l-5.5 5.500H8.300l-5.5-5.500V8.300Z"></path><path d="M12 7.500v5.500M12 16.400v.01"></path></g></symbol><symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.800v.01"></path></g></symbol><symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5.300l3.5 2"></path></g></symbol><symbol id="i-up" viewBox="0 0 24 24"><path fill="currentColor" d="M12 5.5 20.5 19h-17Z"></path></symbol><symbol id="i-down" viewBox="0 0 24 24"><path fill="currentColor" d="M12 18.5 3.5 5h17Z"></path></symbol><symbol id="i-flat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path></g></symbol><symbol id="i-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"></path></g></symbol><symbol id="i-dn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"></path></g></symbol><symbol id="i-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"></path></g></symbol><symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.500M7.5 8 12 3.5 16.5 8M5 12v8.500h14V12"></path></g></symbol><symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"></rect><path d="M15.5 5.500v-2h-12v12h2"></path></g></symbol><symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4h6.500v6.500M20 4l-9 9M18 14v6H4V6h6"></path></g></symbol><symbol id="i-filter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M7 12h10M10 17h4"></path></g></symbol><symbol id="i-sort" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.500v15M3.5 16 7 19.5 10.5 16M17 19.500v-15M13.5 8 17 4.5 20.5 8"></path></g></symbol><symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M5.5 9.500V20h13V9.5"></path></g></symbol><symbol id="i-shop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></g></symbol><symbol id="i-lol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5v8M17.5 5v8M5 16.500c4.2 3.7 9.8 3.7 14 0"></path><circle cx="12" cy="10" r="2.3" fill="currentColor"></circle></g></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 7.500v-3h-13a2 2 0 0 0 0 4H20.500v11h-15a2 2 0 0 1-2-2v-11"></path><path d="M16.5 14v.01"></path></g></symbol><symbol id="i-bridge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17h19M5 17V9.500M19 17V9.500M5 9.500c2.5 4 11.5 4 14 0M9.5 17v-4.800M14.5 17v-4.8"></path></g></symbol><symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.500h11M9 12h11M9 17.500h11M4.5 6.500v.01M4.5 12v.01M4.5 17.500v.01"></path></g></symbol><symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 3.5 9.5 8 14M4 9.500h10.500a5.5 5.5 0 0 1 0 11H9"></path></g></symbol><symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.500V7.700a4 4 0 0 1 8 0v2.8"></path></g></symbol><symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.5 7 20.500h10l1-14M10 10.500v6M14 10.500v6"></path></g></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.500h13v17l-3.250-2-3.250 2-3.250-2-3.250 2Z"></path><path d="M9 8.500h6M9 12.500h6"></path></g></symbol><symbol id="i-half" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path fill="currentColor" d="M12 3.500a8.5 8.5 0 0 0 0 17Z"></path></g></symbol><symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"></circle><path d="m11.3 12.2 8.2-8.200M16 7.500l3 3"></path></g></symbol><symbol id="i-room" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14.500c2.8 0 2.8-2 5.7-2s2.8 2 5.7 2 2.8-2 5.6-2M3.5 19.500c2.8 0 2.8-2 5.7-2s2.8 2 5.7 2 2.8-2 5.6-2M12 3.500v5.500M9.5 6.5 12 9l2.5-2.5"></path></g></symbol><symbol id="i-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.500h15M15.5 5 19 8.5 15.5 12M20 15.500H5M8.5 12 5 15.5 8.5 19"></path></g></symbol><symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.7"></circle><circle cx="15" cy="6" r="1.7"></circle><circle cx="9" cy="12" r="1.7"></circle><circle cx="15" cy="12" r="1.7"></circle><circle cx="9" cy="18" r="1.7"></circle><circle cx="15" cy="18" r="1.7"></circle></g></symbol><symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="3"></circle></g></symbol><symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></g></symbol><symbol id="i-turtle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 14.500a7 7 0 0 1 13 0Z"></path><path d="M17.5 14.500h1.800a2.2 2.2 0 1 0-1.9-3.300M6.5 14.500v3M15 14.500v3M4.5 14.5 2.5 16M9 14.500l1-4.500h2.500l1 4.5"></path></g></symbol><symbol id="i-fox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5 5 13l7 7 7-7 1-8.5-5 3.500H9Z"></path><path d="M9.2 12.300v.01M14.8 12.300v.01M10.8 16.5 12 17.600l1.2-1.1"></path></g></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.500h6L10.5 21 19 10.500h-6Z"></path></g></symbol><symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.5 6v5.500c0 4.6 3 7.9 7.5 9.3 4.5-1.4 7.5-4.7 7.5-9.300V6Z"></path><path d="m8.7 11.8 2.4 2.4 4.3-4.6"></path></g></symbol><symbol id="i-whale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.500c0 4.5 3.2 7.5 8 7.5 5.5 0 8-3.2 8-7V9.500M19 9.500c-2 0-3-1.5-3-3.5 1.7 0 2.6.7 3 1.7.4-1 1.3-1.7 3-1.7 0 2-1 3.5-3 3.500ZM3 11.500c2.5 1.8 6.5 1.8 9-.500M7 8c0-1.3-.7-2-1.8-2M7 8c0-1.3.7-2 1.8-2"></path></g></symbol><symbol id="i-drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500S5.5 10.3 5.5 14.700a6.5 6.5 0 0 0 13 0C18.5 10.3 12 3.5 12 3.500Z"></path></g></symbol><symbol id="i-flame" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2-4.5.3 1.5 1 2.2 1.8 2.500C10 9 10.5 5.5 12 3Z"></path></g></symbol><symbol id="i-candle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.500v3M7 15.500v5M17 3.500v5M17 17.500v3"></path><rect x="4.5" y="6.5" width="5" height="9" rx="1"></rect><rect x="14.5" y="8.5" width="5" height="9" rx="1"></rect></g></symbol><symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5 9 11l4 3.5 7.5-8.5"></path><path d="M15.5 6h5v5"></path></g></symbol><symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"></path></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.500Z"></path></g></symbol><symbol id="i-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.500v13M15.5 5.500v13"></path></g></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5v14l11-7Z"></path></g></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a6 6 0 0 1 6-6h9M16 2l3 3-3 3M20 13a6 6 0 0 1-6 6H5M8 22l-3-3 3-3"></path></g></symbol><symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6"></path></g></symbol><symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.500v9L12 21l-8.5-4.500ZM3.5 7.5 12 12l8.5-4.500M12 12v9"></path></g></symbol><symbol id="i-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6h5ZM19 7l-2.5 6h5Z"></path></g></symbol><symbol id="i-sign" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.500c3-6 5-9 6.5-9s-1 7 .5 7 2.5-4 4-4 .5 3 2 3 2-.5 4-1.500M3.5 21h17"></path></g></symbol></svg><div class="wl"><a class="w-skip" href="#main" data-string="s.e765b0efa6ca">Skip to the coins</a><div data-is="focus" class="focusbar"></div><header class="w-head"><div class="w-head__in"><div class="store-brand"><a class="w-logo" href="../home/desktop.html" aria-label="world.lol, to the start page" data-string-aria-label="s.ac1f51291b90"><img src="../../assets/brand/world-lol-wordmark-dark.svg" width="110" height="23" alt=""></a><button type="button" class="wallet-choice" aria-label="Demo wallet options" aria-haspopup="dialog" data-act="demo.people" data-string="s.e52c854d5631" data-string-aria-label="s.d936f45655b6">Demo <svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-dn"></use></svg></button></div><div data-is="find" class="w-head__search"><form class="w-search" role="search" data-form="find" data-testid="head-search"><button type="button" class="w-search__back" data-act="find.close" aria-label="Close the search" data-string-aria-label="s.9c897fe6a078"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-left"></use></svg></button><svg class="w-i w-search__i" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg><input type="search" id="find" aria-label="Search coins, categories, addresses, or type a list" data-string-aria-label="s.3d93879fc410" placeholder="Search, or type sol 100, eth, wif 25" data-string-placeholder="s.4091c64dde81" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="find-box" data-in="find" name="q" value=""><kbd aria-hidden="true" data-string="s.42099b4af021">/</kbd></form></div><div data-is="amt" class="w-head__amt"><label class="w-pick w-pick--head"><span data-string="s.1613ee0d484f">Each tap adds</span><select data-on="amt"><option value="25" selected data-string="s.feb49da0c8b1" data-field="solana.amt.n.1" data-rev-field="solana.amt.n.1">$25</option><option value="100" data-string="s.2fce60fd8238" data-field="solana.amt.n.2" data-rev-field="solana.amt.n.2">$100</option><option value="250" data-string="s.afc47ec8669b" data-field="solana.amt.n.3" data-rev-field="solana.amt.n.3">$250</option></select><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-dn"></use></svg></label></div><div data-is="lolchip" class="w-head__lol"><a class="w-lolchip" href="../lol/desktop.html" aria-label="Earn LOL with every fee. How LOL works" data-string-aria-label="s.d7c00b3847e9"><img class="w-lolpic" src="../../assets/brand/lol-coin.svg" width="24" height="24" alt=""><span data-string="s.ee3723b31a1f">Earn LOL</span></a></div><div data-is="wallet" class="w-head__wallet"><a class="w-walletbtn is-on" href="../your-coins/desktop.html" aria-label="Portfolio · Demo" data-string-aria-label="s.463a3f6901f7" data-destination="../your-coins/desktop.html"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-wallet"></use></svg><b data-string="s.4c4f42d3fdda" data-field="solana.w-walletbtn.1" data-rev-field="solana.w-walletbtn.1">$5,868</b></a></div><div data-is="cartbtn" class="w-head__cart"><a class="w-cartbtn" data-testid="head-cart" href="../cart/desktop.html" aria-label="Cart, empty" data-string-aria-label="s.1d0908b74961"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg><span class="w-cartbtn__w" data-string="s.44656820495b">Cart</span></a></div></div></header><div data-is="nav"><nav class="w-aisles" data-slides="1" aria-label="Categories" data-string-aria-label="s.6ccb60071be8" data-at="start"><button type="button" class="w-aisles__go w-aisles__go--l" data-act="slide" data-a="-1" aria-label="Categories before these" data-string-aria-label="s.5ffb36af87b8" tabindex="-1"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-left"></use></svg></button><button type="button" class="w-aisles__go w-aisles__go--r" data-act="slide" data-a="1" aria-label="More categories" data-string-aria-label="s.b6aab2d420e8" tabindex="-1"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-right"></use></svg></button><div class="w-aisles__in" data-slide="1"><a href="../all-coins/desktop.html"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg><span data-string="s.e3251d2982d5">All coins</span></a><a href="../perp-tokens/desktop.html" data-string="s.c7371c024ed6">Perp Tokens</a><a class="w-aisles__p" href="../market-grid/desktop.html"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-candle"></use></svg><span data-string="s.6825ba06e000">Perps</span></a><a href="../category/desktop.html"><span data-string="s.dc47b706eade">Blue chips</span></a><a href="../category/desktop.html"><span data-string="s.51fbb12cb5a5" data-field="solana.cat.layer-1.1" data-rev-field="solana.cat.layer-1.1">Layer 1</span></a><a href="../category/desktop.html"><span data-string="s.7456a251e7e4">Memes</span></a><a href="../category/desktop.html"><span data-string="s.560040c54a3b">AI</span></a><a href="../category/desktop.html"><span data-string="s.0ce66d2e3a7f">DeFi</span></a><a href="../category/desktop.html"><span data-string="s.3cf94fccec78">Real assets</span></a><a href="../category/desktop.html"><span data-string="s.a037c2c3c807">Stocks</span></a><a href="../category/desktop.html"><span data-string="s.c0ecc0d2748c">Gaming</span></a><a href="../category/desktop.html"><img class="w-net" src="../../assets/chains/solana.webp" width="20" height="20" alt="" decoding="async"><span data-string="s.df6c9e1bb319">Solana</span></a><a href="../category/desktop.html"><img class="w-net" src="../../assets/chains/base.webp" width="20" height="20" alt="" decoding="async"><span data-string="s.077fe9c54ed5">Base</span></a><a href="../category/desktop.html"><span data-string="s.b0099616af3b">Stablecoins</span></a><a href="../category/desktop.html"><span data-string="s.541cc9b43c0f">Infra</span></a><a href="../category/desktop.html"><img class="w-net" src="../../assets/chains/ethereum.webp" width="20" height="20" alt="" decoding="async"><span data-string="s.953e3cc73d13">Ethereum</span></a><a href="../category/desktop.html"><img class="w-net" src="../../assets/chains/bnb.webp" width="20" height="20" alt="" decoding="async"><span data-string="s.1520f3be7308">BNB</span></a><a href="../category/desktop.html"><img class="w-net" src="../../assets/chains/hyperevm.webp" width="20" height="20" alt="" decoding="async"><span data-string="s.92602ca134a3">HyperEVM</span></a><a href="../category/desktop.html"><img class="w-net" src="../../assets/chains/robinhood.webp" width="20" height="20" alt="" decoding="async"><span data-string="s.b74060413d6c">Robinhood</span></a></div></nav></div><div data-is="strip"></div><main class="w-main" id="main" tabindex="-1"><nav class="w-crumbs" aria-label="Where you are" data-string-aria-label="s.cd3e9b3e4476"><a href="../home/desktop.html" data-string="s.70f8bb9a8a53">Home</a><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-right"></use></svg><a href="../category/desktop.html" data-string="s.51fbb12cb5a5" data-field="solana.w-crumbs.1" data-rev-field="solana.w-crumbs.1">Layer 1</a><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-right"></use></svg><span aria-current="page" data-string="s.df6c9e1bb319">Solana</span></nav><div class="w-cp w-paint--grape"><div class="w-cp__main"><section class="w-chart" aria-labelledby="h-coin" data-testid="fact-chart"><header><span class="w-coin w-coin--72"><span class="w-coin__f"><img src="../../assets/logos/solana.webp" width="72" height="72" alt="" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/solana.webp" width="20" height="20" alt="Solana" decoding="async" data-string-alt="s.df6c9e1bb319"></span><div class="w-chart__n"><h1 class="w-h1" id="h-coin" data-string="s.df6c9e1bb319">Solana</h1><p data-string="s.4bdbc4a03fc5">SOL on Solana</p></div><div class="w-chart__p"><b data-testid="fact-price" data-string="s.1b45c0095b7d" data-field="solana.w-chart__p.1" data-rev-field="solana.w-chart__p.1">$58.57</b><span><span class="w-pill w-pill--up"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-up"></use></svg><b data-string="s.893ca976fdaf" data-field="solana.w-pill.1" data-rev-field="solana.w-pill.1">+2.3%</b> <span data-string="s.a9531cafb82c" data-field="solana.w-pill.2" data-rev-field="solana.w-pill.2">24H</span></span><span class="w-pill w-pill--up"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-up"></use></svg><b data-string="s.4f107d7f93ed" data-field="solana.w-pill.3" data-rev-field="solana.w-pill.3">+7.3%</b> <span data-string="s.4f99bf15e52c" data-field="solana.w-pill.4" data-rev-field="solana.w-pill.4">7D</span></span><span class="w-pill w-pill--down"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-down"></use></svg><b data-string="s.2635c91a346a" data-field="solana.w-pill.5" data-rev-field="solana.w-pill.5">−23.6%</b> <span data-string="s.38dfd9605613" data-field="solana.w-pill.6" data-rev-field="solana.w-pill.6">30D</span></span></span></div></header><div data-is="chart" data-k="solana" class="w-chart__plot"><div class="w-plot" data-plot="solana" data-span="d"><div class="w-plot__in" data-read="d" role="img" aria-label="Solana, 24H: +2.3%" data-string-aria-label="s.d7d246f8e8d6"><svg class="w-spark w-spark--big is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0.00 80.52L1.01 77.68L2.02 78.07L3.03 80.86L4.04 82.57L5.05 84L6.06 83.69L7.07 83.9L8.08 82.97L9.09 80.02L10.10 80.29L11.11 79.66L12.13 78.21L13.14 75.91L14.15 73.62L15.16 70.95L16.17 71.98L17.18 57.34L18.19 49.8L19.20 46.3L20.21 42.22L21.22 38.97L22.23 31.18L23.24 23.43L24.25 18L25.26 30.04L26.27 24.01L27.28 27.32L28.29 32.1L29.30 38.42L30.31 39.73L31.32 41.47L32.33 45L33.34 51.86L34.35 53.51L35.36 56.49L36.38 54.68L37.39 58.47L38.40 60.74L39.41 66.27L40.42 66.34L41.43 65.61L42.44 62.29L43.45 60.61L44.46 64.82L45.47 66.27L46.48 65.3L47.49 65.19L48.50 65.38L49.51 62.71L50.52 62.16L51.53 65.37L52.54 67.03L53.55 66.71L54.56 66.59L55.57 66.32L56.58 64.24L57.59 65.11L58.60 64.53L59.61 62.32L60.63 59.65L61.64 60.19L62.65 57.63L63.66 55.81L64.67 55.76L65.68 57.55L66.69 57.7L67.70 56.34L68.71 58.28L69.72 59L70.73 58.28L71.74 56.89L72.75 56.7L73.76 57.28L74.77 59.57L75.78 58.18L76.79 58.44L77.80 57.44L78.81 56.73L79.82 57.92L80.83 55.2L81.84 54.72L82.85 56.36L83.86 56.86L84.88 58.12L85.89 63.02L86.90 65.34L87.91 61.47L88.92 63.74L89.93 67.83L90.94 65.88L91.95 65.27L92.96 69.62L93.97 70.07L94.98 65.03L95.99 63.72L97.00 63.47H100V100H0Z"></path><path class="w-spark__l" d="M0.00 80.52L1.01 77.68L2.02 78.07L3.03 80.86L4.04 82.57L5.05 84L6.06 83.69L7.07 83.9L8.08 82.97L9.09 80.02L10.10 80.29L11.11 79.66L12.13 78.21L13.14 75.91L14.15 73.62L15.16 70.95L16.17 71.98L17.18 57.34L18.19 49.8L19.20 46.3L20.21 42.22L21.22 38.97L22.23 31.18L23.24 23.43L24.25 18L25.26 30.04L26.27 24.01L27.28 27.32L28.29 32.1L29.30 38.42L30.31 39.73L31.32 41.47L32.33 45L33.34 51.86L34.35 53.51L35.36 56.49L36.38 54.68L37.39 58.47L38.40 60.74L39.41 66.27L40.42 66.34L41.43 65.61L42.44 62.29L43.45 60.61L44.46 64.82L45.47 66.27L46.48 65.3L47.49 65.19L48.50 65.38L49.51 62.71L50.52 62.16L51.53 65.37L52.54 67.03L53.55 66.71L54.56 66.59L55.57 66.32L56.58 64.24L57.59 65.11L58.60 64.53L59.61 62.32L60.63 59.65L61.64 60.19L62.65 57.63L63.66 55.81L64.67 55.76L65.68 57.55L66.69 57.7L67.70 56.34L68.71 58.28L69.72 59L70.73 58.28L71.74 56.89L72.75 56.7L73.76 57.28L74.77 59.57L75.78 58.18L76.79 58.44L77.80 57.44L78.81 56.73L79.82 57.92L80.83 55.2L81.84 54.72L82.85 56.36L83.86 56.86L84.88 58.12L85.89 63.02L86.90 65.34L87.91 61.47L88.92 63.74L89.93 67.83L90.94 65.88L91.95 65.27L92.96 69.62L93.97 70.07L94.98 65.03L95.99 63.72L97.00 63.47"></path><path class="w-spark__e" d="M97.00 63.47h.01"></path></svg><span class="w-plot__hi" data-string="s.b0b23a594efd" data-field="solana.w-plot__hi.1" data-rev-field="solana.w-plot__hi.1">$62.11</span><span class="w-plot__lo" data-string="s.e30f1b66fd82" data-field="solana.w-plot__lo.1" data-rev-field="solana.w-plot__lo.1">$56.97</span><i class="w-plot__x" hidden=""></i><span class="w-plot__say" hidden=""></span></div><div class="w-seg w-seg--s w-plot__seg" role="group" aria-label="Span of the chart" data-string-aria-label="s.0b333dda7f1c"><button type="button" aria-pressed="true" data-act="coin.span" data-a="d"><span data-string="s.a9531cafb82c" data-field="solana.span.d.1" data-rev-field="solana.span.d.1">24H</span></button><button type="button" aria-pressed="false" data-act="coin.span" data-a="w"><span data-string="s.4f99bf15e52c" data-field="solana.span.w.1" data-rev-field="solana.span.w.1">7D</span></button><button type="button" aria-pressed="false" data-act="coin.span" data-a="m"><span data-string="s.38dfd9605613" data-field="solana.span.m.1" data-rev-field="solana.span.m.1">30D</span></button><button type="button" aria-pressed="false" data-act="coin.span" data-a="y"><span data-string="s.28234cf283ed" data-field="solana.span.y.1" data-rev-field="solana.span.y.1">1Y</span></button><button type="button" aria-pressed="false" data-act="coin.span" data-a="k"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-candle"></use></svg><span data-string="s.fad29404d27f">Candles</span></button></div></div></div></section><div data-is="bundle" data-k="solana" class="s-combo"><section class="s-box" data-recipe="Solana Momentum 3-Pack"><h3 data-string="s.ba69207034a7" data-field="solana.s-box.1" data-rev-field="solana.s-box.1">Solana Momentum 3-Pack</h3><div class="s-items"><span data-string="s.79694154c6eb" data-field="solana.s-items.1" data-rev-field="solana.s-items.1"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/pump-fun.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/solana.webp" width="20" height="20" alt="Solana" decoding="async" data-string-alt="s.df6c9e1bb319"></span><strong data-string="s.597f165e7f65">PUMP</strong> $50</span><span data-string="s.feb49da0c8b1" data-field="solana.s-items.2" data-rev-field="solana.s-items.2"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/jupiter-exchange-solana.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/solana.webp" width="20" height="20" alt="Solana" decoding="async" data-string-alt="s.df6c9e1bb319"></span><strong data-string="s.a40db9f22045">JUP</strong> $25</span><span data-string="s.feb49da0c8b1" data-field="solana.s-items.3" data-rev-field="solana.s-items.3"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/raydium.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/solana.webp" width="20" height="20" alt="Solana" decoding="async" data-string-alt="s.df6c9e1bb319"></span><strong data-string="s.61afb783c8b3">RAY</strong> $25</span></div><p class="s-signs" data-string="s.5560721aa1ab" data-field="solana.s-signs.1" data-rev-field="solana.s-signs.1">3 coins · 1 signature</p><p class="s-total" data-string="s.620f3c8a419c" data-field="solana.s-total.1" data-rev-field="solana.s-total.1">$100.28 with costs <span data-string="s.ca015f52062f" data-field="solana.s-total.2" data-rev-field="solana.s-total.2">· +25 LOL</span></p><div class="s-actions"><button type="button" class="s-btn main" data-act="trio" data-a='[{"id":"pump-fun","usd":50,"chain":"solana"},{"id":"jupiter-exchange-solana","usd":25,"chain":"solana"},{"id":"raydium","usd":25,"chain":"solana"}]' data-string="s.4892ce0a886e" data-field="solana.s-btn.1" data-rev-field="solana.s-btn.1">Add all 3 · $100.28</button><button type="button" class="s-btn " data-act="adjust" data-a='[{"id":"pump-fun","usd":50,"chain":"solana"},{"id":"jupiter-exchange-solana","usd":25,"chain":"solana"},{"id":"raydium","usd":25,"chain":"solana"}]' data-string="s.5301648dcf6b">Edit</button></div></section><section class="s-pair"><h3 data-string="s.ea279d5f4610" data-field="solana.s-pair.1" data-rev-field="solana.s-pair.1">Trade BTC, ETH and SOL at 2×</h3><div class="s-bet"><a href="../perp-tokens/desktop.html" data-string="s.c32902783433"><b data-string="s.aee3cb9abde6" data-field="solana.s-bet.1" data-rev-field="solana.s-bet.1">2× long</b> · Long exposure to BTC, ETH and SOL <small data-string="s.809c7ee59553">· iBEAR</small></a><button class="w-add p-plus " aria-label="2× long BTC + ETH + SOL · iBEAR · Add $25" data-act="addUsd" data-a="pt-ibear:25" data-destination="../perp-tokens/desktop.html" data-string-aria-label="s.c1d96d15533e"><span><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div><div class="s-bet"><a href="../bear/desktop.html" data-string="s.e03bde146d99"><b data-string="s.f574d4bcf682" data-field="solana.s-bet.2" data-rev-field="solana.s-bet.2">2× short</b> · Short exposure to BTC, ETH and SOL <small data-string="s.ec1a7a8f525c">· BEAR</small></a><button class="w-add p-plus " aria-label="2× short BTC + ETH + SOL · BEAR · Add $25" data-act="addUsd" data-a="pt-bear:25" data-destination="../bear/desktop.html" data-string-aria-label="s.c98bd54bcc5e"><span><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div><p data-string="s.2f4e5fcd6c6f">Made for days, not weeks.</p></section></div><div class="ip-stack" data-intel="solana"><section class="ip-panel" data-ip="people"><h2><button data-act="intel.expand" data-a="solana:people" aria-expanded="true" aria-controls="panel-people"><span><b data-string="s.18db28aefade">Top-Holder Pulse</b><small data-string="s.0ce65f871496">Supply share and wallet activity</small></span><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-dn"></use></svg></button></h2><div class="ip-body" id="panel-people"><section class="a-map map18" data-atlas="solana">
+ <p class="count16 a-read" data-string="s.b9288d5a75b0" data-field="solana.count16.1" data-rev-field="solana.count16.1"><b data-string="s.85d85444faf3" data-field="solana.count16.2" data-rev-field="solana.count16.2">3,827,425 WSOL holders</b> · Solana · Wrapper only<br><a class="a-source" target="_blank" rel="noopener noreferrer" data-citation="https://api.gopluslabs.io/api/v1/solana/token_security?contract_addresses=So11111111111111111111111111111111111111112" data-string="s.971c393f97db">GoPlus ↗</a> · 2026-12-25 21:20 UTC</p>
+ 
+ <details class="graph18"><summary data-string="s.45f489928650" data-field="solana.graph18.1" data-rev-field="solana.graph18.1">Holder map · 10 ranks</summary>
+ <div class="map-key"><label data-string="s.d55bcdcdec06"><input type="checkbox" data-hide=""> Hide labeled services</label><label data-string="s.812412a05e2b"><input type="checkbox" data-lines="" checked> Transfers</label></div>
+ <div class="plot18"></div><div class="picked18" aria-live="polite"></div>
+ <p class="a-small" data-string="s.1e90c3726146">Sizes reflect balances in this sample. Select a number to open a wallet. Diamonds are outside addresses. Follow an arrow to inspect a transfer. Neither transfers nor a common sender prove common ownership.</p>
+ </details>
+ <details><summary data-string="s.4ee759919e42">Ranked addresses · WSOL</summary><a class="a-edge" href="../wallet-pack/desktop.html"><span data-string="s.a8aaa349dbdf" data-field="solana.a-edge.1" data-rev-field="solana.a-edge.1">1 · Raydium Authority V4</span><b data-string="s.60ecbc7f40b3"> ›</b></a><a class="a-edge" href="../wallet-pack/desktop.html"><span data-string="s.ab5cb1f6dcda" data-field="solana.a-edge.2" data-rev-field="solana.a-edge.2">2 · Program or unresolved #2</span><b data-string="s.60ecbc7f40b3"> ›</b></a><a class="a-edge" href="../wallet-pack/desktop.html"><span data-string="s.8e373293b09a" data-field="solana.a-edge.3" data-rev-field="solana.a-edge.3">3 · Raydium Vault Authority #2</span><b data-string="s.60ecbc7f40b3"> ›</b></a><a class="a-edge" href="../wallet-pack/desktop.html"><span data-string="s.bd9c147dbfdf" data-field="solana.a-edge.4" data-rev-field="solana.a-edge.4">4 · Program or unresolved #4</span><b data-string="s.60ecbc7f40b3"> ›</b></a><a class="a-edge" href="../wallet-pack/desktop.html"><span data-string="s.23cb6afc1f02" data-field="solana.a-edge.5" data-rev-field="solana.a-edge.5">5 · WSOL holder #5</span><b data-string="s.60ecbc7f40b3"> ›</b></a><a class="a-edge" href="../wallet-pack/desktop.html"><span data-string="s.b558688a5331" data-field="solana.a-edge.6" data-rev-field="solana.a-edge.6">6 · WSOL holder #6</span><b data-string="s.60ecbc7f40b3"> ›</b></a><a class="a-edge" href="../wallet-pack/desktop.html"><span data-string="s.0bd981444a7f" data-field="solana.a-edge.7" data-rev-field="solana.a-edge.7">7 · WSOL holder #7</span><b data-string="s.60ecbc7f40b3"> ›</b></a><a class="a-edge" href="../wallet-pack/desktop.html"><span data-string="s.82f5b31b5415" data-field="solana.a-edge.8" data-rev-field="solana.a-edge.8">8 · WSOL holder #8</span><b data-string="s.60ecbc7f40b3"> ›</b></a><a class="a-edge" href="../wallet-pack/desktop.html"><span data-string="s.da5a55e527a4" data-field="solana.a-edge.9" data-rev-field="solana.a-edge.9">9 · Program or unresolved #9</span><b data-string="s.60ecbc7f40b3"> ›</b></a><a class="a-edge" href="../wallet-pack/desktop.html"><span data-string="s.7b735561ebdb" data-field="solana.a-edge.10" data-rev-field="solana.a-edge.10">10 · Program or unresolved #10</span><b data-string="s.60ecbc7f40b3"> ›</b></a></details>
+ <details><summary data-string="s.e8959794dc71" data-field="solana.a-map.1" data-rev-field="solana.a-map.1">Recorded transfers · 3</summary><a class="a-edge" data-citation="https://solscan.io/tx/5NsY57Jmc2SNf7KhAxd9WHjhsPscUQzeJthszSWMvz3A6zTu6G7piZA8qcH81EUN4sfvRN3tJjGBJC8GHgkZaUwv" rel="noopener noreferrer" target="_blank"><span data-string="s.0e81fb48133b" data-field="solana.a-edge.11" data-rev-field="solana.a-edge.11">Outside address<br>6gQhci…FhXM → AVzP2G…QK49</span><b data-string="s.8ea0a24012d9" data-field="solana.a-edge.12" data-rev-field="solana.a-edge.12">2026-12-25 ↗</b></a><a class="a-edge" data-citation="https://solscan.io/tx/5NsY57Jmc2SNf7KhAxd9WHjhsPscUQzeJthszSWMvz3A6zTu6G7piZA8qcH81EUN4sfvRN3tJjGBJC8GHgkZaUwv" rel="noopener noreferrer" target="_blank"><span data-string="s.16850d39ff61" data-field="solana.a-edge.13" data-rev-field="solana.a-edge.13">Outside address<br>AVzP2G…QK49 → 6gQhci…FhXM</span><b data-string="s.8ea0a24012d9" data-field="solana.a-edge.14" data-rev-field="solana.a-edge.14">2026-12-25 ↗</b></a><a class="a-edge" data-citation="https://solscan.io/tx/5Jy9K8VFxSSQ9o3191AkWsQXsWXsT19Wn9bn3rMgL8FjhoV8EAXLxZj7ABoiQBXA11y6zJM7azgr5fsHHt2snx8r" rel="noopener noreferrer" target="_blank"><span data-string="s.a05768d00677" data-field="solana.a-edge.15" data-rev-field="solana.a-edge.15">Outside address<br>GugU1t…MD2m → A2b7xK…5yNa</span><b data-string="s.8ea0a24012d9" data-field="solana.a-edge.16" data-rev-field="solana.a-edge.16">2026-12-25 ↗</b></a></details>
+ <div class="a-small" data-string="s.1f9ac78c50d4" data-field="solana.a-small.1" data-rev-field="solana.a-small.1">WSOL · Solana · 2026-12-25 21:20 UTC · <a class="a-source" target="_blank" rel="noopener noreferrer" data-citation="https://api.gopluslabs.io/api/v1/solana/token_security?contract_addresses=So11111111111111111111111111111111111111112" data-string="s.971c393f97db">GoPlus ↗</a><br>So11111111111111111111111111111111111111112</div></section></div></section><section class="ip-panel" data-ip="book"><h2><button data-act="intel.expand" data-a="solana:book" aria-expanded="true" aria-controls="panel-book"><span><b data-string="s.17ada58fd6e8">Story &amp; key dates</b><small data-string="s.0912321cc873" data-field="solana.ip-panel.1" data-rev-field="solana.ip-panel.1">Origins · 4 events and sources</small></span><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-dn"></use></svg></button></h2><div class="ip-body" id="panel-book"><h3 data-string="s.ca032b5844df">What it does</h3><p data-string="s.8a2df6e296bc">Solana is a fast, low-fee blockchain. SOL pays transaction fees, is staked to secure the network, and is the working balance every Solana wallet needs.</p><h3 data-string="s.5238f2e39399">Where it came from</h3><p data-string="s.5f5e149045e8" data-field="solana.ip-body.1" data-rev-field="solana.ip-body.1">Founded in 2018 by Anatoly Yakovenko and Raj Gokal. The network launched in March 2020 (first block March 16, 2020) from Solana Labs.</p><h3 data-string="s.d2517f7cff77">Key dates</h3>
+ <ol class="ip-events"><li><time data-string="s.5af0198ae9b8" data-field="solana.ip-events.1" data-rev-field="solana.ip-events.1">2026-12-23</time><p data-string="s.569ad14d1428" data-field="solana.ip-events.2" data-rev-field="solana.ip-events.2">Catalyst: Solana says it will be post-quantum in February 2027.</p><a data-citation="https://x.com/solana/status/2135564675127591303" target="_blank" rel="noopener noreferrer" class="ip-ext" data-string="s.e8ae2cd97fb3">x.com ↗</a></li><li><time data-string="s.5aebecc9d24e" data-field="solana.ip-events.3" data-rev-field="solana.ip-events.3">2026-12</time><p data-string="s.0bf0218fdb5a" data-field="solana.ip-events.4" data-rev-field="solana.ip-events.4">Treasury selling: Lookonchain reports wallets linked to Kyle Samani moved about 1.57M SOL to FalconX and Wintermute since Nov 18; SOL Strategies sold 139,000 SOL in five days.</p><a data-citation="https://x.com/lookonchain/status/2136275581482492370" target="_blank" rel="noopener noreferrer" class="ip-ext" data-string="s.e8ae2cd97fb3">x.com ↗</a></li><li><time data-string="s.445cd2fd3273" data-field="solana.ip-events.5" data-rev-field="solana.ip-events.5">2023</time><p data-string="s.12ecffe03f2c">The U.S. SEC alleged SOL qualifies as an unregistered security.</p><a data-citation="https://en.wikipedia.org/wiki/Solana_(blockchain_platform)" target="_blank" rel="noopener noreferrer" class="ip-ext" data-string="s.4b5988d0e8c2">en.wikipedia.org ↗</a></li><li><time data-string="s.cf3f8dfcf45d" data-field="solana.ip-events.6" data-rev-field="solana.ip-events.6">2022-08</time><p data-string="s.444a050d4889">A major wallet hack hit Solana users.</p><a data-citation="https://en.wikipedia.org/wiki/Solana_(blockchain_platform)" target="_blank" rel="noopener noreferrer" class="ip-ext" data-string="s.4b5988d0e8c2">en.wikipedia.org ↗</a></li></ol><small data-string="s.e152e5e28f38" data-field="solana.ip-body.2" data-rev-field="solana.ip-body.2">Sources linked above · Updated Dec 25, 2026</small></div></section><section class="ip-panel" data-ip="x"><h2><button data-act="intel.expand" data-a="solana:x" aria-expanded="true" aria-controls="panel-x"><span><b data-string="s.0f5534ee01c2" data-field="solana.ip-panel.2" data-rev-field="solana.ip-panel.2">What X said, Dec 25</b><small data-string="s.e15badb67ffa" data-field="solana.ip-panel.3" data-rev-field="solana.ip-panel.3">5 posts · Dec 25 snapshot · AI summary</small></span><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-dn"></use></svg></button></h2><div class="ip-body" id="panel-x"><section class="ip-draft"><small data-string="s.e7a2a619db88" data-field="solana.ip-draft.1" data-rev-field="solana.ip-draft.1">AI summary · Dec 25</small><ul><li data-string="s.f7bd88d5865b">Developers discussed network use.</li><li data-string="s.a6c13a8ffd17">Wallet trackers reported transfers to exchanges and market makers.</li><li data-string="s.7988ac95bfd9" data-field="solana.ip-draft.2" data-rev-field="solana.ip-draft.2">Posts mentioned a February 2027 network upgrade.</li></ul></section><article class="ip-post"><header><span class="ip-avatar" aria-hidden="true" data-string="s.7152fdfeed92">LO</span><div><b data-string="s.2efc8eaa8e4f">Lookonchain</b><small data-string="s.c527cb9cfba5" data-field="solana.ip-post.1" data-rev-field="solana.ip-post.1">@lookonchain · 713,511 followers</small></div></header><p data-string="s.c66e465929ef">Read the original post on X.</p><small data-string="s.1e15b3fd3484" data-field="solana.ip-post.2" data-rev-field="solana.ip-post.2">211 likes · 18 reposts</small><footer data-string="s.6ad0de8851c9" data-field="solana.ip-post.3" data-rev-field="solana.ip-post.3">Dec 24, 2026 6:39 PM MT <a data-citation="https://x.com/lookonchain/status/2136275581482492370" target="_blank" rel="noopener noreferrer" class="ip-ext" data-string="s.fb6e266262e3">View on X ↗</a></footer></article><article class="ip-post"><header><span class="ip-avatar" aria-hidden="true" data-string="s.2290cf6ba4ac">SO</span><div><b data-string="s.df6c9e1bb319">Solana</b><small data-string="s.08a036ba754e" data-field="solana.ip-post.4" data-rev-field="solana.ip-post.4">@solana · 4,213,167 followers</small></div></header><p data-string="s.c66e465929ef">Read the original post on X.</p><small data-string="s.50bb5710c283" data-field="solana.ip-post.5" data-rev-field="solana.ip-post.5">674 likes · 80 reposts</small><footer data-string="s.3d4643c39623" data-field="solana.ip-post.6" data-rev-field="solana.ip-post.6">Dec 24, 2026 8:30 AM MT <a data-citation="https://x.com/solana/status/2136122229972996470" target="_blank" rel="noopener noreferrer" class="ip-ext" data-string="s.fb6e266262e3">View on X ↗</a></footer></article><article class="ip-post"><header><span class="ip-avatar" aria-hidden="true" data-string="s.2290cf6ba4ac">SO</span><div><b data-string="s.df6c9e1bb319">Solana</b><small data-string="s.08a036ba754e" data-field="solana.ip-post.7" data-rev-field="solana.ip-post.7">@solana · 4,213,167 followers</small></div></header><p data-string="s.c66e465929ef">Read the original post on X.</p><small data-string="s.f22cf8ea04de" data-field="solana.ip-post.8" data-rev-field="solana.ip-post.8">1,292 likes · 156 reposts</small><footer data-string="s.ec4bfc0c7dc1" data-field="solana.ip-post.9" data-rev-field="solana.ip-post.9">Dec 23, 2026 1:00 AM MT <a data-citation="https://x.com/solana/status/2135646609052447193" target="_blank" rel="noopener noreferrer" class="ip-ext" data-string="s.fb6e266262e3">View on X ↗</a></footer></article><article class="ip-post"><header><span class="ip-avatar" aria-hidden="true" data-string="s.2290cf6ba4ac">SO</span><div><b data-string="s.df6c9e1bb319">Solana</b><small data-string="s.08a036ba754e" data-field="solana.ip-post.10" data-rev-field="solana.ip-post.10">@solana · 4,213,167 followers</small></div></header><p data-string="s.24ce655b7e46" data-field="solana.ip-post.11" data-rev-field="solana.ip-post.11">Solana will be post-quantum in February 2027.</p><small data-string="s.38188636d054" data-field="solana.ip-post.12" data-rev-field="solana.ip-post.12">2,200 likes · 206 reposts</small><footer data-string="s.818f2ea52a9f" data-field="solana.ip-post.13" data-rev-field="solana.ip-post.13">Dec 22, 2026 7:34 PM MT <a data-citation="https://x.com/solana/status/2135564675127591303" target="_blank" rel="noopener noreferrer" class="ip-ext" data-string="s.fb6e266262e3">View on X ↗</a></footer></article><article class="ip-post"><header><span class="ip-avatar" aria-hidden="true" data-string="s.2290cf6ba4ac">SO</span><div><b data-string="s.42ae82f74715">SolanaFloor</b><small data-string="s.c3cf9d9b1156" data-field="solana.ip-post.14" data-rev-field="solana.ip-post.14">@SolanaFloor · 135,772 followers</small></div></header><p data-string="s.c66e465929ef">Read the original post on X.</p><small data-string="s.ab76108a5897" data-field="solana.ip-post.15" data-rev-field="solana.ip-post.15">41 likes · 7 reposts</small><footer data-string="s.82dba7cf6823" data-field="solana.ip-post.16" data-rev-field="solana.ip-post.16">Dec 22, 2026 1:31 AM MT <a data-citation="https://x.com/SolanaFloor/status/2135292235574825112" target="_blank" rel="noopener noreferrer" class="ip-ext" data-string="s.fb6e266262e3">View on X ↗</a></footer></article></div></section></div><details class="ip-panel ip-section intel20"><summary data-string="s.3fce39092fd9">Explore holder maps &amp; sources</summary><wl-intel route="coin/solana"><template shadowrootmode="open"><style>:host {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+  --ink: rgb(27,26,31);
+  --sub: rgb(98,94,104);
+  --paper: rgb(255,255,255);
+  --cream: rgb(243,240,234);
+  --faint: rgb(250,249,246);
+  --line: rgb(228,225,220);
+  --red: rgb(186,21,49);
+  --green: rgb(6,111,97);
+  --tint: rgb(255,240,242);
+  --dot: rgb(221,217,213);
+  --shade: 0 2px 5px rgba(37,21,5,0.01569);
+  font:
+    15px/1.46 Figtree,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+:host([dark]) {
+  --ink: rgb(250,249,246);
+  --sub: rgb(192,189,200);
+  --paper: rgb(36,35,41);
+  --cream: rgb(51,49,56);
+  --line: rgb(67,65,73);
+  --faint: rgb(32,31,36);
+  --red: rgb(255,143,160);
+  --green: rgb(117,223,198);
+  --tint: rgb(70,37,48);
+  --dot: rgb(57,55,64);
+  --shade: none;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+a,
+button {
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+}
+a:hover {
+  text-decoration: underline;
+}
+button:hover,
+.item:hover,
+.item[aria-pressed='true'] {
+  background: var(--cream);
+}
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 1px;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: Bricolage, Figtree, system-ui, sans-serif;
+  line-height: 1.13;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 36px;
+}
+h2 {
+  font-size: 23px;
+}
+h3 {
+  font-size: 18px;
+}
+p {
+  overflow-wrap: anywhere;
+}
+small,
+.sub,
+.note,
+.stamp {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.5;
+}
+small {
+  display: block;
+}
+strong,
+b {
+  font-weight: 760;
+}
+code {
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  color: var(--sub);
+}
+.flex,
+.start,
+.line,
+.title,
+.pairs,
+.legend,
+.selector,
+.stat,
+.item,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wrap,
+.line,
+.title,
+.selector,
+.controls,
+.legend {
+  flex-wrap: wrap;
+}
+.line,
+.title,
+.item,
+.pairs {
+  justify-content: space-between;
+}
+.grow,
+.label {
+  flex: 1;
+}
+.label {
+  overflow-wrap: anywhere;
+}
+.title {
+  margin: 0 0 18px;
+}
+.title h1 span {
+  font-size: 0.55em;
+  letter-spacing: 0;
+  color: var(--sub);
+  font-family: Figtree, system-ui;
+}
+.crumbs {
+  margin-bottom: 14px;
+  display: flex;
+  gap: 8px;
+  color: var(--sub);
+  font-size: 14px;
+  align-items: center;
+}
+.crumbs a,
+.red,
+.external {
+  color: var(--red);
+}
+.tag,
+.eyebrow,
+.chip {
+  font-weight: 750;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+.tag,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--cream);
+  border-radius: 16px;
+  padding: 6px 10px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.chip {
+  background: var(--tint);
+  color: var(--red);
+}
+.badge {
+  width: var(--b);
+  height: var(--b);
+  min-width: var(--b);
+  flex: none;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: calc(var(--b) * 0.36);
+  vertical-align: middle;
+}
+.badge img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: white;
+  border-radius: 50%;
+}
+.badge.loaded .initials {
+  visibility: hidden;
+}
+.button,
+.selector button,
+.controls button,
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 8px 15px;
+  min-height: 40px;
+  font-size: 14px;
+}
+.selector,
+.controls {
+  gap: 6px;
+}
+.selector button[aria-pressed='true'],
+.controls button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: transparent;
+}
+.selector button:only-child {
+  cursor: default;
+}
+.button.primary {
+  width: 100%;
+  background: rgb(204,26,54);
+  color: white;
+  min-height: 48px;
+  border-color: rgb(204,26,54);
+  font-size: 16px;
+}
+.button.primary:hover {
+  background: rgb(179,17,43);
+}
+.box,
+.metric,
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: var(--shade);
+  padding: 20px;
+}
+.stack {
+  display: grid;
+  gap: 16px;
+}
+.stack.tight {
+  gap: 10px;
+}
+.scope {
+  margin-bottom: 16px;
+}
+.scope .sub {
+  margin-top: 6px;
+}
+.contract {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.contract code {
+  overflow-wrap: anywhere;
+}
+.stats,
+.grid,
+.stories,
+.directory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.metric {
+  display: grid;
+  gap: 5px;
+  padding: 15px 19px;
+}
+.metric strong {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.metric b {
+  font-size: 14px;
+  color: var(--sub);
+}
+.metric small {
+  font-size: 12px;
+}
+.grid {
+  grid-template-columns: minmax(0, 1.52fr) minmax(310px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.map {
+  display: grid;
+  gap: 12px;
+}
+.plot {
+  background-color: var(--faint);
+  background-image: radial-gradient(var(--dot) 0.8px, transparent 0.95px);
+  background-size: 14px 14px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+canvas {
+  width: 100%;
+  aspect-ratio: 72/47;
+  display: block;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.zoom {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  display: flex;
+  gap: 5px;
+}
+.zoom button {
+  background: var(--paper);
+  min-width: 33px;
+  height: 33px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.zoom button:disabled {
+  opacity: 0.55;
+}
+.legend {
+  gap: 14px;
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 650;
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background: var(--col);
+  margin-right: 5px;
+}
+.controls label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+.controls label + label {
+  margin-left: 10px;
+}
+input {
+  accent-color: rgb(204,26,54);
+  margin: 0;
+}
+input[type='checkbox'] {
+  height: 16px;
+  width: 16px;
+}
+.picked {
+  padding: 14px;
+  background: var(--faint);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.picked .line {
+  gap: 5px;
+}
+.picked b {
+  overflow-wrap: anywhere;
+}
+.picked .sub {
+  margin-top: 4px;
+}
+.ranks {
+  max-height: 500px;
+  overflow: auto;
+  margin: 0 -5px;
+  scrollbar-width: thin;
+}
+.item {
+  width: 100%;
+  padding: 10px 6px;
+  min-height: 54px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  border-radius: 5px;
+  gap: 9px;
+  font-weight: 500;
+}
+.item:last-child {
+  border-color: transparent;
+}
+.item b {
+  display: block;
+  font-size: 15px;
+}
+.item small {
+  font-size: 12px;
+}
+.number {
+  width: 27px;
+  height: 27px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  font-size: 12px;
+  font-weight: 750;
+}
+.arrow {
+  font-size: 21px;
+  color: var(--red);
+}
+.ranks .item[aria-pressed='true'] {
+  background: var(--tint);
+}
+.ranks .item[aria-pressed='true'] .number {
+  background: rgb(204,26,54);
+  color: white;
+}
+.divider {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.section {
+  margin-top: 23px;
+}
+.section > h2 {
+  margin-bottom: 11px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card p {
+  font-size: 15px;
+}
+.card .sub {
+  margin-top: auto;
+}
+.notice {
+  padding: 15px;
+  background: var(--cream);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.empty {
+  padding: 25px 8px;
+  color: var(--sub);
+}
+.empty h3 {
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.external {
+  font-size: 13px;
+  display: inline-block;
+  overflow-wrap: anywhere;
+}
+.proof {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.proof:last-child {
+  border-bottom: 0;
+}
+.end {
+  text-align: right;
+}
+.bar {
+  height: 5px;
+  background: var(--cream);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.bar i {
+  display: block;
+  background: rgb(229,32,63);
+  height: 100%;
+  border-radius: 6px;
+}
+.mono {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+.good {
+  color: var(--green);
+}
+summary {
+  cursor: pointer;
+  font-weight: 730;
+}
+details[open] > summary {
+  margin-bottom: 10px;
+}
+.pillset {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.search {
+  flex: 1;
+  min-width: 170px;
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  padding: 11px 15px;
+  max-width: 100%;
+}
+.directory .item {
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 14px;
+  background: var(--paper);
+}
+.directory .item:hover {
+  border-color: var(--red);
+}
+.directory {
+  gap: 9px;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wallet .title h1 {
+  font-size: 30px;
+}
+.balance {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+.token-links {
+  display: grid;
+  gap: 2px;
+}
+.icon {
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+.list-heading {
+  padding: 0 0 10px;
+}
+.aside {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px;
+}
+.hide {
+  display: none !important;
+}
+@container (max-width:820px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .stories,
+  .directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ranks {
+    max-height: 375px;
+  }
+  .box,
+  .card {
+    padding: 16px;
+  }
+  .wallet .purchase {
+    grid-row: 1;
+  }
+  .metric {
+    padding: 14px;
+  }
+  .metric strong {
+    font-size: 24px;
+  }
+}
+@container (max-width:520px) {
+  :host {
+    font-size: 14px;
+  }
+  .box,
+  .card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .title {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .title h1,
+  .wallet .title h1 {
+    font-size: 26px;
+  }
+  .title .badge {
+    --b: 42px !important;
+  }
+  .stats {
+    gap: 0;
+    background: var(--paper);
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .metric {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .metric + .metric {
+    border-left: 1px solid var(--line);
+  }
+  .metric strong {
+    font-size: clamp(14px, 4.7cqw, 22px);
+  }
+  .metric b {
+    font-size: 12px;
+  }
+  .metric small {
+    font-size: 11px;
+  }
+  .grid,
+  .stack {
+    gap: 12px;
+  }
+  .stories,
+  .directory {
+    grid-template-columns: 1fr;
+  }
+  .controls label {
+    font-size: 12px;
+  }
+  .legend {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .scope .line,
+  .map > .line {
+    gap: 5px;
+  }
+  .scope {
+    margin-bottom: 12px;
+  }
+  .map {
+    gap: 10px;
+  }
+  .selector button,
+  .controls button,
+  .button {
+    font-size: 13px;
+    padding: 7px 11px;
+  }
+  .zoom button {
+    height: 29px;
+    min-width: 29px;
+  }
+  .item b {
+    font-size: 14px;
+  }
+  .item .end {
+    font-size: 13px;
+  }
+  .item {
+    gap: 7px;
+  }
+  .tag,
+  .chip {
+    font-size: 11px;
+  }
+  .badge {
+    max-width: 100%;
+  }
+  .crumbs {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 21px;
+  }
+  .wallet .purchase {
+    grid-row: auto;
+  }
+  .wallet .balance {
+    font-size: 20px;
+  }
+  .note {
+    font-size: 12px;
+  }
+  .picked {
+    padding: 11px;
+  }
+}
+.box.empty {
+  padding: 22px;
+}
+.metric strong,
+.title h1,
+.title .tag {
+  overflow-wrap: anywhere;
+}
+.button.primary {
+  line-height: 1.35;
+}
+@container (max-width:365px) {
+  .metric {
+    padding-inline: 7px;
+  }
+  .metric strong {
+    font-size: 4.45cqw;
+  }
+  .controls label + label {
+    margin-left: 4px;
+  }
+  .legend {
+    row-gap: 4px;
+  }
+  .card p {
+    font-size: 14px;
+  }
+}
+
+.plot {
+  contain: layout paint style;
+  aspect-ratio: 72 / 47;
+}
+</style><div class="title"><h2 data-string="s.d0c3c6c34e6f">Holder intelligence</h2></div><section class="scope"><div class="line"><div class="selector" id="selection"><button data-choice="0" aria-pressed="true" data-string="s.701e6de9fd5c">Native SOL</button><button data-choice="1" aria-pressed="false" data-string="s.8385c028dd0b">WSOL · Solana mint</button></div><span class="tag" data-string="s.e0421d22c3d7">Pending index</span></div><div class="sub contract" data-string="s.cdf65c389f41">Solana · Native chain</div></section><div class="stack"><div class="box empty"><h3 data-string="s.979d9b4b16f8">Native SOL holders pending</h3><p data-string="s.2b5d380ac3b4">Choose a contract above to inspect its own holders. Contract balances are kept separate.</p></div><div class="stories"><article class="card"><div class="eyebrow" data-string="s.553745b0f036">Drama</div><h3 data-string="s.94fe8b1808c4">In the news</h3><p data-string="s.a7b30169720f" data-field="solana.card.1" data-rev-field="solana.card.1">A wallet incident affected Solana users in August 2022.</p><div class="sub" data-string="s.4fd1a05f0862" data-field="solana.sub.1" data-rev-field="solana.sub.1">2022-08 · <a class="external" target="_blank" rel="noopener noreferrer" data-citation="https://en.wikipedia.org/wiki/Solana_(blockchain_platform)" data-string="s.a749c3216baa">Source ↗︎</a></div></article><article class="card"><div class="eyebrow" data-string="s.86b4ba2ff945">Story</div><h3 data-string="s.1dd6a17cb403">How it works</h3><p data-string="s.75bf4c34d3d9">A base fee applies per signature. A priority bid adds cost based on the compute budget requested. Opening a token account can tie up extra SOL that may be reclaimed when the account closes.</p><div class="sub" data-string="s.c64fd51015b8" data-field="solana.sub.2" data-rev-field="solana.sub.2">2026-12-23 · <a class="external" target="_blank" rel="noopener noreferrer" href="../../assets/intel17/data/0b26dec36dd374c2d258fb9c/evidence/solana.json" data-string="s.a749c3216baa">Source ↗︎</a></div></article><article class="card"><div class="eyebrow" data-string="s.56266187e11d">Why it’s popping</div><h3 data-string="s.90571d91025f">Trading activity</h3><p data-string="s.722bb363b569" data-field="solana.card.2" data-rev-field="solana.card.2">All markets recorded $3,786,721,953 in 24 hours. Sampled DEX pools had 313,128 buys and 303,624 sells. The cause is unconfirmed.</p><div class="sub" data-string="s.c64fd51015b8" data-field="solana.sub.3" data-rev-field="solana.sub.3">2026-12-23 · <a class="external" target="_blank" rel="noopener noreferrer" href="../../assets/intel17/data/0b26dec36dd374c2d258fb9c/evidence/solana.json" data-string="s.a749c3216baa">Source ↗︎</a></div></article></div><section class="box"><h2 data-string="s.7aa99738d075">On X</h2><p class="sub" data-string="s.f5dae8d073d5">Selected posts from tracked accounts. Open each post for context. Claims belong to the authors.</p><div class="proof line"><div data-string="s.6ac5eae22645"><b data-string="s.31aca19fbb55">@solana</b> · Project roadmap<small data-string="s.a92c6f28e7d3" data-field="solana.proof.1" data-rev-field="solana.proof.1">2026-12-23 02:34 UTC · 2,200 likes · 206 reposts</small></div><a class="external" target="_blank" rel="noopener noreferrer" data-citation="https://x.com/solana/status/2135564675127591303" data-string="s.9cc26a524f60">Read on X ↗︎</a></div><div class="proof line"><div data-string="s.dd0cc38e36ae"><b data-string="s.f6e607ee0451">@lookonchain</b> · Transfers by a large holder<small data-string="s.4f0c1db4c809" data-field="solana.proof.2" data-rev-field="solana.proof.2">2026-12-25 01:39 UTC · 211 likes · 18 reposts</small></div><a class="external" target="_blank" rel="noopener noreferrer" data-citation="https://x.com/lookonchain/status/2136275581482492370" data-string="s.9cc26a524f60">Read on X ↗︎</a></div><div class="proof line"><div data-string="s.435a58241205"><b data-string="s.5d364509ebc1">@SolanaFloor</b> · Treasury company selling<small data-string="s.e7f2ae5caaf9" data-field="solana.proof.3" data-rev-field="solana.proof.3">2026-12-22 08:31 UTC · 41 likes · 7 reposts</small></div><a class="external" target="_blank" rel="noopener noreferrer" data-citation="https://x.com/SolanaFloor/status/2135292235574825112" data-string="s.9cc26a524f60">Read on X ↗︎</a></div></section></div></template></wl-intel></details><div data-is="pbar" data-k="solana" class="w-pbarbox"><a class="w-pbar" href="../perps-sol/desktop.html"><span class="w-pbar__i"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-candle"></use></svg></span><b data-string="s.7cb21c9b9317">Trade SOL perp</b><span class="w-pbar__s" data-string="s.c2f49aba7923">Long or short. Practice with play money first</span><span class="w-lean is-even w-lean--paper" data-string="s.9e767ad03e55"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-half"></use></svg>Even</span><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-right"></use></svg></a></div><p class="w-kinds" data-testid="fact-one-liner"><b data-string="s.32cacf849904">Large coin</b><a href="../category/desktop.html" data-string="s.dc47b706eade">Blue chips</a><a href="../category/desktop.html" data-string="s.51fbb12cb5a5" data-field="solana.w-kinds.1" data-rev-field="solana.w-kinds.1">Layer 1</a><a href="../category/desktop.html" data-string="s.df6c9e1bb319">Solana</a></p><div data-is="ctabs" data-k="solana"><div class="w-ctabs" role="group" aria-label="What to read about Solana" data-string-aria-label="s.8219b8ba07b3"><button type="button" aria-pressed="true" data-act="coin.tab" data-a="about"><span data-string="s.738d204f8076">About SOL</span></button><button type="button" aria-pressed="false" data-act="coin.tab" data-a="whales"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-whale"></use></svg><span data-string="s.f2ccd7c483a9">Whales</span></button></div></div><div data-is="parts" data-k="solana" class="w-cp__parts"><section class="w-block" aria-labelledby="b-whales" data-testid="fact-top-wallets"><header><h2 class="w-h2" id="b-whales" data-string="s.fb37a79690c6">What whales hold</h2><p data-string="s.c975eef0dc7a">In SOL perps on Hyperliquid, in dollars</p></header><div class="w-wsd"><header><b data-string="s.e50a0359d276">All whales</b><span class="w-lean is-even w-lean--paper" data-string="s.9e767ad03e55"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-half"></use></svg>Even</span></header><span class="w-sides w-sides--xl" role="img" aria-label="$89.4M long, $102M short" data-string-aria-label="s.19b4d10832a7"><i style="flex-grow:0.467;flex-shrink:1;flex-basis:0%"></i><i style="flex-grow:0.533;flex-shrink:1;flex-basis:0%"></i></span><p><span data-string="s.05af65716c3b" data-field="solana.w-wsd.1" data-rev-field="solana.w-wsd.1">$89.4M long</span><span data-string="s.b13a023e3c95" data-field="solana.w-wsd.2" data-rev-field="solana.w-wsd.2">$102M short</span></p></div><div class="w-wsd"><header><b data-string="s.624b6ed7f000" data-field="solana.w-wsd.3" data-rev-field="solana.w-wsd.3">Winners, the best tenth over 30 days</b><span class="w-lean is-short w-lean--paper" data-string="s.de7c8444e56d" data-field="solana.w-lean.1" data-rev-field="solana.w-lean.1"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-down"></use></svg>93% short</span></header><span class="w-sides w-sides--xl" role="img" aria-label="$5.53M long, $74.6M short" data-string-aria-label="s.316a531208da"><i style="flex-grow:0.069;flex-shrink:1;flex-basis:0%"></i><i style="flex-grow:0.931;flex-shrink:1;flex-basis:0%"></i></span><p><span data-string="s.d5b87ef20101" data-field="solana.w-wsd.4" data-rev-field="solana.w-wsd.4">$5.53M long</span><span data-string="s.f7ab5f46eb5c" data-field="solana.w-wsd.5" data-rev-field="solana.w-wsd.5">$74.6M short</span></p></div><button type="button" class="w-txtbtn" data-act="coin.tab" data-a="whales"><span data-string="s.e33201ded26c">More about whales in SOL</span><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-right"></use></svg></button></section><section class="w-block" aria-labelledby="b-size" data-testid="fact-venues"><header><h2 class="w-h2" id="b-size" data-string="s.5df4d0110ff7">How big it is</h2></header><dl class="w-nums"><div><dt data-string="s.690d2fadac07">Market cap</dt><dd><b data-string="s.b784fbb87603" data-field="solana.w-nums.1" data-rev-field="solana.w-nums.1">$34.9B</b><small data-string="s.4200855a034a" data-field="solana.w-nums.2" data-rev-field="solana.w-nums.2">Number 7 of all coins</small></dd></div><div><dt data-string="s.488b562a056e">FDV</dt><dd><b data-string="s.6dc2286229d2" data-field="solana.w-nums.3" data-rev-field="solana.w-nums.3">$37.5B</b><small data-string="s.9712bb7e80fb">If every coin were already out</small></dd></div><div><dt data-string="s.74195836757a">Coins already out</dt><dd><b data-string="s.9ec47261d29e" data-field="solana.w-nums.4" data-rev-field="solana.w-nums.4">93%</b><span class="w-out w-out--l"><i style="width:93%"></i></span></dd></div><div><dt data-string="s.3162186bf856" data-field="solana.w-nums.5" data-rev-field="solana.w-nums.5">DEX volume, 24 h</dt><dd><b data-string="s.8108c01e6714" data-field="solana.w-nums.6" data-rev-field="solana.w-nums.6">$91.6M</b></dd></div><div><dt data-string="s.c00f6b3e5f82">Money in the pools</dt><dd><b data-string="s.a7f45995a433" data-field="solana.w-nums.7" data-rev-field="solana.w-nums.7">$29.4M</b><small data-string="s.72f00904fe9c">On Solana, where it lands</small></dd></div><div><dt data-string="s.3aec38a55db8">Places to trade</dt><dd><b data-string="s.1b6453892473" data-field="solana.w-nums.8" data-rev-field="solana.w-nums.8">4</b><small data-string="s.196e2efa8124">Most on Orca</small></dd></div></dl></section><section class="w-block" aria-labelledby="b-depth" data-testid="fact-exit-depth"><header><h2 class="w-h2" id="b-depth" data-string="s.b951e282c502">If you sell again</h2></header><ul class="w-depth"><li><b data-string="s.afc47ec8669b" data-field="solana.w-depth.1" data-rev-field="solana.w-depth.1">$250</b><i><u style="width:1.5%"></u></i><span data-string="s.306a0e498765">hardly moves it</span></li><li><b data-string="s.17108a6107d3" data-field="solana.w-depth.2" data-rev-field="solana.w-depth.2">$1,000</b><i><u style="width:1.5%"></u></i><span data-string="s.306a0e498765">hardly moves it</span></li><li><b data-string="s.8c52c9155ddc" data-field="solana.w-depth.3" data-rev-field="solana.w-depth.3">$10,000</b><i><u style="width:5.4%"></u></i><span data-string="s.0f2cce2ff555" data-field="solana.w-depth.4" data-rev-field="solana.w-depth.4">costs you 0.05%, about $5.45</span></li><li><b data-string="s.ab9aabae88ea" data-field="solana.w-depth.5" data-rev-field="solana.w-depth.5">$100,000</b><i><u style="width:54.5%"></u></i><span data-string="s.f2c1abb09fda" data-field="solana.w-depth.6" data-rev-field="solana.w-depth.6">costs you 0.54%, about $544.76</span></li></ul><p class="w-block__n" data-string="s.f5c48c74adb1" data-field="solana.w-block__n.1" data-rev-field="solana.w-block__n.1">Our estimate from $29.4M in its pools on Solana. The larger the sale against the pool, the worse the price.</p></section><section class="w-block w-block--sig" aria-labelledby="b-signals"><header><h2 class="w-h2" id="b-signals" data-string="s.42af0e8fce63">Read before you buy</h2><p data-string="s.cfae5a132a4c" data-field="solana.w-block.1" data-rev-field="solana.w-block.1">From the pools and the contract, as of Dec 23, 9:23 AM MT</p></header><dl class="w-facts"><div class="w-fact w-fact--flow"><dt><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-swap"></use></svg><span data-string="s.beb47dc341db" data-field="solana.fact.flow.1" data-rev-field="solana.fact.flow.1">Buys against sells, 24 hours</span></dt><dd><span class="w-flow w-flow--big" role="img" aria-label="313,128 buys and 303,624 sells in 24 hours" data-string-aria-label="s.f0fdf8812d44"><i style="flex-grow:51;flex-shrink:1;flex-basis:0%"></i><i style="flex-grow:49;flex-shrink:1;flex-basis:0%"></i></span><small><b data-string="s.d29e2a878958" data-field="solana.w-fact.1" data-rev-field="solana.w-fact.1">313,128 buys</b><span data-string="s.571a03286303" data-field="solana.w-fact.2" data-rev-field="solana.w-fact.2">51% to 49%</span><b data-string="s.bd6c8ab6480c" data-field="solana.w-fact.3" data-rev-field="solana.w-fact.3">303,624 sells</b></small></dd></div><div class="w-fact"><dt><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-repeat"></use></svg><span data-string="s.981787c8a952">Turnover</span></dt><dd data-string="s.c4515eccbf4a" data-field="solana.w-fact.4" data-rev-field="solana.w-fact.4">11%<small data-string="s.a1ccab0351f2">of the whole coin traded today</small></dd></div><div class="w-fact"><dt><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-string="s.64785de9eb1f">Oldest pool</span></dt><dd data-string="s.c04f9a2c29ea" data-field="solana.w-fact.5" data-rev-field="solana.w-fact.5">4.1 years<small data-string="s.8ac364d4537e">Trading for more than a year</small></dd></div><div class="w-fact"><dt><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-drop"></use></svg><span data-string="s.6cb7b27d7a6d">In its pools</span></dt><dd data-string="s.a7f45995a433" data-field="solana.w-fact.6" data-rev-field="solana.w-fact.6">$29.4M<small data-string="s.e14e807ac15d" data-field="solana.w-fact.7" data-rev-field="solana.w-fact.7">Selling $250 moves it under 2%</small></dd></div><div class="w-fact"><dt><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-swap"></use></svg><span data-string="s.435694229225">DEXs</span></dt><dd data-string="s.1b6453892473" data-field="solana.w-fact.8" data-rev-field="solana.w-fact.8">4<small data-string="s.3e2b4db27fb4" data-field="solana.w-fact.9" data-rev-field="solana.w-fact.9">30 pools counted</small></dd></div></dl><div class="w-facts__tags"><span class="w-tag w-tag--good"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span data-string="s.46f7d6acadaa">The only SOL in our list</span></span></div></section><section class="w-block" aria-labelledby="b-chains"><header><h2 class="w-h2" id="b-chains" data-string="s.b6e77c24ce8b">Where it lives</h2></header><ul class="w-where"><li><img class="w-net" src="../../assets/chains/solana.webp" width="20" height="20" alt="" decoding="async"><b data-string="s.df6c9e1bb319">Solana<small data-string="s.5e37809882d5">It lands here</small></b><code data-string="s.080709991883" data-field="solana.w-where.1" data-rev-field="solana.w-where.1">So111111…111112</code><button type="button" class="w-tool w-tool--i" data-act="coin.copy" data-a="So11111111111111111111111111111111111111112" aria-label="Copy the contract on Solana" data-string-aria-label="s.4dbb10be4253"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg></button></li></ul></section><section class="w-block" aria-labelledby="b-lol"><header><h2 class="w-h2" id="b-lol" data-string="s.bead2f7c98f4">What the fee gives back</h2></header><div class="w-lolt"><div><span data-string="s.feb49da0c8b1" data-field="solana.w-lolt.1" data-rev-field="solana.w-lolt.1">$25</span><b data-string="s.85d33c6d5c92" data-field="solana.w-lolt.2" data-rev-field="solana.w-lolt.2"><img class="w-lolpic" src="../../assets/brand/lol-coin.svg" width="22" height="22" alt="">+6.25</b><small data-string="s.042f984a066d" data-field="solana.w-lolt.3" data-rev-field="solana.w-lolt.3">$0.0625 fee</small></div><div><span data-string="s.2fce60fd8238" data-field="solana.w-lolt.4" data-rev-field="solana.w-lolt.4">$100</span><b data-string="s.c1d84174d54b" data-field="solana.w-lolt.5" data-rev-field="solana.w-lolt.5"><img class="w-lolpic" src="../../assets/brand/lol-coin.svg" width="22" height="22" alt="">+25</b><small data-string="s.983d90a78bdf" data-field="solana.w-lolt.6" data-rev-field="solana.w-lolt.6">$0.25 fee</small></div><div><span data-string="s.afc47ec8669b" data-field="solana.w-lolt.7" data-rev-field="solana.w-lolt.7">$250</span><b data-string="s.c16cdea62be6" data-field="solana.w-lolt.8" data-rev-field="solana.w-lolt.8"><img class="w-lolpic" src="../../assets/brand/lol-coin.svg" width="22" height="22" alt="">+62.5</b><small data-string="s.f7924e83ec5e" data-field="solana.w-lolt.9" data-rev-field="solana.w-lolt.9">$0.625 fee</small></div><div><span data-string="s.17108a6107d3" data-field="solana.w-lolt.10" data-rev-field="solana.w-lolt.10">$1,000</span><b data-string="s.ec32f83387a8" data-field="solana.w-lolt.11" data-rev-field="solana.w-lolt.11"><img class="w-lolpic" src="../../assets/brand/lol-coin.svg" width="22" height="22" alt="">+250</b><small data-string="s.e8beb8f3dde3" data-field="solana.w-lolt.12" data-rev-field="solana.w-lolt.12">$2.50 fee</small></div></div><p class="w-block__n" data-string="s.79f4b7a109b9" data-field="solana.w-block__n.2" data-rev-field="solana.w-block__n.2">This coin costs 0.25%. Memes cost 1%. In Era 1 each cent of fee earns 1 LOL. <a class="w-inline" href="../lol/desktop.html" data-string="s.791675d3d9f5">How LOL works</a></p></section></div></div><aside class="w-cp__side" style="top:90px"><div class="w-buy"><div data-is="buy" data-k="solana" class="w-buy__in2"><header class="w-buy__h"><h2 class="w-h2" data-string="s.575f2aa78245">Buy SOL</h2><button type="button" class="w-tool w-tool--i" aria-pressed="false" data-act="coin.save" data-a="solana" aria-label="Save Solana to Keep shopping" data-string-aria-label="s.83a3635ae5c8"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg></button></header><p class="w-buy__hold" data-string="s.7fa95dfd37d7" data-field="solana.w-buy__hold.1" data-rev-field="solana.w-buy__hold.1">You hold 6.20 SOL, $363<a class="w-inline" data-preview-label="/sell/solana" role="button" tabindex="0" data-string="s.fa3cf2ad51e0">Sell</a></p><div class="w-buy__net"><span class="w-buy__l" data-string="s.16813a20dc17">Lands on</span><b data-string="s.df6c9e1bb319"><img class="w-net" src="../../assets/chains/solana.webp" width="20" height="20" alt="" decoding="async">Solana</b></div><div class="w-buy__amt" role="group" aria-label="Amount in dollars" data-string-aria-label="s.4e31c40a9d76"><button type="button" aria-pressed="true" data-act="coin.amt" data-a="solana:25" data-string="s.feb49da0c8b1" data-field="solana.w-buy__amt.1" data-rev-field="solana.w-buy__amt.1">$25</button><button type="button" aria-pressed="false" data-act="coin.amt" data-a="solana:100" data-string="s.2fce60fd8238" data-field="solana.w-buy__amt.2" data-rev-field="solana.w-buy__amt.2">$100</button><button type="button" aria-pressed="false" data-act="coin.amt" data-a="solana:250" data-string="s.afc47ec8669b" data-field="solana.w-buy__amt.3" data-rev-field="solana.w-buy__amt.3">$250</button></div><label class="w-buy__in"><span data-string="s.3cdf2936da2f">$</span><input inputmode="decimal" data-testid="buy-usd" data-in="coin.type" data-id="solana" aria-label="Your own amount in dollars" data-string-aria-label="s.5f0f46ff12b0" value="25" data-string="s.f6e1126cedeb" data-field="solana.Your-own-amount-in-dollars.1" data-rev-field="solana.Your-own-amount-in-dollars.1"><small data-string="s.c3a279de3c9f" data-field="solana.w-buy__in.1" data-rev-field="solana.w-buy__in.1">$293,706 at most</small></label><details class="s-more" open=""><summary data-string="s.6e8ca4e17a19" data-field="solana.s-more.1" data-rev-field="solana.s-more.1">world.lol fee 0.25% · +6.25 LOL · Quote &amp; checks</summary>
+<div class="w-buy__check"><span class="w-tag w-tag--none"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-string="s.82bd72a326cc">Not checked yet</span></span></div><dl class="w-bill w-buy__q"><div><dt data-string="s.ac28d65e2b03">You get about</dt><dd data-string="s.a13b7567a7f5" data-field="solana.w-bill.1" data-rev-field="solana.w-bill.1">0.4268 SOL</dd></div><div><dt data-string="s.2233bfd2f569">At least<small data-string="s.c670ae766d80">or nothing is bought</small></dt><dd data-string="s.e26bc67f5e32" data-field="solana.w-bill.2" data-rev-field="solana.w-bill.2">0.4256 SOL</dd></div><div><dt data-string="s.4999528efe0f">Route</dt><dd data-string="s.41899cbe3c1c">Orca, hardly moves the price</dd></div><div><dt data-string="s.dc0f170e7a6a" data-field="solana.w-bill.3" data-rev-field="solana.w-bill.3">world.lol fee 0.25%</dt><dd data-string="s.0b09e0c580a6" data-field="solana.w-bill.4" data-rev-field="solana.w-bill.4">$0.0625</dd></div></dl><p class="w-buy__at"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-string="s.cf2e2e99201c" data-field="solana.w-buy__at.1" data-rev-field="solana.w-buy__at.1">Quote from the pools at 9:23 AM MT</span><span class="w-sample" data-string="s.e52c854d5631">Demo</span></p><div class="w-earn"><img class="w-lolpic" src="../../assets/brand/lol-coin.svg" width="40" height="40" alt=""><p><b data-string="s.9d391c5f9acc" data-field="solana.w-earn.1" data-rev-field="solana.w-earn.1">+6.25 LOL</b><span data-string="s.0d39c244b38c">estimated reward for this order</span></p></div></details>
+<button type="button" class="w-btn w-btn--main w-btn--full" data-act="coin.add" data-a="solana"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg><span data-string="s.060effb95e87" data-field="solana.buy.add.1" data-rev-field="solana.buy.add.1">Add $25 to cart</span></button>
+<button class="m-primary m-wide" data-act="direct" data-a="solana:25" data-string="s.8048d9b42ce8" data-field="solana.m-primary.1" data-rev-field="solana.m-primary.1">Buy Now · $25</button>
+</div></div></aside></div><section class="m-panel"><small data-string="s.61b0819efd48">Majors &amp; networks · Token guide</small><h2 data-string="s.4578c02d25d7">Solana · SOL</h2><p><strong data-string="s.3daca7907b2e">SOL is the working balance for Solana wallets, from a first token swap to a new staking account.</strong></p><p data-string="s.acd4d575551d">Solana programs read and write named accounts. Transactions touching independent accounts can run in parallel. SOL pays for signatures and funds the balances needed to keep account data on the network. Delegators can assign stake to validators.</p><h3 data-string="s.1dd6a17cb403">How it works</h3><p data-string="s.75bf4c34d3d9">A base fee applies per signature. A priority bid adds cost based on the compute budget requested. Opening a token account can tie up extra SOL that may be reclaimed when the account closes.</p><h3 data-string="s.53f76fe32a9e">Transaction fees, staking and wrapped SOL</h3><p data-string="s.c5d307d07b76"><strong data-string="s.47fe570856ca">Native coin · no token contract required</strong> · Check the wallet’s native SOL balance separately from the wrapped SOL mint. A swap simulation for wrapped SOL says nothing about whether a stake account can be withdrawn.</p><h3 data-string="s.3a1b079621f8">What to watch</h3><p data-string="s.79f0976ed1c4">A wallet can show enough in tokens and still be short of spendable SOL. A congested pool may move between simulation and execution, even if the network is producing blocks.</p>
+    <div class="m-links"><a data-preview-label="/guide" role="button" tabindex="0" data-string="s.1ce26f7edb13" data-field="solana.m-links.1" data-rev-field="solana.m-links.1">All 60 guides</a></div></section><section class="w-block w-block--more" aria-labelledby="b-more"><header><h2 class="w-h2" id="b-more" data-string="s.33794a3ffd08" data-field="solana.b-more.1" data-rev-field="solana.b-more.1">More in Layer 1, largest first</h2><a class="w-txtbtn" href="../category/desktop.html"><span data-string="s.f057a05dca77">See them all</span><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-right"></use></svg></a></header><div class="w-row__track"><article class="w-tile p-card w-paint--sun" data-coin="bitcoin" data-k="t-bitcoin" data-cue="" data-span="w" data-move="7.314" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 78L2 77.4L4 75.5L6.1 67.2L8.1 65.3L10.1 65.9L12.1 61.5L14.1 59.6L16.2 58.3L18.2 64.7L20.2 69.7L22.2 67.8L24.3 70.4L26.3 72.3L28.3 61.5L30.3 59.6L32.3 58.3L34.4 50.7L36.4 48.2L38.4 48.2L40.4 46.9L42.4 50.1L44.5 48.8L46.5 49.4L48.5 53.9L50.5 53.2L52.5 54.5L54.6 53.9L56.6 51.3L58.6 54.5L60.6 57.7L62.6 60.9L64.7 60.2L66.7 65.3L68.7 65.3L70.7 67.8L72.8 66.6L74.8 65.3L76.8 64L78.8 63.4L80.8 64L82.9 62.1L84.9 63.4L86.9 38L88.9 46.9L90.9 48.2L93 47.5L95 48.2L97 51.3H100V100H0Z"></path><path class="w-spark__l" d="M0 78L2 77.4L4 75.5L6.1 67.2L8.1 65.3L10.1 65.9L12.1 61.5L14.1 59.6L16.2 58.3L18.2 64.7L20.2 69.7L22.2 67.8L24.3 70.4L26.3 72.3L28.3 61.5L30.3 59.6L32.3 58.3L34.4 50.7L36.4 48.2L38.4 48.2L40.4 46.9L42.4 50.1L44.5 48.8L46.5 49.4L48.5 53.9L50.5 53.2L52.5 54.5L54.6 53.9L56.6 51.3L58.6 54.5L60.6 57.7L62.6 60.9L64.7 60.2L66.7 65.3L68.7 65.3L70.7 67.8L72.8 66.6L74.8 65.3L76.8 64L78.8 63.4L80.8 64L82.9 62.1L84.9 63.4L86.9 38L88.9 46.9L90.9 48.2L93 47.5L95 48.2L97 51.3"></path><path class="w-spark__e" d="M97 51.3h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="bitcoin" title="Bitcoin · $46,764 · 7D +7.3% · from ≈$43,577 · ethereum" aria-label="Learn more about Bitcoin · $46,764 · 7D +7.3% · from ≈$43,577 · ethereum" data-preview-label="/coin/bitcoin" role="button" tabindex="0" data-string-aria-label="s.934d1a30ca19" data-string-title="s.8698ab846caa"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/bitcoin.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/ethereum.webp" width="20" height="20" alt="Ethereum" decoding="async" data-string-alt="s.953e3cc73d13"></span><div class="p-idtext"><h3 class="" data-string="s.3ec220d52176">BTC</h3><span class="s-caption"><span data-string="s.42bd6b9eeb1d">Bitcoin</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="bitcoin" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="bitcoin" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="bitcoin" title="Add $25 to cart · BTC · est. +6.25 LOL" aria-label="Add $25 to cart · BTC · est. +6.25 LOL" data-string-aria-label="s.67f941c3daff" data-string-title="s.67f941c3daff"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="" data-string="s.fe263fa5473d" data-field="solana.p-price.1" data-rev-field="solana.p-price.1">$46,764</span><strong class="p-change up" data-testid="tile-change" data-string="s.4f107d7f93ed" data-field="solana.p-change.1" data-rev-field="solana.p-change.1">+7.3%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.1" data-rev-field="solana.p-window.1">7D</span><small data-string="s.c0a7a35c1239" data-field="solana.p-window.2" data-rev-field="solana.p-window.2">from $43,577</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.1" data-rev-field="solana.p-stats.1">Vol 24h</dt><dd class="" data-string="s.66dfc948b9f8" data-field="solana.dd.1" data-rev-field="solana.dd.1">$34.4B</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.5138521da006" data-field="solana.dd.2" data-rev-field="solana.dd.2">~$90.8M</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.41129eaab32e" data-field="solana.dd.3" data-rev-field="solana.dd.3">0.53×</dd></div></dl></article><article class="w-tile p-card w-paint--indigo" data-coin="ethereum" data-k="t-ethereum" data-cue="" data-span="w" data-move="11.98" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 78L2 76.7L4 74.8L6.1 69.1L8.1 67.2L10.1 65.9L12.1 60.2L14.1 53.9L16.2 52L18.2 59L20.2 63.4L22.2 62.1L24.3 62.1L26.3 61.5L28.3 50.7L30.3 49.4L32.3 45.6L34.4 40.5L36.4 38L38.4 38.6L40.4 39.3L42.4 41.2L44.5 40.5L46.5 39.3L48.5 41.8L50.5 41.2L52.5 41.8L54.6 43.7L56.6 41.2L58.6 43.7L60.6 46.3L62.6 48.8L64.7 48.2L66.7 51.3L68.7 53.9L70.7 54.5L72.8 53.9L74.8 52L76.8 53.9L78.8 55.8L80.8 55.8L82.9 54.5L84.9 53.9L86.9 39.9L88.9 45.6L90.9 46.3L93 46.9L95 46.9L97 50.1H100V100H0Z"></path><path class="w-spark__l" d="M0 78L2 76.7L4 74.8L6.1 69.1L8.1 67.2L10.1 65.9L12.1 60.2L14.1 53.9L16.2 52L18.2 59L20.2 63.4L22.2 62.1L24.3 62.1L26.3 61.5L28.3 50.7L30.3 49.4L32.3 45.6L34.4 40.5L36.4 38L38.4 38.6L40.4 39.3L42.4 41.2L44.5 40.5L46.5 39.3L48.5 41.8L50.5 41.2L52.5 41.8L54.6 43.7L56.6 41.2L58.6 43.7L60.6 46.3L62.6 48.8L64.7 48.2L66.7 51.3L68.7 53.9L70.7 54.5L72.8 53.9L74.8 52L76.8 53.9L78.8 55.8L80.8 55.8L82.9 54.5L84.9 53.9L86.9 39.9L88.9 45.6L90.9 46.3L93 46.9L95 46.9L97 50.1"></path><path class="w-spark__e" d="M97 50.1h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" href="../coin/desktop.html" data-look="ethereum" title="Ethereum · $1,499.62 · 7D +12.0% · from ≈$1,339.19 · ethereum" aria-label="Learn more about Ethereum · $1,499.62 · 7D +12.0% · from ≈$1,339.19 · ethereum" data-string-aria-label="s.7565b21a240b" data-string-title="s.62b40156940e"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/ethereum.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/ethereum.webp" width="20" height="20" alt="Ethereum" decoding="async" data-string-alt="s.953e3cc73d13"></span><div class="p-idtext"><h3 class="" data-string="s.edf34323a6a2">ETH</h3><span class="s-caption"><span data-string="s.db99a73f7753" data-field="solana.s-caption.1" data-rev-field="solana.s-caption.1">Held $1,230</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="ethereum" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="ethereum" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="ethereum" title="Add $25 to cart · ETH · est. +6.25 LOL" aria-label="Add $25 to cart · ETH · est. +6.25 LOL" data-string-aria-label="s.2f4a84b6a48a" data-string-title="s.2f4a84b6a48a"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="m" data-string="s.ee42d491b64f" data-field="solana.p-price.2" data-rev-field="solana.p-price.2">$1,499.62</span><strong class="p-change up" data-testid="tile-change" data-string="s.3a582a6d8f2b" data-field="solana.p-change.2" data-rev-field="solana.p-change.2">+12.0%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.3" data-rev-field="solana.p-window.3">7D</span><small data-string="s.0380ad41fe5c" data-field="solana.p-window.4" data-rev-field="solana.p-window.4">from $1,339.19</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.2" data-rev-field="solana.p-stats.2">Vol 24h</dt><dd class="" data-string="s.87ca59d66974" data-field="solana.dd.4" data-rev-field="solana.dd.4">$11.6B</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.d0d3a663d254" data-field="solana.dd.5" data-rev-field="solana.dd.5">~$166M</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.b1849525d33b" data-field="solana.dd.6" data-rev-field="solana.dd.6">0.67×</dd></div></dl></article><article class="w-tile p-card w-paint--mint" data-coin="hyperliquid" data-k="t-hyperliquid" data-cue="" data-span="w" data-move="7.684" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 78L2 71L4 70.4L6.1 53.2L8.1 58.3L10.1 58.3L12.1 58.3L14.1 55.1L16.2 60.9L18.2 71.7L20.2 74.2L22.2 69.1L24.3 69.7L26.3 67.2L28.3 60.2L30.3 57L32.3 53.2L34.4 53.9L36.4 55.1L38.4 53.9L40.4 55.1L42.4 56.4L44.5 51.3L46.5 50.7L48.5 55.1L50.5 54.5L52.5 54.5L54.6 54.5L56.6 51.3L58.6 50.1L60.6 52.6L62.6 48.2L64.7 53.9L66.7 53.9L68.7 51.3L70.7 61.5L72.8 59L74.8 62.8L76.8 64L78.8 62.8L80.8 57L82.9 60.9L84.9 60.9L86.9 38L88.9 51.3L90.9 54.5L93 52L95 54.5L97 52H100V100H0Z"></path><path class="w-spark__l" d="M0 78L2 71L4 70.4L6.1 53.2L8.1 58.3L10.1 58.3L12.1 58.3L14.1 55.1L16.2 60.9L18.2 71.7L20.2 74.2L22.2 69.1L24.3 69.7L26.3 67.2L28.3 60.2L30.3 57L32.3 53.2L34.4 53.9L36.4 55.1L38.4 53.9L40.4 55.1L42.4 56.4L44.5 51.3L46.5 50.7L48.5 55.1L50.5 54.5L52.5 54.5L54.6 54.5L56.6 51.3L58.6 50.1L60.6 52.6L62.6 48.2L64.7 53.9L66.7 53.9L68.7 51.3L70.7 61.5L72.8 59L74.8 62.8L76.8 64L78.8 62.8L80.8 57L82.9 60.9L84.9 60.9L86.9 38L88.9 51.3L90.9 54.5L93 52L95 54.5L97 52"></path><path class="w-spark__e" d="M97 52h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="hyperliquid" title="Hyperliquid · $66.67 · 7D +7.7% · from ≈$61.91 · hyperevm" aria-label="Learn more about Hyperliquid · $66.67 · 7D +7.7% · from ≈$61.91 · hyperevm" data-preview-label="/coin/hyperliquid" role="button" tabindex="0" data-string-aria-label="s.64338e8da77f" data-string-title="s.e09f73138ec8"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/hyperliquid.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/hyperevm.webp" width="20" height="20" alt="HyperEVM" decoding="async" data-string-alt="s.92602ca134a3"></span><div class="p-idtext"><h3 class="" data-string="s.9f6ee5e93466">HYPE</h3><span class="s-caption"><span data-string="s.bcccef6b4f83">Hyperliquid</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="hyperliquid" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="hyperliquid" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="hyperliquid" title="Add $25 to cart · HYPE · est. +6.25 LOL" aria-label="Add $25 to cart · HYPE · est. +6.25 LOL" data-string-aria-label="s.6fd70655abba" data-string-title="s.6fd70655abba"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="" data-string="s.2fbb4b81bc58" data-field="solana.p-price.3" data-rev-field="solana.p-price.3">$66.67</span><strong class="p-change up" data-testid="tile-change" data-string="s.9ec689baea73" data-field="solana.p-change.3" data-rev-field="solana.p-change.3">+7.7%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.5" data-rev-field="solana.p-window.5">7D</span><small data-string="s.dc90a486540e" data-field="solana.p-window.6" data-rev-field="solana.p-window.6">from $61.91</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.3" data-rev-field="solana.p-stats.3">Vol 24h</dt><dd class="" data-string="s.187ecfeef8c0" data-field="solana.dd.7" data-rev-field="solana.dd.7">$899M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.b80338597ebe" data-field="solana.dd.8" data-rev-field="solana.dd.8">~$1.62M</dd></div><div><dt data-string="s.77d4e067b588">vs mkt</dt><dd class="" data-string="s.46841f853156" data-field="solana.dd.9" data-rev-field="solana.dd.9">+4.2pt</dd></div></dl></article><article class="w-tile p-card w-paint--lime" data-coin="canton-network" data-k="t-canton-network" data-cue="" data-span="w" data-move="7.25" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 69.1L2 78L4 72.3L6.1 71L8.1 66.6L10.1 66.6L12.1 65.3L14.1 64.7L16.2 61.5L18.2 67.8L20.2 70.4L22.2 67.2L24.3 64.7L26.3 64L28.3 60.9L30.3 60.9L32.3 59.6L34.4 55.1L36.4 52.6L38.4 53.2L40.4 55.1L42.4 56.4L44.5 54.5L46.5 55.8L48.5 58.3L50.5 59.6L52.5 60.9L54.6 60.9L56.6 59.6L58.6 62.1L60.6 60.9L62.6 61.5L64.7 62.8L66.7 62.1L68.7 60.2L70.7 60.2L72.8 55.8L74.8 50.7L76.8 45L78.8 39.3L80.8 40.5L82.9 38L84.9 43.1L86.9 39.3L88.9 39.9L90.9 45.6L93 47.5L95 50.1L97 53.9H100V100H0Z"></path><path class="w-spark__l" d="M0 69.1L2 78L4 72.3L6.1 71L8.1 66.6L10.1 66.6L12.1 65.3L14.1 64.7L16.2 61.5L18.2 67.8L20.2 70.4L22.2 67.2L24.3 64.7L26.3 64L28.3 60.9L30.3 60.9L32.3 59.6L34.4 55.1L36.4 52.6L38.4 53.2L40.4 55.1L42.4 56.4L44.5 54.5L46.5 55.8L48.5 58.3L50.5 59.6L52.5 60.9L54.6 60.9L56.6 59.6L58.6 62.1L60.6 60.9L62.6 61.5L64.7 62.8L66.7 62.1L68.7 60.2L70.7 60.2L72.8 55.8L74.8 50.7L76.8 45L78.8 39.3L80.8 40.5L82.9 38L84.9 43.1L86.9 39.3L88.9 39.9L90.9 45.6L93 47.5L95 50.1L97 53.9"></path><path class="w-spark__e" d="M97 53.9h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="canton-network" title="Canton · $0.07854 · 7D +7.3% · from ≈$0.07323 · BNB Chain" aria-label="Learn more about Canton · $0.07854 · 7D +7.3% · from ≈$0.07323 · BNB Chain" data-preview-label="/coin/canton-network" role="button" tabindex="0" data-string-aria-label="s.1e137fe80af5" data-string-title="s.b0bf8aed5814"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/canton-network.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/bnb.webp" width="20" height="20" alt="BNB Chain" decoding="async" data-string-alt="s.1dc7785de43a"></span><div class="p-idtext"><h3 class="" data-string="s.c5a976de7b52">CC</h3><span class="s-caption"><span data-string="s.0d54881f078e">Canton</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="canton-network" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="canton-network" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="canton-network" title="Add $25 to cart · CC · est. +6.25 LOL" aria-label="Add $25 to cart · CC · est. +6.25 LOL" data-string-aria-label="s.443d7fbaf173" data-string-title="s.443d7fbaf173"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="m" data-string="s.bac5c6b0c585" data-field="solana.p-price.4" data-rev-field="solana.p-price.4">$0.07854</span><strong class="p-change up" data-testid="tile-change" data-string="s.4f107d7f93ed" data-field="solana.p-change.4" data-rev-field="solana.p-change.4">+7.3%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.7" data-rev-field="solana.p-window.7">7D</span><small data-string="s.2363452f10f7" data-field="solana.p-window.8" data-rev-field="solana.p-window.8">from $0.07323</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.4" data-rev-field="solana.p-stats.4">Vol 24h</dt><dd class="" data-string="s.36635f166a88" data-field="solana.dd.10" data-rev-field="solana.dd.10">$12.2M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.9ec70523b9a1" data-field="solana.dd.11" data-rev-field="solana.dd.11">~$94.1K</dd></div><div><dt data-string="s.77d4e067b588">vs mkt</dt><dd class="" data-string="s.c27fa631407f" data-field="solana.dd.12" data-rev-field="solana.dd.12">+3.7pt</dd></div></dl></article><article class="w-tile p-card w-paint--cobalt" data-coin="the-open-network" data-k="t-the-open-network" data-cue="" data-span="w" data-move="3.04" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 78L2 69.7L4 59.6L6.1 55.1L8.1 45.6L10.1 38.6L12.1 46.3L14.1 43.1L16.2 38L18.2 43.7L20.2 47.5L22.2 47.5L24.3 52.6L26.3 55.1L28.3 48.2L30.3 47.5L32.3 49.4L34.4 45.6L36.4 45.6L38.4 45L40.4 43.1L42.4 45.6L44.5 39.3L46.5 41.2L48.5 46.9L50.5 43.7L52.5 46.3L54.6 44.3L56.6 43.1L58.6 46.9L60.6 46.9L62.6 45L64.7 51.3L66.7 53.2L68.7 61.5L70.7 66.6L72.8 64.7L74.8 69.1L76.8 68.5L78.8 70.4L80.8 69.1L82.9 69.1L84.9 68.5L86.9 51.3L88.9 64L90.9 67.2L93 64L95 62.8L97 65.9H100V100H0Z"></path><path class="w-spark__l" d="M0 78L2 69.7L4 59.6L6.1 55.1L8.1 45.6L10.1 38.6L12.1 46.3L14.1 43.1L16.2 38L18.2 43.7L20.2 47.5L22.2 47.5L24.3 52.6L26.3 55.1L28.3 48.2L30.3 47.5L32.3 49.4L34.4 45.6L36.4 45.6L38.4 45L40.4 43.1L42.4 45.6L44.5 39.3L46.5 41.2L48.5 46.9L50.5 43.7L52.5 46.3L54.6 44.3L56.6 43.1L58.6 46.9L60.6 46.9L62.6 45L64.7 51.3L66.7 53.2L68.7 61.5L70.7 66.6L72.8 64.7L74.8 69.1L76.8 68.5L78.8 70.4L80.8 69.1L82.9 69.1L84.9 68.5L86.9 51.3L88.9 64L90.9 67.2L93 64L95 62.8L97 65.9"></path><path class="w-spark__e" d="M97 65.9h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="the-open-network" title="Gram · $0.7209 · 7D +3.0% · from ≈$0.6996 · ethereum" aria-label="Learn more about Gram · $0.7209 · 7D +3.0% · from ≈$0.6996 · ethereum" data-preview-label="/coin/the-open-network" role="button" tabindex="0" data-string-aria-label="s.aa71cfa38c62" data-string-title="s.7246972a2399"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/the-open-network.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/ethereum.webp" width="20" height="20" alt="Ethereum" decoding="async" data-string-alt="s.953e3cc73d13"></span><div class="p-idtext"><h3 class="" data-string="s.28ede809b1cb">GRAM</h3><span class="s-caption"><span data-string="s.33d7fcc0b12d">Gram</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="the-open-network" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="the-open-network" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="the-open-network" title="Add $25 to cart · GRAM · est. +6.25 LOL" aria-label="Add $25 to cart · GRAM · est. +6.25 LOL" data-string-aria-label="s.33e7cd40c2f3" data-string-title="s.33e7cd40c2f3"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="" data-string="s.48808c57c403" data-field="solana.p-price.5" data-rev-field="solana.p-price.5">$0.7209</span><strong class="p-change up" data-testid="tile-change" data-string="s.7119aaa4301b" data-field="solana.p-change.5" data-rev-field="solana.p-change.5">+3.0%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.9" data-rev-field="solana.p-window.9">7D</span><small data-string="s.a6d0a74470ff" data-field="solana.p-window.10" data-rev-field="solana.p-window.10">from $0.6996</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.5" data-rev-field="solana.p-stats.5">Vol 24h</dt><dd class="" data-string="s.a7f45995a433" data-field="solana.dd.13" data-rev-field="solana.dd.13">$29.4M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.5aa5dd3cbcc4" data-field="solana.dd.14" data-rev-field="solana.dd.14">~$478K</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.3f3077190da0" data-field="solana.dd.15" data-rev-field="solana.dd.15">0.52×</dd></div></dl></article><article class="w-tile p-card w-paint--sky" data-coin="crypto-com-chain" data-k="t-crypto-com-chain" data-cue="" data-span="w" data-move="-1.452" data-testid="coin-card">
+ <svg class="w-spark is-down" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 65.9L2 67.8L4 63.4L6.1 53.9L8.1 58.3L10.1 56.4L12.1 55.8L14.1 53.2L16.2 38L18.2 41.8L20.2 44.3L22.2 41.2L24.3 46.3L26.3 50.1L28.3 41.2L30.3 45.6L32.3 45.6L34.4 41.8L36.4 45.6L38.4 44.3L40.4 45.6L42.4 46.3L44.5 49.4L46.5 48.2L48.5 61.5L50.5 63.4L52.5 61.5L54.6 58.3L56.6 62.1L58.6 61.5L60.6 59.6L62.6 64L64.7 65.3L66.7 67.8L68.7 67.8L70.7 67.8L72.8 67.2L74.8 65.9L76.8 63.4L78.8 68.5L80.8 66.6L82.9 75.5L84.9 78L86.9 64L88.9 67.2L90.9 71L93 67.2L95 70.4L97 70.4H100V100H0Z"></path><path class="w-spark__l" d="M0 65.9L2 67.8L4 63.4L6.1 53.9L8.1 58.3L10.1 56.4L12.1 55.8L14.1 53.2L16.2 38L18.2 41.8L20.2 44.3L22.2 41.2L24.3 46.3L26.3 50.1L28.3 41.2L30.3 45.6L32.3 45.6L34.4 41.8L36.4 45.6L38.4 44.3L40.4 45.6L42.4 46.3L44.5 49.4L46.5 48.2L48.5 61.5L50.5 63.4L52.5 61.5L54.6 58.3L56.6 62.1L58.6 61.5L60.6 59.6L62.6 64L64.7 65.3L66.7 67.8L68.7 67.8L70.7 67.8L72.8 67.2L74.8 65.9L76.8 63.4L78.8 68.5L80.8 66.6L82.9 75.5L84.9 78L86.9 64L88.9 67.2L90.9 71L93 67.2L95 70.4L97 70.4"></path><path class="w-spark__e" d="M97 70.4h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="crypto-com-chain" title="Cronos · $0.03226 · 7D −1.5% · from ≈$0.03273 · ethereum" aria-label="Learn more about Cronos · $0.03226 · 7D −1.5% · from ≈$0.03273 · ethereum" data-preview-label="/coin/crypto-com-chain" role="button" tabindex="0" data-string-aria-label="s.c7b7959c12d0" data-string-title="s.35c08baf5b69"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/crypto-com-chain.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/ethereum.webp" width="20" height="20" alt="Ethereum" decoding="async" data-string-alt="s.953e3cc73d13"></span><div class="p-idtext"><h3 class="" data-string="s.8c9d252bc488">CRO</h3><span class="s-caption"><span data-string="s.d304f719bb6e">Cronos</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="crypto-com-chain" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="crypto-com-chain" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="crypto-com-chain" title="Add $25 to cart · CRO · est. +6.25 LOL" aria-label="Add $25 to cart · CRO · est. +6.25 LOL" data-string-aria-label="s.2da073e545b7" data-string-title="s.2da073e545b7"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="m" data-string="s.e8fce52257f5" data-field="solana.p-price.6" data-rev-field="solana.p-price.6">$0.03226</span><strong class="p-change down" data-testid="tile-change" data-string="s.662c1c635401" data-field="solana.p-change.6" data-rev-field="solana.p-change.6">−1.5%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.11" data-rev-field="solana.p-window.11">7D</span><small data-string="s.f2edc205617e" data-field="solana.p-window.12" data-rev-field="solana.p-window.12">from $0.03273</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.6" data-rev-field="solana.p-stats.6">Vol 24h</dt><dd class="" data-string="s.f1ae8173c45a" data-field="solana.dd.16" data-rev-field="solana.dd.16">$5.88M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.ca5cf89701df" data-field="solana.dd.17" data-rev-field="solana.dd.17">~$564K</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.710187fc1056" data-field="solana.dd.18" data-rev-field="solana.dd.18">0.86×</dd></div></dl></article><article class="w-tile p-card w-paint--grape" data-coin="memecore" data-k="t-memecore" data-cue="" data-span="w" data-move="-5.447" data-testid="coin-card">
+ <svg class="w-spark is-down" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 63.4L2 69.7L4 67.8L6.1 62.1L8.1 67.2L10.1 70.4L12.1 74.8L14.1 62.8L16.2 58.3L18.2 55.1L20.2 48.8L22.2 52.6L24.3 50.7L26.3 53.2L28.3 54.5L30.3 41.2L32.3 41.2L34.4 41.8L36.4 48.2L38.4 44.3L40.4 41.8L42.4 41.2L44.5 45L46.5 45.6L48.5 46.3L50.5 40.5L52.5 42.4L54.6 38L56.6 43.1L58.6 47.5L60.6 46.9L62.6 49.4L64.7 47.5L66.7 50.1L68.7 55.8L70.7 59.6L72.8 57.7L74.8 52.6L76.8 53.9L78.8 55.8L80.8 60.2L82.9 67.2L84.9 65.3L86.9 62.1L88.9 67.2L90.9 67.8L93 75.5L95 78L97 74.8H100V100H0Z"></path><path class="w-spark__l" d="M0 63.4L2 69.7L4 67.8L6.1 62.1L8.1 67.2L10.1 70.4L12.1 74.8L14.1 62.8L16.2 58.3L18.2 55.1L20.2 48.8L22.2 52.6L24.3 50.7L26.3 53.2L28.3 54.5L30.3 41.2L32.3 41.2L34.4 41.8L36.4 48.2L38.4 44.3L40.4 41.8L42.4 41.2L44.5 45L46.5 45.6L48.5 46.3L50.5 40.5L52.5 42.4L54.6 38L56.6 43.1L58.6 47.5L60.6 46.9L62.6 49.4L64.7 47.5L66.7 50.1L68.7 55.8L70.7 59.6L72.8 57.7L74.8 52.6L76.8 53.9L78.8 55.8L80.8 60.2L82.9 67.2L84.9 65.3L86.9 62.1L88.9 67.2L90.9 67.8L93 75.5L95 78L97 74.8"></path><path class="w-spark__e" d="M97 74.8h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="memecore" title="MemeCore · $0.4933 · 7D −5.4% · from ≈$0.5217 · BNB Chain" aria-label="Learn more about MemeCore · $0.4933 · 7D −5.4% · from ≈$0.5217 · BNB Chain" data-preview-label="/coin/memecore" role="button" tabindex="0" data-string-aria-label="s.60de1a20a791" data-string-title="s.78d6bb1b4286"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/memecore.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/bnb.webp" width="20" height="20" alt="BNB Chain" decoding="async" data-string-alt="s.1dc7785de43a"></span><div class="p-idtext"><h3 class="" data-string="s.c63ae6dd4fc9">M</h3><span class="s-caption"><span data-string="s.ede5db48bbe8">MemeCore</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="memecore" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="memecore" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="memecore" title="Add $25 to cart · M · est. +25 LOL" aria-label="Add $25 to cart · M · est. +25 LOL" data-string-aria-label="s.045eb8864d49" data-string-title="s.045eb8864d49"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="" data-string="s.108e4330cd87" data-field="solana.p-price.7" data-rev-field="solana.p-price.7">$0.4933</span><strong class="p-change down" data-testid="tile-change" data-string="s.27c4f1b6e3aa" data-field="solana.p-change.7" data-rev-field="solana.p-change.7">−5.4%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.13" data-rev-field="solana.p-window.13">7D</span><small data-string="s.be2c8adb61fc" data-field="solana.p-window.14" data-rev-field="solana.p-window.14">from $0.5217</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.7" data-rev-field="solana.p-stats.7">Vol 24h</dt><dd class="" data-string="s.ba99a14fb9b6" data-field="solana.dd.19" data-rev-field="solana.dd.19">$767K</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.75300049308a" data-field="solana.dd.20" data-rev-field="solana.dd.20">~$54.7K</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.5c589fa3db2e" data-field="solana.dd.21" data-rev-field="solana.dd.21">0.23×</dd></div></dl></article><article class="w-tile p-card w-paint--sky" data-coin="internet-computer" data-k="t-internet-computer" data-cue="" data-span="w" data-move="5.25" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 78L2 75.5L4 74.8L6.1 72.9L8.1 65.3L10.1 63.4L12.1 57.7L14.1 53.9L16.2 50.7L18.2 58.3L20.2 57.7L22.2 58.3L24.3 60.9L26.3 59.6L28.3 55.8L30.3 54.5L32.3 53.2L34.4 46.3L36.4 45L38.4 44.3L40.4 44.3L42.4 45L44.5 38L46.5 39.3L48.5 43.7L50.5 45L52.5 48.2L54.6 46.9L56.6 47.5L58.6 51.3L60.6 55.8L62.6 53.2L64.7 58.3L66.7 64L68.7 64L70.7 65.3L72.8 61.5L74.8 62.8L76.8 62.8L78.8 62.1L80.8 63.4L82.9 65.3L84.9 63.4L86.9 52L88.9 60.2L90.9 62.1L93 60.9L95 63.4L97 65.3H100V100H0Z"></path><path class="w-spark__l" d="M0 78L2 75.5L4 74.8L6.1 72.9L8.1 65.3L10.1 63.4L12.1 57.7L14.1 53.9L16.2 50.7L18.2 58.3L20.2 57.7L22.2 58.3L24.3 60.9L26.3 59.6L28.3 55.8L30.3 54.5L32.3 53.2L34.4 46.3L36.4 45L38.4 44.3L40.4 44.3L42.4 45L44.5 38L46.5 39.3L48.5 43.7L50.5 45L52.5 48.2L54.6 46.9L56.6 47.5L58.6 51.3L60.6 55.8L62.6 53.2L64.7 58.3L66.7 64L68.7 64L70.7 65.3L72.8 61.5L74.8 62.8L76.8 62.8L78.8 62.1L80.8 63.4L82.9 65.3L84.9 63.4L86.9 52L88.9 60.2L90.9 62.1L93 60.9L95 63.4L97 65.3"></path><path class="w-spark__e" d="M97 65.3h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="internet-computer" title="Internet Computer · $1.42 · 7D +5.3% · from ≈$1.35 · base" aria-label="Learn more about Internet Computer · $1.42 · 7D +5.3% · from ≈$1.35 · base" data-preview-label="/coin/internet-computer" role="button" tabindex="0" data-string-aria-label="s.02b3d5b3bc41" data-string-title="s.c256e2e2d96f"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/internet-computer.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/base.webp" width="20" height="20" alt="Base" decoding="async" data-string-alt="s.077fe9c54ed5"></span><div class="p-idtext"><h3 class="" data-string="s.2ca89a7139ee">ICP</h3><span class="s-caption"><span data-string="s.cf5632df0459">Internet Computer</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="internet-computer" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="internet-computer" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="internet-computer" title="Add $25 to cart · ICP · est. +6.25 LOL" aria-label="Add $25 to cart · ICP · est. +6.25 LOL" data-string-aria-label="s.2e914e027228" data-string-title="s.2e914e027228"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="" data-string="s.eadd5c16fff1" data-field="solana.p-price.8" data-rev-field="solana.p-price.8">$1.42</span><strong class="p-change up" data-testid="tile-change" data-string="s.9db0809e30ea" data-field="solana.p-change.8" data-rev-field="solana.p-change.8">+5.3%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.15" data-rev-field="solana.p-window.15">7D</span><small data-string="s.e594a7a22eeb" data-field="solana.p-window.16" data-rev-field="solana.p-window.16">from $1.35</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.8" data-rev-field="solana.p-stats.8">Vol 24h</dt><dd class="" data-string="s.3afdea8a47fb" data-field="solana.dd.22" data-rev-field="solana.dd.22">$27.3M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.e13bca360dd0" data-field="solana.dd.23" data-rev-field="solana.dd.23">~$262K</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.6f885d273bf3" data-field="solana.dd.24" data-rev-field="solana.dd.24">0.58×</dd></div></dl></article><article class="w-tile p-card w-paint--mint" data-coin="midnight-3" data-k="t-midnight-3" data-cue="" data-span="w" data-move="9.983" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 73.6L2 77.4L4 78L6.1 72.3L8.1 72.3L10.1 72.3L12.1 68.5L14.1 67.8L16.2 64.7L18.2 65.3L20.2 64.7L22.2 64.7L24.3 70.4L26.3 76.1L28.3 71L30.3 66.6L32.3 61.5L34.4 52L36.4 45.6L38.4 45.6L40.4 50.7L42.4 49.4L44.5 49.4L46.5 47.5L48.5 49.4L50.5 48.8L52.5 45L54.6 39.3L56.6 38L58.6 39.3L60.6 40.5L62.6 38L64.7 43.7L66.7 45.6L68.7 45.6L70.7 48.2L72.8 46.3L74.8 45L76.8 47.5L78.8 49.4L80.8 50.1L82.9 55.1L84.9 59L86.9 45L88.9 52.6L90.9 53.9L93 53.9L95 55.1L97 58.3H100V100H0Z"></path><path class="w-spark__l" d="M0 73.6L2 77.4L4 78L6.1 72.3L8.1 72.3L10.1 72.3L12.1 68.5L14.1 67.8L16.2 64.7L18.2 65.3L20.2 64.7L22.2 64.7L24.3 70.4L26.3 76.1L28.3 71L30.3 66.6L32.3 61.5L34.4 52L36.4 45.6L38.4 45.6L40.4 50.7L42.4 49.4L44.5 49.4L46.5 47.5L48.5 49.4L50.5 48.8L52.5 45L54.6 39.3L56.6 38L58.6 39.3L60.6 40.5L62.6 38L64.7 43.7L66.7 45.6L68.7 45.6L70.7 48.2L72.8 46.3L74.8 45L76.8 47.5L78.8 49.4L80.8 50.1L82.9 55.1L84.9 59L86.9 45L88.9 52.6L90.9 53.9L93 53.9L95 55.1L97 58.3"></path><path class="w-spark__e" d="M97 58.3h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="midnight-3" title="Midnight · $0.03669 · 7D +10.0% · from ≈$0.03336 · BNB Chain" aria-label="Learn more about Midnight · $0.03669 · 7D +10.0% · from ≈$0.03336 · BNB Chain" data-preview-label="/coin/midnight-3" role="button" tabindex="0" data-string-aria-label="s.72c7edd1e971" data-string-title="s.7155da3721f7"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/midnight-3.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/bnb.webp" width="20" height="20" alt="BNB Chain" decoding="async" data-string-alt="s.1dc7785de43a"></span><div class="p-idtext"><h3 class="" data-string="s.3737cd82c6ff">NIGHT</h3><span class="s-caption"><span data-string="s.558287ddcc35">Midnight</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="midnight-3" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="midnight-3" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="midnight-3" title="Add $25 to cart · NIGHT · est. +6.25 LOL" aria-label="Add $25 to cart · NIGHT · est. +6.25 LOL" data-string-aria-label="s.60fcc981b1fb" data-string-title="s.60fcc981b1fb"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="m" data-string="s.1f909e5176a8" data-field="solana.p-price.9" data-rev-field="solana.p-price.9">$0.03669</span><strong class="p-change up" data-testid="tile-change" data-string="s.14f48a1a5491" data-field="solana.p-change.9" data-rev-field="solana.p-change.9">+10.0%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.17" data-rev-field="solana.p-window.17">7D</span><small data-string="s.dc8693a562bf" data-field="solana.p-window.18" data-rev-field="solana.p-window.18">from $0.03336</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.9" data-rev-field="solana.p-stats.9">Vol 24h</dt><dd class="" data-string="s.c6999291b089" data-field="solana.dd.25" data-rev-field="solana.dd.25">$12.3M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.af643a8166dd" data-field="solana.dd.26" data-rev-field="solana.dd.26">~$74.4K</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.8d40b88e3f24" data-field="solana.dd.27" data-rev-field="solana.dd.27">0.43×</dd></div></dl></article><article class="w-tile p-card w-paint--indigo" data-coin="injective-protocol" data-k="t-injective-protocol" data-cue="" data-span="w" data-move="4.565" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 78L2 72.3L4 72.9L6.1 61.5L8.1 59L10.1 55.8L12.1 52L14.1 50.7L16.2 49.4L18.2 67.8L20.2 71L22.2 70.4L24.3 74.2L26.3 72.3L28.3 62.1L30.3 60.9L32.3 59L34.4 46.9L36.4 46.9L38.4 46.3L40.4 48.8L42.4 46.3L44.5 38L46.5 38L48.5 45.6L50.5 44.3L52.5 43.7L54.6 44.3L56.6 48.8L58.6 56.4L60.6 62.1L62.6 55.1L64.7 45L66.7 58.3L68.7 63.4L70.7 62.8L72.8 61.5L74.8 56.4L76.8 53.9L78.8 55.1L80.8 60.9L82.9 64L84.9 64.7L86.9 41.2L88.9 60.2L90.9 55.1L93 53.9L95 50.1L97 59H100V100H0Z"></path><path class="w-spark__l" d="M0 78L2 72.3L4 72.9L6.1 61.5L8.1 59L10.1 55.8L12.1 52L14.1 50.7L16.2 49.4L18.2 67.8L20.2 71L22.2 70.4L24.3 74.2L26.3 72.3L28.3 62.1L30.3 60.9L32.3 59L34.4 46.9L36.4 46.9L38.4 46.3L40.4 48.8L42.4 46.3L44.5 38L46.5 38L48.5 45.6L50.5 44.3L52.5 43.7L54.6 44.3L56.6 48.8L58.6 56.4L60.6 62.1L62.6 55.1L64.7 45L66.7 58.3L68.7 63.4L70.7 62.8L72.8 61.5L74.8 56.4L76.8 53.9L78.8 55.1L80.8 60.9L82.9 64L84.9 64.7L86.9 41.2L88.9 60.2L90.9 55.1L93 53.9L95 50.1L97 59"></path><path class="w-spark__e" d="M97 59h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="injective-protocol" title="Injective · $4.91 · 7D +4.6% · from ≈$4.70 · ethereum" aria-label="Learn more about Injective · $4.91 · 7D +4.6% · from ≈$4.70 · ethereum" data-preview-label="/coin/injective-protocol" role="button" tabindex="0" data-string-aria-label="s.d77e4296ba6f" data-string-title="s.6c6ff7f6a63f"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/injective-protocol.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/ethereum.webp" width="20" height="20" alt="Ethereum" decoding="async" data-string-alt="s.953e3cc73d13"></span><div class="p-idtext"><h3 class="" data-string="s.3be5bffea684">INJ</h3><span class="s-caption"><span data-string="s.58b1d6c714fc">Injective</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="injective-protocol" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="injective-protocol" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="injective-protocol" title="Add $25 to cart · INJ · est. +6.25 LOL" aria-label="Add $25 to cart · INJ · est. +6.25 LOL" data-string-aria-label="s.ec71c571e9ee" data-string-title="s.ec71c571e9ee"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="" data-string="s.8246a26c43d4" data-field="solana.p-price.10" data-rev-field="solana.p-price.10">$4.91</span><strong class="p-change up" data-testid="tile-change" data-string="s.224c0b44af37" data-field="solana.p-change.10" data-rev-field="solana.p-change.10">+4.6%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.19" data-rev-field="solana.p-window.19">7D</span><small data-string="s.21e3b8c837ce" data-field="solana.p-window.20" data-rev-field="solana.p-window.20">from $4.70</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.10" data-rev-field="solana.p-stats.10">Vol 24h</dt><dd class="" data-string="s.7e6208f8800d" data-field="solana.dd.28" data-rev-field="solana.dd.28">$82.9M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.a56d526a9446" data-field="solana.dd.29" data-rev-field="solana.dd.29">~$415K</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.adce7a0b40d8" data-field="solana.dd.30" data-rev-field="solana.dd.30">0.04×</dd></div></dl></article></div></section><div data-is="kept" data-k="solana" class="w-row w-kept"><header class="w-row__head"><div class="w-row__txt"><h2 class="w-h2" data-string="s.ea9ab478fa51">Keep shopping</h2><p class="w-row__why" data-string="s.202236347df3">What you looked at last. Only you see this</p></div><div class="w-row__tools"><button type="button" class="w-tool" data-act="keep.clear"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg><span data-string="s.719ea396ad92">Clear</span></button></div></header><div class="w-track-wrap" data-slides="1" data-at="fit"><button type="button" class="w-row__go w-row__go--l" data-act="slide" data-a="-1" aria-label="Back in this row" data-string-aria-label="s.074eaf85dbb2" tabindex="-1"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-left"></use></svg></button><button type="button" class="w-row__go w-row__go--r" data-act="slide" data-a="1" aria-label="On in this row" data-string-aria-label="s.351cf369dea3" tabindex="-1"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-right"></use></svg></button><div class="w-row__track" data-slide="1" tabindex="-1"><article class="w-tile p-card w-paint--lilac" data-coin="aave" data-k="t-aave" data-cue="" data-span="w" data-move="5.883" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 78L2 77.4L4 75.5L6.1 62.8L8.1 57L10.1 54.5L12.1 55.1L14.1 51.3L16.2 47.5L18.2 53.9L20.2 55.8L22.2 54.5L24.3 55.1L26.3 55.8L28.3 44.3L30.3 45.6L32.3 38L34.4 38.6L36.4 41.8L38.4 41.2L40.4 42.4L42.4 44.3L44.5 43.1L46.5 40.5L48.5 44.3L50.5 44.3L52.5 44.3L54.6 43.7L56.6 44.3L58.6 46.9L60.6 50.1L62.6 49.4L64.7 50.1L66.7 50.7L68.7 54.5L70.7 56.4L72.8 57L74.8 55.1L76.8 54.5L78.8 55.8L80.8 57L82.9 60.2L84.9 62.1L86.9 49.4L88.9 59L90.9 59.6L93 58.3L95 59.6L97 62.1H100V100H0Z"></path><path class="w-spark__l" d="M0 78L2 77.4L4 75.5L6.1 62.8L8.1 57L10.1 54.5L12.1 55.1L14.1 51.3L16.2 47.5L18.2 53.9L20.2 55.8L22.2 54.5L24.3 55.1L26.3 55.8L28.3 44.3L30.3 45.6L32.3 38L34.4 38.6L36.4 41.8L38.4 41.2L40.4 42.4L42.4 44.3L44.5 43.1L46.5 40.5L48.5 44.3L50.5 44.3L52.5 44.3L54.6 43.7L56.6 44.3L58.6 46.9L60.6 50.1L62.6 49.4L64.7 50.1L66.7 50.7L68.7 54.5L70.7 56.4L72.8 57L74.8 55.1L76.8 54.5L78.8 55.8L80.8 57L82.9 60.2L84.9 62.1L86.9 49.4L88.9 59L90.9 59.6L93 58.3L95 59.6L97 62.1"></path><path class="w-spark__e" d="M97 62.1h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="aave" title="Aave · $89.66 · 7D +5.9% · from ≈$84.68 · ethereum" aria-label="Learn more about Aave · $89.66 · 7D +5.9% · from ≈$84.68 · ethereum" data-preview-label="/coin/aave" role="button" tabindex="0" data-string-aria-label="s.bfcf2410eb2c" data-string-title="s.3161e8bc145e"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/aave.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/ethereum.webp" width="20" height="20" alt="Ethereum" decoding="async" data-string-alt="s.953e3cc73d13"></span><div class="p-idtext"><h3 class="" data-string="s.d6b09d45203f">AAVE</h3><span class="s-caption"><span data-string="s.0df21ad01ec7">Aave</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="aave" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="aave" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="aave" title="Add $25 to cart · AAVE · est. +6.25 LOL" aria-label="Add $25 to cart · AAVE · est. +6.25 LOL" data-string-aria-label="s.776e68ef2d17" data-string-title="s.776e68ef2d17"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="" data-string="s.e03b5f468f6c" data-field="solana.p-price.11" data-rev-field="solana.p-price.11">$89.66</span><strong class="p-change up" data-testid="tile-change" data-string="s.2615f137cccc" data-field="solana.p-change.11" data-rev-field="solana.p-change.11">+5.9%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.21" data-rev-field="solana.p-window.21">7D</span><small data-string="s.5e3821628038" data-field="solana.p-window.22" data-rev-field="solana.p-window.22">from $84.68</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.11" data-rev-field="solana.p-stats.11">Vol 24h</dt><dd class="" data-string="s.66d242121899" data-field="solana.dd.31" data-rev-field="solana.dd.31">$148M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.54d09a5b8aa4" data-field="solana.dd.32" data-rev-field="solana.dd.32">~$7.44M</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.9e8826d3f69b" data-field="solana.dd.33" data-rev-field="solana.dd.33">0.84×</dd></div></dl></article><article class="w-tile p-card w-paint--teal" data-coin="virtual-protocol" data-k="t-virtual-protocol" data-cue="" data-span="w" data-move="21.46" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 78L2 76.7L4 74.2L6.1 72.3L8.1 69.7L10.1 68.5L12.1 67.8L14.1 63.4L16.2 62.1L18.2 65.3L20.2 65.9L22.2 66.6L24.3 66.6L26.3 65.9L28.3 59L30.3 50.7L32.3 41.8L34.4 39.3L36.4 39.9L38.4 42.4L40.4 39.9L42.4 40.5L44.5 39.3L46.5 38L48.5 40.5L50.5 40.5L52.5 43.7L54.6 43.1L56.6 45.6L58.6 46.9L60.6 50.1L62.6 50.1L64.7 52L66.7 52L68.7 55.1L70.7 55.8L72.8 55.8L74.8 56.4L76.8 57.7L78.8 59L80.8 58.3L82.9 58.3L84.9 59.6L86.9 50.7L88.9 55.1L90.9 55.1L93 51.3L95 50.1L97 49.4H100V100H0Z"></path><path class="w-spark__l" d="M0 78L2 76.7L4 74.2L6.1 72.3L8.1 69.7L10.1 68.5L12.1 67.8L14.1 63.4L16.2 62.1L18.2 65.3L20.2 65.9L22.2 66.6L24.3 66.6L26.3 65.9L28.3 59L30.3 50.7L32.3 41.8L34.4 39.3L36.4 39.9L38.4 42.4L40.4 39.9L42.4 40.5L44.5 39.3L46.5 38L48.5 40.5L50.5 40.5L52.5 43.7L54.6 43.1L56.6 45.6L58.6 46.9L60.6 50.1L62.6 50.1L64.7 52L66.7 52L68.7 55.1L70.7 55.8L72.8 55.8L74.8 56.4L76.8 57.7L78.8 59L80.8 58.3L82.9 58.3L84.9 59.6L86.9 50.7L88.9 55.1L90.9 55.1L93 51.3L95 50.1L97 49.4"></path><path class="w-spark__e" d="M97 49.4h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="virtual-protocol" title="Virtuals Protocol · $0.3009 · 7D +21.5% · from ≈$0.2478 · base" aria-label="Learn more about Virtuals Protocol · $0.3009 · 7D +21.5% · from ≈$0.2478 · base" data-preview-label="/coin/virtual-protocol" role="button" tabindex="0" data-string-aria-label="s.424b654a9fd9" data-string-title="s.8333ca5fc60c"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/virtual-protocol.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/base.webp" width="20" height="20" alt="Base" decoding="async" data-string-alt="s.077fe9c54ed5"></span><div class="p-idtext"><h3 class="" data-string="s.5fe4dd429e7c">VIRTUAL</h3><span class="s-caption"><span data-string="s.eb5f35146dfe">Virtuals Protocol</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="virtual-protocol" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="virtual-protocol" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="virtual-protocol" title="Add $25 to cart · VIRTUAL · est. +6.25 LOL" aria-label="Add $25 to cart · VIRTUAL · est. +6.25 LOL" data-string-aria-label="s.30ee03395059" data-string-title="s.30ee03395059"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="" data-string="s.cf253b840981" data-field="solana.p-price.12" data-rev-field="solana.p-price.12">$0.3009</span><strong class="p-change up" data-testid="tile-change" data-string="s.ad1cbe870d97" data-field="solana.p-change.12" data-rev-field="solana.p-change.12">+21.5%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.23" data-rev-field="solana.p-window.23">7D</span><small data-string="s.81453c8114fc" data-field="solana.p-window.24" data-rev-field="solana.p-window.24">from $0.2478</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.12" data-rev-field="solana.p-stats.12">Vol 24h</dt><dd class="" data-string="s.7e86b2e7400b" data-field="solana.dd.34" data-rev-field="solana.dd.34">$27.1M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.15887bae87ad" data-field="solana.dd.35" data-rev-field="solana.dd.35">~$690K</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.85f9b5046aeb" data-field="solana.dd.36" data-rev-field="solana.dd.36">1.31×</dd></div></dl></article><article class="w-tile p-card w-paint--sand" data-coin="dogwifcoin" data-k="t-dogwifcoin" data-cue="" data-span="w" data-move="4.851" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 76.1L2 76.7L4 78L6.1 75.5L8.1 71.7L10.1 65.9L12.1 62.8L14.1 52L16.2 51.3L18.2 57.7L20.2 57L22.2 57.7L24.3 58.3L26.3 59.6L28.3 56.4L30.3 50.1L32.3 50.7L34.4 39.9L36.4 38L38.4 38.6L40.4 40.5L42.4 43.1L44.5 42.4L46.5 43.1L48.5 48.2L50.5 46.9L52.5 48.8L54.6 48.8L56.6 48.2L58.6 53.2L60.6 55.8L62.6 57.7L64.7 59.6L66.7 65.9L68.7 67.8L70.7 69.7L72.8 69.7L74.8 71.7L76.8 71.7L78.8 72.9L80.8 73.6L82.9 74.8L84.9 74.8L86.9 59L88.9 68.5L90.9 69.7L93 65.9L95 65.9L97 65.3H100V100H0Z"></path><path class="w-spark__l" d="M0 76.1L2 76.7L4 78L6.1 75.5L8.1 71.7L10.1 65.9L12.1 62.8L14.1 52L16.2 51.3L18.2 57.7L20.2 57L22.2 57.7L24.3 58.3L26.3 59.6L28.3 56.4L30.3 50.1L32.3 50.7L34.4 39.9L36.4 38L38.4 38.6L40.4 40.5L42.4 43.1L44.5 42.4L46.5 43.1L48.5 48.2L50.5 46.9L52.5 48.8L54.6 48.8L56.6 48.2L58.6 53.2L60.6 55.8L62.6 57.7L64.7 59.6L66.7 65.9L68.7 67.8L70.7 69.7L72.8 69.7L74.8 71.7L76.8 71.7L78.8 72.9L80.8 73.6L82.9 74.8L84.9 74.8L86.9 59L88.9 68.5L90.9 69.7L93 65.9L95 65.9L97 65.3"></path><path class="w-spark__e" d="M97 65.3h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="dogwifcoin" title="dogwifhat · $0.1093 · 7D +4.9% · from ≈$0.1043 · solana" aria-label="Learn more about dogwifhat · $0.1093 · 7D +4.9% · from ≈$0.1043 · solana" data-preview-label="/coin/dogwifcoin" role="button" tabindex="0" data-string-aria-label="s.e2518f0d9a5a" data-string-title="s.fa7002a9b2d8"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/dogwifcoin.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/solana.webp" width="20" height="20" alt="Solana" decoding="async" data-string-alt="s.df6c9e1bb319"></span><div class="p-idtext"><h3 class="" data-string="s.993f5f9d9d11">WIF</h3><span class="s-caption"><span data-string="s.4f02b64fd511">dogwifhat</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="dogwifcoin" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="dogwifcoin" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="dogwifcoin" title="Add $25 to cart · WIF · est. +25 LOL" aria-label="Add $25 to cart · WIF · est. +25 LOL" data-string-aria-label="s.8e81d2182760" data-string-title="s.8e81d2182760"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="" data-string="s.9a4e89db4b36" data-field="solana.p-price.13" data-rev-field="solana.p-price.13">$0.1093</span><strong class="p-change up" data-testid="tile-change" data-string="s.f19994247fd3" data-field="solana.p-change.13" data-rev-field="solana.p-change.13">+4.9%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.25" data-rev-field="solana.p-window.25">7D</span><small data-string="s.a1f84210a8da" data-field="solana.p-window.26" data-rev-field="solana.p-window.26">from $0.1043</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.13" data-rev-field="solana.p-stats.13">Vol 24h</dt><dd class="" data-string="s.469e1684bdef" data-field="solana.dd.37" data-rev-field="solana.dd.37">$32M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.73e719e3c832" data-field="solana.dd.38" data-rev-field="solana.dd.38">~$3.28M</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.d98ef07e23b0" data-field="solana.dd.39" data-rev-field="solana.dd.39">0.87×</dd></div></dl></article><article class="w-tile p-card w-paint--cobalt" data-coin="chainlink" data-k="t-chainlink" data-cue="" data-span="w" data-move="11.33" data-testid="coin-card">
+ <svg class="w-spark is-up" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="w-spark__a" d="M0 78L2 77.4L4 75.5L6.1 68.5L8.1 59.6L10.1 58.3L12.1 56.4L14.1 53.2L16.2 50.7L18.2 55.1L20.2 55.1L22.2 52.6L24.3 53.9L26.3 53.2L28.3 46.9L30.3 46.9L32.3 42.4L34.4 38.6L36.4 39.3L38.4 38L40.4 38L42.4 41.2L44.5 41.8L46.5 41.8L48.5 43.1L50.5 41.8L52.5 41.2L54.6 40.5L56.6 39.9L58.6 41.8L60.6 45L62.6 45L64.7 44.3L66.7 47.5L68.7 48.2L70.7 50.1L72.8 50.1L74.8 49.4L76.8 52L78.8 52.6L80.8 52L82.9 53.2L84.9 53.2L86.9 39.3L88.9 48.2L90.9 49.4L93 47.5L95 48.8L97 50.7H100V100H0Z"></path><path class="w-spark__l" d="M0 78L2 77.4L4 75.5L6.1 68.5L8.1 59.6L10.1 58.3L12.1 56.4L14.1 53.2L16.2 50.7L18.2 55.1L20.2 55.1L22.2 52.6L24.3 53.9L26.3 53.2L28.3 46.9L30.3 46.9L32.3 42.4L34.4 38.6L36.4 39.3L38.4 38L40.4 38L42.4 41.2L44.5 41.8L46.5 41.8L48.5 43.1L50.5 41.8L52.5 41.2L54.6 40.5L56.6 39.9L58.6 41.8L60.6 45L62.6 45L64.7 44.3L66.7 47.5L68.7 48.2L70.7 50.1L72.8 50.1L74.8 49.4L76.8 52L78.8 52.6L80.8 52L82.9 53.2L84.9 53.2L86.9 39.3L88.9 48.2L90.9 49.4L93 47.5L95 48.8L97 50.7"></path><path class="w-spark__e" d="M97 50.7h.01"></path></svg><a class="w-tile__look" aria-keyshortcuts="Space" data-look="chainlink" title="Chainlink · $7.63 · 7D +11.3% · from ≈$6.85 · ethereum" aria-label="Learn more about Chainlink · $7.63 · 7D +11.3% · from ≈$6.85 · ethereum" data-preview-label="/coin/chainlink" role="button" tabindex="0" data-string-aria-label="s.2ddf77fb822f" data-string-title="s.9228433b6bb4"></a>
+ <div class="p-id"><span class="w-coin w-coin--32"><span class="w-coin__f"><img src="../../assets/logos/chainlink.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><img class="w-net w-coin__on" src="../../assets/chains/ethereum.webp" width="20" height="20" alt="Ethereum" decoding="async" data-string-alt="s.953e3cc73d13"></span><div class="p-idtext"><h3 class="" data-string="s.c1bbd9d8f7a0">LINK</h3><span class="s-caption"><span data-string="s.b1d476b4a310">Chainlink</span></span></div></div>
+ <button class="q-look" aria-label="Quick look" data-act="qv.open" data-a="chainlink" data-string="s.76d5f62f8c52" data-string-aria-label="s.76d5f62f8c52">Quick look</button><div data-is="mini" data-k="chainlink" class="p-buy"><button type="button" class="w-add p-plus" data-testid="cart-add" data-act="add" data-a="chainlink" title="Add $25 to cart · LINK · est. +6.25 LOL" aria-label="Add $25 to cart · LINK · est. +6.25 LOL" data-string-aria-label="s.cab5878df70e" data-string-title="s.cab5878df70e"><span aria-hidden="true"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span></button></div>
+ <div class="p-quote"><span class="p-price" data-testid="tile-price" data-digits="" data-string="s.0046fcc36d7b" data-field="solana.p-price.14" data-rev-field="solana.p-price.14">$7.63</span><strong class="p-change up" data-testid="tile-change" data-string="s.189545f616b4" data-field="solana.p-change.14" data-rev-field="solana.p-change.14">+11.3%</strong></div>
+ <div class="p-window"><span data-string="s.4f99bf15e52c" data-field="solana.p-window.27" data-rev-field="solana.p-window.27">7D</span><small data-string="s.024ec852c18c" data-field="solana.p-window.28" data-rev-field="solana.p-window.28">from $6.85</small></div>
+ <dl class="p-stats"><div><dt data-string="s.c83fbbe99a2d" data-field="solana.p-stats.14" data-rev-field="solana.p-stats.14">Vol 24h</dt><dd class="" data-string="s.11945e50a4fb" data-field="solana.dd.40" data-rev-field="solana.dd.40">$168M</dd></div><div><dt data-string="s.778627418cb4">Pool</dt><dd class="" data-string="s.e8d72f941edf" data-field="solana.dd.41" data-rev-field="solana.dd.41">~$16.2M</dd></div><div><dt data-string="s.7a9a6226596d">Pace</dt><dd class="" data-string="s.1d5d83690d7d" data-field="solana.dd.42" data-rev-field="solana.dd.42">1.59×</dd></div></dl></article></div></div></div></main><footer class="w-foot" data-is="foot"><div class="w-foot__in"><div><h2 data-string="s.55de88709232">Shop</h2><ul><li><a href="../all-coins/desktop.html" data-string="s.e3251d2982d5">All coins</a></li><li><a href="../category/desktop.html" data-string="s.dc47b706eade">Blue chips</a></li><li><a href="../category/desktop.html" data-string="s.51fbb12cb5a5" data-field="solana.w-foot__in.1" data-rev-field="solana.w-foot__in.1">Layer 1</a></li><li><a href="../category/desktop.html" data-string="s.7456a251e7e4">Memes</a></li><li><a href="../category/desktop.html" data-string="s.560040c54a3b">AI</a></li><li><a href="../category/desktop.html" data-string="s.0ce66d2e3a7f">DeFi</a></li><li><a href="../category/desktop.html" data-string="s.6c4ac5194460">Real-world assets</a></li><li><a href="../category/desktop.html" data-string="s.5e1c26a841b9">Tokenized stocks</a></li><li><a href="../category/desktop.html" data-string="s.e62a001d4037">Gaming and NFT</a></li></ul></div><div><h2 data-string="s.b6aab2d420e8">More categories</h2><ul><li><a href="../category/desktop.html" data-string="s.df6c9e1bb319">Solana</a></li><li><a href="../category/desktop.html" data-string="s.077fe9c54ed5">Base</a></li><li><a href="../category/desktop.html" data-string="s.b0099616af3b">Stablecoins</a></li><li><a href="../category/desktop.html" data-string="s.951d9aa32ba8">Infrastructure</a></li><li><a href="../category/desktop.html" data-string="s.953e3cc73d13">Ethereum</a></li><li><a href="../category/desktop.html" data-string="s.1dc7785de43a">BNB Chain</a></li><li><a href="../category/desktop.html" data-string="s.92602ca134a3">HyperEVM</a></li><li><a href="../category/desktop.html" data-string="s.80c09239623c">Robinhood Chain</a></li></ul></div><div><h2 data-string="s.6825ba06e000">Perps</h2><ul><li><a href="../market-grid/desktop.html" data-string="s.a438b7180dd4">All markets</a></li><li><a href="../perp-tokens/desktop.html" data-string="s.c7371c024ed6">Perp Tokens</a></li><li><a href="../explore/desktop.html" data-string="s.f2ccd7c483a9">Whales</a></li><li><a href="../positions/desktop.html" data-string="s.eb598ed4c617">Your positions</a></li><li><a href="../your-coins/desktop.html" data-string="s.be270ce44592">Shared wallet</a></li><li><a href="../lol/desktop.html" data-string="s.996b207d8657">LOL for traders</a></li></ul></div><div><h2 data-string="s.1dd6a17cb403">How it works</h2><ul><li><a href="../help/desktop.html" data-string="s.ef21e2d3894b">How one order works</a></li><li><a data-preview-label="/fees" role="button" tabindex="0" data-string="s.8caef9130283">Fees and other costs</a></li><li><a data-preview-label="/safety" role="button" tabindex="0" data-string="s.138ae4f7750b">What we check</a></li><li><a href="../lol/desktop.html" data-string="s.791675d3d9f5">How LOL works</a></li><li><a data-preview-label="/help" role="button" tabindex="0" data-string="s.aa3ddab4d749">Questions and answers</a></li></ul></div><div><h2 data-string="s.905cb326c779">You</h2><ul><li><a href="../your-coins/desktop.html" data-string="s.b070997f9867">Your coins</a></li><li><a href="../order-and-receipt/desktop.html" data-string="s.cded093321dd">Orders</a></li><li><a data-preview-label="/wallets" role="button" tabindex="0" data-string="s.98d5a197e598">Wallets</a></li><li><a data-preview-label="/rebalance" role="button" tabindex="0" data-string="s.37d431bd6f2a">Rebalance</a></li><li><a data-preview-label="/settings" role="button" tabindex="0" data-string="s.c7f73bb54d92">Settings</a></li></ul></div><div class="w-foot__end"><div class="w-seg" role="group" aria-label="Light or dark" data-string-aria-label="s.a17b3a7e8f28"><button type="button" aria-pressed="true" data-act="theme" data-a=""><span data-string="s.a0dd9d0cdfd7">Like my device</span></button><button type="button" aria-pressed="false" data-act="theme" data-a="light"><span data-string="s.a36ef8aba229">Light</span></button><button type="button" aria-pressed="false" data-act="theme" data-a="dark"><span data-string="s.ae1ef0143294">Dark</span></button></div><p data-string="s.1d239a18c676">We check whether each coin can be sold, and we say when we could not. We can’t stop a price from falling.</p><p data-string="s.b61ce749fb7c">Demo · No real funds.</p></div></div></footer><div data-is="tray" class="w-trayslot"></div><div data-is="tabs" class="w-tabslot"><nav class="w-tabs" aria-label="Main pages" data-string-aria-label="s.e521978d71a4"><a aria-label="Home" href="../home/desktop.html" data-string-aria-label="s.70f8bb9a8a53"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg><span data-string="s.70f8bb9a8a53">Home</span></a><a aria-label="Shop" href="../all-coins/desktop.html" aria-current="page" data-string-aria-label="s.55de88709232"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-shop"></use></svg><span data-string="s.55de88709232">Shop</span></a><a aria-label="Perps" href="../market-grid/desktop.html" data-string-aria-label="s.6825ba06e000"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-candle"></use></svg><span data-string="s.6825ba06e000">Perps</span></a><a aria-label="Cart" href="../cart/desktop.html" data-string-aria-label="s.44656820495b"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg><span data-string="s.44656820495b">Cart</span></a><a aria-label="Your coins" href="../your-coins/desktop.html" data-string-aria-label="s.b070997f9867"><svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-wallet"></use></svg><span data-string="s.b070997f9867">Your coins</span></a></nav></div><div id="over" data-is="over"></div><p class="w-sr" role="status" aria-live="polite" data-is="live" data-string="s.550999b26eca">You now see the store as: Shopping wallet</p></div>
+
+
+
+
+
+
+
+
+
+</div><dialog id="review48"><strong data-string="s.32e98815c417">Demo preview</strong><p data-string="s.1c15d49975d4">This control is shown for design review. No account is connected and no order will be sent.</p><form method="dialog"><a href="../../index.html" data-string="s.36e42090cbee">All screens</a><button data-string="s.bbfa773e5a63">Close</button></form></dialog><script defer src="../../assets/preview.js"></script></body></html>

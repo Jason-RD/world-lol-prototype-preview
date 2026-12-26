@@ -1,0 +1,37 @@
+{
+  "id": "ticket",
+  "name": "LeverageControl",
+  "source": "components/ticket/LeverageControl.tsx",
+  "replaces": "new",
+  "props": {
+    "cap": "number",
+    "mode?": "Isolated / Cross",
+    "value?": "number"
+  },
+  "states": [
+    "isolated",
+    "cross",
+    "minimum"
+  ],
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Arrows change by one. Home and End reach the bounds. Open margin options before toggling Cross.",
+  "pictures": [
+    "pictures/ticket-index-390-light.png",
+    "pictures/ticket-index-390-dark.png",
+    "pictures/ticket-index-1440-light.png",
+    "pictures/ticket-index-1440-dark.png",
+    "pictures/ticket-states-390-light.png",
+    "pictures/ticket-states-390-dark.png",
+    "pictures/ticket-states-1440-light.png",
+    "pictures/ticket-states-1440-dark.png"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "rev2-bear",
+  "section": "bear",
+  "name": "BEAR",
+  "howToReachIt": "pages/bear/phone.html",
+  "shows": "BEAR · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/bear-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "bear",
+  "route": "/perp-tokens/BEAR",
+  "pictures": [
+    "pictures/bear-default-390-light.png",
+    "pictures/bear-default-390-dark.png",
+    "pictures/bear-default-1440-light.png",
+    "pictures/bear-default-1440-dark.png"
+  ]
+}

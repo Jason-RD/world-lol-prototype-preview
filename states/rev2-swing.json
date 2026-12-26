@@ -1,0 +1,18 @@
+{
+  "id": "rev2-swing",
+  "section": "swing",
+  "name": "BTC · Swing",
+  "howToReachIt": "pages/swing/phone.html",
+  "shows": "BTC · Swing · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/swing-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "swing",
+  "route": "/perps/BTC?mode=swing",
+  "pictures": [
+    "pictures/swing-default-390-light.png",
+    "pictures/swing-default-390-dark.png",
+    "pictures/swing-default-1440-light.png",
+    "pictures/swing-default-1440-dark.png"
+  ]
+}

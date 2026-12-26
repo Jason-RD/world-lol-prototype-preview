@@ -1,6 +1,11 @@
 {
   "id": "all-coins",
-  "route": "#/all",
+  "route": "/all",
+  "path": "/all",
+  "canonical": "/all",
+  "title": "All coins",
+  "owner": "B06",
+  "lane": "B06",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/all-coins/desktop.html",
+  "phone": "pages/all-coins/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/all-coins-default-390-light.png",
+    "pictures/all-coins-default-390-dark.png",
+    "pictures/all-coins-default-1440-light.png",
+    "pictures/all-coins-default-1440-dark.png"
+  ]
 }

@@ -1,0 +1,19 @@
+{
+  "id": "perps-sol",
+  "page": "perps-sol",
+  "section": "Rev2",
+  "name": "SOL · Advanced",
+  "verdict": "changed",
+  "route": "/perps/SOL",
+  "howToReachIt": "pages/perps-sol/phone.html",
+  "shows": "SOL · Advanced",
+  "reason": "New rendered design state.",
+  "picture": "pictures/perps-sol-default-390-light.png",
+  "pictures": [
+    "pictures/perps-sol-default-390-light.png",
+    "pictures/perps-sol-default-390-dark.png",
+    "pictures/perps-sol-default-1440-light.png",
+    "pictures/perps-sol-default-1440-dark.png"
+  ],
+  "hidden": false
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "WM-CHECK",
+    "priority": "P0",
+    "owner": "World Manager",
+    "status": "unverified",
+    "question": "Where is the original design-check.mjs for this revision?",
+    "resolution": "Run the original checker against the full archive and its --part mode against samples/. Keep its output separate from check.py."
+  },
+  {
+    "id": "WM-NAMES",
+    "priority": "P1",
+    "owner": "World Manager",
+    "status": "assumed",
+    "question": "Do the supplied 12 component names match the external registry?",
+    "resolution": "Compare components.json to the registry. Five Lane 42 roles are preserved and seven design components were added."
+  },
+  {
+    "id": "MARK-RIGHTS",
+    "priority": "P1",
+    "owner": "Design",
+    "status": "source-not-supplied",
+    "question": "Which external marks are cleared for redistribution?",
+    "resolution": "Project artwork and original font notices are included. Retain third-party marks for internal review pending the source rights register."
+  },
+  {
+    "id": "QA-DEVICES",
+    "priority": "P2",
+    "owner": "Design QA",
+    "status": "open",
+    "question": "Do the target device browsers match these Chromium captures?",
+    "resolution": "Compare Safari and Android hardware to the 390 and 1440 references. No live integration is implied."
+  },
+  {
+    "id": "perf23",
+    "status": "open",
+    "owner": "Performance QA",
+    "question": "Can Home repaint consistently within 50 ms on the target phone?",
+    "resolution": "Profile the initial timeframe change and first wallet change on hardware. See qa/evidence.json."
+  }
+]

@@ -1,6 +1,11 @@
 {
   "id": "category",
-  "route": "#/c/blue-chips",
+  "route": "/c/blue-chips",
+  "path": "/c/blue-chips",
+  "canonical": "/c/blue-chips",
+  "title": "Blue chips",
+  "owner": "B06",
+  "lane": "B06",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/category/desktop.html",
+  "phone": "pages/category/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/category-default-390-light.png",
+    "pictures/category-default-390-dark.png",
+    "pictures/category-default-1440-light.png",
+    "pictures/category-default-1440-dark.png"
+  ]
 }

@@ -1,0 +1,18 @@
+{
+  "design": "rev2.48",
+  "demoOnly": true,
+  "connectedServices": false,
+  "geoBlock": false,
+  "worldManager": {
+    "officialChecker": "design-check.mjs",
+    "fullRun": "not available",
+    "partRun": "not available"
+  },
+  "local": {
+    "checker": "check.py",
+    "localAudit": "package-audit.mjs",
+    "browserPassed": 24,
+    "browserFailed": 0,
+    "rootTypescriptExit": 0
+  }
+}

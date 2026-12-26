@@ -1,0 +1,33 @@
+{
+  "id": "partial-stop",
+  "route": "/perps/BTC?state=partly-filled",
+  "path": "/perps/BTC?state=partly-filled",
+  "canonical": "/perps/BTC?state=partly-filled",
+  "title": "BTC · Stop pending",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/partial-stop/desktop.html",
+  "phone": "pages/partial-stop/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/partial-stop-default-390-light.png",
+    "pictures/partial-stop-default-390-dark.png",
+    "pictures/partial-stop-default-1440-light.png",
+    "pictures/partial-stop-default-1440-dark.png"
+  ]
+}

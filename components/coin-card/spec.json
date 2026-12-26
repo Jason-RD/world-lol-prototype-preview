@@ -1,19 +1,38 @@
 {
-  "lane": "L1",
-  "render": "store",
-  "actions": [
-    "Add",
-    "Open detail",
-    "Quick View"
-  ],
+  "id": "coin-card",
+  "name": "CoinCard",
+  "source": "components/coin-card/CoinCard.tsx",
+  "replaces": "new",
+  "props": {
+    "symbol": "string",
+    "network": "string",
+    "amount": "string",
+    "logo": "string",
+    "detail?": "string"
+  },
   "states": [
-    "default",
-    "in cart",
-    "view only",
-    "insufficient history"
+    "SOL",
+    "ETH and credit"
   ],
-  "screens": [
-    "pages/home",
-    "pages/category"
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Static line item. The ticker and the network identify the instrument.",
+  "pictures": [
+    "pictures/coin-card-index-390-light.png",
+    "pictures/coin-card-index-390-dark.png",
+    "pictures/coin-card-index-1440-light.png",
+    "pictures/coin-card-index-1440-dark.png",
+    "pictures/coin-card-states-390-light.png",
+    "pictures/coin-card-states-390-dark.png",
+    "pictures/coin-card-states-1440-light.png",
+    "pictures/coin-card-states-1440-dark.png"
   ]
 }

@@ -8,7 +8,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by pace (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "sustain",
@@ -19,7 +21,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by v7 (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "rebound",
@@ -30,7 +34,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by d1 (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "steady",
@@ -41,7 +47,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by d30 (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "float",
@@ -52,7 +60,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by float (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "txbuy",
@@ -63,7 +73,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by buys (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "txsell",
@@ -74,7 +86,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by sells (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "onchain",
@@ -85,7 +99,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by dex (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "lowswing",
@@ -96,7 +112,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by dayAbs (low).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "tight",
@@ -107,7 +125,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by weekAbs (low).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "broad",
@@ -118,7 +138,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by d7 (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "slow",
@@ -129,7 +151,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by turnover (low).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "monthly",
@@ -140,7 +164,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by v30 (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "weekly",
@@ -151,7 +177,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by v7 (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "concentration",
@@ -162,7 +190,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by top10 (low).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "revenue",
@@ -173,7 +203,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by rev30 (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "tvl",
@@ -184,7 +216,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by tvl (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "flow",
@@ -195,7 +229,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by volume (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "up",
@@ -206,7 +242,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by change (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "down",
@@ -217,7 +255,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by change (low).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "range",
@@ -228,7 +268,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by abs (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "pool",
@@ -239,7 +281,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by pool (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "speed",
@@ -250,7 +294,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by pace (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "turn",
@@ -261,7 +307,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by turnover (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "buy",
@@ -272,7 +320,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by flow (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "sell",
@@ -283,7 +333,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by flow (low).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "busy",
@@ -294,7 +346,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by trades (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "big",
@@ -305,7 +359,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by ticket (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "small",
@@ -316,7 +372,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by ticket (low).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "depth",
@@ -327,7 +385,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by depth (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "venues",
@@ -338,7 +398,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by venues (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "holders",
@@ -349,7 +411,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by holders (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "young",
@@ -360,7 +424,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by age (low).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "age",
@@ -371,7 +437,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by age (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "size",
@@ -382,7 +450,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by mcap (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "smallcap",
@@ -393,7 +463,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by mcap (low).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "base",
@@ -404,7 +476,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by abs (low).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "yesterday",
@@ -415,7 +489,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by d1 (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "week",
@@ -426,7 +502,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by d7 (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "month",
@@ -437,7 +515,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by d30 (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "swing",
@@ -448,7 +528,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by gap (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "weight",
@@ -459,7 +541,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by backing (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "accel",
@@ -470,7 +554,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by trend (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "fdv",
@@ -481,7 +567,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by fdv (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "multi",
@@ -492,7 +580,9 @@
     "minCoins": 3,
     "maxCoins": 10,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B06",
+    "sub": "Rank eligible observations by chains (high).",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-change0",
@@ -503,7 +593,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible change lag 0 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-range0",
@@ -514,7 +606,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible range lag 0 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-draw0",
@@ -525,7 +619,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible draw lag 0 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-bounce0",
@@ -536,7 +632,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible bounce lag 0 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-activity0",
@@ -547,7 +645,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible activity lag 0 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-change1",
@@ -558,7 +658,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible change lag 1 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-range1",
@@ -569,7 +671,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible range lag 1 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-draw1",
@@ -580,7 +684,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible draw lag 1 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-bounce1",
@@ -591,7 +697,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible bounce lag 1 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-activity1",
@@ -602,7 +710,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible activity lag 1 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-change2",
@@ -613,7 +723,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible change lag 2 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-range2",
@@ -624,7 +736,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible range lag 2 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-draw2",
@@ -635,7 +749,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible draw lag 2 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-bounce2",
@@ -646,7 +762,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible bounce lag 2 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-activity2",
@@ -657,7 +775,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible activity lag 2 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-change3",
@@ -668,7 +788,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible change lag 3 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-range3",
@@ -679,7 +801,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible range lag 3 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-draw3",
@@ -690,7 +814,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible draw lag 3 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-bounce3",
@@ -701,7 +827,9 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible bounce lag 3 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
   },
   {
     "id": "nav-activity3",
@@ -712,6 +840,21 @@
     "minCoins": 3,
     "maxCoins": 6,
     "whenEmpty": "Hide below three",
-    "lane": "L6"
+    "lane": "B03",
+    "sub": "Rank eligible activity lag 3 observations for the selected window.",
+    "dedupe": "canonical asset ID within each row"
+  },
+  {
+    "id": "wallet-solana-fallback",
+    "title": "Two holdings + a Solana pick",
+    "sub": "Add the leading eligible trend when a wallet yields two spot choices.",
+    "why": "The first qualifying unowned Solana coin completes the three-coin pack.",
+    "filter": "Source positions, active holdings, cart IDs, stables, non-spot and blocked routes excluded. Check room and depth before adding.",
+    "sortBy": "breakout",
+    "minCoins": 1,
+    "maxCoins": 1,
+    "dedupe": "canonical asset ID plus normalized symbol",
+    "whenEmpty": "Suppress the incomplete pack",
+    "lane": "B03"
   }
 ]

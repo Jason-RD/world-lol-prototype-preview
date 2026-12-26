@@ -1,6 +1,11 @@
 {
   "id": "your-coins",
-  "route": "#/portfolio",
+  "route": "/portfolio",
+  "path": "/portfolio",
+  "canonical": "/portfolio",
+  "title": "Portfolio",
+  "owner": "B01",
+  "lane": "B01",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/your-coins/desktop.html",
+  "phone": "pages/your-coins/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Views",
+  "pictures": [
+    "pictures/your-coins-default-390-light.png",
+    "pictures/your-coins-default-390-dark.png",
+    "pictures/your-coins-default-1440-light.png",
+    "pictures/your-coins-default-1440-dark.png"
+  ]
 }

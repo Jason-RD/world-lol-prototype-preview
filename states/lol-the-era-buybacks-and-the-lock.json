@@ -1,0 +1,19 @@
+{
+  "id": "lol-the-era-buybacks-and-the-lock",
+  "section": "Yours",
+  "name": "Lol",
+  "howToReachIt": "pages/lol/phone.html",
+  "shows": "Lol · Lane 48 design reference.",
+  "verdict": "changed",
+  "reason": "Updated for the Lane 48 design review.",
+  "baseline": "changed",
+  "picture": "pictures/lol-default-390-light.png",
+  "page": "lol",
+  "route": "/lol",
+  "pictures": [
+    "pictures/lol-default-390-light.png",
+    "pictures/lol-default-390-dark.png",
+    "pictures/lol-default-1440-light.png",
+    "pictures/lol-default-1440-dark.png"
+  ]
+}

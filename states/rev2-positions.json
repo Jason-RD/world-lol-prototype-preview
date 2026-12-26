@@ -1,0 +1,18 @@
+{
+  "id": "rev2-positions",
+  "section": "positions",
+  "name": "BTC · Open orders",
+  "howToReachIt": "pages/positions/phone.html",
+  "shows": "BTC · Open orders · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/positions-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "positions",
+  "route": "/perps/BTC?tab=orders",
+  "pictures": [
+    "pictures/positions-default-390-light.png",
+    "pictures/positions-default-390-dark.png",
+    "pictures/positions-default-1440-light.png",
+    "pictures/positions-default-1440-dark.png"
+  ]
+}

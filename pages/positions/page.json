@@ -1,0 +1,33 @@
+{
+  "id": "positions",
+  "route": "/perps/BTC?tab=orders",
+  "path": "/perps/BTC?tab=orders",
+  "canonical": "/perps/BTC?tab=orders",
+  "title": "BTC · Open orders",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/positions/desktop.html",
+  "phone": "pages/positions/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/positions-default-390-light.png",
+    "pictures/positions-default-390-dark.png",
+    "pictures/positions-default-1440-light.png",
+    "pictures/positions-default-1440-dark.png"
+  ]
+}

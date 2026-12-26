@@ -1,0 +1,19 @@
+{
+  "id": "perps-link",
+  "page": "perps-link",
+  "section": "Rev2",
+  "name": "LINK · Advanced",
+  "verdict": "changed",
+  "route": "/perps/LINK",
+  "howToReachIt": "pages/perps-link/phone.html",
+  "shows": "LINK · Advanced",
+  "reason": "New rendered design state.",
+  "picture": "pictures/perps-link-default-390-light.png",
+  "pictures": [
+    "pictures/perps-link-default-390-light.png",
+    "pictures/perps-link-default-390-dark.png",
+    "pictures/perps-link-default-1440-light.png",
+    "pictures/perps-link-default-1440-dark.png"
+  ],
+  "hidden": false
+}

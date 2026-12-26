@@ -1,0 +1,18 @@
+{
+  "id": "rev2-perp-grid",
+  "section": "market-grid",
+  "name": "Perp markets",
+  "shows": "Perp markets · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/market-grid-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "howToReachIt": "pages/market-grid/phone.html",
+  "page": "market-grid",
+  "route": "/perps",
+  "pictures": [
+    "pictures/market-grid-default-390-light.png",
+    "pictures/market-grid-default-390-dark.png",
+    "pictures/market-grid-default-1440-light.png",
+    "pictures/market-grid-default-1440-dark.png"
+  ]
+}

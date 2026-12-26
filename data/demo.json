@@ -1,0 +1,47 @@
+{
+  "mode": "Demo",
+  "currency": "USD",
+  "snapshot": "Lane 42 cart / checkout",
+  "wallet": {
+    "available": "4140.00",
+    "spot": "1727.59",
+    "perpTokens": "0.00",
+    "perpMargin": "0.00",
+    "equity": "5867.59"
+  },
+  "mixedCart": {
+    "amount": "100.00",
+    "fee": "0.25",
+    "network": "0.17",
+    "bridge": "0.36",
+    "reserve": "0.50",
+    "pay": "101.28",
+    "availableAfter": "4038.72",
+    "demoLOL": "31.25"
+  },
+  "pack": {
+    "coins": [
+      "SOL",
+      "JUP",
+      "PUMP"
+    ],
+    "amounts": [
+      "50.00",
+      "25.00",
+      "25.00"
+    ],
+    "shop": "0.25",
+    "network": "0.03",
+    "pay": "100.28",
+    "availableAfter": "4039.72"
+  },
+  "fee": {
+    "ensembleShopPct": "0.25",
+    "ensembleDepositPct": "0.10",
+    "ensembleWithdrawalPct": "0.30",
+    "ensembleMultiplier": 2,
+    "builderPct": "0.10",
+    "builderUnits": 100,
+    "era1DemoLOLPerFeeDollar": 100
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "fees",
+  "name": "FeeBreakdown",
+  "source": "components/fees/FeeBreakdown.tsx",
+  "replaces": "new",
+  "props": {
+    "side": "deposit / withdrawal",
+    "amount": "string",
+    "shop": "string",
+    "external": "string",
+    "credit": "string"
+  },
+  "states": [
+    "deposit",
+    "withdrawal"
+  ],
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Read charge labels and values in definition-list order.",
+  "pictures": [
+    "pictures/fees-index-390-light.png",
+    "pictures/fees-index-390-dark.png",
+    "pictures/fees-index-1440-light.png",
+    "pictures/fees-index-1440-dark.png",
+    "pictures/fees-states-390-light.png",
+    "pictures/fees-states-390-dark.png",
+    "pictures/fees-states-1440-light.png",
+    "pictures/fees-states-1440-dark.png"
+  ]
+}

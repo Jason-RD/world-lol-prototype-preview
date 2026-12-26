@@ -1,9 +1,0 @@
-page.goto: Page crashed
-Call log:
-[2m  - navigating to "file:///workspace/library-files/temporary-pass19-CtEApPKR/w/p/pages/home/phone.html", waiting until "load"[22m
-
-    at /workspace/library-files/temporary-pass19-CtEApPKR/w/p/evidence/switch.cjs:8:10 {
-  log: [
-    '  - navigating to "file:///workspace/library-files/temporary-pass19-CtEApPKR/w/p/pages/home/phone.html", waiting until "load"'
-  ]
-}

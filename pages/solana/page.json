@@ -1,0 +1,33 @@
+{
+  "id": "solana",
+  "route": "/coin/solana",
+  "path": "/coin/solana",
+  "canonical": "/coin/solana",
+  "title": "Solana",
+  "owner": "B05",
+  "lane": "B05",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/solana/desktop.html",
+  "phone": "pages/solana/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/solana-default-390-light.png",
+    "pictures/solana-default-390-dark.png",
+    "pictures/solana-default-1440-light.png",
+    "pictures/solana-default-1440-dark.png"
+  ]
+}

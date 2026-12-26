@@ -1,0 +1,20 @@
+/* Keep a solid backing if gradients or later tile paint styles are unavailable. */
+.wl .w-tile.s-token{--base48:var(--cobalt48);--pi:white!important;--ink:white;--muted:white;--lu:white;--ld:white;background-color:var(--base48)!important;background-image:linear-gradient(130deg,rgba(255,255,255,.04),rgba(0,0,0,.27))!important;color:white!important}
+.wl .w-tile.s-token.w-paint--indigo{--base48:var(--grape48)}
+.wl .w-tile.s-token.w-paint--sun{--base48:var(--sun48)}
+.wl .w-tile.s-token.w-paint--graphite{--base48:var(--inkcard48)}
+.wl .w-tile.s-token.w-paint--sky{--base48:var(--sky48)}
+.wl .w-tile.s-token.w-paint--plum{--base48:var(--plum48)}
+.wl .s-token :is(.s-id,.s-nav,.s-symbol,.nav-marks,.pt-size,.s-ref),.wl .s-token :is(.s-id,.nav-marks,.pt-size) *{color:white!important;opacity:1!important}
+.wl .s-token .w-spark__l{stroke:white!important}
+.wl .s-token .p-plus{background:white!important;color:var(--base48)!important}
+.wl .s-token .w-tile__look{background:transparent!important}
+.wl .w-row--ptoks,.wl .s-token{content-visibility:visible!important}
+.fee-note48{font:630 14px/1.48 Figtree,sans-serif;display:block;color:var(--ink48);background:var(--wash48);border-radius:14px;padding:13px 16px;margin:12px 0}
+.fee-note48 a{color:var(--down48);font-weight:750;text-decoration:underline}
+#review48{color:var(--ink48);background:var(--sheet48);border:none;border-radius:20px;font:16px/1.5 Figtree,sans-serif;padding:24px;max-width:min(370px,85vw)}
+#review48::backdrop{background:rgba(15,12,24,.48)}#review48 a,#review48 button{font:inherit;color:var(--down48);font-weight:800;margin-right:15px}
+.wl a[data-preview-label]{cursor:pointer}
+.wl .w-walletbtn{white-space:nowrap}
+:root[data-theme=dark] .wl img[src$="world-lol-wordmark-light.svg"]{content:url(brand/world-lol-wordmark-dark.svg)}
+

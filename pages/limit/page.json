@@ -1,0 +1,33 @@
+{
+  "id": "limit",
+  "route": "/perps/BTC?type=limit",
+  "path": "/perps/BTC?type=limit",
+  "canonical": "/perps/BTC?type=limit",
+  "title": "BTC · Limit",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/limit/desktop.html",
+  "phone": "pages/limit/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/limit-default-390-light.png",
+    "pictures/limit-default-390-dark.png",
+    "pictures/limit-default-1440-light.png",
+    "pictures/limit-default-1440-dark.png"
+  ]
+}

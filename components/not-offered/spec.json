@@ -1,0 +1,35 @@
+{
+  "id": "not-offered",
+  "name": "NotOffered",
+  "source": "components/not-offered/NotOffered.tsx",
+  "replaces": "new",
+  "props": {
+    "product": "Perps / Perp Tokens",
+    "spotHref": "string"
+  },
+  "states": [
+    "Perps",
+    "Perp Tokens"
+  ],
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Only a hidden design specimen. Enter follows the Spot link.",
+  "pictures": [
+    "pictures/not-offered-index-390-light.png",
+    "pictures/not-offered-index-390-dark.png",
+    "pictures/not-offered-index-1440-light.png",
+    "pictures/not-offered-index-1440-dark.png",
+    "pictures/not-offered-states-390-light.png",
+    "pictures/not-offered-states-390-dark.png",
+    "pictures/not-offered-states-1440-light.png",
+    "pictures/not-offered-states-1440-dark.png"
+  ]
+}

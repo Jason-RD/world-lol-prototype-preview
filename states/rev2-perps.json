@@ -1,0 +1,18 @@
+{
+  "id": "rev2-perps",
+  "section": "perps",
+  "name": "BTC · Advanced",
+  "howToReachIt": "pages/perps/phone.html",
+  "shows": "BTC · Advanced · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/perps-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "perps",
+  "route": "/perps/BTC",
+  "pictures": [
+    "pictures/perps-default-390-light.png",
+    "pictures/perps-default-390-dark.png",
+    "pictures/perps-default-1440-light.png",
+    "pictures/perps-default-1440-dark.png"
+  ]
+}

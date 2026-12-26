@@ -2,7 +2,7 @@
 // action and search input while the application loads. Existing carts, themes,
 // deep links and personalized visits boot immediately.
 (()=>{
-  const entries=["data/coins.js","data/lines-0.js","data/facts.js","data/rooms.js","js/formula.js","js/core.js"];
+  const entries=["marks.js","data/coins.js","data/lines-0.js","data/facts.js","data/rooms.js","js/formula.js","js/core.js"];
   let loading,complete=false, pending=[],input='',focus=false,enter=false;
   const win=window, d=document;
   d.body.dataset.page='home';
@@ -30,7 +30,7 @@
       delete d.documentElement.dataset.wait;
       const msg=d.createElement('div');
       msg.setAttribute('role','alert');
-      msg.innerHTML='Demo could not finish loading. <a href="/store-app.html">Reopen the store</a>';
+      msg.innerHTML='Demo could not finish loading. <a href="index.html">Reopen the store</a>';
       d.getElementById('main').prepend(msg);
     });
     return loading;

@@ -1,6 +1,11 @@
 {
   "id": "perps",
-  "route": "#/perps",
+  "route": "/perps/BTC",
+  "path": "/perps/BTC",
+  "canonical": "/perps/BTC",
+  "title": "BTC · Advanced",
+  "owner": "B04",
+  "lane": "B04",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/perps/desktop.html",
+  "phone": "pages/perps/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/perps-default-390-light.png",
+    "pictures/perps-default-390-dark.png",
+    "pictures/perps-default-1440-light.png",
+    "pictures/perps-default-1440-dark.png"
+  ]
 }

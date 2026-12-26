@@ -1,23 +1,22 @@
-# world.lol · Round 4 · Pass 19 candidate
+# world.lol · Round 4 · Pass 23
 
-Extract the entire folder. Open [Phone](pages/home/phone.html) or [Desktop](pages/home/desktop.html) with the assets alongside them. For the HTTP demo run `node start-demo.mjs` from the package root using Node 24.12+ and follow the local address printed in the terminal. Keep the default Demo feed. No credentials are needed. No real funds move.
+Extract the ZIP before opening **index.html**. Choose **Open interactive Demo** for the full shop or **Explore Perps** for the grid. The other links are individual design references. The shop works offline in a current Chromium browser. Use the same tab for Home, Perps, Perp Tokens and the cart. Amounts, positions, quotes and confirmations belong to the selected Demo profile. Nothing signs, broadcasts or moves real funds.
 
-## Five paths to try
+## Review the storefront
 
-1. Tap **Demo**, select a wallet, and read the picks above Market. Swipe Popular sideways. Change wallets and check the first three cards. Perp Tokens is third and packs fourth when these products are allowed.
-2. Open [ONDO](pages/home/phone.html#/coin/ondo-finance). On the phone expand **Top-Holder Pulse**, then **Holder map**. Select a rank to open its balance, use Back and select a transfer arrow for the explorer record. The written lists below the graph offer the same targets. An explorer link needs an internet connection.
-3. Start on [HYPE](pages/home/desktop.html#/coin/hyperliquid). WHYPE on HyperEVM and native HYPE have separate observations. The [six-chain board](pages/home/desktop.html#/wallet/leaderboard/all) sorts sampled shares and links to their sources. Every number describes a particular snapshot.
-4. Open [Perps](pages/home/phone.html#/perps) → **BTC trading desk** → **Leaderboard**. Select a trader with a position. Copying fills in a ticket. Only the separate practice order action executes it. The ticket, positions, history, trader ranking and six Ensemble instruments share the desk session. [Perp Tokens](pages/home/phone.html#/perp-tokens/VOL/) offers a direct Demo purchase and a separate store cart action.
-5. For a store order pick the funded buyer and search `sol 100, eth, wif 25`. Add the list, review the route, then simulate the signatures. The practice order estimates 56.25 LOL. The store wallet pays for the cart. No desk cash is transferred.
+- The regular entry opens the chart-first shop. The preloaded test entries are **pages/home/phone.html** and **pages/home/desktop.html**. Use a 390 × 844 or 1440 × 900 viewport. The interface follows the device theme.
+- In the Demo menu, pick the funded buyer. Check the third and fourth shelves. Open a Perp Token, choose an amount and check the two fees. Only the shop fee generates LOL.
+- Open **Perps** for the tiled grid. Try **Volume spikes**, then open BTC. Change Day to Swing, try the indicator controls, and use the market selector. Replay moves the historical chart only. The preview never submits on market selection.
+- To inspect the partial-fill notice, open **store/index.html** and append `#/perps/BTC?state=partial`. The notice is an illustrative design state. Dismiss it to continue viewing BTC. The chart remains visible.
+- For the pack with a third Solana coin, use `#/wallet/solana/demo-wif-demo-whale`. For a sourced wallet network use `#/coin/ondo-finance`, expand **Top wallets & network**, then select a holder. Each observation has its own snapshot date. No live customer accounts are read.
+- Perps and Perp Tokens are enabled. Regional screens are dormant. For an isolated visual test, set `window.WORLD_FEATURES={productGate:true}` and `window.WL22={country:'US'}` in DevTools, then navigate between `#/perps` and `#/perps/tokens`. Reload to restore the default. This is a preview flag, not a deployment decision.
 
-## What the balances mean
+## World Manager sample
 
-The BTC desk keeps an independent practice account for positions, funding, liquidation and fills. The store wallet is the selected shopper’s spot and multi-chain checkout balance. Switching demo personas keeps the desk account. The legacy Markets simulator has its own quotes and reset controls. Combining the amounts would count practice collateral twice. Do not fund any of these surfaces. Buying and actual wallet connection remain closed.
+**PerpsDesk.tsx**, **perps.html**, **perps-390.png**, **perps-1440.png** and **field-map.json** for the partial review are under **samples/** with their own README. Submit that folder’s six files together. The similarly named root files describe the annotated design set. The standalone sample uses the smaller, recorded Lane 47 v3 fixture. Its wallet is a read-only prop. It does not mutate the full storefront's Demo profile. Open **index.html** for the integrated experience.
 
-## Review and engineering
+The component takes a typed snapshot and initialPath. The JSON in perps.html supplies the example props. Use React and lucide-react in the host, or open the supplied HTML without installing anything. The grid precedes all scripts. BTC includes the partial fill and Details view. The hidden component variants require both geoBlockEnabled and notOffered.
 
-- [Pass 19 test report](Pass19-TEST-REPORT.md) · [Limits and open items](Pass19-OPEN-ITEMS.md) · [What changed](CHANGES.md)
-- [Baseline and browser evidence](evidence/19/) · [Initial resources](evidence/checks/initial-bytes.json)
-- [Cross Communicator kit](prod-kit/README.md) · [Lane handoff](engineering/18-LANE-INTEGRATION-AND-DELTA-SPEC.md)
-- Earlier acceptance scripts, screenshots, agreements and reports are historical. The new UI and service rules below take precedence over those materials.
-- Verify shipment integrity before installing packages. Run `sha256sum --check --quiet SHA256SUMS.txt`, `python3 check.py` and `python3 evidence/verify-delivery.py` in the extracted root. The structural verdict covers the local design package. Publication and live trading require separate approval.
+The design handoff covers 37 routes including two hidden variants. Use ?review=1 on either Home entry to stay in the annotated design. The checksum list covers every file except itself and manifest.json. The manifest includes SHA256SUMS.txt.
+
+Read **TEST-REPORT.md** for measured results. The official design-check.mjs was unavailable. The included local checks cannot certify a World Manager pass.

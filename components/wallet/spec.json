@@ -1,0 +1,37 @@
+{
+  "id": "wallet",
+  "name": "WalletSummary",
+  "source": "components/wallet/WalletSummary.tsx",
+  "replaces": "new",
+  "props": {
+    "available": "string",
+    "equity": "string",
+    "after?": "string"
+  },
+  "states": [
+    "available",
+    "mixed checkout",
+    "spot pack"
+  ],
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Read-only summary. Values have visible text labels.",
+  "pictures": [
+    "pictures/wallet-index-390-light.png",
+    "pictures/wallet-index-390-dark.png",
+    "pictures/wallet-index-1440-light.png",
+    "pictures/wallet-index-1440-dark.png",
+    "pictures/wallet-states-390-light.png",
+    "pictures/wallet-states-390-dark.png",
+    "pictures/wallet-states-1440-light.png",
+    "pictures/wallet-states-1440-dark.png"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "rev2-ivol",
+  "section": "ivol",
+  "name": "iVOL",
+  "howToReachIt": "pages/ivol/phone.html",
+  "shows": "iVOL · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/ivol-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "ivol",
+  "route": "/perp-tokens/iVOL",
+  "pictures": [
+    "pictures/ivol-default-390-light.png",
+    "pictures/ivol-default-390-dark.png",
+    "pictures/ivol-default-1440-light.png",
+    "pictures/ivol-default-1440-dark.png"
+  ]
+}

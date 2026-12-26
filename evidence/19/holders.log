@@ -1,9 +1,0 @@
-{
-  maps: 65,
-  profiles: 1260,
-  balances: 1490,
-  transactions: 295,
-  byKind: { direct: 33, shared: 44, external: 230 }
-}
-Replayed every balance and directed link
-exit 0

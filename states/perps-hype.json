@@ -1,0 +1,19 @@
+{
+  "id": "perps-hype",
+  "page": "perps-hype",
+  "section": "Rev2",
+  "name": "HYPE · Advanced",
+  "verdict": "changed",
+  "route": "/perps/HYPE",
+  "howToReachIt": "pages/perps-hype/phone.html",
+  "shows": "HYPE · Advanced",
+  "reason": "New rendered design state.",
+  "picture": "pictures/perps-hype-default-390-light.png",
+  "pictures": [
+    "pictures/perps-hype-default-390-light.png",
+    "pictures/perps-hype-default-390-dark.png",
+    "pictures/perps-hype-default-1440-light.png",
+    "pictures/perps-hype-default-1440-dark.png"
+  ],
+  "hidden": false
+}

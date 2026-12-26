@@ -1,0 +1,18 @@
+{
+  "id": "rev2-perp-tokens",
+  "section": "perp-tokens",
+  "name": "Perp Tokens",
+  "howToReachIt": "pages/perp-tokens/phone.html",
+  "shows": "Perp Tokens · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/perp-tokens-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "perp-tokens",
+  "route": "/perp-tokens",
+  "pictures": [
+    "pictures/perp-tokens-default-390-light.png",
+    "pictures/perp-tokens-default-390-dark.png",
+    "pictures/perp-tokens-default-1440-light.png",
+    "pictures/perp-tokens-default-1440-dark.png"
+  ]
+}

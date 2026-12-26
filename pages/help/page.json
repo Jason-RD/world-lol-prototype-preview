@@ -1,6 +1,11 @@
 {
   "id": "help",
-  "route": "#/how",
+  "route": "/how",
+  "path": "/how",
+  "canonical": "/how",
+  "title": "Help",
+  "owner": "B08",
+  "lane": "B08",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/help/desktop.html",
+  "phone": "pages/help/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/help-default-390-light.png",
+    "pictures/help-default-390-dark.png",
+    "pictures/help-default-1440-light.png",
+    "pictures/help-default-1440-dark.png"
+  ]
 }

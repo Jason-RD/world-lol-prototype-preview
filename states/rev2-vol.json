@@ -1,0 +1,18 @@
+{
+  "id": "rev2-vol",
+  "section": "vol",
+  "name": "VOL",
+  "howToReachIt": "pages/vol/phone.html",
+  "shows": "VOL · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/vol-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "vol",
+  "route": "/perp-tokens/VOL",
+  "pictures": [
+    "pictures/vol-default-390-light.png",
+    "pictures/vol-default-390-dark.png",
+    "pictures/vol-default-1440-light.png",
+    "pictures/vol-default-1440-dark.png"
+  ]
+}

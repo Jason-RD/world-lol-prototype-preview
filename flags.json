@@ -1,0 +1,13 @@
+{
+  "perps": true,
+  "perpTokens": true,
+  "geoBlock": false,
+  "requireCompletedBuildAndTests": true,
+  "requireJasonActivation": true,
+  "mode": "Demo",
+  "defaultMarketView": "grid",
+  "defaultMarket": "BTC",
+  "defaultMargin": "isolated",
+  "startLeverage": 5,
+  "geoBlockEnabled": false
+}

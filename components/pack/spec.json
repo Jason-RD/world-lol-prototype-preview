@@ -1,0 +1,37 @@
+{
+  "id": "pack",
+  "name": "PackCard",
+  "source": "components/pack/PackCard.tsx",
+  "replaces": "new",
+  "props": {
+    "lines": "readonly {symbol:string,amount:string}[]",
+    "total": "string",
+    "href": "string",
+    "autoFilled?": "boolean"
+  },
+  "states": [
+    "automatic third pick",
+    "three supplied picks"
+  ],
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Enter opens a fixed cart preview.",
+  "pictures": [
+    "pictures/pack-index-390-light.png",
+    "pictures/pack-index-390-dark.png",
+    "pictures/pack-index-1440-light.png",
+    "pictures/pack-index-1440-dark.png",
+    "pictures/pack-states-390-light.png",
+    "pictures/pack-states-390-dark.png",
+    "pictures/pack-states-1440-light.png",
+    "pictures/pack-states-1440-dark.png"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "pack-checkout",
+  "route": "/checkout?example=pack",
+  "path": "/checkout?example=pack",
+  "canonical": "/checkout?example=pack",
+  "title": "Spot pack checkout",
+  "owner": "B02",
+  "lane": "B02",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/pack-checkout/desktop.html",
+  "phone": "pages/pack-checkout/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Views",
+  "pictures": [
+    "pictures/pack-checkout-default-390-light.png",
+    "pictures/pack-checkout-default-390-dark.png",
+    "pictures/pack-checkout-default-1440-light.png",
+    "pictures/pack-checkout-default-1440-dark.png"
+  ]
+}

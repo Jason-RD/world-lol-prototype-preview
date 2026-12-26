@@ -1,0 +1,18 @@
+{
+  "id": "rev2-solana",
+  "section": "solana",
+  "name": "Solana",
+  "howToReachIt": "pages/solana/phone.html",
+  "shows": "Solana · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/solana-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "solana",
+  "route": "/coin/solana",
+  "pictures": [
+    "pictures/solana-default-390-light.png",
+    "pictures/solana-default-390-dark.png",
+    "pictures/solana-default-1440-light.png",
+    "pictures/solana-default-1440-dark.png"
+  ]
+}

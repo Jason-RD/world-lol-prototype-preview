@@ -1,45 +1,49 @@
-# Changes from Pass 18
+# Pass 23
 
-The starting point is the verified Pass 18 ZIP. See `evidence/19/before.log` for observations on the running build before editing.
+Merged the interactive Pass 22 shop with the Lane 38, 41, 43, 44, 45 and 46 design changes. Added the annotated screen directory and preserved the six-file partial submission under samples/. See DECISIONS.md and TEST-REPORT.md for scope and verification.
 
-| Finding | Previous behavior | Pass 19 |
+# Lane 42 to Lane 48
+
+The package root now holds the review files directly. It contains a design library and representative HTML. The previous application runtime, execution services, simulated ledger and provider connections are excluded.
+
+| Page | Canonical review route | Delivery |
 |---|---|---|
-| Fair launch | Insider language conflicted with the unlock rule. | The requested sentence is verbatim in `source/src/lazy/lol.js`. The neighboring text distinguishes the locked starting pool and the restricted half of each daily unlock, as specified in the Dec 23 kit's LOL rules and `source/src/lazy/ledger.js`. |
-| Wrapper data | The source was identified but an unrelated concentration summary appeared above it on BTC and ETH. | `intel.js` and `coin.js` retain the named, sourced WBTC, WETH and WSOL observations. No native inference, concentration badge or simulated seller row on these real token pages. |
-| Historical views | The market wording was already neutral. The simulator selected the longest window. | `simulator.js` and the separate BTC desk show 24H first. Four equal controls select the history. Historical NAV is labelled by window. The BTC, ETH, SOL and HYPE product descriptions remain factual. |
-| Capacity | Full-wallet presets exceeded the vault limit outside the VOL hedge. | `vol-policy.mjs`, `money.js`, `cart.js`, `shop.js`, `ptok.js` and `checkout.js` enforce limits before and after adding. The desk validates purchases in `prod-kit/perps/backend`. A stale cart must be corrected before continuing. |
-| Leaderboards | Weekly examples displayed unapproved awards. | `gc-view.js`, `godcandle.js`, `perps-service.js` and the practice desk use trading activity. Fee rebates remain separate. |
-| Logos | Wallet CSS shrank a whole 4×4 image sheet inside one frame. | `zzzzz15.css` constrains the 32 px frame and leaves its 128 px sheet at the intended scale. The ten rendered cells are recorded for each viewport and theme. |
-| Pack | The button advertised only the principal. | `Shop 3 of their coins` uses the quote for the merged basket. The visible total includes any reserve. The quoted total may change with funding, wallet or cart contents. Only eligible coins enter the order. |
-| Confirmation | Bottom notices obscured information. | Top, nonblocking notices in the storefront, quick practice and integrated desk clear after six seconds. |
-| Home | Additional chart insertion and a redundant rail scan on the next frame. | Synchronous chart fragments, cached paths for immutable input series and keyed nodes preserve the actual twelve charts and scroll position reset. |
+| all-coins | `/all` | Adapted Lane 42 initial markup with local presentation controls |
+| bear | `/perp-tokens/BEAR` | Adapted Lane 42 initial markup with local presentation controls |
+| cart | `/cart` | Adapted Lane 42 initial markup with local presentation controls |
+| category | `/c/blue-chips` | Adapted Lane 42 initial markup with local presentation controls |
+| checkout | `/checkout` | Adapted Lane 42 initial markup with local presentation controls |
+| coin | `/coin/ethereum` | Adapted Lane 42 initial markup with local presentation controls |
+| explore | `/perps/explore` | Adapted Lane 42 initial markup with local presentation controls |
+| help | `/how` | Adapted Lane 42 initial markup with local presentation controls |
+| home | `/` | Adapted Lane 42 initial markup with local presentation controls |
+| ivol | `/perp-tokens/iVOL` | Adapted Lane 42 initial markup with local presentation controls |
+| limit | `/perps/BTC?type=limit` | Typed React and rendered HTML |
+| lol | `/lol` | Adapted Lane 42 initial markup with local presentation controls |
+| markets | `/perps/markets` | Typed React and rendered HTML |
+| order-and-receipt | `/orders` | Adapted Lane 42 initial markup with local presentation controls |
+| perp-tokens | `/perp-tokens` | Adapted Lane 42 initial markup with local presentation controls |
+| perps | `/perps/BTC` | Typed React and rendered HTML |
+| positions | `/perps/BTC?tab=orders` | Typed React and rendered HTML |
+| search | `/search?q=eth` | Adapted Lane 42 initial markup with local presentation controls |
+| solana | `/coin/solana` | Adapted Lane 42 initial markup with local presentation controls |
+| swing | `/perps/BTC?mode=swing` | Typed React and rendered HTML |
+| vol | `/perp-tokens/VOL` | Adapted Lane 42 initial markup with local presentation controls |
+| wallet-pack | `/wallet/solana/demo-sol-demo-whale` | Adapted Lane 42 initial markup with local presentation controls |
+| your-coins | `/portfolio` | Typed React and rendered HTML |
+| market-grid | `/perps` | Typed React and rendered HTML |
+| partial-stop | `/perps/BTC?state=partly-filled` | Typed React and rendered HTML |
+| perps-eth | `/perps/ETH` | Typed React and rendered HTML |
+| perps-hype | `/perps/HYPE` | Typed React and rendered HTML |
+| perps-sol | `/perps/SOL` | Typed React and rendered HTML |
+| perps-xrp | `/perps/XRP` | Typed React and rendered HTML |
+| perps-doge | `/perps/DOGE` | Typed React and rendered HTML |
+| perps-link | `/perps/LINK` | Typed React and rendered HTML |
+| perps-sui | `/perps/SUI` | Typed React and rendered HTML |
+| pack-cart | `/cart?example=pack` | Typed React and rendered HTML |
+| pack-checkout | `/checkout?example=pack` | Typed React and rendered HTML |
+| fees | `/perp-tokens/fees` | Typed React and rendered HTML |
+| not-offered-perps | `/perps?state=not-offered` | Hidden specimen only |
+| not-offered-tokens | `/perp-tokens?state=not-offered` | Hidden specimen only |
 
-## Snapshot order limits
-
-For each active Ensemble token, round the 10% limit **down** to whole $10 steps. Subtract outstanding use and cart reservations before offering another add. A remaining amount below $10 cannot be added. The figures below are before deductions. The live production host needs current provider capacity.
-
-| Token | Dec 25 size | Limit |
-|---|---:|---:|
-| VOL | $76,437.24 | $7,640 |
-| iVOL | $28,878.90 | $2,880 |
-| BULL | $38,777.20 | $3,870 |
-| BEAR | $22,129.59 | $2,210 |
-| iBULL | $53,094.56 | $5,300 |
-| iBEAR | $25,108.69 | $2,510 |
-
-The brief used the displayed $28.9K. The actual iVOL record permits $2,887.89 before rounding. Offering $2,890 would exceed that by $2.11.
-
----
-
-# Changes from the Pass 17 master
-
-| Surface | What changed | Files |
-|---|---|---|
-| Token and wallet | Lane 5 replay, UTC source lines, distinct wrapper and native reads, selectable balances, transfer drill-down, labeled address filter, six-chain rankings, exact amounts and source-aware wallet navigation | source/src/shared/atlas18.js, atlas17.js, source/src/lazy/intel.js, source/css/zzzzzz18.css |
-| Home | The initial core uses the existing symbol sheet. Fully diluted valuations load on demand, repeated pool-age fields use a lossless sentinel and the frame helper is minified. The served guest entry derives the first four shelves and retina marks from this store. Scrolling, searching, opening a control or any saved session activates the full catalog. | source/tools/build.mjs, home.mjs, intent.js, engineering/frame-source.js |
-| Wallet switch | Blur the picker before removing its focused node, reuse the Popular rail, avoid an unneeded header measurement and commit the first three full tiles immediately. The remaining cards have working names, prices, links and add controls at commit and gain full charts on the next animation frame. Check the second timing column before drawing conclusions about paint. | source/src/core/state.js, nav.js, tile.js, pulse.js, source/src/lazy/personal.js, shop.js |
-| Perps | Markets and the original BTC practice flow remain accessible. The added desk uses Lane 6’s persistent mount, funding, copy drawer, prize rules, six NAV charts and spot-cart bridge. The desk has a compact phone header. Gradients support the RGB theme. | source/src/lazy/desk.js, perps.js, perp.js, coin.js, shop.js, source/css/perps.css, prod-kit/perps |
-| Guardrails | A consent sheet that still displayed hypothetical and historical percentage gains now describes daily exposure and loss risk. The VOL policy accounts for held and pending amounts. Desk order and checkout quotes validate capacity again. | source/src/lazy/shop.js, pay.js, checkout.js, source/src/core/money.js, prod-kit/perps |
-| Delivery | Reproducible standalone Demo, snapshot gate, home generator, compiled assets, paper service, HTTP and WebSocket contracts, source and tests. | prod-kit/, start-demo.mjs, evidence/18/ |
-
-The earlier wallet lists remain available for their dated flows. The newer map links have a chain, complete address and asset context. Source dates travel with each observation. A balance in a ranked sample alone cannot establish an account’s total portfolio or qualify it for a basket.
+The Home shelf now uses solid backgrounds under the gradient. The Portfolio view and BTC sidebar use the opening balances seen in the mixed cart. The market grid replaces the previous default desk entry point. Unconfirmed stops use a dedicated warning. The separate samples folder preserves the recorded Lane 47 example and has its own field map.

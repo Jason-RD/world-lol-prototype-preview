@@ -1,6 +1,11 @@
 {
   "id": "perp-tokens",
-  "route": "#/perps/tokens",
+  "route": "/perp-tokens",
+  "path": "/perp-tokens",
+  "canonical": "/perp-tokens",
+  "title": "Perp Tokens",
+  "owner": "B03",
+  "lane": "B03",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/perp-tokens/desktop.html",
+  "phone": "pages/perp-tokens/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/perp-tokens-default-390-light.png",
+    "pictures/perp-tokens-default-390-dark.png",
+    "pictures/perp-tokens-default-1440-light.png",
+    "pictures/perp-tokens-default-1440-dark.png"
+  ]
 }

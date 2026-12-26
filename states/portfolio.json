@@ -1,0 +1,19 @@
+{
+  "id": "portfolio",
+  "section": "Yours",
+  "name": "Portfolio",
+  "howToReachIt": "pages/your-coins/phone.html",
+  "shows": "Portfolio · Lane 48 design reference.",
+  "verdict": "changed",
+  "reason": "Updated for the Lane 48 design review.",
+  "baseline": "kept",
+  "picture": "pictures/your-coins-default-390-light.png",
+  "page": "your-coins",
+  "route": "/portfolio",
+  "pictures": [
+    "pictures/your-coins-default-390-light.png",
+    "pictures/your-coins-default-390-dark.png",
+    "pictures/your-coins-default-1440-light.png",
+    "pictures/your-coins-default-1440-dark.png"
+  ]
+}

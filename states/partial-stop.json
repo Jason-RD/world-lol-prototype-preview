@@ -1,0 +1,19 @@
+{
+  "id": "partial-stop",
+  "page": "partial-stop",
+  "section": "Rev2",
+  "name": "BTC · Stop pending",
+  "verdict": "changed",
+  "route": "/perps/BTC?state=partly-filled",
+  "howToReachIt": "pages/partial-stop/phone.html",
+  "shows": "Your stop is not active yet",
+  "reason": "New rendered design state.",
+  "picture": "pictures/partial-stop-default-390-light.png",
+  "pictures": [
+    "pictures/partial-stop-default-390-light.png",
+    "pictures/partial-stop-default-390-dark.png",
+    "pictures/partial-stop-default-1440-light.png",
+    "pictures/partial-stop-default-1440-dark.png"
+  ],
+  "hidden": false
+}

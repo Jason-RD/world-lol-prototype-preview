@@ -1,0 +1,18 @@
+{
+  "id": "rev2-markets",
+  "section": "markets",
+  "name": "Markets · volume order",
+  "howToReachIt": "pages/markets/phone.html",
+  "shows": "Markets · volume order · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/markets-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "markets",
+  "route": "/perps/markets",
+  "pictures": [
+    "pictures/markets-default-390-light.png",
+    "pictures/markets-default-390-dark.png",
+    "pictures/markets-default-1440-light.png",
+    "pictures/markets-default-1440-dark.png"
+  ]
+}

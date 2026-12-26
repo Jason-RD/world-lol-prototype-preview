@@ -1,0 +1,33 @@
+{
+  "id": "markets",
+  "route": "/perps/markets",
+  "path": "/perps/markets",
+  "canonical": "/perps/markets",
+  "title": "Markets · volume order",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/markets/desktop.html",
+  "phone": "pages/markets/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/markets-default-390-light.png",
+    "pictures/markets-default-390-dark.png",
+    "pictures/markets-default-1440-light.png",
+    "pictures/markets-default-1440-dark.png"
+  ]
+}

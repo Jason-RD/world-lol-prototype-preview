@@ -1,0 +1,33 @@
+{
+  "id": "bear",
+  "route": "/perp-tokens/BEAR",
+  "path": "/perp-tokens/BEAR",
+  "canonical": "/perp-tokens/BEAR",
+  "title": "BEAR",
+  "owner": "B03",
+  "lane": "B03",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/bear/desktop.html",
+  "phone": "pages/bear/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/bear-default-390-light.png",
+    "pictures/bear-default-390-dark.png",
+    "pictures/bear-default-1440-light.png",
+    "pictures/bear-default-1440-dark.png"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "candle-chart",
+  "name": "CandleChart",
+  "source": "components/candle-chart/CandleChart.tsx",
+  "replaces": "new",
+  "props": {
+    "bars": "readonly Bar[]",
+    "symbol": "string",
+    "interval": "1m / 1h"
+  },
+  "states": [
+    "day",
+    "swing"
+  ],
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Read the last close and interval, then use the adjacent indicator controls in the desk.",
+  "pictures": [
+    "pictures/candle-chart-index-390-light.png",
+    "pictures/candle-chart-index-390-dark.png",
+    "pictures/candle-chart-index-1440-light.png",
+    "pictures/candle-chart-index-1440-dark.png",
+    "pictures/candle-chart-states-390-light.png",
+    "pictures/candle-chart-states-390-dark.png",
+    "pictures/candle-chart-states-1440-light.png",
+    "pictures/candle-chart-states-1440-dark.png"
+  ]
+}

@@ -1,0 +1,445 @@
+[
+  {
+    "id": "shop-header",
+    "name": "ShopHeader",
+    "source": "components/shop-header/ShopHeader.tsx",
+    "replaces": "new",
+    "props": {
+      "root": "string",
+      "view": "Spot / Perps / Perp Tokens / Cart / Portfolio",
+      "size?": "phone / desktop"
+    },
+    "states": [
+      "spot",
+      "perps",
+      "tokens"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Tab to a section or the theme toggle. Enter follows the selected route.",
+    "pictures": [
+      "pictures/shop-header-index-390-light.png",
+      "pictures/shop-header-index-390-dark.png",
+      "pictures/shop-header-index-1440-light.png",
+      "pictures/shop-header-index-1440-dark.png",
+      "pictures/shop-header-states-390-light.png",
+      "pictures/shop-header-states-390-dark.png",
+      "pictures/shop-header-states-1440-light.png",
+      "pictures/shop-header-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "wallet",
+    "name": "WalletSummary",
+    "source": "components/wallet/WalletSummary.tsx",
+    "replaces": "new",
+    "props": {
+      "available": "string",
+      "equity": "string",
+      "after?": "string"
+    },
+    "states": [
+      "available",
+      "mixed checkout",
+      "spot pack"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Read-only summary. Values have visible text labels.",
+    "pictures": [
+      "pictures/wallet-index-390-light.png",
+      "pictures/wallet-index-390-dark.png",
+      "pictures/wallet-index-1440-light.png",
+      "pictures/wallet-index-1440-dark.png",
+      "pictures/wallet-states-390-light.png",
+      "pictures/wallet-states-390-dark.png",
+      "pictures/wallet-states-1440-light.png",
+      "pictures/wallet-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "coin-card",
+    "name": "CoinCard",
+    "source": "components/coin-card/CoinCard.tsx",
+    "replaces": "new",
+    "props": {
+      "symbol": "string",
+      "network": "string",
+      "amount": "string",
+      "logo": "string",
+      "detail?": "string"
+    },
+    "states": [
+      "SOL",
+      "ETH and credit"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Static line item. The ticker and the network identify the instrument.",
+    "pictures": [
+      "pictures/coin-card-index-390-light.png",
+      "pictures/coin-card-index-390-dark.png",
+      "pictures/coin-card-index-1440-light.png",
+      "pictures/coin-card-index-1440-dark.png",
+      "pictures/coin-card-states-390-light.png",
+      "pictures/coin-card-states-390-dark.png",
+      "pictures/coin-card-states-1440-light.png",
+      "pictures/coin-card-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "ensemble",
+    "name": "PerpTokenCard",
+    "source": "components/ensemble/PerpTokenCard.tsx",
+    "replaces": "new",
+    "props": {
+      "symbol": "string",
+      "exposure": "string",
+      "href": "string",
+      "tone": "red / blue / ink"
+    },
+    "states": [
+      "VOL",
+      "iVOL",
+      "BEAR"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Tab to the link. Enter opens its token detail.",
+    "pictures": [
+      "pictures/ensemble-index-390-light.png",
+      "pictures/ensemble-index-390-dark.png",
+      "pictures/ensemble-index-1440-light.png",
+      "pictures/ensemble-index-1440-dark.png",
+      "pictures/ensemble-states-390-light.png",
+      "pictures/ensemble-states-390-dark.png",
+      "pictures/ensemble-states-1440-light.png",
+      "pictures/ensemble-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "fees",
+    "name": "FeeBreakdown",
+    "source": "components/fees/FeeBreakdown.tsx",
+    "replaces": "new",
+    "props": {
+      "side": "deposit / withdrawal",
+      "amount": "string",
+      "shop": "string",
+      "external": "string",
+      "credit": "string"
+    },
+    "states": [
+      "deposit",
+      "withdrawal"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Read charge labels and values in definition-list order.",
+    "pictures": [
+      "pictures/fees-index-390-light.png",
+      "pictures/fees-index-390-dark.png",
+      "pictures/fees-index-1440-light.png",
+      "pictures/fees-index-1440-dark.png",
+      "pictures/fees-states-390-light.png",
+      "pictures/fees-states-390-dark.png",
+      "pictures/fees-states-1440-light.png",
+      "pictures/fees-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "pack",
+    "name": "PackCard",
+    "source": "components/pack/PackCard.tsx",
+    "replaces": "new",
+    "props": {
+      "lines": "readonly {symbol:string,amount:string}[]",
+      "total": "string",
+      "href": "string",
+      "autoFilled?": "boolean"
+    },
+    "states": [
+      "automatic third pick",
+      "three supplied picks"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Enter opens a fixed cart preview.",
+    "pictures": [
+      "pictures/pack-index-390-light.png",
+      "pictures/pack-index-390-dark.png",
+      "pictures/pack-index-1440-light.png",
+      "pictures/pack-index-1440-dark.png",
+      "pictures/pack-states-390-light.png",
+      "pictures/pack-states-390-dark.png",
+      "pictures/pack-states-1440-light.png",
+      "pictures/pack-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "market-tile",
+    "name": "MarketTile",
+    "source": "components/market-tile/MarketTile.tsx",
+    "replaces": "new",
+    "props": {
+      "item": "Market",
+      "href": "string",
+      "root": "string"
+    },
+    "states": [
+      "positive change",
+      "negative change"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Enter opens a chart. There is no order action.",
+    "pictures": [
+      "pictures/market-tile-index-390-light.png",
+      "pictures/market-tile-index-390-dark.png",
+      "pictures/market-tile-index-1440-light.png",
+      "pictures/market-tile-index-1440-dark.png",
+      "pictures/market-tile-states-390-light.png",
+      "pictures/market-tile-states-390-dark.png",
+      "pictures/market-tile-states-1440-light.png",
+      "pictures/market-tile-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "market-picker",
+    "name": "MarketPicker",
+    "source": "components/market-picker/MarketPicker.tsx",
+    "replaces": "new",
+    "props": {
+      "items": "readonly Market[]",
+      "selected?": "string",
+      "path": "(symbol:string) => string",
+      "root": "string"
+    },
+    "states": [
+      "all markets",
+      "selected market"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Enter toggles the list. Tab reaches the sorted links. Escape closes it and returns focus.",
+    "pictures": [
+      "pictures/market-picker-index-390-light.png",
+      "pictures/market-picker-index-390-dark.png",
+      "pictures/market-picker-index-1440-light.png",
+      "pictures/market-picker-index-1440-dark.png",
+      "pictures/market-picker-states-390-light.png",
+      "pictures/market-picker-states-390-dark.png",
+      "pictures/market-picker-states-1440-light.png",
+      "pictures/market-picker-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "candle-chart",
+    "name": "CandleChart",
+    "source": "components/candle-chart/CandleChart.tsx",
+    "replaces": "new",
+    "props": {
+      "bars": "readonly Bar[]",
+      "symbol": "string",
+      "interval": "1m / 1h"
+    },
+    "states": [
+      "day",
+      "swing"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Read the last close and interval, then use the adjacent indicator controls in the desk.",
+    "pictures": [
+      "pictures/candle-chart-index-390-light.png",
+      "pictures/candle-chart-index-390-dark.png",
+      "pictures/candle-chart-index-1440-light.png",
+      "pictures/candle-chart-index-1440-dark.png",
+      "pictures/candle-chart-states-390-light.png",
+      "pictures/candle-chart-states-390-dark.png",
+      "pictures/candle-chart-states-1440-light.png",
+      "pictures/candle-chart-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "ticket",
+    "name": "LeverageControl",
+    "source": "components/ticket/LeverageControl.tsx",
+    "replaces": "new",
+    "props": {
+      "cap": "number",
+      "mode?": "Isolated / Cross",
+      "value?": "number"
+    },
+    "states": [
+      "isolated",
+      "cross",
+      "minimum"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Arrows change by one. Home and End reach the bounds. Open margin options before toggling Cross.",
+    "pictures": [
+      "pictures/ticket-index-390-light.png",
+      "pictures/ticket-index-390-dark.png",
+      "pictures/ticket-index-1440-light.png",
+      "pictures/ticket-index-1440-dark.png",
+      "pictures/ticket-states-390-light.png",
+      "pictures/ticket-states-390-dark.png",
+      "pictures/ticket-states-1440-light.png",
+      "pictures/ticket-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "stop-status",
+    "name": "StopStatus",
+    "source": "components/stop-status/StopStatus.tsx",
+    "replaces": "new",
+    "props": {
+      "state": "partial / waiting / active",
+      "symbol": "string",
+      "ordersHref": "string"
+    },
+    "states": [
+      "partial",
+      "waiting",
+      "active"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Status text is readable without color. Enter opens the order view.",
+    "pictures": [
+      "pictures/stop-status-index-390-light.png",
+      "pictures/stop-status-index-390-dark.png",
+      "pictures/stop-status-index-1440-light.png",
+      "pictures/stop-status-index-1440-dark.png",
+      "pictures/stop-status-states-390-light.png",
+      "pictures/stop-status-states-390-dark.png",
+      "pictures/stop-status-states-1440-light.png",
+      "pictures/stop-status-states-1440-dark.png"
+    ]
+  },
+  {
+    "id": "not-offered",
+    "name": "NotOffered",
+    "source": "components/not-offered/NotOffered.tsx",
+    "replaces": "new",
+    "props": {
+      "product": "Perps / Perp Tokens",
+      "spotHref": "string"
+    },
+    "states": [
+      "Perps",
+      "Perp Tokens"
+    ],
+    "sizes": {
+      "390": {
+        "viewport": 390,
+        "layout": "fluid, single specimen column"
+      },
+      "1440": {
+        "viewport": 1440,
+        "layout": "fluid, max specimen width 720px"
+      }
+    },
+    "keyboard": "Only a hidden design specimen. Enter follows the Spot link.",
+    "pictures": [
+      "pictures/not-offered-index-390-light.png",
+      "pictures/not-offered-index-390-dark.png",
+      "pictures/not-offered-index-1440-light.png",
+      "pictures/not-offered-index-1440-dark.png",
+      "pictures/not-offered-states-390-light.png",
+      "pictures/not-offered-states-390-dark.png",
+      "pictures/not-offered-states-1440-light.png",
+      "pictures/not-offered-states-1440-dark.png"
+    ]
+  }
+]

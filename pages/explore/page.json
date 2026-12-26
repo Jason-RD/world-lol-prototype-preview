@@ -1,0 +1,33 @@
+{
+  "id": "explore",
+  "route": "/perps/explore",
+  "path": "/perps/explore",
+  "canonical": "/perps/explore",
+  "title": "Explore markets",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/explore/desktop.html",
+  "phone": "pages/explore/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/explore-default-390-light.png",
+    "pictures/explore-default-390-dark.png",
+    "pictures/explore-default-1440-light.png",
+    "pictures/explore-default-1440-dark.png"
+  ]
+}

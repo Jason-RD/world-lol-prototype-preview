@@ -1,0 +1,33 @@
+{
+  "id": "perps-xrp",
+  "route": "/perps/XRP",
+  "path": "/perps/XRP",
+  "canonical": "/perps/XRP",
+  "title": "XRP · Advanced",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/perps-xrp/desktop.html",
+  "phone": "pages/perps-xrp/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/perps-xrp-default-390-light.png",
+    "pictures/perps-xrp-default-390-dark.png",
+    "pictures/perps-xrp-default-1440-light.png",
+    "pictures/perps-xrp-default-1440-dark.png"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "perps-sol",
+  "route": "/perps/SOL",
+  "path": "/perps/SOL",
+  "canonical": "/perps/SOL",
+  "title": "SOL · Advanced",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/perps-sol/desktop.html",
+  "phone": "pages/perps-sol/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/perps-sol-default-390-light.png",
+    "pictures/perps-sol-default-390-dark.png",
+    "pictures/perps-sol-default-1440-light.png",
+    "pictures/perps-sol-default-1440-dark.png"
+  ]
+}

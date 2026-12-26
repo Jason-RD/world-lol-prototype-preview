@@ -1,0 +1,33 @@
+{
+  "id": "swing",
+  "route": "/perps/BTC?mode=swing",
+  "path": "/perps/BTC?mode=swing",
+  "canonical": "/perps/BTC?mode=swing",
+  "title": "BTC · Swing",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/swing/desktop.html",
+  "phone": "pages/swing/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/swing-default-390-light.png",
+    "pictures/swing-default-390-dark.png",
+    "pictures/swing-default-1440-light.png",
+    "pictures/swing-default-1440-dark.png"
+  ]
+}

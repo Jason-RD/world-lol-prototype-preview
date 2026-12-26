@@ -1,0 +1,38 @@
+{
+  "id": "ensemble",
+  "name": "PerpTokenCard",
+  "source": "components/ensemble/PerpTokenCard.tsx",
+  "replaces": "new",
+  "props": {
+    "symbol": "string",
+    "exposure": "string",
+    "href": "string",
+    "tone": "red / blue / ink"
+  },
+  "states": [
+    "VOL",
+    "iVOL",
+    "BEAR"
+  ],
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Tab to the link. Enter opens its token detail.",
+  "pictures": [
+    "pictures/ensemble-index-390-light.png",
+    "pictures/ensemble-index-390-dark.png",
+    "pictures/ensemble-index-1440-light.png",
+    "pictures/ensemble-index-1440-dark.png",
+    "pictures/ensemble-states-390-light.png",
+    "pictures/ensemble-states-390-dark.png",
+    "pictures/ensemble-states-1440-light.png",
+    "pictures/ensemble-states-1440-dark.png"
+  ]
+}

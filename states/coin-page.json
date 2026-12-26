@@ -1,0 +1,19 @@
+{
+  "id": "coin-page",
+  "section": "A coin",
+  "name": "Ethereum",
+  "howToReachIt": "pages/coin/phone.html",
+  "shows": "Ethereum · Lane 48 design reference.",
+  "verdict": "changed",
+  "reason": "Updated for the Lane 48 design review.",
+  "baseline": "changed",
+  "picture": "pictures/coin-default-390-light.png",
+  "page": "coin",
+  "route": "/coin/ethereum",
+  "pictures": [
+    "pictures/coin-default-390-light.png",
+    "pictures/coin-default-390-dark.png",
+    "pictures/coin-default-1440-light.png",
+    "pictures/coin-default-1440-dark.png"
+  ]
+}

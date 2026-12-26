@@ -1,0 +1,19 @@
+{
+  "id": "not-offered-tokens",
+  "page": "not-offered-tokens",
+  "section": "Rev2",
+  "name": "Perp Tokens unavailable",
+  "verdict": "changed",
+  "route": "/perp-tokens?state=not-offered",
+  "howToReachIt": "pages/not-offered-tokens/phone.html",
+  "shows": "Perp Tokens unavailable",
+  "reason": "Hidden review specimen. No active region check.",
+  "picture": "pictures/not-offered-tokens-default-390-light.png",
+  "pictures": [
+    "pictures/not-offered-tokens-default-390-light.png",
+    "pictures/not-offered-tokens-default-390-dark.png",
+    "pictures/not-offered-tokens-default-1440-light.png",
+    "pictures/not-offered-tokens-default-1440-dark.png"
+  ],
+  "hidden": true
+}

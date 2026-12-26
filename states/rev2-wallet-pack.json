@@ -1,0 +1,18 @@
+{
+  "id": "rev2-wallet-pack",
+  "section": "wallet-pack",
+  "name": "Two wallet picks + Solana trend",
+  "howToReachIt": "pages/wallet-pack/phone.html",
+  "shows": "Two wallet picks + Solana trend · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/wallet-pack-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "wallet-pack",
+  "route": "/wallet/solana/demo-sol-demo-whale",
+  "pictures": [
+    "pictures/wallet-pack-default-390-light.png",
+    "pictures/wallet-pack-default-390-dark.png",
+    "pictures/wallet-pack-default-1440-light.png",
+    "pictures/wallet-pack-default-1440-dark.png"
+  ]
+}

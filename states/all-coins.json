@@ -1,0 +1,19 @@
+{
+  "id": "all-coins",
+  "section": "Shop and search",
+  "name": "All coins",
+  "howToReachIt": "pages/all-coins/phone.html",
+  "shows": "All coins · Lane 48 design reference.",
+  "verdict": "changed",
+  "reason": "Updated for the Lane 48 design review.",
+  "baseline": "changed",
+  "picture": "pictures/all-coins-default-390-light.png",
+  "page": "all-coins",
+  "route": "/all",
+  "pictures": [
+    "pictures/all-coins-default-390-light.png",
+    "pictures/all-coins-default-390-dark.png",
+    "pictures/all-coins-default-1440-light.png",
+    "pictures/all-coins-default-1440-dark.png"
+  ]
+}

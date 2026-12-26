@@ -1,6 +1,11 @@
 {
   "id": "order-and-receipt",
-  "route": "#/",
+  "route": "/orders",
+  "path": "/orders",
+  "canonical": "/orders",
+  "title": "Order history",
+  "owner": "B02",
+  "lane": "B02",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/order-and-receipt/desktop.html",
+  "phone": "pages/order-and-receipt/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/order-and-receipt-default-390-light.png",
+    "pictures/order-and-receipt-default-390-dark.png",
+    "pictures/order-and-receipt-default-1440-light.png",
+    "pictures/order-and-receipt-default-1440-dark.png"
+  ]
 }

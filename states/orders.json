@@ -1,0 +1,19 @@
+{
+  "id": "orders",
+  "section": "Yours",
+  "name": "Order history",
+  "howToReachIt": "pages/order-and-receipt/phone.html",
+  "shows": "Order history · Lane 48 design reference.",
+  "verdict": "changed",
+  "reason": "Updated for the Lane 48 design review.",
+  "baseline": "kept",
+  "picture": "pictures/order-and-receipt-default-390-light.png",
+  "page": "order-and-receipt",
+  "route": "/orders",
+  "pictures": [
+    "pictures/order-and-receipt-default-390-light.png",
+    "pictures/order-and-receipt-default-390-dark.png",
+    "pictures/order-and-receipt-default-1440-light.png",
+    "pictures/order-and-receipt-default-1440-dark.png"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "market-tile",
+  "name": "MarketTile",
+  "source": "components/market-tile/MarketTile.tsx",
+  "replaces": "new",
+  "props": {
+    "item": "Market",
+    "href": "string",
+    "root": "string"
+  },
+  "states": [
+    "positive change",
+    "negative change"
+  ],
+  "sizes": {
+    "390": {
+      "viewport": 390,
+      "layout": "fluid, single specimen column"
+    },
+    "1440": {
+      "viewport": 1440,
+      "layout": "fluid, max specimen width 720px"
+    }
+  },
+  "keyboard": "Enter opens a chart. There is no order action.",
+  "pictures": [
+    "pictures/market-tile-index-390-light.png",
+    "pictures/market-tile-index-390-dark.png",
+    "pictures/market-tile-index-1440-light.png",
+    "pictures/market-tile-index-1440-dark.png",
+    "pictures/market-tile-states-390-light.png",
+    "pictures/market-tile-states-390-dark.png",
+    "pictures/market-tile-states-1440-light.png",
+    "pictures/market-tile-states-1440-dark.png"
+  ]
+}

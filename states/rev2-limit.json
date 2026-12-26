@@ -1,0 +1,18 @@
+{
+  "id": "rev2-limit",
+  "section": "limit",
+  "name": "BTC · Limit",
+  "howToReachIt": "pages/limit/phone.html",
+  "shows": "BTC · Limit · Lane 48 design reference.",
+  "verdict": "changed",
+  "picture": "pictures/limit-default-390-light.png",
+  "reason": "Updated for the Lane 48 design review.",
+  "page": "limit",
+  "route": "/perps/BTC?type=limit",
+  "pictures": [
+    "pictures/limit-default-390-light.png",
+    "pictures/limit-default-390-dark.png",
+    "pictures/limit-default-1440-light.png",
+    "pictures/limit-default-1440-dark.png"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "perps-eth",
+  "route": "/perps/ETH",
+  "path": "/perps/ETH",
+  "canonical": "/perps/ETH",
+  "title": "ETH · Advanced",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/perps-eth/desktop.html",
+  "phone": "pages/perps-eth/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/perps-eth-default-390-light.png",
+    "pictures/perps-eth-default-390-dark.png",
+    "pictures/perps-eth-default-1440-light.png",
+    "pictures/perps-eth-default-1440-dark.png"
+  ]
+}

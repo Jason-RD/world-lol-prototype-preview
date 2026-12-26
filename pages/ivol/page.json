@@ -1,0 +1,33 @@
+{
+  "id": "ivol",
+  "route": "/perp-tokens/iVOL",
+  "path": "/perp-tokens/iVOL",
+  "canonical": "/perp-tokens/iVOL",
+  "title": "iVOL",
+  "owner": "B03",
+  "lane": "B03",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/ivol/desktop.html",
+  "phone": "pages/ivol/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/ivol-default-390-light.png",
+    "pictures/ivol-default-390-dark.png",
+    "pictures/ivol-default-1440-light.png",
+    "pictures/ivol-default-1440-dark.png"
+  ]
+}

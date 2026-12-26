@@ -4,63 +4,149 @@
     "field": "hourly",
     "change": "Capture observed hourly volume, baseline and pace",
     "type": "object",
-    "lane": "L6",
-    "untilItExists": "Hide when missing"
+    "lane": "B06",
+    "untilItExists": "Hide when missing",
+    "unit": "as specified by object"
   },
   {
     "contract": "L9 holder projection",
     "field": "top10PctRaw",
     "change": "Nullable percent in 0..100 with observed time and chain",
     "type": "number|null",
-    "lane": "L9",
-    "untilItExists": "Read snapshot or omit"
-  },
-  {
-    "contract": "R11–R15",
-    "field": "steps",
-    "change": "Bind expiry, chain, approval scope and wallet action per step",
-    "type": "array",
-    "lane": "L3",
-    "untilItExists": "Demo quote only"
+    "lane": "B05",
+    "untilItExists": "Read snapshot or omit",
+    "unit": "as specified by number|null"
   },
   {
     "contract": "Ensemble",
     "field": "vaultSize",
     "change": "Provide fresh size with observation timestamp for VOL",
     "type": "number",
-    "lane": "L5",
-    "untilItExists": "Snapshot marked Demo, block live action"
-  },
-  {
-    "contract": "R29",
-    "field": "session",
-    "change": "Paper fills by wallet and session",
-    "type": "object",
-    "lane": "L13",
-    "untilItExists": "Local practice only"
-  },
-  {
-    "contract": "R31",
-    "field": "weekly",
-    "change": "TWR, eligibility and fee-constrained LOL allocation",
-    "type": "object",
-    "lane": "L13",
-    "untilItExists": "Sample week only"
-  },
-  {
-    "contract": "Paper execution",
-    "field": "clientOrderId",
-    "change": "Bind request and delayed fill on paper book",
-    "type": "string",
-    "lane": "L13",
-    "untilItExists": "No live submission"
+    "lane": "B03",
+    "untilItExists": "Snapshot marked Demo, block live action",
+    "unit": "as specified by number"
   },
   {
     "contract": "Token Intel",
     "field": "summary",
     "change": "Filter unapproved narratives, numbers and stale price text before publishing",
     "type": "string[]",
-    "lane": "L15",
-    "untilItExists": "Omit summary"
+    "lane": "B05",
+    "untilItExists": "Omit summary",
+    "unit": "as specified by string[]"
+  },
+  {
+    "contract": "Builder",
+    "field": "f",
+    "type": "100",
+    "unit": "tenths of one basis point",
+    "lane": "B04",
+    "consumer": "Venue integration",
+    "untilItExists": "Use Demo label only. No submission.",
+    "change": "add"
+  },
+  {
+    "contract": "WalletPack",
+    "field": "filler",
+    "type": "string?",
+    "unit": "symbol shown",
+    "lane": "B05",
+    "consumer": "Wallet profile",
+    "untilItExists": "No filler when three positions qualify",
+    "change": "add"
+  },
+  {
+    "contract": "WalletPack",
+    "field": "totalCents",
+    "type": "integer",
+    "unit": "USD cents, display rounded",
+    "lane": "B03",
+    "consumer": "Button and cart",
+    "untilItExists": "Hide until valid quote",
+    "change": "add"
+  },
+  {
+    "contract": "Screen",
+    "field": "scene",
+    "type": "string?",
+    "unit": "scene identifier",
+    "lane": "B08",
+    "consumer": "Review page",
+    "untilItExists": "Use first scene",
+    "change": "add"
+  },
+  {
+    "contract": "Market",
+    "field": "perpVolume",
+    "type": "number | undefined",
+    "unit": "estimated USD over 24h",
+    "lane": "B04",
+    "consumer": "Market grid, ticket header and selector",
+    "untilItExists": "Display em dash, sort after observed rows",
+    "change": "add"
+  },
+  {
+    "contract": "Market",
+    "field": "closes",
+    "type": "number[]",
+    "unit": "USD, hourly",
+    "lane": "B04",
+    "consumer": "Market tile series",
+    "untilItExists": "Hide tile, keep selector",
+    "change": "add"
+  },
+  {
+    "contract": "DesignFlags",
+    "field": "geoBlock",
+    "change": "add",
+    "type": "boolean",
+    "unit": "off by default",
+    "lane": "B08",
+    "untilItExists": "false, keep all regions open including US and Ontario"
+  },
+  {
+    "contract": "OrderPreview",
+    "field": "protection",
+    "change": "add",
+    "type": "partial | waiting | active",
+    "unit": "visual state",
+    "lane": "B04",
+    "untilItExists": "Show no protection until confirmed"
+  },
+  {
+    "contract": "WalletView",
+    "field": "available",
+    "change": "add",
+    "type": "string",
+    "unit": "display USD",
+    "lane": "B01",
+    "untilItExists": "Use the same supplied Demo example across routes"
+  },
+  {
+    "contract": "Ensemble",
+    "field": "shopBps",
+    "change": "add",
+    "type": "number",
+    "unit": "25 bps each way",
+    "lane": "B07",
+    "untilItExists": "Omit credit without a shop fee"
+  },
+  {
+    "contract": "Ensemble",
+    "field": "depositBps",
+    "change": "add",
+    "type": "number",
+    "unit": "10 bps",
+    "lane": "B03",
+    "untilItExists": "Do not combine with shop amount"
+  },
+  {
+    "contract": "Ensemble",
+    "field": "withdrawalBps",
+    "change": "add",
+    "type": "number",
+    "unit": "30 bps",
+    "lane": "B03",
+    "untilItExists": "Do not combine with shop amount"
   }
 ]

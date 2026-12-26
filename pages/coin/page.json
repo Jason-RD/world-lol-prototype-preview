@@ -1,6 +1,11 @@
 {
   "id": "coin",
-  "route": "#/coin/ethereum",
+  "route": "/coin/ethereum",
+  "path": "/coin/ethereum",
+  "canonical": "/coin/ethereum",
+  "title": "Ethereum",
+  "owner": "B05",
+  "lane": "B05",
   "sizes": [
     390,
     1440
@@ -13,6 +18,16 @@
     "desktop.html",
     "phone.html"
   ],
-  "owner": "L1",
-  "mode": "Demo"
+  "desktop": "pages/coin/desktop.html",
+  "phone": "pages/coin/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Lane 42 static HTML",
+  "pictures": [
+    "pictures/coin-default-390-light.png",
+    "pictures/coin-default-390-dark.png",
+    "pictures/coin-default-1440-light.png",
+    "pictures/coin-default-1440-dark.png"
+  ]
 }

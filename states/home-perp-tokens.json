@@ -1,0 +1,18 @@
+{
+  "id": "home-perp-tokens",
+  "section": "Home",
+  "page": "home",
+  "route": "/",
+  "name": "Perp Token shelf",
+  "shows": "Six color-backed products and two fees",
+  "howToReachIt": "Scroll to Perp Tokens on Home",
+  "verdict": "changed",
+  "picture": "pictures/home-perp-tokens-390-light.png",
+  "pictures": [
+    "pictures/home-perp-tokens-390-light.png",
+    "pictures/home-perp-tokens-390-dark.png",
+    "pictures/home-perp-tokens-1440-light.png",
+    "pictures/home-perp-tokens-1440-dark.png"
+  ],
+  "reason": "Restore a solid fallback and high contrast."
+}

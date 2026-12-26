@@ -1,0 +1,33 @@
+{
+  "id": "fees",
+  "route": "/perp-tokens/fees",
+  "path": "/perp-tokens/fees",
+  "canonical": "/perp-tokens/fees",
+  "title": "Perp Token fees",
+  "owner": "B03",
+  "lane": "B03",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/fees/desktop.html",
+  "phone": "pages/fees/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "Views",
+  "pictures": [
+    "pictures/fees-default-390-light.png",
+    "pictures/fees-default-390-dark.png",
+    "pictures/fees-default-1440-light.png",
+    "pictures/fees-default-1440-dark.png"
+  ]
+}

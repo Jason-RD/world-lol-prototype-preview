@@ -1,0 +1,33 @@
+{
+  "id": "market-grid",
+  "route": "/perps",
+  "path": "/perps",
+  "canonical": "/perps",
+  "title": "Perp markets",
+  "owner": "B04",
+  "lane": "B04",
+  "sizes": [
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entry": [
+    "desktop.html",
+    "phone.html"
+  ],
+  "desktop": "pages/market-grid/desktop.html",
+  "phone": "pages/market-grid/phone.html",
+  "mode": "Demo",
+  "hidden": false,
+  "publicRoute": true,
+  "component": "PerpsDesk",
+  "pictures": [
+    "pictures/market-grid-default-390-light.png",
+    "pictures/market-grid-default-390-dark.png",
+    "pictures/market-grid-default-1440-light.png",
+    "pictures/market-grid-default-1440-dark.png"
+  ]
+}
