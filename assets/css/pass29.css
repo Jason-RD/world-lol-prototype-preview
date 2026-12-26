@@ -1018,3 +1018,276 @@ dialog#p29-persona-modal.p29-modal::backdrop {
       The deep suite defaults to order 0, which put it above the chart. Keep it below
       the chart, Buy Box and pack, ahead of the later detail blocks (order 4+). */
 #p29-deep-suite.p29-deep { order: 3; }
+
+/* === PASS 33 UPGRADES === */
+/* 1. Unify Perps Desktop Header to shared crimson global bar */
+.d48 header.top48 {
+  background: linear-gradient(180deg, #e5203f 0%, #cc1a36 100%) !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14) !important;
+  padding: 0 20px !important;
+  min-height: 58px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+.d48 header.top48 a,
+.d48 header.top48 nav a {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 700 !important;
+}
+.d48 header.top48 nav a[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  padding: 5px 12px !important;
+}
+.d48 header.top48 .brand48 {
+  filter: brightness(0) invert(1);
+}
+.d48 header.top48 .demo48,
+.p33-perps-demo {
+  background: rgba(27, 26, 31, 0.88) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+.p33-perps-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.p33-perps-pill {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.p33-perps-pill--dark {
+  background: #1b1a1f;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* 2. Perps Order Box: High-contrast Long / Short + Collateral above Leverage */
+.p33-side-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.p33-side-btn {
+  border: 1.5px solid var(--p29-rule, #e3ded2);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-weight: 800;
+  font-size: 13.5px;
+  cursor: pointer;
+  background: #fff;
+  color: #1b1a1f;
+  transition: background .12s, color .12s, border-color .12s;
+}
+.p33-side-btn.is-long.is-active {
+  background: #0b6b39;
+  border-color: #0b6b39;
+  color: #fff;
+}
+.p33-side-btn.is-short.is-active {
+  background: #cc1a36;
+  border-color: #cc1a36;
+  color: #fff;
+}
+.p33-collat-box {
+  background: #fbfaf6;
+  border: 1px solid #e3ded2;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.p33-collat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.p33-collat-input {
+  width: 112px;
+  text-align: right;
+  font-weight: 800;
+  font-size: 15px;
+  border: 1px solid #d5cfc1;
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: #fff;
+  color: #1b1a1f;
+}
+.p33-quick-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.p33-quick-pill {
+  flex: 1;
+  min-width: 48px;
+  border: 1px solid #d5cfc1;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #fff;
+  color: #1b1a1f;
+  cursor: pointer;
+}
+.p33-quick-pill.is-active {
+  background: #1b1a1f;
+  color: #fff;
+  border-color: #1b1a1f;
+}
+.p33-order-preview {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #585561;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #e3ded2;
+}
+.p33-order-preview strong { color: #1b1a1f; }
+
+/* 3. Deep Token Buy | Sell segmented toggle & standardized CTA priority */
+.p33-trade-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.p33-trade-seg button {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid #e3ded2;
+  background: #fff;
+  color: #1b1a1f;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+.p33-trade-seg button.is-active[data-p33-side="buy"] {
+  background: #e5203f;
+  border-color: #e5203f;
+  color: #fff;
+}
+.p33-trade-seg button.is-active[data-p33-side="sell"] {
+  background: #1b1a1f;
+  border-color: #1b1a1f;
+  color: #fff;
+}
+.p33-held-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: #f3f0ea;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.p33-cta-primary {
+  background: #e5203f !important;
+  color: #fff !important;
+  border: 1.5px solid #cc1a36 !important;
+}
+.p33-cta-secondary {
+  background: #fff !important;
+  color: #1b1a1f !important;
+  border: 1.5px solid #d5cfc1 !important;
+}
+
+/* 4. Mobile Wallet Holdings: Compact two-line rows with always-visible red +$25, zero horizontal scroll */
+@media (max-width: 720px) {
+  .p29-table-wrap { overflow-x: visible !important; }
+  .p29-table thead { display: none; }
+  .p29-table, .p29-table tbody, .p29-table tr { display: block; width: 100%; }
+  .p29-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 4px 10px;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--p29-rule, #eae4d7);
+    align-items: center;
+  }
+  .p29-table td {
+    display: block;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: normal !important;
+  }
+  .p29-table td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .p29-table td:nth-child(2) { display: none; }
+  .p29-table td:nth-child(3) { grid-column: 1; grid-row: 2; font-size: 12.5px; }
+  .p29-table td:nth-child(4) { grid-column: 2; grid-row: 1; text-align: right; font-size: 12.5px; }
+  .p29-table td:nth-child(5) { grid-column: 2; grid-row: 2; text-align: right; }
+  .p29-table td:nth-child(5) .p29-btn {
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+    min-height: 30px !important;
+  }
+  /* 5. Guest Phone Connect Wallet discovery without increasing header height */
+  .w-head__wallet,
+  .wallet-choice {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+    max-height: 34px !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+  }
+  /* 6. Lock phone toast to consistent bottom-safe position */
+  .p29-toast {
+    top: auto !important;
+    bottom: 76px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    max-width: calc(100vw - 28px) !important;
+  }
+  .w-tabbar a[href*="cart"] .p29-cart-tab-usd { display: none !important; }
+  /* 7. Phone Bubblemaps expand + larger tap targets */
+  .p33-bubble-wrap.is-expanded {
+    position: fixed;
+    inset: 12px;
+    z-index: 9998;
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .p33-bubble-wrap.is-expanded svg {
+    min-height: 340px;
+  }
+}
+.p33-d55-caption {
+  font-size: 11.5px;
+  color: #6b6679;
+  margin-top: 6px;
+  line-height: 1.35;
+}
