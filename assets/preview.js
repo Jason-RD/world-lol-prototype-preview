@@ -20,8 +20,8 @@
   const ctrl=t.closest('[data-act],button,a[data-preview-label]')
   const handledByPass29 = ctrl && (
     ctrl.closest('a[href]') ||
-    ctrl.closest('#p29-wallet-root,#p29-suite-root,#p29-deep-suite,#p29-personalize,#p29-home-bar,#p29-cart-live,#p33-perps-controls,.p29-btn,.p33-trade-seg,.p33-held-bar,.p34-risk-modal,.p34-perps-header,.p34-phone-nav') ||
-    ctrl.matches('[data-p29-copy],[data-p29-add],[data-p29-add-pack],[data-p29-switch-wallet],[data-p29-open-personas],[data-p33-sell],[data-p33-side],[data-p33-submit-demo-order],[data-p33-expand-map],[data-act="add"],[data-act="addUsd"],[data-act="coin.add"],[data-act="direct"],[data-act="pt.buy"],[data-act="pt.amt"],[data-act="pt.usd"],[data-act="coin.amt"],[data-act="amt"],[data-amt]')
+    ctrl.closest('#p29-wallet-root,#p29-suite-root,#p29-deep-suite,#p29-personalize,#p29-home-bar,#p29-cart-live,#p33-perps-controls,#p38-portfolio-root,.p29-btn,.p33-trade-seg,.p33-held-bar,.p34-risk-modal,.p34-perps-header,.p34-phone-nav,.p38-pt-seg,.p38-sim') ||
+    ctrl.matches('[data-p29-copy],[data-p29-add],[data-p29-add-pack],[data-p29-switch-wallet],[data-p29-open-personas],[data-p33-sell],[data-p33-side],[data-p33-submit-demo-order],[data-p33-expand-map],[data-act="add"],[data-act="addUsd"],[data-act="coin.add"],[data-act="direct"],[data-act="pt.buy"],[data-act="pt.amt"],[data-act="pt.usd"],[data-act="coin.amt"],[data-act="coin.span"],[data-act="span"],[data-span],[data-act="amt"],[data-amt],[data-p38-sim],[data-p38-pt-side],[data-p38-pt-sell]')
   );
   if(ctrl&&ctrl.closest('.wl')&&!handledByPass29){
    ev.preventDefault()
@@ -40,5 +40,14 @@
  d.addEventListener('keydown',e=>{
   if(e.key==='Escape')d.querySelectorAll('.pick48[open]').forEach(x=>{x.open=false;x.querySelector('summary').focus()})
  })
- d.addEventListener('submit',e=>{if(e.target.method!=='dialog'){e.preventDefault();if(e.target.querySelector('input[type=search]'))location.href='../search/'+(innerWidth<720?'phone':'desktop')+'.html'}})
+ d.addEventListener('submit',e=>{
+  if(e.target.method!=='dialog'){
+   e.preventDefault()
+   const inp=e.target.querySelector('input[type=search],input[name=q]')
+   if(inp){
+    const q=(inp.value||'').trim()
+    location.href='../search/'+(innerWidth<720?'phone':'desktop')+'.html'+(q?'?q='+encodeURIComponent(q):'')
+   }
+  }
+ })
 })()
