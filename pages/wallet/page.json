@@ -1,0 +1,9 @@
+{
+  "id": "wallet",
+  "title": "Wallet",
+  "route": "/wallet",
+  "screens": {
+    "phone": "pages/wallet/phone.html",
+    "desktop": "pages/wallet/desktop.html"
+  }
+}
