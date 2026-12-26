@@ -1,0 +1,1082 @@
+[
+  {
+    "mode": "app",
+    "pages": [
+      {
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "initial": 2,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "initial": 2,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "scheme": "light",
+        "initial": 6,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "scheme": "dark",
+        "initial": 6,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 393,
+        "height": 852,
+        "scheme": "light",
+        "initial": 2,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 393,
+        "height": 852,
+        "scheme": "dark",
+        "initial": 2,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "height": 740,
+        "scheme": "light",
+        "initial": 1,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "height": 740,
+        "scheme": "dark",
+        "initial": 1,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "engine": "133.0.6943.0",
+    "geo": [
+      {
+        "f": {
+          "country": "US"
+        },
+        "off": false,
+        "on": false
+      },
+      {
+        "f": {
+          "country": "CA",
+          "subdivision": "ON"
+        },
+        "off": false,
+        "on": false
+      },
+      {
+        "f": {
+          "sanctioned": true
+        },
+        "off": false,
+        "on": false
+      }
+    ],
+    "passed": true
+  },
+  {
+    "mode": "prerender",
+    "pages": [
+      {
+        "width": 390,
+        "height": 844,
+        "scheme": "light",
+        "initial": 2,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "scheme": "dark",
+        "initial": 2,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 167,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "scheme": "light",
+        "initial": 6,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "scheme": "dark",
+        "initial": 6,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 206.984375,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 393,
+        "height": 852,
+        "scheme": "light",
+        "initial": 2,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 393,
+        "height": 852,
+        "scheme": "dark",
+        "initial": 2,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 168.5,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "height": 740,
+        "scheme": "light",
+        "initial": 1,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "height": 740,
+        "scheme": "dark",
+        "initial": 1,
+        "text": "Shop fee 0.25% each way. Ensemble charges 0.10% to deposit or 0.30% to withdraw.",
+        "headingOverlap": false,
+        "overflow": false,
+        "cards": [
+          {
+            "id": "pt-ivol",
+            "backgroundImage": "linear-gradient(165deg, rgb(27, 92, 255), rgb(10, 46, 158))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 5.22
+          },
+          {
+            "id": "pt-vol",
+            "backgroundImage": "linear-gradient(165deg, rgb(75, 87, 227), rgb(38, 44, 147))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 5.56
+          },
+          {
+            "id": "pt-bull",
+            "backgroundImage": "linear-gradient(165deg, rgb(250, 230, 238), rgb(243, 240, 234))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 14.51
+          },
+          {
+            "id": "pt-bear",
+            "backgroundImage": "linear-gradient(165deg, rgb(85, 81, 95), rgb(36, 33, 44))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 7.69
+          },
+          {
+            "id": "pt-ibear",
+            "backgroundImage": "linear-gradient(165deg, rgb(205, 235, 255), rgb(130, 203, 255))",
+            "color": "rgb(27, 26, 31)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 9.83
+          },
+          {
+            "id": "pt-ibull",
+            "backgroundImage": "linear-gradient(165deg, rgb(168, 47, 134), rgb(94, 20, 80))",
+            "color": "rgb(255, 255, 255)",
+            "flags": [],
+            "cardWidth": 162,
+            "addWidth": 44,
+            "minContrast": 6.14
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "engine": "133.0.6943.0",
+    "passed": true
+  }
+]

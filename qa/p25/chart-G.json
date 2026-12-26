@@ -1,0 +1,747 @@
+{
+  "summary": {
+    "home": {
+      "n": 32,
+      "p50": 30.9,
+      "p95": 70.2,
+      "p100": 156.8,
+      "under": 29
+    },
+    "desk": {
+      "n": 48,
+      "p50": 12.05,
+      "p95": 15.4,
+      "p100": 16.2,
+      "under": 48
+    },
+    "all": {
+      "n": 80,
+      "p50": 14.05,
+      "p95": 39.3,
+      "p100": 156.8,
+      "under": 77
+    }
+  },
+  "measurements": [
+    {
+      "place": "home",
+      "width": 390,
+      "height": 664,
+      "theme": "light",
+      "t": 1,
+      "ms": 70.2,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 664,
+      "theme": "light",
+      "t": 2,
+      "ms": 30.9,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 664,
+      "theme": "light",
+      "t": 3,
+      "ms": 39.3,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 664,
+      "theme": "light",
+      "t": 0,
+      "ms": 30.8,
+      "charts": 5
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "light",
+      "t": "interval:30",
+      "ms": 10.2,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "light",
+      "t": "interval:300",
+      "ms": 13.7,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "light",
+      "t": "style:swing",
+      "ms": 12,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "light",
+      "t": "interval:14400",
+      "ms": 13.3,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "light",
+      "t": "interval:86400",
+      "ms": 14.1,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "light",
+      "t": "style:day",
+      "ms": 13.4,
+      "charts": 1
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 664,
+      "theme": "dark",
+      "t": 1,
+      "ms": 30.9,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 664,
+      "theme": "dark",
+      "t": 2,
+      "ms": 31,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 664,
+      "theme": "dark",
+      "t": 3,
+      "ms": 36.9,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 664,
+      "theme": "dark",
+      "t": 0,
+      "ms": 25.3,
+      "charts": 5
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "dark",
+      "t": "interval:30",
+      "ms": 11.8,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "dark",
+      "t": "interval:300",
+      "ms": 14.6,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "dark",
+      "t": "style:swing",
+      "ms": 11.7,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "dark",
+      "t": "interval:14400",
+      "ms": 14.3,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "dark",
+      "t": "interval:86400",
+      "ms": 13.8,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 664,
+      "theme": "dark",
+      "t": "style:day",
+      "ms": 14.1,
+      "charts": 1
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "t": 1,
+      "ms": 33.9,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "t": 2,
+      "ms": 156.8,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "t": 3,
+      "ms": 31.9,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "t": 0,
+      "ms": 24.3,
+      "charts": 5
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "t": "interval:30",
+      "ms": 8,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "t": "interval:300",
+      "ms": 12,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "t": "style:swing",
+      "ms": 15.2,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "t": "interval:14400",
+      "ms": 11.1,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "t": "interval:86400",
+      "ms": 12.5,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "t": "style:day",
+      "ms": 12.5,
+      "charts": 1
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "t": 1,
+      "ms": 38.3,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "t": 2,
+      "ms": 36.4,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "t": 3,
+      "ms": 33,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "t": 0,
+      "ms": 30.4,
+      "charts": 5
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "t": "interval:30",
+      "ms": 11.9,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "t": "interval:300",
+      "ms": 15.9,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "t": "style:swing",
+      "ms": 10.4,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "t": "interval:14400",
+      "ms": 13.5,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "t": "interval:86400",
+      "ms": 12.1,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "t": "style:day",
+      "ms": 14,
+      "charts": 1
+    },
+    {
+      "place": "home",
+      "width": 393,
+      "height": 852,
+      "theme": "light",
+      "t": 1,
+      "ms": 41.3,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 393,
+      "height": 852,
+      "theme": "light",
+      "t": 2,
+      "ms": 31.9,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 393,
+      "height": 852,
+      "theme": "light",
+      "t": 3,
+      "ms": 25.5,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 393,
+      "height": 852,
+      "theme": "light",
+      "t": 0,
+      "ms": 21.2,
+      "charts": 5
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "light",
+      "t": "interval:30",
+      "ms": 15.4,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "light",
+      "t": "interval:300",
+      "ms": 6.5,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "light",
+      "t": "style:swing",
+      "ms": 12.5,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "light",
+      "t": "interval:14400",
+      "ms": 11.7,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "light",
+      "t": "interval:86400",
+      "ms": 12.7,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "light",
+      "t": "style:day",
+      "ms": 10.9,
+      "charts": 1
+    },
+    {
+      "place": "home",
+      "width": 393,
+      "height": 852,
+      "theme": "dark",
+      "t": 1,
+      "ms": 33.9,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 393,
+      "height": 852,
+      "theme": "dark",
+      "t": 2,
+      "ms": 24.6,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 393,
+      "height": 852,
+      "theme": "dark",
+      "t": 3,
+      "ms": 60.1,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 393,
+      "height": 852,
+      "theme": "dark",
+      "t": 0,
+      "ms": 22.6,
+      "charts": 5
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "dark",
+      "t": "interval:30",
+      "ms": 13.2,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "dark",
+      "t": "interval:300",
+      "ms": 12.6,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "dark",
+      "t": "style:swing",
+      "ms": 12.5,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "dark",
+      "t": "interval:14400",
+      "ms": 11.6,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "dark",
+      "t": "interval:86400",
+      "ms": 9.5,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 393,
+      "height": 852,
+      "theme": "dark",
+      "t": "style:day",
+      "ms": 14.3,
+      "charts": 1
+    },
+    {
+      "place": "home",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "t": 1,
+      "ms": 37.3,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "t": 2,
+      "ms": 24.2,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "t": 3,
+      "ms": 19.8,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "t": 0,
+      "ms": 26.3,
+      "charts": 5
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "t": "interval:30",
+      "ms": 16.2,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "t": "interval:300",
+      "ms": 8,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "t": "style:swing",
+      "ms": 9.2,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "t": "interval:14400",
+      "ms": 6.7,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "t": "interval:86400",
+      "ms": 9.9,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "t": "style:day",
+      "ms": 11.9,
+      "charts": 1
+    },
+    {
+      "place": "home",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "t": 1,
+      "ms": 22.6,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "t": 2,
+      "ms": 16.4,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "t": 3,
+      "ms": 17.2,
+      "charts": 5
+    },
+    {
+      "place": "home",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "t": 0,
+      "ms": 13,
+      "charts": 5
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "t": "interval:30",
+      "ms": 14,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "t": "interval:300",
+      "ms": 7.3,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "t": "style:swing",
+      "ms": 10.2,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "t": "interval:14400",
+      "ms": 9.6,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "t": "interval:86400",
+      "ms": 7.9,
+      "charts": 1
+    },
+    {
+      "place": "desk",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "t": "style:day",
+      "ms": 10.1,
+      "charts": 1
+    }
+  ]
+}

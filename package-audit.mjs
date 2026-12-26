@@ -18,7 +18,7 @@ function sample(){
  const tags=[...html.split('<script')[0].matchAll(/data-(?:field|series)="([^"]+)"/g)]
  for(const [,v] of tags)assert(keys.has(v),v)
  assert(tags.length>0)
- console.log('PASS | Lane 47 sample | typed component, initial HTML, both PNG widths, '+fm.fields.length+' field definitions, '+tags.length+' opening tags')
+ console.log('PASS | Lane 50 sample | typed component, initial HTML, both PNG widths, '+fm.fields.length+' field definitions, '+tags.length+' opening tags')
 }
 sample()
 if(process.argv.includes('--part'))process.exit(0)
@@ -68,7 +68,7 @@ let links=0
 for(const n of files.filter(n=>n.endsWith('.html'))){
  const t=read(n).split('<script')[0]
  for(const [,url]of t.matchAll(/\s(?:src|href|data-destination)="([^"]+)"/gi)){
- if(/^(#|data:)/.test(url))continue
+ if(/^(#|data:|https:\/\/)/.test(url))continue
  const ref=path.normalize(path.join(path.dirname(n),url.split(/[?#]/)[0]))
  assert(!ref.startsWith('..')&&exists(ref),n+' → '+url.slice(0,120));links++
  }
@@ -79,7 +79,7 @@ for(const x of logs.find(x=>x.id==='ensemble-fees').examples){
  const v=x.inputs.basisUsd
  assert(Math.abs(x.result.worldFee-v*.0025)<1e-9)
  assert(Math.abs(x.result.ensembleFee-v*(x.inputs.side==='deposit'?.001:.003))<1e-9)
- assert(Math.abs(x.result.creditLOL-v*.5)<1e-9)
+ assert(Math.abs(x.result.creditLOL-v*(x.inputs.side==='deposit'?.5:.25))<1e-9)
 }
 const q=data('data/demo.json')
 for(const [key,x]of [['pack',q.pack],['mixed',q.mixedCart]]){

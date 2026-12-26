@@ -1,0 +1,916 @@
+[
+  {
+    "width": 393,
+    "checks": [
+      {
+        "name": "Token detail identifies locked fee and 2× credit",
+        "ok": true
+      },
+      {
+        "name": "cart fee and LOL",
+        "ok": true,
+        "detail": {
+          "coins": 10000,
+          "fee": 25,
+          "lol": 50,
+          "total": 10117,
+          "n": 1,
+          "by": [
+            10117
+          ],
+          "basis": {
+            "policy": "ensemble-buy2-sell1-v24",
+            "status": "locked-demo",
+            "feeBps": 25,
+            "side": "buy",
+            "protocolMicros": 100000,
+            "feeMicros": 250000,
+            "feeCents": 25,
+            "chargeCents": 25,
+            "debitCents": 10025,
+            "baseLOL": 25,
+            "lol": 50,
+            "multiplier": 2
+          }
+        }
+      },
+      {
+        "name": "cart shows locked rate and reward",
+        "ok": true
+      },
+      {
+        "name": "checkout fee and LOL",
+        "ok": true,
+        "detail": {
+          "coins": 10000,
+          "fee": 25,
+          "lol": 50,
+          "total": 10117,
+          "n": 1,
+          "by": [
+            10117
+          ],
+          "basis": {
+            "policy": "ensemble-buy2-sell1-v24",
+            "status": "locked-demo",
+            "feeBps": 25,
+            "side": "buy",
+            "protocolMicros": 100000,
+            "feeMicros": 250000,
+            "feeCents": 25,
+            "chargeCents": 25,
+            "debitCents": 10025,
+            "baseLOL": 25,
+            "lol": 50,
+            "multiplier": 2
+          }
+        }
+      },
+      {
+        "name": "checkout shows locked rate and reward",
+        "ok": true
+      },
+      {
+        "name": "Cart and checkout same total",
+        "ok": true
+      },
+      {
+        "name": "Preview cannot credit LOL",
+        "ok": true
+      },
+      {
+        "name": "Signature review carries fee label",
+        "ok": true
+      },
+      {
+        "name": "Filled receipt and copied text retain the confirmed-in-Demo basis",
+        "ok": true
+      },
+      {
+        "name": "One receipt, one 50 LOL credit, one exact debit",
+        "ok": true,
+        "detail": {
+          "cash": 4038.83,
+          "waiting": 50,
+          "who": "buyer"
+        }
+      },
+      {
+        "name": "Reload cannot duplicate settlement",
+        "ok": true
+      },
+      {
+        "name": "Direct mint shows fractional basis and rounded total",
+        "ok": true,
+        "detail": "Remaining capacity\n$2,880.00\nShares held\n0\nEnsemble · 0.10% deposit\n$0.025\nShop fee · 0.25%\n$0.0625\n\nworld.lol 0.25% shop fee each way. Only the shop fee counts.\n\n2× LOL · Demo\n+12.5 LOL\nEst. shares\n1,111.56855\nTotal debit\n$25.06\nAvailable after mint\n$4,013.77"
+      },
+      {
+        "name": "Direct mint uses same cash and pending LOL",
+        "ok": true,
+        "detail": {
+          "cash": 4013.77,
+          "waiting": 62.5,
+          "who": "buyer"
+        }
+      },
+      {
+        "name": "Mint fee and shop fee separated, no replay",
+        "ok": true,
+        "detail": {
+          "repeat": 0,
+          "last": {
+            "market": "pt-ivol",
+            "at": 1798264035804,
+            "event": "Mint",
+            "side": 0,
+            "price": 0.02246825,
+            "size": 25,
+            "fee": 0.085,
+            "shopFeeUSD": 0.06,
+            "mintFeeUSD": 0.025,
+            "ensemble44": {
+              "policy": "ensemble-buy2-sell1-v24",
+              "status": "locked-demo",
+              "feeBps": 25,
+              "side": "buy",
+              "protocolMicros": 25000,
+              "feeMicros": 62500,
+              "feeCents": 6.25,
+              "chargeCents": 6,
+              "debitCents": 2506,
+              "baseLOL": 6.25,
+              "lol": 12.5,
+              "multiplier": 2
+            },
+            "reward": 12.5,
+            "pnl": 0,
+            "builderFee": 0
+          }
+        }
+      },
+      {
+        "name": "LOL calculator labels the locked rate",
+        "ok": true,
+        "detail": "What does an order earn?\nMeme, 1%\nOther coin, 0.25%\nToken buy · 2×\nToken sell · 1×\nPerp trade\n$25\n$50\n$100\n$250\n$1,000\n$\n\n2× LOL\n+12.5\nLOL\nworld.lol 0.25% shop fee each way · from $0.0625 of fee\n\nA whole list? Type it in the search: sol 100, eth, wif 25"
+      },
+      {
+        "name": "LOL calculator uses 1× on redemption",
+        "ok": true,
+        "detail": "What does an order earn?\nMeme, 1%\nOther coin, 0.25%\nToken buy · 2×\nToken sell · 1×\nPerp trade\n$25\n$50\n$100\n$250\n$1,000\n$\n\n1× LOL\n+6.25\nLOL\nworld.lol 0.25% shop fee each way · from $0.0625 of fee\n\nA whole list? Type it in the search: sol 100, eth, wif 25"
+      },
+      {
+        "name": "iVOL and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "VOL and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "BEAR and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "BULL and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "iBEAR and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "iBULL and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "Spot fee unchanged",
+        "ok": true,
+        "detail": {
+          "lol": 25,
+          "fee": 25
+        }
+      },
+      {
+        "name": "A tampered reward cannot settle or debit",
+        "ok": true
+      },
+      {
+        "name": "Failed Ensemble leg earns zero while SOL settles",
+        "ok": true
+      },
+      {
+        "name": "Successful retry posts only the missed credit",
+        "ok": true
+      },
+      {
+        "name": "Repeat delivery is idempotent",
+        "ok": true
+      },
+      {
+        "name": "Region {\"country\":\"US\"} with spot unaffected",
+        "ok": true,
+        "detail": {
+          "ticket": true,
+          "token": true,
+          "spot": 25,
+          "cap": 7540
+        }
+      },
+      {
+        "name": "Region {\"countryCode\":\"CA\",\"regionCode\":\"ON\"} with spot unaffected",
+        "ok": true,
+        "detail": {
+          "ticket": true,
+          "token": true,
+          "spot": 25,
+          "cap": 7540
+        }
+      },
+      {
+        "name": "Region {\"country\":\"CA\",\"subdivision\":\"CA-ON\"} with spot unaffected",
+        "ok": true,
+        "detail": {
+          "ticket": true,
+          "token": true,
+          "spot": 25,
+          "cap": 7540
+        }
+      },
+      {
+        "name": "Region {\"sanctioned\":true} with spot unaffected",
+        "ok": true,
+        "detail": {
+          "ticket": true,
+          "token": true,
+          "spot": 25,
+          "cap": 7540
+        }
+      },
+      {
+        "name": "Region {\"country\":\"CA\",\"province\":\"Quebec\"} with spot unaffected",
+        "ok": true,
+        "detail": {
+          "ticket": true,
+          "token": true,
+          "spot": 25,
+          "cap": 7540
+        }
+      },
+      {
+        "name": "No page errors or external requests",
+        "ok": true,
+        "detail": []
+      }
+    ],
+    "errors": [],
+    "shots": [],
+    "detail": "Up to $7,640 more · 10% vault limit\n$25\n$100\n$250\n$\nUSDC\non Solana\nRelay\nTo HyperEVM\nIts vault\non HyperEVM\n6× short BTC · VOL\nin your wallet\nYou get about\n12.28 VOL\nAt least, or your money stays\n12.09\nPrice of a share\n$8.14\nEnsemble deposit · 0.10%\n$0.10\nNetwork and bridge\n$0.42\nWallet reserve · stays yours\n$0.50\nworld.lol 0.25% shop fee each way\n$0.25\n2× LOL · Demo\n+50 LOL\nLeaves your wallet\n$101.17\nArrives in\nAbout 1 minute\nBuy now\nAdd $100 to the cart\n\nWe stop the buy when the vault’s price is more than 1.5% away or the quote is older than 30 seconds. Only the shop fee earns LOL. Network, bridge and vault charges are excluded.",
+    "cart": {
+      "q": {
+        "coins": 10000,
+        "fee": 25,
+        "lol": 50,
+        "total": 10117,
+        "n": 1,
+        "by": [
+          10117
+        ],
+        "basis": {
+          "policy": "ensemble-buy2-sell1-v24",
+          "status": "locked-demo",
+          "feeBps": 25,
+          "side": "buy",
+          "protocolMicros": 100000,
+          "feeMicros": 250000,
+          "feeCents": 25,
+          "chargeCents": 25,
+          "debitCents": 10025,
+          "baseLOL": 25,
+          "lol": 50,
+          "multiplier": 2
+        }
+      },
+      "bill": "Your bill\n\nIf you pay with USDC on Solana\n\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL estimated. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\n\nCoins\n$100.00\nStore fee\n0.25% tier · $100 of orders · $0.25\n$0.25\nNetwork\nSolana $0.01, HyperEVM $0.01\n$0.02\nBridge\nSolana to HyperEVM, once\n$0.40\nHYPE wallet reserve\nStays in your HyperEVM wallet for future gas. No extra fee.\n$0.50\nYou pay\n$101.17\n\nEnsemble’s vault keeps $0.10 of this: 0.1% going in. Coming out costs 0.3%, holding it 2% a year. That is inside the price, not on this bill.\n\n+50 LOL\nestimated reward for this order\n\nAbout 1 minute. Change what you pay with on the next page, and see the costs change."
+    },
+    "checkout": {
+      "q": {
+        "coins": 10000,
+        "fee": 25,
+        "lol": 50,
+        "total": 10117,
+        "n": 1,
+        "by": [
+          10117
+        ],
+        "basis": {
+          "policy": "ensemble-buy2-sell1-v24",
+          "status": "locked-demo",
+          "feeBps": 25,
+          "side": "buy",
+          "protocolMicros": 100000,
+          "feeMicros": 250000,
+          "feeCents": 25,
+          "chargeCents": 25,
+          "debitCents": 10025,
+          "baseLOL": 25,
+          "lol": 50,
+          "multiplier": 2
+        }
+      },
+      "bill": "Your bill\n\n1 order, 1 signature\n\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL estimated. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\n\nCoins\n$100.00\nStore fee\n0.25% tier · $100 of orders · $0.25\n$0.25\nNetwork\nSolana $0.01, HyperEVM $0.01\n$0.02\nBridge\nSolana to HyperEVM, once\n$0.40\nHYPE wallet reserve\nStays in your HyperEVM wallet for future gas. No extra fee.\n$0.50\nYou pay\n$101.17\n\nEnsemble’s vault keeps $0.10 of this: 0.1% going in. Coming out costs 0.3%, holding it 2% a year. That is inside the price, not on this bill.\n\n+50 LOL\nestimated reward for this order\n\nA demo. Nothing real is signed or paid."
+    },
+    "purchase": {
+      "first": {
+        "cash": 4140,
+        "waiting": 0,
+        "who": "buyer"
+      },
+      "filled": {
+        "cash": 4038.83,
+        "waiting": 50,
+        "who": "buyer"
+      }
+    },
+    "receipt": {
+      "txt": "world.lol W-1052 (demo)\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL credited. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\nDec 23, 9:23 AM MT\n12.28 6× short BTC · VOL  $100  HyperEVM\nStore fee on fills $0.25\nNetwork $0.02\nBridge $0.40\nVault fee inside the price $0.10\nLOL earned 50",
+      "leg": {
+        "ensemble44": {
+          "policy": "ensemble-buy2-sell1-v24",
+          "status": "locked-demo",
+          "feeBps": 25,
+          "side": "buy",
+          "protocolMicros": 100000,
+          "feeMicros": 250000,
+          "feeCents": 25,
+          "chargeCents": 25,
+          "debitCents": 10025,
+          "baseLOL": 25,
+          "lol": 50,
+          "multiplier": 2
+        },
+        "feePaid": 25,
+        "debitCents": 10117,
+        "basis": null,
+        "k": "pt-vol",
+        "from": {
+          "id": "usd-coin",
+          "chain": "solana"
+        },
+        "to": {
+          "id": "pt-vol",
+          "chain": "hyperevm",
+          "recipient": "0x2ad2ba252EB41CcFa42cf81A19B3e3C0c4b51a4C"
+        },
+        "usd": 100,
+        "bps": 25,
+        "fee": 25,
+        "lol": 50,
+        "cost": 92,
+        "get": 12.278672503379733,
+        "vault": 10,
+        "hit": 0,
+        "on": 1,
+        "pay": "usdc-solana",
+        "out": 101.17,
+        "was": null,
+        "steps": [
+          {
+            "k": "bridge",
+            "provider": "Relay",
+            "from": "solana",
+            "chain": "hyperevm",
+            "secs": 45,
+            "ms": 3825
+          },
+          {
+            "k": "mint",
+            "p": "USDC",
+            "q": "VOL",
+            "chain": "hyperevm",
+            "ms": 900
+          }
+        ],
+        "t0": 1798264019221,
+        "fail": 0,
+        "uid": "W-1052-0",
+        "state": "done"
+      },
+      "shown": "Home\nOrders\nW-1052\n\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL credited. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\n\nIt’s all in your wallet\n\nBuy, W-1052, Dec 23, 9:23 AM MT\n\nComplete\nThe way it took\n\n2 chains, 1 signature\n\n6× short BTC · VOL\n\nUSDC\n$100\n45 s\nVOL\n$100\n\n$100 of 6× short BTC · VOL\n\nQueued\nSigned\nRouting\nSettled\n\n12.28 shares of 6× short BTC · VOL are in your wallet on HyperEVM\n\nHyperEVM · 0x2ad2ba252EB41CcFa42cf81A19B3e3C0c4b51a4C\n0x76818…3cd9\nSee your coins\nBuy the same again\nKeep shopping\nReceipt\n\nW-1052, Dec 23, 9:23 AM MT\n\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL estimated. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\n\nCoins\n$100.00\nStore fee\n0.25% tier · $100 of orders · $0.25\n$0.25\nNetwork\nSolana $0.01, HyperEVM $0.01\n$0.02\nBridge\nSolana to HyperEVM, once\n$0.40\nHYPE wallet reserve\nStays in your HyperEVM wallet for future gas. No extra fee.\n$0.50\nYou paid\n$101.17\n\nEnsemble’s vault keeps $0.10 of this: 0.1% going in. Coming out costs 0.3%, holding it 2% a year. That is inside the price, not on this bill.\n\n+50 LOL\nearned. They wait for you to collect\n\nCollect LOL\nCopy receipt\n\nDemo order · snapshot prices, simulated costs and IDs. No funds moved on-chain."
+    },
+    "partial": {
+      "partial": {
+        "state": "partial",
+        "earned": 25,
+        "delta": 25,
+        "text": "world.lol W-1053 (demo)\nUnfilled Perp Token amounts · 0 Demo LOL credited.\nDec 23, 9:24 AM MT\nWaiting for your choice  $100  HyperEVM\n1.71 SOL  $100  Solana\nStore fee on fills $0.25\nNetwork $0.03\nBridge $0.40\nVault fee inside the price $0.10\nLOL earned 25"
+      },
+      "retried": {
+        "state": "done",
+        "earned": 75,
+        "delta": 75,
+        "text": "world.lol W-1053 (demo)\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL credited. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\nDec 23, 9:24 AM MT\n14.59 2× short BTC + ETH + SOL · BEAR  $100  HyperEVM\n1.71 SOL  $100  Solana\nStore fee on fills $0.50\nNetwork $0.03\nBridge $0.40\nVault fee inside the price $0.10\nLOL earned 75"
+      },
+      "replay": {
+        "state": "done",
+        "earned": 75,
+        "delta": 75,
+        "text": "world.lol W-1053 (demo)\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL credited. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\nDec 23, 9:24 AM MT\n14.59 2× short BTC + ETH + SOL · BEAR  $100  HyperEVM\n1.71 SOL  $100  Solana\nStore fee on fills $0.50\nNetwork $0.03\nBridge $0.40\nVault fee inside the price $0.10\nLOL earned 75"
+      },
+      "guard": true,
+      "preserved": true
+    }
+  },
+  {
+    "width": 1440,
+    "checks": [
+      {
+        "name": "Token detail identifies locked fee and 2× credit",
+        "ok": true
+      },
+      {
+        "name": "cart fee and LOL",
+        "ok": true,
+        "detail": {
+          "coins": 10000,
+          "fee": 25,
+          "lol": 50,
+          "total": 10117,
+          "n": 1,
+          "by": [
+            10117
+          ],
+          "basis": {
+            "policy": "ensemble-buy2-sell1-v24",
+            "status": "locked-demo",
+            "feeBps": 25,
+            "side": "buy",
+            "protocolMicros": 100000,
+            "feeMicros": 250000,
+            "feeCents": 25,
+            "chargeCents": 25,
+            "debitCents": 10025,
+            "baseLOL": 25,
+            "lol": 50,
+            "multiplier": 2
+          }
+        }
+      },
+      {
+        "name": "cart shows locked rate and reward",
+        "ok": true
+      },
+      {
+        "name": "checkout fee and LOL",
+        "ok": true,
+        "detail": {
+          "coins": 10000,
+          "fee": 25,
+          "lol": 50,
+          "total": 10117,
+          "n": 1,
+          "by": [
+            10117
+          ],
+          "basis": {
+            "policy": "ensemble-buy2-sell1-v24",
+            "status": "locked-demo",
+            "feeBps": 25,
+            "side": "buy",
+            "protocolMicros": 100000,
+            "feeMicros": 250000,
+            "feeCents": 25,
+            "chargeCents": 25,
+            "debitCents": 10025,
+            "baseLOL": 25,
+            "lol": 50,
+            "multiplier": 2
+          }
+        }
+      },
+      {
+        "name": "checkout shows locked rate and reward",
+        "ok": true
+      },
+      {
+        "name": "Cart and checkout same total",
+        "ok": true
+      },
+      {
+        "name": "Preview cannot credit LOL",
+        "ok": true
+      },
+      {
+        "name": "Signature review carries fee label",
+        "ok": true
+      },
+      {
+        "name": "Filled receipt and copied text retain the confirmed-in-Demo basis",
+        "ok": true
+      },
+      {
+        "name": "One receipt, one 50 LOL credit, one exact debit",
+        "ok": true,
+        "detail": {
+          "cash": 4038.83,
+          "waiting": 50,
+          "who": "buyer"
+        }
+      },
+      {
+        "name": "Reload cannot duplicate settlement",
+        "ok": true
+      },
+      {
+        "name": "Direct mint shows fractional basis and rounded total",
+        "ok": true,
+        "detail": "Remaining capacity\n$2,880.00\nShares held\n0\nEnsemble · 0.10% deposit\n$0.025\nShop fee · 0.25%\n$0.0625\n\nworld.lol 0.25% shop fee each way. Only the shop fee counts.\n\n2× LOL · Demo\n+12.5 LOL\nEst. shares\n1,111.56855\nTotal debit\n$25.06\nAvailable after mint\n$4,013.77"
+      },
+      {
+        "name": "Direct mint uses same cash and pending LOL",
+        "ok": true,
+        "detail": {
+          "cash": 4013.77,
+          "waiting": 62.5,
+          "who": "buyer"
+        }
+      },
+      {
+        "name": "Mint fee and shop fee separated, no replay",
+        "ok": true,
+        "detail": {
+          "repeat": 0,
+          "last": {
+            "market": "pt-ivol",
+            "at": 1798264081363,
+            "event": "Mint",
+            "side": 0,
+            "price": 0.02246825,
+            "size": 25,
+            "fee": 0.085,
+            "shopFeeUSD": 0.06,
+            "mintFeeUSD": 0.025,
+            "ensemble44": {
+              "policy": "ensemble-buy2-sell1-v24",
+              "status": "locked-demo",
+              "feeBps": 25,
+              "side": "buy",
+              "protocolMicros": 25000,
+              "feeMicros": 62500,
+              "feeCents": 6.25,
+              "chargeCents": 6,
+              "debitCents": 2506,
+              "baseLOL": 6.25,
+              "lol": 12.5,
+              "multiplier": 2
+            },
+            "reward": 12.5,
+            "pnl": 0,
+            "builderFee": 0
+          }
+        }
+      },
+      {
+        "name": "LOL calculator labels the locked rate",
+        "ok": true,
+        "detail": "What does an order earn?\nMeme, 1%\nOther coin, 0.25%\nToken buy · 2×\nToken sell · 1×\nPerp trade\n$25\n$50\n$100\n$250\n$1,000\n$\n\n2× LOL\n+12.5\nLOL\nworld.lol 0.25% shop fee each way · from $0.0625 of fee\n\nA whole list? Type it in the search: sol 100, eth, wif 25"
+      },
+      {
+        "name": "LOL calculator uses 1× on redemption",
+        "ok": true,
+        "detail": "What does an order earn?\nMeme, 1%\nOther coin, 0.25%\nToken buy · 2×\nToken sell · 1×\nPerp trade\n$25\n$50\n$100\n$250\n$1,000\n$\n\n1× LOL\n+6.25\nLOL\nworld.lol 0.25% shop fee each way · from $0.0625 of fee\n\nA whole list? Type it in the search: sol 100, eth, wif 25"
+      },
+      {
+        "name": "iVOL and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "VOL and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "BEAR and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "BULL and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "iBEAR and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "iBULL and SOL earn 50 + 25 on a mixed order",
+        "ok": true,
+        "detail": {
+          "fee": 50,
+          "lol": 75,
+          "pt": 50,
+          "spot": 25
+        }
+      },
+      {
+        "name": "Spot fee unchanged",
+        "ok": true,
+        "detail": {
+          "lol": 25,
+          "fee": 25
+        }
+      },
+      {
+        "name": "A tampered reward cannot settle or debit",
+        "ok": true
+      },
+      {
+        "name": "Failed Ensemble leg earns zero while SOL settles",
+        "ok": true
+      },
+      {
+        "name": "Successful retry posts only the missed credit",
+        "ok": true
+      },
+      {
+        "name": "Repeat delivery is idempotent",
+        "ok": true
+      },
+      {
+        "name": "Region {\"country\":\"US\"} with spot unaffected",
+        "ok": true,
+        "detail": {
+          "ticket": true,
+          "token": true,
+          "spot": 25,
+          "cap": 7540
+        }
+      },
+      {
+        "name": "Region {\"countryCode\":\"CA\",\"regionCode\":\"ON\"} with spot unaffected",
+        "ok": true,
+        "detail": {
+          "ticket": true,
+          "token": true,
+          "spot": 25,
+          "cap": 7540
+        }
+      },
+      {
+        "name": "Region {\"country\":\"CA\",\"subdivision\":\"CA-ON\"} with spot unaffected",
+        "ok": true,
+        "detail": {
+          "ticket": true,
+          "token": true,
+          "spot": 25,
+          "cap": 7540
+        }
+      },
+      {
+        "name": "Region {\"sanctioned\":true} with spot unaffected",
+        "ok": true,
+        "detail": {
+          "ticket": true,
+          "token": true,
+          "spot": 25,
+          "cap": 7540
+        }
+      },
+      {
+        "name": "Region {\"country\":\"CA\",\"province\":\"Quebec\"} with spot unaffected",
+        "ok": true,
+        "detail": {
+          "ticket": true,
+          "token": true,
+          "spot": 25,
+          "cap": 7540
+        }
+      },
+      {
+        "name": "No page errors or external requests",
+        "ok": true,
+        "detail": []
+      }
+    ],
+    "errors": [],
+    "shots": [],
+    "detail": "Buy 6× short BTC · VOL\nUp to $7,640 more · 10% vault limit\n$25\n$100\n$250\n$\nUSDC\non Solana\nRelay\nTo HyperEVM\nIts vault\non HyperEVM\n6× short BTC · VOL\nin your wallet\nYou get about\n12.28 VOL\nAt least, or your money stays\n12.09\nPrice of a share\n$8.14\nEnsemble deposit · 0.10%\n$0.10\nNetwork and bridge\n$0.42\nWallet reserve · stays yours\n$0.50\nworld.lol 0.25% shop fee each way\n$0.25\n2× LOL · Demo\n+50 LOL\nLeaves your wallet\n$101.17\nArrives in\nAbout 1 minute\nBuy now\nAdd $100 to the cart\n\nWe stop the buy when the vault’s price is more than 1.5% away or the quote is older than 30 seconds. Only the shop fee earns LOL. Network, bridge and vault charges are excluded.",
+    "cart": {
+      "q": {
+        "coins": 10000,
+        "fee": 25,
+        "lol": 50,
+        "total": 10117,
+        "n": 1,
+        "by": [
+          10117
+        ],
+        "basis": {
+          "policy": "ensemble-buy2-sell1-v24",
+          "status": "locked-demo",
+          "feeBps": 25,
+          "side": "buy",
+          "protocolMicros": 100000,
+          "feeMicros": 250000,
+          "feeCents": 25,
+          "chargeCents": 25,
+          "debitCents": 10025,
+          "baseLOL": 25,
+          "lol": 50,
+          "multiplier": 2
+        }
+      },
+      "bill": "Your bill\n\nIf you pay with USDC on Solana\n\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL estimated. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\n\nCoins\n$100.00\nStore fee\n0.25% tier · $100 of orders · $0.25\n$0.25\nNetwork\nSolana $0.01, HyperEVM $0.01\n$0.02\nBridge\nSolana to HyperEVM, once\n$0.40\nHYPE wallet reserve\nStays in your HyperEVM wallet for future gas. No extra fee.\n$0.50\nYou pay\n$101.17\n\nEnsemble’s vault keeps $0.10 of this: 0.1% going in. Coming out costs 0.3%, holding it 2% a year. That is inside the price, not on this bill.\n\n+50 LOL\nestimated reward for this order\n\nCheck out\n\nAbout 1 minute. Change what you pay with on the next page, and see the costs change."
+    },
+    "checkout": {
+      "q": {
+        "coins": 10000,
+        "fee": 25,
+        "lol": 50,
+        "total": 10117,
+        "n": 1,
+        "by": [
+          10117
+        ],
+        "basis": {
+          "policy": "ensemble-buy2-sell1-v24",
+          "status": "locked-demo",
+          "feeBps": 25,
+          "side": "buy",
+          "protocolMicros": 100000,
+          "feeMicros": 250000,
+          "feeCents": 25,
+          "chargeCents": 25,
+          "debitCents": 10025,
+          "baseLOL": 25,
+          "lol": 50,
+          "multiplier": 2
+        }
+      },
+      "bill": "Your bill\n\n1 order, 1 signature\n\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL estimated. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\n\nCoins\n$100.00\nStore fee\n0.25% tier · $100 of orders · $0.25\n$0.25\nNetwork\nSolana $0.01, HyperEVM $0.01\n$0.02\nBridge\nSolana to HyperEVM, once\n$0.40\nHYPE wallet reserve\nStays in your HyperEVM wallet for future gas. No extra fee.\n$0.50\nYou pay\n$101.17\n\nEnsemble’s vault keeps $0.10 of this: 0.1% going in. Coming out costs 0.3%, holding it 2% a year. That is inside the price, not on this bill.\n\n+50 LOL\nestimated reward for this order\n\nCheck & Buy · $101.17\n\nA demo. Nothing real is signed or paid."
+    },
+    "purchase": {
+      "first": {
+        "cash": 4140,
+        "waiting": 0,
+        "who": "buyer"
+      },
+      "filled": {
+        "cash": 4038.83,
+        "waiting": 50,
+        "who": "buyer"
+      }
+    },
+    "receipt": {
+      "txt": "world.lol W-1052 (demo)\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL credited. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\nDec 23, 9:23 AM MT\n12.28 6× short BTC · VOL  $100  HyperEVM\nStore fee on fills $0.25\nNetwork $0.02\nBridge $0.40\nVault fee inside the price $0.10\nLOL earned 50",
+      "leg": {
+        "ensemble44": {
+          "policy": "ensemble-buy2-sell1-v24",
+          "status": "locked-demo",
+          "feeBps": 25,
+          "side": "buy",
+          "protocolMicros": 100000,
+          "feeMicros": 250000,
+          "feeCents": 25,
+          "chargeCents": 25,
+          "debitCents": 10025,
+          "baseLOL": 25,
+          "lol": 50,
+          "multiplier": 2
+        },
+        "feePaid": 25,
+        "debitCents": 10117,
+        "basis": null,
+        "k": "pt-vol",
+        "from": {
+          "id": "usd-coin",
+          "chain": "solana"
+        },
+        "to": {
+          "id": "pt-vol",
+          "chain": "hyperevm",
+          "recipient": "0x2ad2ba252EB41CcFa42cf81A19B3e3C0c4b51a4C"
+        },
+        "usd": 100,
+        "bps": 25,
+        "fee": 25,
+        "lol": 50,
+        "cost": 92,
+        "get": 12.278672503379733,
+        "vault": 10,
+        "hit": 0,
+        "on": 1,
+        "pay": "usdc-solana",
+        "out": 101.17,
+        "was": null,
+        "steps": [
+          {
+            "k": "bridge",
+            "provider": "Relay",
+            "from": "solana",
+            "chain": "hyperevm",
+            "secs": 45,
+            "ms": 3825
+          },
+          {
+            "k": "mint",
+            "p": "USDC",
+            "q": "VOL",
+            "chain": "hyperevm",
+            "ms": 900
+          }
+        ],
+        "t0": 1798264074257,
+        "fail": 0,
+        "uid": "W-1052-0",
+        "state": "done"
+      },
+      "shown": "Home\nOrders\nW-1052\n\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL credited. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\n\nIt’s all in your wallet\n\nBuy, W-1052, Dec 23, 9:23 AM MT\n\nComplete\nThe way it took\n\n2 chains, 1 signature\n\n6× short BTC · VOL\n\nUSDC\n$100\n45 s\nVOL\n$100\n\n$100 of 6× short BTC · VOL\n\nQueued\nSigned\nRouting\nSettled\n\n12.28 shares of 6× short BTC · VOL are in your wallet on HyperEVM\n\nHyperEVM · 0x2ad2ba252EB41CcFa42cf81A19B3e3C0c4b51a4C\n0x76818…3cd9\nSee your coins\nBuy the same again\nKeep shopping\nReceipt\n\nW-1052, Dec 23, 9:23 AM MT\n\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL estimated. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\n\nCoins\n$100.00\nStore fee\n0.25% tier · $100 of orders · $0.25\n$0.25\nNetwork\nSolana $0.01, HyperEVM $0.01\n$0.02\nBridge\nSolana to HyperEVM, once\n$0.40\nHYPE wallet reserve\nStays in your HyperEVM wallet for future gas. No extra fee.\n$0.50\nYou paid\n$101.17\n\nEnsemble’s vault keeps $0.10 of this: 0.1% going in. Coming out costs 0.3%, holding it 2% a year. That is inside the price, not on this bill.\n\n+50 LOL\nearned. They wait for you to collect\n\nCollect LOL\nCopy receipt\n\nDemo order · snapshot prices, simulated costs and IDs. No funds moved on-chain."
+    },
+    "partial": {
+      "partial": {
+        "state": "partial",
+        "earned": 25,
+        "delta": 25,
+        "text": "world.lol W-1053 (demo)\nUnfilled Perp Token amounts · 0 Demo LOL credited.\nDec 23, 9:23 AM MT\nWaiting for your choice  $100  HyperEVM\n1.71 SOL  $100  Solana\nStore fee on fills $0.25\nNetwork $0.03\nBridge $0.40\nVault fee inside the price $0.10\nLOL earned 25"
+      },
+      "retried": {
+        "state": "done",
+        "earned": 75,
+        "delta": 75,
+        "text": "world.lol W-1053 (demo)\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL credited. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\nDec 23, 9:23 AM MT\n14.59 2× short BTC + ETH + SOL · BEAR  $100  HyperEVM\n1.71 SOL  $100  Solana\nStore fee on fills $0.50\nNetwork $0.03\nBridge $0.40\nVault fee inside the price $0.10\nLOL earned 75"
+      },
+      "replay": {
+        "state": "done",
+        "earned": 75,
+        "delta": 75,
+        "text": "world.lol W-1053 (demo)\nBuy · world.lol 0.25% shop fee $0.25 · 2× LOL · +50 LOL credited. Ensemble deposit 0.10% · $0.10 inside the token price. No LOL on this fee.\nDec 23, 9:23 AM MT\n14.59 2× short BTC + ETH + SOL · BEAR  $100  HyperEVM\n1.71 SOL  $100  Solana\nStore fee on fills $0.50\nNetwork $0.03\nBridge $0.40\nVault fee inside the price $0.10\nLOL earned 75"
+      },
+      "guard": true,
+      "preserved": true
+    }
+  }
+]

@@ -148,5 +148,23 @@
     "unit": "30 bps",
     "lane": "B03",
     "untilItExists": "Do not combine with shop amount"
+  },
+  {
+    "contract": "Ensemble",
+    "field": "buyLolMultiplier",
+    "change": "add",
+    "type": "number",
+    "unit": "2× on shop fees only",
+    "lane": "B07",
+    "untilItExists": "Calculate from the direction and paid shop fee. Omit when the direction is unknown."
+  },
+  {
+    "contract": "Ensemble",
+    "field": "sellLolMultiplier",
+    "change": "add",
+    "type": "number",
+    "unit": "1× on shop fees only",
+    "lane": "B07",
+    "untilItExists": "Calculate from the direction and paid shop fee. Omit when the direction is unknown."
   }
 ]

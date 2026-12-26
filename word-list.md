@@ -7,7 +7,7 @@ Use **Demo**, **Available**, **Spot**, **Perp Tokens**, **Perps**, **Order Box**
 | Home | Perp Tokens |
 | Access specimen | Perps aren’t offered here |
 | Token access specimen | Perp Tokens aren’t offered here |
-| Credit | 2× LOL on the world.lol fee |
+| Credit | 2× LOL on buys, 1× on sells |
 | Separate charges | world.lol · 0.25% each way / Ensemble · 0.10% deposit, 0.30% withdrawal |
 | Risk | Leverage increases the risk of loss. |
 | Notice action | Review open orders → |

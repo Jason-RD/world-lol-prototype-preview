@@ -1,13 +1,5 @@
 [
   {
-    "id": "WM-CHECK",
-    "priority": "P0",
-    "owner": "World Manager",
-    "status": "unverified",
-    "question": "Where is the original design-check.mjs for this revision?",
-    "resolution": "Run the original checker against the full archive and its --part mode against samples/. Keep its output separate from check.py."
-  },
-  {
     "id": "WM-NAMES",
     "priority": "P1",
     "owner": "World Manager",
@@ -32,10 +24,11 @@
     "resolution": "Compare Safari and Android hardware to the 390 and 1440 references. No live integration is implied."
   },
   {
-    "id": "perf23",
+    "id": "speed61",
+    "priority": "P1",
     "status": "open",
-    "owner": "Performance QA",
-    "question": "Can Home repaint consistently within 50 ms on the target phone?",
-    "resolution": "Profile the initial timeframe change and first wallet change on hardware. See qa/evidence.json."
+    "owner": "Engineering",
+    "question": "Does the sub-50 ms chart target hold on physical phones and under contention?",
+    "resolution": "All 80 chart switches in the Pass 25 release matrix were below 50 ms. See TEST-REPORT.md for the host conditions and development runs. Retest on iOS and Android hardware before setting a device-level guarantee. Wallet switching uses a separate metric."
   }
 ]

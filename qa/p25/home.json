@@ -1,0 +1,738 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "total": 133871,
+    "contrast": 5.221983036564472,
+    "after": 5.221983036564472,
+    "transfer": 138071,
+    "size": [
+      185,
+      185,
+      47,
+      10
+    ],
+    "files": [
+      {
+        "file": "/",
+        "bytes": 33802,
+        "transfer": 34102
+      },
+      {
+        "file": "/store.css",
+        "bytes": 17898,
+        "transfer": 18198
+      },
+      {
+        "file": "/css/guest.css",
+        "bytes": 11272,
+        "transfer": 11572
+      },
+      {
+        "file": "/brand/world-lol-wordmark-dark.svg",
+        "bytes": 997,
+        "transfer": 1297
+      },
+      {
+        "file": "/brand/lol-coin.svg",
+        "bytes": 328,
+        "transfer": 628
+      },
+      {
+        "file": "/chains/solana.webp",
+        "bytes": 906,
+        "transfer": 1206
+      },
+      {
+        "file": "/chains/base.webp",
+        "bytes": 94,
+        "transfer": 394
+      },
+      {
+        "file": "/chains/ethereum.webp",
+        "bytes": 782,
+        "transfer": 1082
+      },
+      {
+        "file": "/chains/bnb.webp",
+        "bytes": 2568,
+        "transfer": 2868
+      },
+      {
+        "file": "/chains/hyperevm.webp",
+        "bytes": 1402,
+        "transfer": 1702
+      },
+      {
+        "file": "/chains/robinhood.webp",
+        "bytes": 1056,
+        "transfer": 1356
+      },
+      {
+        "file": "/boot.js",
+        "bytes": 1362,
+        "transfer": 1662
+      },
+      {
+        "file": "/fonts/figtree-latin-wght-normal.woff2",
+        "bytes": 20156,
+        "transfer": 20456
+      },
+      {
+        "file": "/fonts/bricolage-grotesque-latin-wght-normal.woff2",
+        "bytes": 41248,
+        "transfer": 41548
+      }
+    ],
+    "pixels": {
+      "peak": 0,
+      "changed": 0,
+      "area": 3818880
+    }
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "total": 133871,
+    "contrast": 5.221983036564472,
+    "after": 5.221983036564472,
+    "transfer": 138071,
+    "size": [
+      185,
+      185,
+      47,
+      10
+    ],
+    "files": [
+      {
+        "file": "/",
+        "bytes": 33802,
+        "transfer": 34102
+      },
+      {
+        "file": "/store.css",
+        "bytes": 17898,
+        "transfer": 18198
+      },
+      {
+        "file": "/css/guest.css",
+        "bytes": 11272,
+        "transfer": 11572
+      },
+      {
+        "file": "/brand/world-lol-wordmark-dark.svg",
+        "bytes": 997,
+        "transfer": 1297
+      },
+      {
+        "file": "/brand/lol-coin.svg",
+        "bytes": 328,
+        "transfer": 628
+      },
+      {
+        "file": "/chains/base.webp",
+        "bytes": 94,
+        "transfer": 394
+      },
+      {
+        "file": "/chains/solana.webp",
+        "bytes": 906,
+        "transfer": 1206
+      },
+      {
+        "file": "/chains/ethereum.webp",
+        "bytes": 782,
+        "transfer": 1082
+      },
+      {
+        "file": "/chains/bnb.webp",
+        "bytes": 2568,
+        "transfer": 2868
+      },
+      {
+        "file": "/chains/hyperevm.webp",
+        "bytes": 1402,
+        "transfer": 1702
+      },
+      {
+        "file": "/chains/robinhood.webp",
+        "bytes": 1056,
+        "transfer": 1356
+      },
+      {
+        "file": "/boot.js",
+        "bytes": 1362,
+        "transfer": 1662
+      },
+      {
+        "file": "/fonts/figtree-latin-wght-normal.woff2",
+        "bytes": 20156,
+        "transfer": 20456
+      },
+      {
+        "file": "/fonts/bricolage-grotesque-latin-wght-normal.woff2",
+        "bytes": 41248,
+        "transfer": 41548
+      }
+    ],
+    "pixels": {
+      "peak": 0,
+      "changed": 0,
+      "area": 3818880
+    }
+  },
+  {
+    "width": 390,
+    "height": 664,
+    "theme": "dark",
+    "total": 133871,
+    "contrast": 5.221983036564472,
+    "after": 5.221983036564472,
+    "transfer": 138071,
+    "size": [
+      145,
+      145,
+      47,
+      10
+    ],
+    "files": [
+      {
+        "file": "/",
+        "bytes": 33802,
+        "transfer": 34102
+      },
+      {
+        "file": "/store.css",
+        "bytes": 17898,
+        "transfer": 18198
+      },
+      {
+        "file": "/css/guest.css",
+        "bytes": 11272,
+        "transfer": 11572
+      },
+      {
+        "file": "/brand/world-lol-wordmark-dark.svg",
+        "bytes": 997,
+        "transfer": 1297
+      },
+      {
+        "file": "/brand/lol-coin.svg",
+        "bytes": 328,
+        "transfer": 628
+      },
+      {
+        "file": "/chains/solana.webp",
+        "bytes": 906,
+        "transfer": 1206
+      },
+      {
+        "file": "/chains/base.webp",
+        "bytes": 94,
+        "transfer": 394
+      },
+      {
+        "file": "/chains/ethereum.webp",
+        "bytes": 782,
+        "transfer": 1082
+      },
+      {
+        "file": "/chains/bnb.webp",
+        "bytes": 2568,
+        "transfer": 2868
+      },
+      {
+        "file": "/chains/hyperevm.webp",
+        "bytes": 1402,
+        "transfer": 1702
+      },
+      {
+        "file": "/chains/robinhood.webp",
+        "bytes": 1056,
+        "transfer": 1356
+      },
+      {
+        "file": "/boot.js",
+        "bytes": 1362,
+        "transfer": 1662
+      },
+      {
+        "file": "/fonts/figtree-latin-wght-normal.woff2",
+        "bytes": 20156,
+        "transfer": 20456
+      },
+      {
+        "file": "/fonts/bricolage-grotesque-latin-wght-normal.woff2",
+        "bytes": 41248,
+        "transfer": 41548
+      }
+    ],
+    "pixels": {
+      "peak": 1,
+      "changed": 46,
+      "area": 1262040
+    }
+  },
+  {
+    "width": 390,
+    "height": 664,
+    "theme": "light",
+    "total": 133871,
+    "contrast": 5.221983036564472,
+    "after": 5.221983036564472,
+    "transfer": 138071,
+    "size": [
+      145,
+      145,
+      47,
+      10
+    ],
+    "files": [
+      {
+        "file": "/",
+        "bytes": 33802,
+        "transfer": 34102
+      },
+      {
+        "file": "/store.css",
+        "bytes": 17898,
+        "transfer": 18198
+      },
+      {
+        "file": "/css/guest.css",
+        "bytes": 11272,
+        "transfer": 11572
+      },
+      {
+        "file": "/brand/world-lol-wordmark-dark.svg",
+        "bytes": 997,
+        "transfer": 1297
+      },
+      {
+        "file": "/brand/lol-coin.svg",
+        "bytes": 328,
+        "transfer": 628
+      },
+      {
+        "file": "/chains/solana.webp",
+        "bytes": 906,
+        "transfer": 1206
+      },
+      {
+        "file": "/chains/base.webp",
+        "bytes": 94,
+        "transfer": 394
+      },
+      {
+        "file": "/chains/ethereum.webp",
+        "bytes": 782,
+        "transfer": 1082
+      },
+      {
+        "file": "/chains/bnb.webp",
+        "bytes": 2568,
+        "transfer": 2868
+      },
+      {
+        "file": "/chains/robinhood.webp",
+        "bytes": 1056,
+        "transfer": 1356
+      },
+      {
+        "file": "/chains/hyperevm.webp",
+        "bytes": 1402,
+        "transfer": 1702
+      },
+      {
+        "file": "/boot.js",
+        "bytes": 1362,
+        "transfer": 1662
+      },
+      {
+        "file": "/fonts/figtree-latin-wght-normal.woff2",
+        "bytes": 20156,
+        "transfer": 20456
+      },
+      {
+        "file": "/fonts/bricolage-grotesque-latin-wght-normal.woff2",
+        "bytes": 41248,
+        "transfer": 41548
+      }
+    ],
+    "pixels": {
+      "peak": 0,
+      "changed": 0,
+      "area": 1262040
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "total": 133871,
+    "contrast": 5.221983036564472,
+    "after": 5.221983036564472,
+    "transfer": 138071,
+    "size": [
+      145,
+      145,
+      47,
+      10
+    ],
+    "files": [
+      {
+        "file": "/",
+        "bytes": 33802,
+        "transfer": 34102
+      },
+      {
+        "file": "/store.css",
+        "bytes": 17898,
+        "transfer": 18198
+      },
+      {
+        "file": "/css/guest.css",
+        "bytes": 11272,
+        "transfer": 11572
+      },
+      {
+        "file": "/brand/world-lol-wordmark-dark.svg",
+        "bytes": 997,
+        "transfer": 1297
+      },
+      {
+        "file": "/brand/lol-coin.svg",
+        "bytes": 328,
+        "transfer": 628
+      },
+      {
+        "file": "/chains/solana.webp",
+        "bytes": 906,
+        "transfer": 1206
+      },
+      {
+        "file": "/chains/ethereum.webp",
+        "bytes": 782,
+        "transfer": 1082
+      },
+      {
+        "file": "/chains/bnb.webp",
+        "bytes": 2568,
+        "transfer": 2868
+      },
+      {
+        "file": "/chains/base.webp",
+        "bytes": 94,
+        "transfer": 394
+      },
+      {
+        "file": "/chains/hyperevm.webp",
+        "bytes": 1402,
+        "transfer": 1702
+      },
+      {
+        "file": "/chains/robinhood.webp",
+        "bytes": 1056,
+        "transfer": 1356
+      },
+      {
+        "file": "/boot.js",
+        "bytes": 1362,
+        "transfer": 1662
+      },
+      {
+        "file": "/fonts/figtree-latin-wght-normal.woff2",
+        "bytes": 20156,
+        "transfer": 20456
+      },
+      {
+        "file": "/fonts/bricolage-grotesque-latin-wght-normal.woff2",
+        "bytes": 41248,
+        "transfer": 41548
+      }
+    ],
+    "pixels": {
+      "peak": 0,
+      "changed": 0,
+      "area": 1262040
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "total": 133871,
+    "contrast": 5.221983036564472,
+    "after": 5.221983036564472,
+    "transfer": 138071,
+    "size": [
+      145,
+      145,
+      47,
+      10
+    ],
+    "files": [
+      {
+        "file": "/",
+        "bytes": 33802,
+        "transfer": 34102
+      },
+      {
+        "file": "/store.css",
+        "bytes": 17898,
+        "transfer": 18198
+      },
+      {
+        "file": "/css/guest.css",
+        "bytes": 11272,
+        "transfer": 11572
+      },
+      {
+        "file": "/brand/world-lol-wordmark-dark.svg",
+        "bytes": 997,
+        "transfer": 1297
+      },
+      {
+        "file": "/chains/ethereum.webp",
+        "bytes": 782,
+        "transfer": 1082
+      },
+      {
+        "file": "/brand/lol-coin.svg",
+        "bytes": 328,
+        "transfer": 628
+      },
+      {
+        "file": "/chains/solana.webp",
+        "bytes": 906,
+        "transfer": 1206
+      },
+      {
+        "file": "/chains/base.webp",
+        "bytes": 94,
+        "transfer": 394
+      },
+      {
+        "file": "/chains/bnb.webp",
+        "bytes": 2568,
+        "transfer": 2868
+      },
+      {
+        "file": "/chains/hyperevm.webp",
+        "bytes": 1402,
+        "transfer": 1702
+      },
+      {
+        "file": "/chains/robinhood.webp",
+        "bytes": 1056,
+        "transfer": 1356
+      },
+      {
+        "file": "/boot.js",
+        "bytes": 1362,
+        "transfer": 1662
+      },
+      {
+        "file": "/fonts/figtree-latin-wght-normal.woff2",
+        "bytes": 20156,
+        "transfer": 20456
+      },
+      {
+        "file": "/fonts/bricolage-grotesque-latin-wght-normal.woff2",
+        "bytes": 41248,
+        "transfer": 41548
+      }
+    ],
+    "pixels": {
+      "peak": 0,
+      "changed": 0,
+      "area": 1262040
+    }
+  },
+  {
+    "width": 393,
+    "height": 852,
+    "theme": "dark",
+    "total": 133871,
+    "contrast": 5.221983036564472,
+    "after": 5.221983036564472,
+    "transfer": 138071,
+    "size": [
+      147,
+      147,
+      47,
+      10
+    ],
+    "files": [
+      {
+        "file": "/",
+        "bytes": 33802,
+        "transfer": 34102
+      },
+      {
+        "file": "/store.css",
+        "bytes": 17898,
+        "transfer": 18198
+      },
+      {
+        "file": "/css/guest.css",
+        "bytes": 11272,
+        "transfer": 11572
+      },
+      {
+        "file": "/brand/world-lol-wordmark-dark.svg",
+        "bytes": 997,
+        "transfer": 1297
+      },
+      {
+        "file": "/brand/lol-coin.svg",
+        "bytes": 328,
+        "transfer": 628
+      },
+      {
+        "file": "/chains/solana.webp",
+        "bytes": 906,
+        "transfer": 1206
+      },
+      {
+        "file": "/chains/ethereum.webp",
+        "bytes": 782,
+        "transfer": 1082
+      },
+      {
+        "file": "/chains/base.webp",
+        "bytes": 94,
+        "transfer": 394
+      },
+      {
+        "file": "/chains/bnb.webp",
+        "bytes": 2568,
+        "transfer": 2868
+      },
+      {
+        "file": "/chains/hyperevm.webp",
+        "bytes": 1402,
+        "transfer": 1702
+      },
+      {
+        "file": "/chains/robinhood.webp",
+        "bytes": 1056,
+        "transfer": 1356
+      },
+      {
+        "file": "/boot.js",
+        "bytes": 1362,
+        "transfer": 1662
+      },
+      {
+        "file": "/fonts/figtree-latin-wght-normal.woff2",
+        "bytes": 20156,
+        "transfer": 20456
+      },
+      {
+        "file": "/fonts/bricolage-grotesque-latin-wght-normal.woff2",
+        "bytes": 41248,
+        "transfer": 41548
+      }
+    ],
+    "pixels": {
+      "peak": 0,
+      "changed": 0,
+      "area": 1271748
+    }
+  },
+  {
+    "width": 393,
+    "height": 852,
+    "theme": "light",
+    "total": 133871,
+    "contrast": 5.221983036564472,
+    "after": 5.221983036564472,
+    "transfer": 138071,
+    "size": [
+      147,
+      147,
+      47,
+      10
+    ],
+    "files": [
+      {
+        "file": "/",
+        "bytes": 33802,
+        "transfer": 34102
+      },
+      {
+        "file": "/store.css",
+        "bytes": 17898,
+        "transfer": 18198
+      },
+      {
+        "file": "/css/guest.css",
+        "bytes": 11272,
+        "transfer": 11572
+      },
+      {
+        "file": "/brand/world-lol-wordmark-dark.svg",
+        "bytes": 997,
+        "transfer": 1297
+      },
+      {
+        "file": "/brand/lol-coin.svg",
+        "bytes": 328,
+        "transfer": 628
+      },
+      {
+        "file": "/chains/solana.webp",
+        "bytes": 906,
+        "transfer": 1206
+      },
+      {
+        "file": "/chains/base.webp",
+        "bytes": 94,
+        "transfer": 394
+      },
+      {
+        "file": "/chains/bnb.webp",
+        "bytes": 2568,
+        "transfer": 2868
+      },
+      {
+        "file": "/chains/ethereum.webp",
+        "bytes": 782,
+        "transfer": 1082
+      },
+      {
+        "file": "/chains/robinhood.webp",
+        "bytes": 1056,
+        "transfer": 1356
+      },
+      {
+        "file": "/chains/hyperevm.webp",
+        "bytes": 1402,
+        "transfer": 1702
+      },
+      {
+        "file": "/boot.js",
+        "bytes": 1362,
+        "transfer": 1662
+      },
+      {
+        "file": "/fonts/figtree-latin-wght-normal.woff2",
+        "bytes": 20156,
+        "transfer": 20456
+      },
+      {
+        "file": "/fonts/bricolage-grotesque-latin-wght-normal.woff2",
+        "bytes": 41248,
+        "transfer": 41548
+      }
+    ],
+    "pixels": {
+      "peak": 1,
+      "changed": 19,
+      "area": 1271748
+    }
+  }
+]

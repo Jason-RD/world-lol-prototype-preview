@@ -697,7 +697,7 @@
     },
     "steps": [
       "For a paid shop amount, preserve sub-cent precision until the last step. Fee cents = principal cents × basis points / 10000.",
-      "Era 1 Demo LOL = fee cents × 2 for Ensemble and fee cents × 1 otherwise. Exclude external fees."
+      "Era 1 Demo LOL = fee cents × 2 for Ensemble buys and fee cents × 1 otherwise. Exclude external fees."
     ],
     "rounding": "Round at each line to 0.01 LOL",
     "whenMissing": "Credit 0 pending receipt",
@@ -879,7 +879,8 @@
         "inputs": {
           "usd": 25,
           "bps": 25,
-          "product": "ensemble"
+          "product": "ensemble",
+          "side": "buy"
         },
         "steps": [
           2500,
@@ -893,7 +894,8 @@
         "inputs": {
           "usd": 25,
           "bps": 25,
-          "product": "ensemble"
+          "product": "ensemble",
+          "side": "buy"
         },
         "steps": [
           2500,
@@ -907,7 +909,8 @@
         "inputs": {
           "usd": 25,
           "bps": 25,
-          "product": "ensemble"
+          "product": "ensemble",
+          "side": "buy"
         },
         "steps": [
           2500,
@@ -921,7 +924,8 @@
         "inputs": {
           "usd": 25,
           "bps": 25,
-          "product": "ensemble"
+          "product": "ensemble",
+          "side": "buy"
         },
         "steps": [
           2500,
@@ -935,7 +939,8 @@
         "inputs": {
           "usd": 25,
           "bps": 25,
-          "product": "ensemble"
+          "product": "ensemble",
+          "side": "buy"
         },
         "steps": [
           2500,
@@ -949,7 +954,8 @@
         "inputs": {
           "usd": 25,
           "bps": 25,
-          "product": "ensemble"
+          "product": "ensemble",
+          "side": "buy"
         },
         "steps": [
           2500,
@@ -3939,7 +3945,7 @@
     "steps": [
       "Shop amount = basis × 0.0025 on each side. Deposit = basis × 0.001. Withdrawal = basis × 0.003.",
       "Buy debit = basis + shop, before network costs. Mint basis = basis − deposit. Sell proceeds = basis − withdrawal − shop.",
-      "Era 1 Demo LOL = shop fee in USD × 100 × 2. Never include Ensemble fees."
+      "Era 1 Demo LOL = shop fee in USD × 100 × (2 on deposit, 1 on withdrawal). Neither Ensemble charge earns LOL."
     ],
     "rounding": "Retain exact line values. Round the final payable amount half up to cents once.",
     "whenMissing": "Show a dash. No estimate without basis.",
@@ -3976,12 +3982,12 @@
         "steps": [
           "100 × 0.0025 = 0.2500",
           "100 × 0.003 = 0.300",
-          "0.2500 × 100 × 2 = 50.0000"
+          "0.2500 × 100 × 1 = 25.0000"
         ],
         "result": {
           "worldFee": 0.25,
           "ensembleFee": 0.3,
-          "creditLOL": 50.0,
+          "creditLOL": 25.0,
           "netProceeds": 99.45
         }
       },
@@ -4013,12 +4019,12 @@
         "steps": [
           "25 × 0.0025 = 0.0625",
           "25 × 0.003 = 0.075",
-          "0.0625 × 100 × 2 = 12.5000"
+          "0.0625 × 100 × 1 = 6.2500"
         ],
         "result": {
           "worldFee": 0.0625,
           "ensembleFee": 0.075,
-          "creditLOL": 12.5,
+          "creditLOL": 6.25,
           "netProceeds": 24.8625
         }
       },
@@ -4050,12 +4056,12 @@
         "steps": [
           "50 × 0.0025 = 0.1250",
           "50 × 0.003 = 0.150",
-          "0.1250 × 100 × 2 = 25.0000"
+          "0.1250 × 100 × 1 = 12.5000"
         ],
         "result": {
           "worldFee": 0.125,
           "ensembleFee": 0.15,
-          "creditLOL": 25.0,
+          "creditLOL": 12.5,
           "netProceeds": 49.725
         }
       },
@@ -4087,12 +4093,12 @@
         "steps": [
           "10 × 0.0025 = 0.0250",
           "10 × 0.003 = 0.030",
-          "0.0250 × 100 × 2 = 5.0000"
+          "0.0250 × 100 × 1 = 2.5000"
         ],
         "result": {
           "worldFee": 0.025,
           "ensembleFee": 0.03,
-          "creditLOL": 5.0,
+          "creditLOL": 2.5,
           "netProceeds": 9.945
         }
       },
@@ -4124,12 +4130,12 @@
         "steps": [
           "100 × 0.0025 = 0.2500",
           "100 × 0.003 = 0.300",
-          "0.2500 × 100 × 2 = 50.0000"
+          "0.2500 × 100 × 1 = 25.0000"
         ],
         "result": {
           "worldFee": 0.25,
           "ensembleFee": 0.3,
-          "creditLOL": 50.0,
+          "creditLOL": 25.0,
           "netProceeds": 99.45
         }
       },
@@ -4161,12 +4167,12 @@
         "steps": [
           "250 × 0.0025 = 0.6250",
           "250 × 0.003 = 0.750",
-          "0.6250 × 100 × 2 = 125.0000"
+          "0.6250 × 100 × 1 = 62.5000"
         ],
         "result": {
           "worldFee": 0.625,
           "ensembleFee": 0.75,
-          "creditLOL": 125.0,
+          "creditLOL": 62.5,
           "netProceeds": 248.625
         }
       }

@@ -1,0 +1,16 @@
+qa/quote.cjs
+[
+  { sym: 'iVOL', on: true, fee: 25, lol: 50, ensemble: 10 },
+  { sym: 'iVOL', on: false, fee: 25, lol: 25, ensemble: 30 },
+  { sym: 'VOL', on: true, fee: 25, lol: 50, ensemble: 10 },
+  { sym: 'VOL', on: false, fee: 25, lol: 25, ensemble: 30 },
+  { sym: 'BULL', on: true, fee: 25, lol: 50, ensemble: 10 },
+  { sym: 'BULL', on: false, fee: 25, lol: 25, ensemble: 30 },
+  { sym: 'BEAR', on: true, fee: 25, lol: 50, ensemble: 10 },
+  { sym: 'BEAR', on: false, fee: 25, lol: 25, ensemble: 30 },
+  { sym: 'iBEAR', on: true, fee: 25, lol: 50, ensemble: 10 },
+  { sym: 'iBEAR', on: false, fee: 25, lol: 25, ensemble: 30 },
+  { sym: 'iBULL', on: true, fee: 25, lol: 50, ensemble: 10 },
+  { sym: 'iBULL', on: false, fee: 25, lol: 25, ensemble: 30 }
+]
+149 ceilings OK

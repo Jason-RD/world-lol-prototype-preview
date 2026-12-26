@@ -1,14 +1,15 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),fs=require('node:fs')
 ;(async()=>{
- const b=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--disable-gpu']})
+ const b=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--disable-gpu','--no-zygote','--single-process','--num-raster-threads=1','--disable-dev-shm-usage','--js-flags=--max-old-space-size=300']})
  const results=[]
  try {
   for(const [width,height] of [[390,664],[390,844],[393,852],[1440,900]])for(const theme of ['light','dark']){
+   if(process.argv[2] && process.argv[2]!==width+'x'+height+'-'+theme)continue;
    const phone=width<700,p=await b.newPage({isMobile:phone,hasTouch:phone,viewport:{width,height},colorScheme:theme,offline:true,reducedMotion:'reduce'});p.setDefaultTimeout(60000)
    let errors=[];p.on('pageerror',e=>errors.push(e.message))
    await p.goto(pathToFileURL(process.cwd()+'/pages/home/'+(phone?'phone':'desktop')+'.html').href)
    await p.waitForFunction(()=>window.SH&&window.P13&&window.WD?.l1)
-   await p.waitForTimeout(450)
+   await p.waitForTimeout(1100)
    for(const place of ['home','desk']){
     if(place==='desk'){await p.evaluate(()=>location.hash='#/perps/BTC');await p.locator('#graph svg').first().waitFor();await p.waitForTimeout(300)}
     for(const t of (place==='home'?[1,2,3,0]:['interval:30','interval:300','style:swing','interval:14400','interval:86400','style:day'])){

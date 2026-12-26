@@ -1,0 +1,17 @@
+{
+  "failures": [],
+  "widths": {
+    "393": {
+      "renders": 200,
+      "maps": 149,
+      "marks": 205,
+      "errors": []
+    },
+    "1440": {
+      "renders": 200,
+      "maps": 149,
+      "marks": 205,
+      "errors": []
+    }
+  }
+}

@@ -1896,7 +1896,7 @@
   },
   {
     "key": "s.48051846bbbe",
-    "text": "2× LOL on the world.lol fee",
+    "text": "2× LOL on buys, 1× on sells",
     "where": "pages/bear/phone.html"
   },
   {
@@ -2391,7 +2391,7 @@
   },
   {
     "key": "s.30e3f623d2c7",
-    "text": "0.25% each way · 2× Demo LOL",
+    "text": "0.25% · 2× buy / 1× sell",
     "where": "pages/bear/phone.html"
   },
   {
@@ -2476,7 +2476,7 @@
   },
   {
     "key": "s.677f040c30b3",
-    "text": "Share prices from Ensemble · Dec 25. Ensemble charges 0.10% to deposit and 0.30% to withdraw. The separate world.lol fee is 0.25% each way and earns 2× Demo LOL.",
+    "text": "Share prices from Ensemble · Dec 25. Ensemble charges 0.10% to deposit and 0.30% to withdraw. The separate world.lol fee is 0.25% each way. Buys earn 2× LOL and sells earn 1×.",
     "where": "pages/bear/phone.html"
   },
   {
@@ -2641,7 +2641,7 @@
   },
   {
     "key": "s.9036699cc078",
-    "text": "We stop the buy when the vault’s price is more than 1.5% away or the quote is older than 30 seconds. Earn 2× Demo LOL on our fee. Vault costs earn no LOL.",
+    "text": "We stop the buy when the vault’s price is more than 1.5% away or the quote is older than 30 seconds. Our fee earns 2× LOL on buys and 1× on sells. Vault costs earn no LOL.",
     "where": "pages/bear/phone.html"
   },
   {
@@ -3126,7 +3126,7 @@
   },
   {
     "key": "s.efcf075e4205",
-    "text": "Ensemble charges 0.10% on deposit ($0.025 inside the $25 amount) and 0.30% on withdrawal. The 0.25% shop fee is separate. Only that shop fee earns 2× LOL.",
+    "text": "Ensemble charges 0.10% on deposit ($0.025 inside the $25 amount) and 0.30% on withdrawal. The 0.25% shop fee is separate. Only the shop fee earns LOL. Buys earn 2× and sells earn 1×.",
     "where": "pages/cart/phone.html"
   },
   {
@@ -7976,7 +7976,7 @@
   },
   {
     "key": "s.563b51b88ba3",
-    "text": "Ensemble · 2× LOL on our 0.25% fee. Deposits cost 0.10% and withdrawals cost 0.30% separately.",
+    "text": "Buy 2× · Sell 1× LOL on buys and 1× on sells, on our 0.25% fee only. Deposits cost 0.10% and withdrawals cost 0.30% separately.",
     "where": "pages/home/phone.html"
   },
   {
@@ -8691,12 +8691,12 @@
   },
   {
     "key": "s.0e8f46a8caa7",
-    "text": "Compare all →",
+    "text": "View all Perp Tokens →",
     "where": "pages/limit/phone.html"
   },
   {
     "key": "s.ff86102dd75f",
-    "text": "Ensemble · 2× LOL",
+    "text": "Buy 2× · Sell 1× LOL",
     "where": "pages/limit/phone.html"
   },
   {
@@ -8721,7 +8721,7 @@
   },
   {
     "key": "s.8fc75006578d",
-    "text": "world.lol charges 0.25% each way. Earn 2× LOL on that fee. Ensemble charges 0.10% on deposit and 0.30% on withdrawal separately.",
+    "text": "world.lol charges 0.25% each way. Earn 2× LOL on buys and 1× on sells. Ensemble charges 0.10% on deposit and 0.30% on withdrawal separately.",
     "where": "pages/limit/phone.html"
   },
   {
@@ -9041,7 +9041,7 @@
   },
   {
     "key": "s.8e42067fe90b",
-    "text": "Perps earn Demo LOL on the 0.10% builder fee per fill. Ensemble Perp Tokens earn 2× LOL on the 0.25% shop fee each way. Ensemble’s 0.10% deposit and 0.30% withdrawal charges do not earn LOL.",
+    "text": "Perps earn Demo LOL on the 0.10% builder fee per fill. Ensemble Perp Tokens earn 2× LOL on buys and 1× on redemptions. The shop fee is 0.25% each way. Ensemble’s 0.10% deposit and 0.30% withdrawal charges do not earn LOL.",
     "where": "pages/lol/phone.html"
   },
   {
@@ -11001,7 +11001,7 @@
   },
   {
     "key": "s.7f0ab6454660",
-    "text": "One Demo wallet for Spot, Perp Tokens and Perps. This view shows the starting balance before checkout.",
+    "text": "One Demo wallet for Spot, Perp Tokens and Perps. On Perp Tokens, the 0.25% shop fee earns 2× LOL on buys and 1× on sells. Ensemble charges 0.10% to deposit or 0.30% to withdraw separately.",
     "where": "pages/your-coins/phone.html"
   },
   {
@@ -11586,7 +11586,7 @@
   },
   {
     "key": "s.96a52d4cd702",
-    "text": "Every Ensemble Perp Token earns 2× Demo LOL on the world.lol shop fee. The two examples use the same $100 amount and the first Demo era.",
+    "text": "On the world.lol fee, a Perp Token buy earns 2× Demo LOL and a redemption earns 1×. The two examples use the same $100 amount and the first Demo era.",
     "where": "pages/fees/phone.html"
   },
   {
@@ -12383,5 +12383,15 @@
     "key": "tab.you",
     "text": "Your coins",
     "where": "store/home.html"
+  },
+  {
+    "key": "s.sellrate24",
+    "text": "1× Demo LOL",
+    "where": "pages/fees/phone.html"
+  },
+  {
+    "key": "s.sellcredit24",
+    "text": "25 LOL",
+    "where": "pages/fees/phone.html"
   }
 ]

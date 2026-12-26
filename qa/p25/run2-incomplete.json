@@ -1,0 +1,138 @@
+[
+  {
+    "log": "390x664-dark.log",
+    "rows": [
+      {
+        "place": "home",
+        "width": 390,
+        "height": 664,
+        "theme": "dark",
+        "t": 1,
+        "ms": 24.7,
+        "charts": 5
+      },
+      {
+        "place": "home",
+        "width": 390,
+        "height": 664,
+        "theme": "dark",
+        "t": 2,
+        "ms": 22.2,
+        "charts": 5
+      },
+      {
+        "place": "home",
+        "width": 390,
+        "height": 664,
+        "theme": "dark",
+        "t": 3,
+        "ms": 21.3,
+        "charts": 5
+      },
+      {
+        "place": "home",
+        "width": 390,
+        "height": 664,
+        "theme": "dark",
+        "t": 0,
+        "ms": 22.2,
+        "charts": 5
+      }
+    ]
+  },
+  {
+    "log": "390x664-light.log",
+    "rows": [
+      {
+        "place": "home",
+        "width": 390,
+        "height": 664,
+        "theme": "light",
+        "t": 1,
+        "ms": 23.1,
+        "charts": 5
+      },
+      {
+        "place": "home",
+        "width": 390,
+        "height": 664,
+        "theme": "light",
+        "t": 2,
+        "ms": 20.7,
+        "charts": 5
+      },
+      {
+        "place": "home",
+        "width": 390,
+        "height": 664,
+        "theme": "light",
+        "t": 3,
+        "ms": 18.3,
+        "charts": 5
+      },
+      {
+        "place": "home",
+        "width": 390,
+        "height": 664,
+        "theme": "light",
+        "t": 0,
+        "ms": 16.2,
+        "charts": 5
+      },
+      {
+        "place": "desk",
+        "width": 390,
+        "height": 664,
+        "theme": "light",
+        "t": "interval:30",
+        "ms": 13,
+        "charts": 1
+      },
+      {
+        "place": "desk",
+        "width": 390,
+        "height": 664,
+        "theme": "light",
+        "t": "interval:300",
+        "ms": 13.5,
+        "charts": 1
+      },
+      {
+        "place": "desk",
+        "width": 390,
+        "height": 664,
+        "theme": "light",
+        "t": "style:swing",
+        "ms": 13.6,
+        "charts": 1
+      },
+      {
+        "place": "desk",
+        "width": 390,
+        "height": 664,
+        "theme": "light",
+        "t": "interval:14400",
+        "ms": 14.2,
+        "charts": 1
+      },
+      {
+        "place": "desk",
+        "width": 390,
+        "height": 664,
+        "theme": "light",
+        "t": "interval:86400",
+        "ms": 13.8,
+        "charts": 1
+      },
+      {
+        "place": "desk",
+        "width": 390,
+        "height": 664,
+        "theme": "light",
+        "t": "style:day",
+        "ms": 14.1,
+        "charts": 1
+      }
+    ]
+  }
+]

@@ -1,1898 +1,1961 @@
-"use client";
-
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  ArrowRight,
-  CandlestickChart,
-  LayoutGrid,
-  Play,
-  Pause,
-  StepBack,
-  StepForward,
-  ChartNoAxesCombined,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  CircleHelp,
-  Clock3,
-  Expand,
-  TriangleAlert,
-  Search,
-  ArrowDownWideNarrow,
-  ShieldAlert,
-  LineChart,
-  Minus,
-  Moon,
-  Plus,
-  ShoppingCart,
-  SlidersHorizontal,
-  Sun,
-  Wallet,
-  X,
-} from "lucide-react";
-
-export type Frame = "5m" | "15m" | "30m" | "1h" | "4h" | "1D";
-export type Bar = readonly [
-  utcSeconds: number,
-  open: number,
-  high: number,
-  low: number,
-  close: number,
-  volumeUsd: number,
-];
-export interface Market {
-  symbol: string;
-  name: string;
-  icon: string;
-  price: number;
-  change: number;
-  decimals: number;
-  maxLeverage: number;
-  annualFunding: number;
-  openInterest: number;
-  volume: number;
-  series: Record<Frame, readonly Bar[]>;
+'use client'
+import React, { useState, useMemo, useContext, useEffect, useRef, createContext } from 'react'
+type Bar = [number, number, number, number, number, number]
+type Point = [number, number, number, number, number]
+export type Market = {
+  s: string
+  name: string
+  max: number
+  fund: number
+  last: number
+  hi: number
+  lo: number
+  volume: number
+  spike: number
+  bars: Record<number, Bar[]>
+  plots: Record<number, { change: number; points: Point[] }>
 }
-
-export interface DeskSnapshot {
-  markets: readonly Market[];
-  asOf: string;
-  initialSymbol: string;
-  initialMarginCents: number;
-  demoBalanceCents: number;
-  era: number;
-  partialFill: { symbol: string; filled: number; requested: number };
-  brand: { logo: string; night: string; lol: string; head: string; body: string };
-  ensemble: readonly { symbol: string; description: string }[];
-  spot: readonly { symbol: string; icon: string; spike: number; feeBps: number }[];
-  packOwnedSymbols: readonly string[];
+type Token = { name: string; multiple: number; side: number; assets: string[] }
+export type DeskSnapshot = {
+  markets: Market[]
+  balance: number
+  stamp: string
+  logos: Record<string, string>
+  icons: Record<string, number>
+  tokens: Token[]
+  fonts: string[]
+  spots: { symbol: string; spike: number }[]
+  held: string[]
+  fill: { total: number; filled: number; entry: number; stop: number; target: number; leverage: number }
 }
-export type DeskRoute = "/" | "/shop" | "/perp-tokens" | "/perps" | `/perps/${string}`;
 export interface PerpsDeskProps {
-  snapshot: DeskSnapshot;
-  /** A route supplied by the page, e.g. /perps or /perps/BTC. */
-  initialPath?: DeskRoute;
-  /** Controlled hosts can handle route changes. Only paths are emitted. */
-  onNavigate?: (path: DeskRoute) => void;
-  /** Keep disabled in this design handoff. The second prop only selects the preview state. */
-  geoBlockEnabled?: boolean;
-  notOffered?: boolean;
+  snapshot: DeskSnapshot
+  initialPath?: string
+  geoBlockEnabled?: boolean
+  restricted?: boolean
+  onNavigate?: (path: string) => void
 }
-const F = 100,
-  frames: Frame[] = ["5m", "15m", "30m", "1h", "4h", "1D"];
-const round = (v: number) => Math.round(v + 1e-8);
-const num = (n: number, d = 2) =>
-  n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-const usd = (n: number, d = 2) => "$" + num(n, d);
-const money = (cents: number) => usd(cents / 100);
-const sign = (n: number) => (n < 0 ? "−" : n > 0 ? "+" : "");
-const reward = (n: number) => num(n / 1e6, 4).replace(/\.?0+$/, "") + " LOL";
-const compact = (n: number) => (n >= 1e9 ? usd(n / 1e9) + "B" : usd(n / 1e6) + "M");
-const parse = (v: string) => (/^\d{1,8}(?:\.\d{0,2})?$/.test(v) ? round(Number(v) * 100) : 0);
-const stamp = (t: number, day = false) =>
-  new Date(t * 1000).toLocaleString(
-    "en-US",
-    day
-      ? { month: "short", day: "numeric", timeZone: "UTC" }
-      : { hourCycle: "h23", hour: "2-digit", minute: "2-digit", timeZone: "UTC" },
-  );
-const number = (id: string, value: ReactNode) => <span data-field={id}>{value}</span>;
-function ema(rows: readonly Bar[], period: number) {
-  let x = rows[0]![4];
-  return rows.map((r) => (x += ((r[4] - x) * 2) / (period + 1)));
+const Snapshot = createContext<DeskSnapshot | null>(null)
+const useData = () => useContext(Snapshot)!
+const HOUR = 60,
+  DAY = 1440
+const periods: Record<number, string> = { 1: '1m', 5: '5m', 15: '15m', 60: '1h', 240: '4h', 1440: '24h' }
+const color = (n: number) => (n >= 0 ? 'gain' : 'loss')
+const tone = (n: number) => (n >= 0 ? 'var(--up)' : 'var(--down)')
+function Money({ n }: { n: number }) {
+  const d = useData()
+  return (
+    <span className="reward" data-field="lol">
+      <img alt="" src={d.logos.lol} width={19} height={19} />
+      {num(n)} LOL
+    </span>
+  )
 }
 
-function Spark({ market: m }: { market: Market }) {
-  const values = m.series["30m"].slice(-48).map((x) => x[4]);
-  const low = Math.min(...values),
-    range = Math.max(...values) - low || 1;
-  const points = values.map(
-    (y, i) => [3 + (294 * i) / Math.max(1, values.length - 1), 61 - (53 * (y - low)) / range] as const,
-  );
-  const d = "M" + points.map((pt) => pt.join(" ")).join("L"),
-    last = points.at(-1)!;
-  const id = useId();
+export const fmt = (n: number, d = 2) =>
+  n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
+export const usd = (n: number) => (n < 0 ? '−$' + fmt(Math.abs(n)) : '$' + fmt(n))
+export const signed = (n: number) => (n > 0 ? '+' : '') + usd(n)
+export const num = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 6 })
+export const money = (n: number) =>
+  n !== 0 && Math.abs(n) < 0.01 ? (n < 0 ? '−' : '') + '$' + fmt(Math.abs(n), 6) : usd(n)
+export const px = (n: number) => fmt(n, n >= 100 ? 2 : n >= 10 ? 3 : n >= 1 ? 4 : n >= 0.1 ? 5 : 6)
+export const compact = (n: number) =>
+  n > 1e9 ? '$' + fmt(n / 1e9) + 'B' : n > 1e6 ? '$' + fmt(n / 1e6) + 'M' : '$' + fmt(n / 1e3) + 'K'
+export const time = (t: number) => new Date(t).toISOString().slice(11, 16)
+export const pct = (n: number) => (n > 0 ? '+' : '') + fmt(n) + '%'
+const paths = {
+  warn: 'M12 2 2 21h20L12 2zm0 7v5m0 3v.1',
+  shieldAlert: 'M12 2c3 3 6 3 9 4 0 10-5 13-9 16C8 19 3 16 3 6c3-1 6-1 9-4zm0 6v4m0 3v.1',
+  grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  star: 'm12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z',
+  pulse: 'M2 12h5l3-9 4 18 3-9h5',
+  line: 'M2 16 6 10l4 2 5-7 4 4 3-5',
+  lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',
+  down: 'm6 9 6 6 6-6',
+  up: 'm6 15 6-6 6 6',
+  right: 'm9 6 6 6-6 6',
+  close: 'M6 6l12 12M6 18 18 6',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  play: 'M6 4v16l14-8z',
+  pause: 'M8 5v14M16 5v14',
+  step: 'M4 5v14l11-7zM19 5v14',
+  bolt: 'M14 2 4 14h7l-1 8 10-13h-7z',
+  wave: 'M2 13c3 0 3-8 7-8s3 14 7 14 3-8 6-8',
+  plusTrend: 'M3 17l6-6 4 4 8-9M15 6h6v6',
+  minusTrend: 'M3 7l6 6 4-4 8 9M15 18h6v-6',
+  flip: 'M3 8h17l-4-4M21 16H4l4 4',
+  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+  info: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 7.5v.1',
+  wallet: 'M20 9V6H5a2 2 0 0 1 0-4h12v4M3 4v15a2 2 0 0 0 2 2h15v-6M21 10h-6a2.5 2.5 0 0 0 0 5h6z',
+  sun: 'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+  moon: 'M21 13a9 9 0 0 1-10-10A9 9 0 1 0 21 13Z',
+  candles: 'M6 3v4m-2 0h4v8H4zm2 8v6M17 3v7m-2 0h4v8h-4zm2 8v3',
+  expand: 'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5',
+  shrink: 'M3 8h5V3m8 0v5h5M8 21v-5H3m13 5v-5h5',
+  check: 'm4 12 5 5L20 6',
+  sliders: 'M4 7h9m4 0h3M4 17h3m4 0h9M17 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+  shield: 'M12 2c3 3 6 3 9 4 0 10-5 13-9 16C8 19 3 16 3 6c3-1 6-1 9-4zm-4 9 3 3 5-5',
+  coin: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M14.5 9c-1-2-5-2-5 0 0 3 5 2 5 5 0 2-4 3-5 0M12 6v2m0 8v2',
+  arrow: 'M4 12h16m-6-6 6 6-6 6',
+  bare: 'M3 17 8 8l4 5 4-9 5 12',
+  box: 'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 5l10 5',
+}
+export function I({ n, size = 16 }: { n: keyof typeof paths; size?: number }) {
   return (
     <svg
-      viewBox="0 0 300 72"
-      preserveAspectRatio="none"
-      data-series={"spark." + m.symbol}
       aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.85"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={paths[n]} />
+    </svg>
+  )
+}
+export function Coin({ symbol, size = 28 }: { symbol: string; size?: number }) {
+  const assets = useData()
+  const icon = (assets.icons as Record<string, number>)[symbol]
+  const image = icon == null ? (assets.logos as Record<string, string>)[symbol] : assets.logos.sheet
+  return (
+    <span
+      className="coin"
+      aria-hidden="true"
+      style={{
+        width: size,
+        height: size,
+        backgroundImage: image ? 'url(' + image + ')' : undefined,
+        backgroundSize: icon == null ? 'cover' : '400% 400%',
+        backgroundPosition:
+          icon == null ? 'center' : ((icon % 4) * 100) / 3 + '% ' + (Math.floor(icon / 4) * 100) / 3 + '%',
+      }}
+    >
+      {!image ? symbol.charAt(0) : null}
+    </span>
+  )
+}
+export function ema(a: number[], length: number) {
+  const out: number[] = []
+  for (const n of a) {
+    const prev = out.at(-1) ?? n
+    out.push(prev + (2 * (n - prev)) / (length + 1))
+  }
+  return out
+}
+export function bands(a: number[], length = 20) {
+  return a.map((_, i) => {
+    const slice = a.slice(Math.max(0, i - length + 1), i + 1),
+      mean = slice.reduce((v, x) => v + x, 0) / slice.length
+    const sigma = Math.sqrt(slice.reduce((v, x) => v + (x - mean) ** 2, 0) / slice.length)
+    return [mean - 2 * sigma, mean, mean + 2 * sigma]
+  })
+}
+export function rsi(a: number[], n = 14) {
+  let gain = 0,
+    loss = 0
+  return a.map((x, i) => {
+    if (!i) return 50
+    const d = x - a[i - 1]!,
+      k = Math.min(n, i)
+    gain = ((k - 1) * gain + Math.max(0, d)) / k
+    loss = ((k - 1) * loss + Math.max(0, -d)) / k
+    return gain + loss === 0 ? 50 : (100 * gain) / (gain + loss)
+  })
+}
+export function macd(a: number[]) {
+  const fast = ema(a, 12),
+    slow = ema(a, 26),
+    line = fast.map((v, i) => v - slow[i]!),
+    signal = ema(line, 9)
+  return { line, signal, hist: line.map((v, i) => v - signal[i]!) }
+}
+
+type Go = (path: string) => void
+type Pop = { close: () => void }
+function Flyout({
+  title,
+  children,
+  trigger,
+  kind,
+}: {
+  title: string
+  children: (p: Pop) => React.ReactNode
+  trigger: React.ReactNode
+  kind: string
+}) {
+  const [open, set] = useState(false),
+    wrap = useRef<HTMLDivElement>(null),
+    btn = useRef<HTMLButtonElement>(null)
+  function close() {
+    set(false)
+    btn.current?.focus({ preventScroll: true })
+  }
+  useEffect(() => {
+    if (!open) return
+    function outside(e: Event) {
+      if (!wrap.current?.contains(e.target as Node)) set(false)
+    }
+    function esc(e: KeyboardEvent) {
+      if (e.key === 'Escape') close()
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', esc)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', esc)
+    }
+  }, [open])
+  return (
+    <div
+      className={'fly ' + kind}
+      ref={wrap}
+      onBlur={(e) => {
+        if (e.relatedTarget && !wrap.current?.contains(e.relatedTarget)) set(false)
+      }}
+    >
+      <button
+        className="trigger"
+        ref={btn}
+        aria-label={title}
+        aria-expanded={open}
+        onClick={() => set(!open)}
+      >
+        {trigger}
+      </button>
+      {open && (
+        <section className="drop" aria-label={title}>
+          {children({ close })}
+        </section>
+      )}
+    </div>
+  )
+}
+function Picker({ m, go }: { m: Market; go: Go }) {
+  const [query, search] = useState(''),
+    data = useData()
+  const list = data.markets
+    .slice()
+    .sort((a, b) => b.volume - a.volume)
+    .filter((a) => (a.s + ' ' + a.name).toLowerCase().includes(query.trim().toLowerCase()))
+  return (
+    <Flyout
+      title="Switch market"
+      kind="picker"
+      trigger={
+        <>
+          <Coin symbol={m.s} size={36} />
+          <span>
+            {m.s}
+            <em> / USD</em>
+            <small>Perpetual</small>
+          </span>
+          <I n="down" />
+        </>
+      }
+    >
+      {({ close }) => (
+        <>
+          <label className="find">
+            <I n="search" />
+            <input
+              autoComplete="off"
+              aria-label="Search markets"
+              placeholder="Search markets"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+            />
+          </label>
+          <div className="lookup" data-field="dropdown">
+            <span>Market</span>
+            <span>24h volume ↓</span>
+            <span>24h move</span>
+          </div>
+          <div className="scroll">
+            {list.map((a) => (
+              <button
+                key={a.s}
+                data-symbol={a.s}
+                data-field="dropdown"
+                className="lookup"
+                aria-pressed={a.s === m.s}
+                onClick={() => {
+                  close()
+                  search('')
+                  go('/perps/' + a.s)
+                }}
+              >
+                <span>
+                  <Coin symbol={a.s} size={23} />
+                  {a.s}
+                </span>
+                <b>{compact(a.volume)}</b>
+                <b className={color(a.plots[DAY]!.change)}>{pct(a.plots[DAY]!.change)}</b>
+              </button>
+            ))}
+            {!list.length && <p>No matching markets</p>}
+          </div>
+          <small>Switching markets only changes the view.</small>
+        </>
+      )}
+    </Flyout>
+  )
+}
+function pathLine(values: number[], x: (i: number) => number, y: (v: number) => number) {
+  return values.map((n, i) => (i ? 'L' : 'M') + x(i).toFixed(2) + ' ' + y(n).toFixed(2)).join(' ')
+}
+function Mini({ a, span, candles }: { a: Market; span: number; candles: boolean }) {
+  const { change, points } = a.plots[span]!,
+    shade = tone(change),
+    id = 'wlgradient' + a.s
+  const low = Math.min(...points.map((p) => (candles ? p[2] : p[3]))),
+    high = Math.max(...points.map((p) => (candles ? p[1] : p[3]))),
+    volume = Math.max(1, ...points.map((p) => p[4]))
+  const x = (i: number) => 4 + (i * 292) / 59,
+    y = (n: number) => 11 + ((high - n) / (high - low || 1)) * 63
+  const path = pathLine(
+      points.map((p) => p[3]),
+      x,
+      y,
+    ),
+    end = y(points.at(-1)![3])
+  return (
+    <svg
+      className="mini"
+      viewBox="0 0 300 100"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      data-series={a.s + '.spark'}
     >
       <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="currentColor" stopOpacity=".23" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity=".01" />
+        <linearGradient x1="0" y1="0" x2="0" y2="1" id={id}>
+          <stop offset="0%" stopColor={shade} stopOpacity=".28" />
+          <stop offset="100%" stopColor={shade} stopOpacity="0" />
         </linearGradient>
       </defs>
-      <path d={d + " L297 72H3Z"} fill={`url(#${id})`} />
-      <path
-        d={`M3 ${points[0]![1]}H297`}
-        fill="none"
-        stroke="currentColor"
-        strokeOpacity=".25"
-        strokeDasharray="3 4"
-      />
-      <path
-        d={d}
-        stroke="currentColor"
-        strokeWidth="2"
-        vectorEffect="non-scaling-stroke"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx={last[0]} cy={last[1]} r="3" fill="currentColor" />
+      {[20, 47, 74].map((j) => (
+        <path key={j} d={'M0 ' + j + 'h300'} stroke="var(--rule)" strokeDasharray="2 4" />
+      ))}
+      {points.map(([o, h, l, c, v], i) => (
+        <g key={i} fill={tone(c - o)}>
+          <rect
+            x={x(i) - 1.6}
+            y={99 - (19 * v) / volume}
+            width="3.2"
+            height={Math.max(1, (19 * v) / volume)}
+            opacity=".41"
+          />
+          {candles && (
+            <>
+              <path stroke={tone(c - o)} d={`M${x(i)},${y(h)}V${y(l)}`} />
+              <rect
+                x={x(i) - 1.7}
+                width="3.4"
+                y={y(Math.max(o, c))}
+                height={Math.max(1, Math.abs(y(o) - y(c)))}
+              />
+            </>
+          )}
+        </g>
+      ))}
+      {!candles && (
+        <>
+          <path d={path + 'L296 100H4Z'} fill={'url(#' + id + ')'} />
+          <path
+            d={path}
+            stroke={shade}
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+            fill="none"
+            vectorEffect="non-scaling-stroke"
+          />
+          <circle cx={296} cy={end} r={7} fill={shade} opacity=".2" />
+          <circle cx={296} cy={end} r={3} fill={shade} />
+        </>
+      )}
     </svg>
-  );
+  )
 }
-// Rolling, volume-weighted typical price. Infer base quantity from each bar's USD volume.
-function rollingVWAP(rows: readonly Bar[]) {
-  return rows.map((r, i) => {
-    let usdVolume = 0,
-      base = 0;
-    for (const b of rows.slice(Math.max(0, i - 19), i + 1)) {
-      const typical = (b[2] + b[3] + b[4]) / 3;
-      if (typical > 0) {
-        usdVolume += b[5];
-        base += b[5] / typical;
-      }
-    }
-    return base ? usdVolume / base : r[4];
-  });
-}
-function Chart({
-  market: m,
-  frame,
-  lines,
-  averages,
-  weighted,
-  volume,
-  end,
+function Seg({
+  options,
+  value,
+  set,
+  label,
 }: {
-  market: Market;
-  frame: Frame;
-  lines: boolean;
-  averages: boolean;
-  weighted: boolean;
-  volume: boolean;
-  end: number;
+  options: string[]
+  value: string
+  set: (v: string) => void
+  label: string
 }) {
-  const [point, setPoint] = useState<number | null>(null);
-  const rows = m.series[frame].slice(0, end),
-    last = rows.at(-1)![4],
-    bars = rows.slice(-58),
-    count = bars.length;
-  const fast = ema(rows, 9).slice(-count),
-    slow = ema(rows, 21).slice(-count);
-  const vwap = weighted ? rollingVWAP(rows).slice(-count) : [];
-  const hi = Math.max(...bars.map((b) => b[2]), ...vwap, ...(averages ? [...fast, ...slow] : []));
-  const lo = Math.min(...bars.map((b) => b[3]), ...vwap, ...(averages ? [...fast, ...slow] : []));
-  const gap = Math.max(hi - lo, 10 ** -m.decimals * 6);
-  const high = hi + gap * 0.075,
-    low = lo - gap * 0.075;
-  const X = (i: number) => ((i + 0.5) * 900) / count,
-    Y = (v: number) => 12 + (224 * (high - v)) / (high - low);
-  const scale = 53 / Math.max(1, ...bars.map((b) => b[5])),
-    w = (900 / count) * 0.72;
-  const path = (y: number[]) => y.map((v, i) => (i ? "L" : "M") + X(i) + " " + Y(v)).join(" ");
-  const selected = point === null ? count - 1 : Math.min(point, count - 1),
-    r = bars[selected]!;
-  const isDay = frame === "1D" || frame === "4h";
   return (
-    <div className="visual">
-      <div className="readout">
-        {point === null ? (
-          <>
-            {averages && (
-              <>
-                <b className="ema9">
-                  {number("ema.fast", "EMA 9")}{" "}
-                  {number("ema.fast.value", num(fast[selected]!, m.decimals))}
-                </b>
-                <b className="ema21">
-                  {number("ema.slow", "EMA 21")}{" "}
-                  {number("ema.slow.value", num(slow[selected]!, m.decimals))}
-                </b>
-              </>
-            )}
-            {weighted && (
-              <b className="vwap">
-                {number("vwap.period", "VWAP 20")}{" "}
-                {number("vwap.value", num(vwap[selected]!, m.decimals))}
-              </b>
-            )}
-            {volume && (
-              <span className="volumeLabel">Vol {number("bar.volume", usd(r[5] / 1e6, 1) + "M")}</span>
-            )}
-          </>
-        ) : (
-          <>
-            {number("hover.time", stamp(r[0], isDay))}
-            {(["O", "H", "L", "C"] as const).map((k, i) => (
-              <span key={k}>
-                {k} {number("hover." + k, num(r[i + 1]!, m.decimals))}
-              </span>
-            ))}
-          </>
+    <div className="seg" role="group" aria-label={label}>
+      {options.map((n) => (
+        <button aria-pressed={value === n} key={n} onClick={() => set(n)}>
+          {label === 'Direction' && <I n={n === 'Long' ? 'plusTrend' : 'minusTrend'} />}
+          {label === 'Preset' && <I n={n === 'Quick Scalp' ? 'bolt' : 'wave'} />}
+          {n}
+        </button>
+      ))}
+    </div>
+  )
+}
+function Times({ values, value, set }: { values: number[]; value: number; set: (v: number) => void }) {
+  return (
+    <div data-field="interval" className="times" role="group" aria-label="Chart interval">
+      {values.map((n) => (
+        <button key={n} aria-pressed={value === n} onClick={() => set(n)}>
+          {periods[n]}
+        </button>
+      ))}
+    </div>
+  )
+}
+type GridOptions = { sort: string; stars: string[]; only: boolean; candles: boolean; span: number }
+function MarketGrid({
+  go,
+  state,
+  update,
+}: {
+  go: Go
+  state: GridOptions
+  update: (s: GridOptions) => void
+}) {
+  const { sort, stars, only, candles, span } = state,
+    change = (s: Partial<GridOptions>) => update({ ...state, ...s })
+  const [query, search] = useState('')
+  const list = useData()
+    .markets.filter(
+      (a) =>
+        (!only || stars.includes(a.s)) &&
+        (a.s + ' ' + a.name).toLowerCase().includes(query.trim().toLowerCase()),
+    )
+    .sort((a, b) => (sort === 'spike' ? b.spike - a.spike : 0) || b.volume - a.volume)
+  return (
+    <section aria-label="Perpetual markets">
+      <div className="tools">
+        <div className="sorting" data-field="sort">
+          <button aria-pressed={sort === 'volume'} onClick={() => change({ sort: 'volume' })}>
+            24h volume <I n="down" size={14} />
+          </button>
+          <button aria-pressed={sort === 'spike'} onClick={() => change({ sort: 'spike' })}>
+            <I n="bolt" size={15} />
+            Volume spikes
+          </button>
+          <button aria-label="Starred markets" aria-pressed={only} onClick={() => change({ only: !only })}>
+            <I n="star" />
+            <span className="wide">Starred</span>
+          </button>
+        </div>
+        <label className="find">
+          <I n="search" />
+          <input
+            aria-label="Filter markets"
+            placeholder="Find market"
+            value={query}
+            onChange={(e) => search(e.target.value)}
+          />
+        </label>
+        <Times values={[60, 240, 1440]} value={span} set={(span) => change({ span })} />
+        <div className="seg lines">
+          {(['line', 'candles'] as const).map((n, i) => (
+            <button
+              key={n}
+              aria-label={i ? 'Candlesticks' : 'Line charts'}
+              aria-pressed={candles === !!i}
+              onClick={() => change({ candles: !!i })}
+            >
+              <I n={n} />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="tiles">
+        {list.map((a) => {
+          const starred = stars.includes(a.s),
+            delta = a.plots[span]!.change
+          return (
+            <article key={a.s} className="tile" data-symbol={a.s}>
+              <button
+                className="tilemain"
+                onClick={() => go('/perps/' + a.s)}
+                aria-label={'Open ' + a.name + ' chart'}
+              >
+                <span className="row title">
+                  <Coin symbol={a.s} size={32} />
+                  <strong>{a.s}</strong>
+                  <span className="cap" data-field={a.s + '.max'}>
+                    {a.max}×
+                  </span>
+                  {a.s === 'BTC' && (
+                    <span className="rose tiny" title="Stop pending">
+                      <I n="shieldAlert" size={15} />
+                      <span>Stop pending</span>
+                    </span>
+                  )}
+                </span>
+                <span className="pair price">
+                  <b data-field={a.s + '.mark'}>{px(a.last)}</b>
+                  <span data-field={a.s + '.move'} className={color(delta)}>
+                    {pct(delta)}
+                  </span>
+                </span>
+                <Mini a={a} span={span} candles={candles} />
+                <span className="pair floor">
+                  <span data-field={a.s + '.volume'}>
+                    Vol <b>{compact(a.volume)}</b>
+                  </span>
+                  <span
+                    title="Latest hour vs previous 23-hour average"
+                    data-field={a.s + '.spike'}
+                    className={a.spike > 1 ? 'rose' : ''}
+                  >
+                    <I n="bolt" size={14} />
+                    {fmt(a.spike)}×
+                  </span>
+                </span>
+              </button>
+              <button
+                className="star"
+                aria-pressed={starred}
+                aria-label={'Star ' + a.s}
+                onClick={() => change({ stars: starred ? stars.filter((v) => v !== a.s) : [...stars, a.s] })}
+              >
+                <I n="star" size={18} />
+              </button>
+            </article>
+          )
+        })}
+      </div>
+      {!list.length && (
+        <div className="empty">
+          <h2>{only && !stars.length ? 'Star a market to save it here' : 'No matching markets'}</h2>
+          <button
+            className="chip"
+            onClick={() => {
+              search('')
+              change({ only: false })
+            }}
+          >
+            Show all markets
+          </button>
+        </div>
+      )}
+      <p className="foot" data-field="sort">
+        Price changes follow the selected interval. Volume covers 24 hours. <I n="bolt" size={14} /> compares
+        the last hour with the previous 23-hour average.
+      </p>
+    </section>
+  )
+}
+
+const allStudies = ['EMA 9', 'EMA 21', 'Bollinger 20', 'Volume', 'RSI 14', 'MACD']
+type Tools = { period: number; studies: string[]; width: number; focus: boolean }
+function Chart({ m, settings, set }: { m: Market; settings: Tools; set: (v: Tools) => void }) {
+  const { period, studies, width, focus } = settings
+  const change = (v: Partial<Tools>) => {
+    set({ ...settings, ...v })
+    hover(null)
+  }
+  const fill = useData().fill,
+    isBTC = m.s === 'BTC'
+  const [cursor, hover] = useState<number | null>(null)
+  const on = (key: string) => studies.includes(key)
+  const raw = m.bars[period]!,
+    rows = raw.slice(-width),
+    n = rows.length
+  const { fast, slow, env, strength, osc } = useMemo(() => {
+    const close = raw.map((d) => d[4])
+    return {
+      fast: ema(close, 9),
+      slow: ema(close, 21),
+      env: bands(close),
+      strength: rsi(close),
+      osc: macd(close),
+    }
+  }, [raw])
+  const max = Math.max(
+    ...rows.map((d) => d[2]),
+    ...(isBTC ? [fill.target] : []),
+    ...(on('Bollinger 20') ? env.slice(-n).map((a) => a[2]!) : []),
+  )
+  const min = Math.min(
+    ...rows.map((d) => d[3]),
+    ...(isBTC ? [fill.stop] : []),
+    ...(on('Bollinger 20') ? env.slice(-n).map((a) => a[0]!) : []),
+  )
+  const range = max - min || min * 0.001 || 1,
+    volume = Math.max(0.00001, ...rows.map((d) => d[5]))
+  const x = (i: number) => ((i + 0.5) * 720) / n,
+    y = (p: number) => 20 + (200 * (max - p)) / range
+  const index = cursor === null ? n - 1 : Math.min(cursor, n - 1),
+    [t, o, h, l, c, v] = rows[index]!,
+    offset = raw.length - n + index
+  const tick = (stamp: number) =>
+    period >= 60 ? new Date(stamp * 60000).toISOString().slice(5, 16).replace('T', ' ') : time(stamp * 60000)
+  const draw = (a: number[], stroke: string, map = y) => (
+    <path
+      d={pathLine(a.slice(-n), x, map)}
+      stroke={stroke}
+      fill="none"
+      vectorEffect="non-scaling-stroke"
+      strokeWidth="1.45"
+      strokeLinejoin="round"
+    />
+  )
+  const largest = Math.max(
+    0.00000001,
+    ...[osc.hist, osc.line, osc.signal].flatMap((a) => a.slice(-n).map(Math.abs)),
+  )
+  const oscy = (value: number) => 22 - (value * 20) / largest
+  const tags = isBTC
+    ? [
+        { name: 'TP target', p: fill.target, cls: 'gain' },
+        { name: 'Entry', p: fill.entry, cls: 'blue' },
+        { name: 'SL pending', p: fill.stop, cls: 'rose' },
+      ]
+    : []
+  const marks = tags.map((a) => ({ ...a, top: y(a.p) }))
+  for (let i = 1; i < marks.length; i++) marks[i]!.top = Math.max(marks[i]!.top, marks[i - 1]!.top + 28)
+  for (let i = marks.length - 1; i >= 0; i--)
+    marks[i]!.top = Math.min(marks[i]!.top, 245 - (marks.length - 1 - i) * 28)
+  const ticks = Array.from({ length: 5 }, (_, i) => max - (i * range) / 4)
+  const top = (z: number) => (z * 100) / 280 + '%'
+  return (
+    <section className="graphs" aria-label={m.s + ' chart'}>
+      <div className="charttools">
+        <Times values={[1, 5, 15, 60, 240]} value={period} set={(period) => change({ period })} />
+        <Flyout
+          title="Indicators"
+          kind="ind"
+          trigger={
+            <>
+              <I n="sliders" />
+              <span>Indicators</span>
+              <b data-field="count">{studies.length}</b>
+            </>
+          }
+        >
+          {({ close }) => (
+            <>
+              <div className="pair">
+                <b>Indicators</b>
+                <button aria-label="Close indicators" onClick={close}>
+                  <I n="close" />
+                </button>
+              </div>
+              {allStudies.map((study) => (
+                <button
+                  key={study}
+                  data-field="studies"
+                  className="study"
+                  aria-pressed={on(study)}
+                  onClick={() =>
+                    change({ studies: on(study) ? studies.filter((a) => a !== study) : [...studies, study] })
+                  }
+                >
+                  <span>{study}</span>
+                  {on(study) ? <I n="check" /> : null}
+                </button>
+              ))}
+              <button className="reset" onClick={() => change({ studies: initialTools.studies })}>
+                Restore defaults
+              </button>
+            </>
+          )}
+        </Flyout>
+        <div className="zoom">
+          <button
+            aria-label="Zoom out"
+            disabled={width >= 114}
+            onClick={() => change({ width: width + 18 })}
+          >
+            <I n="minus" />
+          </button>
+          <button aria-label="Zoom in" disabled={width <= 36} onClick={() => change({ width: width - 18 })}>
+            <I n="plus" />
+          </button>
+          <button
+            aria-label={focus ? 'Exit focus' : 'Focus chart'}
+            onClick={() => change({ focus: !focus })}
+          >
+            <I n={focus ? 'shrink' : 'expand'} />
+          </button>
+        </div>
+      </div>
+      <div className="quote" data-field="ohlc">
+        {cursor !== null && <span>{tick(t)} UTC</span>}
+        {['O', 'H', 'L', 'C'].map((s, i) => (
+          <span key={s}>
+            {s} <b className={color(c - o)}>{px([o, h, l, c][i]!)}</b>
+          </span>
+        ))}
+        {on('Volume') && (
+          <span>
+            Vol <b>{num(v)}</b>
+          </span>
         )}
-        <span className="utc">UTC</span>
+      </div>
+      <div className="studytext" data-field="studies">
+        {on('EMA 9') && <span className="accent">EMA 9 · {px(fast[offset]!)}</span>}
+        {on('EMA 21') && <span className="violet">EMA 21 · {px(slow[offset]!)}</span>}
+        {on('Bollinger 20') && <span className="blue">BB 20</span>}
       </div>
       <div
         className="plot"
-        role="img"
-        aria-label={m.name + " " + frame + " recorded prices and volume"}
-        data-series="ohlcv"
         tabIndex={0}
+        role="group"
+        aria-label="Inspect candles with the left and right arrows"
         onPointerMove={(e) => {
-          const a = e.currentTarget.getBoundingClientRect();
-          setPoint(
-            Math.max(0, Math.min(count - 1, Math.floor((count * (e.clientX - a.left)) / a.width))),
-          );
+          const r = e.currentTarget.getBoundingClientRect()
+          hover(Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - r.left) * n) / r.width))))
         }}
-        onPointerLeave={() => setPoint(null)}
-        onBlur={() => setPoint(null)}
+        onPointerLeave={() => hover(null)}
+        onBlur={() => hover(null)}
         onKeyDown={(e) => {
-          if (e.key === "Escape") setPoint(null);
-          if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-            e.preventDefault();
-            setPoint(Math.max(0, Math.min(count - 1, selected + (e.key === "ArrowRight" ? 1 : -1))));
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault()
+            hover(Math.min(n - 1, Math.max(0, index + (e.key === 'ArrowLeft' ? -1 : 1))))
           }
+          if (e.key === 'Escape') hover(null)
         }}
       >
-        <svg viewBox="0 0 900 315" preserveAspectRatio="none" aria-hidden="true">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <g key={i} stroke="var(--grid)" strokeWidth="1">
-              <path d={`M0 ${12 + 44.8 * i}H900`} />
-              <path d={`M${30 + 166 * i} 0V315`} strokeDasharray="4 5" />
-            </g>
+        <svg
+          className="candleplot"
+          viewBox="0 0 720 280"
+          preserveAspectRatio="none"
+          data-series="candles"
+          aria-hidden="true"
+        >
+          {ticks.map((p, i) => (
+            <path key={i} d={'M0 ' + y(p) + 'h720'} stroke="var(--rule)" strokeWidth=".8" />
           ))}
-          {bars.map(([t, o, h, l, c, v], i) => (
-            <g key={t} fill={c >= o ? "var(--up)" : "var(--down)"}>
-              {volume && (
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <path key={i} d={'M' + i * 144 + ' 0V280'} stroke="var(--rule)" strokeWidth=".8" />
+          ))}
+          {on('Bollinger 20') && (
+            <>
+              {draw(
+                env.map((a) => a[0]!),
+                'var(--blue)',
+              )}
+              {draw(
+                env.map((a) => a[2]!),
+                'var(--blue)',
+              )}
+            </>
+          )}
+          {rows.map(([, o, h, l, c, v], i) => (
+            <g key={i} fill={tone(c - o)}>
+              <path
+                d={`M${x(i)},${y(h)}V${y(l)}`}
+                vectorEffect="non-scaling-stroke"
+                stroke={tone(c - o)}
+                strokeWidth="1"
+              />
+              <rect
+                x={x(i) - 255 / n}
+                y={y(Math.max(o, c))}
+                width={510 / n}
+                height={Math.max(1.5, Math.abs(y(o) - y(c)))}
+              />
+              {on('Volume') && (
                 <rect
-                  x={X(i) - w / 2}
-                  y={314 - v * scale}
-                  width={w}
-                  height={Math.max(1, v * scale)}
-                  opacity=".35"
-                  rx=".6"
+                  x={x(i) - 252 / n}
+                  y={280 - (v * 40) / volume}
+                  height={(v * 40) / volume}
+                  width={504 / n}
+                  opacity=".48"
                 />
               )}
-              {!lines && (
-                <>
-                  <path
-                    d={`M${X(i)} ${Y(h)}V${Y(l)}`}
-                    stroke={c >= o ? "var(--up)" : "var(--down)"}
-                    strokeWidth="1.4"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                  <rect
-                    x={X(i) - w / 2}
-                    width={w}
-                    y={Math.min(Y(o), Y(c))}
-                    height={Math.max(1.6, Math.abs(Y(c) - Y(o)))}
-                    rx="1.1"
-                  />
-                </>
-              )}
             </g>
           ))}
-          {lines && (
-            <path
-              d={path(bars.map((b) => b[4]))}
-              stroke="var(--up)"
-              fill="none"
-              strokeWidth="2.4"
-              vectorEffect="non-scaling-stroke"
-            />
-          )}
-          {weighted && (
-            <path
-              data-series="overlay.vwap"
-              d={path(vwap)}
-              fill="none"
-              stroke="var(--blue)"
-              strokeWidth="1.6"
-              vectorEffect="non-scaling-stroke"
-            />
-          )}
-          {averages &&
-            [fast, slow].map((a, i) => (
-              <path
-                data-series={i ? "overlay.slow" : "overlay.fast"}
-                key={i}
-                d={path(a)}
-                fill="none"
-                stroke={i ? "var(--orange)" : "var(--violet)"}
-                strokeLinejoin="round"
-                strokeWidth="1.55"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-          <path d={`M0 ${Y(last)}H900`} stroke="var(--green)" strokeDasharray="5 4" strokeWidth="1.2" />
-          {point !== null && (
-            <path
-              d={`M${X(selected)} 0V315 M0 ${Y(r[4])}H900`}
-              stroke="var(--muted)"
-              strokeDasharray="4 4"
-            />
+          {on('EMA 9') && draw(fast, 'var(--accent)')}
+          {on('EMA 21') && draw(slow, 'var(--violet)')}
+          {cursor !== null && (
+            <path stroke="var(--ink)" strokeDasharray="4 3" d={`M${x(index)} 0V280 M0 ${y(c)}H720`} />
           )}
         </svg>
-        <i
-          className={"cursorDot" + (point === null ? "" : " inspecting")}
-          style={{ top: Y(r[4]) / 3.15 + "%", left: X(selected) / 9 + "%" }}
-        />
-        {[0, 1, 2, 3, 4, 5].map((i) =>
-          Math.abs(12 + 44.8 * i - Y(last)) < 25 ? null : (
-            <span className="tick" key={i} style={{ top: (12 + 44.8 * i) / 3.15 + "%" }}>
-              {number(
-                "scale." + i,
-                num(high - ((high - low) * i) / 5, m.symbol === "BTC" ? 0 : m.decimals),
-              )}
+        {ticks
+          .filter((p) => Math.abs(y(p) - y(m.last)) > 22)
+          .map((p, i) => (
+            <span key={i} data-field="scale" className="tick" style={{ top: top(y(p)) }}>
+              {px(p)}
             </span>
-          ),
-        )}
-        <span className="tick priceTag" style={{ top: Y(last) / 3.15 + "%" }}>
-          {number("chart.mark", num(last, m.decimals))}
+          ))}
+        {marks.map((a) => (
+          <React.Fragment key={a.name}>
+            <span className={'guide ' + a.cls} style={{ top: top(y(a.p)) }} />
+            <span className={'tag ' + a.cls} style={{ top: top(a.top) }} title={px(a.p)}>
+              {a.name}
+            </span>
+          </React.Fragment>
+        ))}
+        <span className="guide current" style={{ top: top(y(m.last)) }}>
+          <b data-field="mark">{px(m.last)}</b>
         </span>
-        {[0, 1, 2, 3, 4, 5].map((i) => {
-          const x = Math.floor(((30 + 166 * i) * count) / 900);
-          return (
-            <span key={i} className="time" style={{ left: X(x) / 9 + "%" }}>
-              {number("time." + i, stamp(bars[x]![0], isDay))}
-            </span>
-          );
-        })}
       </div>
-    </div>
-  );
+      <div className="timeaxis" data-field="axis">
+        {[0.03, 0.25, 0.48, 0.71, 0.94].map((f) => (
+          <span key={f}>{tick(rows[Math.floor(n * f)]![0])}</span>
+        ))}
+      </div>
+      {on('RSI 14') && (
+        <div className="osc" data-field="rsi">
+          <span className="violet">RSI 14 · {fmt(strength[offset]!)}</span>
+          <svg viewBox="0 0 720 48" preserveAspectRatio="none">
+            <path d="M0 14H720M0 34H720" stroke="var(--sub)" opacity=".45" strokeDasharray="4 4" />
+            {draw(strength, 'var(--violet)', (v) => 48 - 0.48 * v)}
+          </svg>
+          <b>70</b>
+          <b>30</b>
+        </div>
+      )}
+      {on('MACD') && (
+        <div className="osc" data-field="macd">
+          <span>MACD · {num(osc.hist[offset]!)}</span>
+          <svg viewBox="0 0 720 44" preserveAspectRatio="none">
+            {osc.hist.slice(-n).map((v, i) => (
+              <rect
+                key={i}
+                x={x(i) - 250 / n}
+                y={Math.min(22, oscy(v))}
+                height={Math.abs(22 - oscy(v))}
+                width={500 / n}
+                fill={tone(v)}
+              />
+            ))}
+            {draw(osc.line, 'var(--blue)', oscy)}
+            {draw(osc.signal, 'var(--accent)', oscy)}
+          </svg>
+        </div>
+      )}
+    </section>
+  )
+}
+const initialTools: Tools = {
+  period: 5,
+  studies: ['EMA 9', 'EMA 21', 'Volume', 'RSI 14'],
+  width: 72,
+  focus: false,
 }
 
-type Panel = "replay" | "markets" | "chart" | "risk" | "balance" | "fees" | "pack" | "stop" | "token";
-function Sheet({
-  title,
-  close,
-  children,
-  wide,
-  anchor,
-}: {
-  anchor: HTMLButtonElement | null;
-  title: string;
-  close: () => void;
-  children: ReactNode;
-  wide: boolean;
-}) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current!;
-    d.showModal();
-    function place() {
-      d.style.removeProperty("inset");
-      d.style.removeProperty("margin");
-      if (!anchor) return;
-      const box = anchor.getBoundingClientRect();
-      if (box.bottom < 0 || box.bottom + d.offsetHeight + 24 > window.innerHeight) return;
-      const x = Math.min(Math.max(box.left, 9), window.innerWidth - d.offsetWidth - 9);
-      d.style.inset = `${box.bottom + 8}px auto auto ${x}px`;
-      d.style.margin = "0";
-    }
-    place();
-    window.addEventListener("resize", place);
-    return () => {
-      window.removeEventListener("resize", place);
-      d.close();
-    };
-  }, [anchor]);
+type Sheet = 'fill' | 'cart' | 'cash' | null
+type Open = (s: Sheet) => void
+function Summary({ name, children, field }: { name: string; children: React.ReactNode; field: string }) {
   return (
-    <dialog
-      ref={ref}
-      aria-label={title}
-      className={wide ? "wide" : anchor ? "dropdown" : ""}
-      onCancel={(e) => {
-        e.preventDefault();
-        close();
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) close();
-      }}
-    >
-      <div className="sheet">
-        <header>
-          <h2>{title}</h2>
-          <button type="button" aria-label="Close dialog" onClick={close}>
-            <X size={20} />
-          </button>
-        </header>
-        {children}
-      </div>
-    </dialog>
-  );
+    <div className="pair desc" data-field={field}>
+      <span>{name}</span>
+      <b>{children}</b>
+    </div>
+  )
 }
-
-/** A purely visual desk. Inputs only change the preview on this screen. */
-export default function PerpsDesk({
-  snapshot: s,
-  initialPath = "/perps",
-  onNavigate,
-  geoBlockEnabled = false,
-  notOffered = false,
-}: PerpsDeskProps) {
-  const [route, go] = useState<DeskRoute>(initialPath);
-  const [prior, remember] = useState(s.initialSymbol);
-  const current = route.startsWith("/perps/") ? route.slice(7) : prior;
-  const m = s.markets.find((x) => x.symbol === current) ?? s.markets[0]!;
-  const sym = m.symbol,
-    grid = route === "/perps",
-    advanced = route.startsWith("/perps/");
-  const home = route === "/",
-    tokens = route === "/perp-tokens",
-    spot = route === "/shop";
-  const blocked = geoBlockEnabled && notOffered;
-  const marketAnchor = useRef<HTMLButtonElement>(null);
-  const [panel, open] = useState<Panel | null>(null);
-  const [night, dark] = useState(false),
-    [indicators, configure] = useState(false);
-  const [search, query] = useState(""),
-    [rank, sortBy] = useState<"volume" | "openInterest" | "change">("volume");
-  const [token, seeToken] = useState(s.ensemble[0]!.symbol);
-  const [withdraw, showWithdrawal] = useState(false);
-  const [side, direction] = useState<1 | -1>(1),
-    [chosenLev, leverage] = useState(5);
-  const lev = Math.min(m.maxLeverage, chosenLev);
-  const [frame, chooseFrame] = useState<Frame>("30m"),
-    [lines, line] = useState(false),
-    [avg, average] = useState(true);
-  const [weighted, setWeighted] = useState(false),
-    [volume, setVolume] = useState(true);
-  const [playing, play] = useState(false),
-    [offset, seek] = useState(0);
-  const [amount, setAmount] = useState(String(s.initialMarginCents / 100)),
-    [cross, setCross] = useState(false);
-  const sorted = [...s.markets].sort((a, b) => b.volume - a.volume || a.symbol.localeCompare(b.symbol));
-  const lastStep = Math.min(24, Math.max(0, m.series[frame].length - 58));
-  const end = m.series[frame].length - (panel === "replay" ? lastStep - offset : 0);
-  const replayBar = m.series[frame][end - 1]!;
-  useEffect(() => {
-    if (!playing || panel !== "replay" || blocked) return;
-    if (offset >= lastStep) {
-      play(false);
-      return;
-    }
-    const timer = setTimeout(() => seek((n) => Math.min(lastStep, n + 1)), 620);
-    return () => clearTimeout(timer);
-  }, [playing, panel, offset, lastStep, blocked]);
-  const beginReplay = () => {
-    seek(0);
-    play(false);
-    configure(false);
-    open("replay");
-  };
-
-  const close = () => {
-    open(null);
-    play(false);
-  };
-  const navigate = (path: DeskRoute) => {
-    if (path.startsWith("/perps/")) remember(path.slice(7));
-    leverage(5);
-    setCross(false);
-    direction(1);
-    setAmount(String(s.initialMarginCents / 100));
-    configure(false);
-    query("");
-    close();
-    go(path);
-    onNavigate?.(path);
-  };
-  const setMarket = (symbol: string) => navigate(`/perps/${symbol}`);
-  useEffect(() => {
-    if (blocked && panel !== "pack" && panel !== "balance") {
-      open(null);
-      play(false);
-    }
-  }, [blocked, panel]);
-  const filtered = sorted
-    .filter((x) => (x.symbol + " " + x.name).toLowerCase().includes(search.trim().toLowerCase()))
-    .sort((a, b) => b[rank] - a[rank] || a.symbol.localeCompare(b.symbol));
-  const amountCents = parse(amount),
-    exposure = (amountCents * lev) / 100;
-  const eligibleFee = (exposure * F) / 100000;
-  const rate = 100 / 2 ** (s.era - 1);
-  const priceText = usd(m.price, m.decimals);
-  const pct = (v: number) => sign(v) + num(Math.abs(v)) + "%";
-  const demoCash = money(s.demoBalanceCents);
-  const coin = (k: string) => s.spot.find((x) => x.symbol === k && !s.packOwnedSymbols.includes(k));
-  const third = s.spot
-    .filter(
-      (x) => !["SOL", "JUP"].includes(x.symbol) && !s.packOwnedSymbols.includes(x.symbol) && x.spike > 1,
-    )
-    .sort((a, b) => b.spike - a.spike || a.symbol.localeCompare(b.symbol))[0];
-  const picks = [coin("SOL"), coin("JUP"), third].filter((c): c is DeskSnapshot["spot"][number] => !!c);
-  const pack = picks.map((x, i) => {
-    const cents = i === 0 ? 5000 : 2500;
-    return { ...x, cents, fee: round((cents * x.feeBps) / 10000) };
-  });
-  const packFee = pack.reduce((n, x) => n + x.fee, 0),
-    packTotal = pack.reduce((n, x) => n + x.cents, packFee);
-  const active = s.partialFill,
-    progress = (100 * active.filled) / active.requested;
-  const mark = (label: string, value: ReactNode) => (
-    <div className="pair">
-      <span>{label}</span>
-      <strong>{value}</strong>
-    </div>
-  );
-  const showToken = (symbol: string) => {
-    seeToken(symbol);
-    showWithdrawal(false);
-    open("token");
-  };
-  const titles: Record<Panel, string> = {
-    markets: "Choose a market",
-    replay: sym + "-PERP · Replay",
-    chart: sym + "-PERP",
-    risk: "Margin mode",
-    fees: "Perps fees and LOL",
-    balance: "Shared demo balance",
-    pack: "Cart preview",
-    stop: "Stop status",
-    token: token + " · Fee breakdown",
-  };
-  const mode = frames.indexOf(frame) < 3 ? "Day" : "Swing";
-  const replayButton = (
-    <button className="replayBtn" onClick={beginReplay} aria-label="Replay candles">
-      <Play size={14} fill="currentColor" />
-      Replay
+function Warning({ open }: { open: Open }) {
+  const f = useData().fill
+  return (
+    <button
+      className="notice"
+      onClick={() => open('fill')}
+      aria-label="Your stop is not active yet. Review fill"
+    >
+      <I n="shieldAlert" size={23} />
+      <span>
+        <strong>Your stop is not active yet</strong>
+        <span data-field="partial">
+          {fmt((100 * f.filled) / f.total, 0)}% filled. No stop protects the {fmt(f.filled, 3)} BTC filled so
+          far.
+        </span>
+      </span>
+      <b>
+        <span>Review fill</span>
+        <I n="right" size={17} />
+      </b>
     </button>
-  );
-  const indicatorButton = (
-    <button className="indicatorBtn" aria-expanded={indicators} onClick={() => configure(!indicators)}>
-      <ChartNoAxesCombined size={16} />
-      Indicators
-    </button>
-  );
-  const studies = (
-    <div className="studies row" role="group" aria-label="Indicators">
-      <button aria-pressed={avg} onClick={() => average(!avg)}>
-        {avg && <Check size={14} />}
-        {number("study.ema", "EMA 9 / 21")}
-      </button>
-      <button aria-pressed={weighted} onClick={() => setWeighted(!weighted)}>
-        {weighted && <Check size={14} />}
-        {number("study.vwap", "VWAP 20")}
-      </button>
-      <button aria-pressed={volume} onClick={() => setVolume(!volume)}>
-        {volume && <Check size={14} />}Volume
-      </button>
-      <button aria-label="Hide indicators menu" onClick={() => configure(false)}>
-        <X size={15} />
-      </button>
-    </div>
-  );
-  const chart = (
-    <>
-      <div className="tools row">
-        <div className="seg mode">
-          {["Day", "Swing"].map((k) => (
-            <button
-              key={k}
-              aria-pressed={mode === k}
-              onClick={() => chooseFrame(k === "Day" ? "30m" : "4h")}
-            >
-              {k}
-            </button>
-          ))}
+  )
+}
+function Position({ m, open }: { m: Market; open: Open }) {
+  const f = useData().fill
+  const pnl = (m.last - f.entry) * f.filled,
+    liq = (f.entry * (1 - 1 / f.leverage)) / (1 - 1 / (2 * m.max))
+  const levels: [string, number, string][] = [
+    ['Est. liq.', liq, 'loss'],
+    ['SL pending', f.stop, 'rose'],
+    ['Entry', f.entry, 'blue'],
+    ['Current', m.last, ''],
+    ['TP target', f.target, 'gain'],
+  ]
+  return (
+    <section className="position">
+      <div className="pair">
+        <div className="row">
+          <strong>BTC long</strong>
+          <span data-field="partial" className="cap">
+            {f.leverage}× Isolated
+          </span>
         </div>
-        <div className="frames row">
-          {frames.map((k) => (
-            <button key={k} aria-pressed={frame === k} onClick={() => chooseFrame(k)}>
-              {number("frame." + k, k)}
-            </button>
-          ))}
-        </div>
-        <div className="icons row">
-          {panel !== "chart" && replayButton}
-          {indicatorButton}
-          <button aria-label="Switch chart type" title="Switch chart type" onClick={() => line(!lines)}>
-            {lines ? <CandlestickChart size={18} /> : <LineChart size={18} />}
-          </button>
-          {panel !== "chart" && (
-            <button aria-label="Expand chart" title="Expand chart" onClick={() => open("chart")}>
-              <Expand size={17} />
-            </button>
-          )}
+        <div className="row" data-field="pnl">
+          Open P&amp;L <strong className={color(pnl)}>{signed(pnl)}</strong>
         </div>
       </div>
-      {indicators && studies}
-      <Chart
-        key={m.symbol + frame}
-        market={m}
-        frame={frame}
-        averages={avg}
-        lines={lines}
-        weighted={weighted}
-        volume={volume}
-        end={m.series[frame].length}
-      />
-    </>
-  );
-  const partial = (
-    <section className="partial card" aria-label="Partly filled example">
-      <div className="row fillLine">
-        <strong>{active.symbol}-PERP</strong>
-        <small>Partly filled</small>
-        <b>{number("stop.percent", num(progress, 0) + "%")}</b>
+      <div className="ladder" data-field="levels">
+        {levels.map(([title, p, cls]) => (
+          <span key={title} className={cls}>
+            <i />
+            {title}
+            <b>{px(p)}</b>
+          </span>
+        ))}
       </div>
-      <div className="track">
-        <i style={{ width: progress + "%" }} />
-      </div>
-      <div className="row warning">
-        <TriangleAlert size={21} />
-        <div>
-          <strong>Your stop is not active yet</strong>
-          <p>
-            The {number("stop.filled", num(active.filled, 3) + " " + active.symbol)} already filled has
-            no stop protection.
-          </p>
-        </div>
-        <button className="subtle" onClick={() => open("stop")}>
-          Details <ChevronRight size={15} />
+      <div className="pair legend">
+        <small>Illustrative spacing · Targets unconfirmed</small>
+        <button onClick={() => open('fill')}>
+          Fill details <I n="right" size={14} />
         </button>
       </div>
     </section>
-  );
-  const feeNote = (
-    <section className="card feeNote">
-      <h2>Fees and LOL</h2>
-      {mark("world.lol · buy or sell", number("tokens.shop", "0.25%"))}
-      {mark("Ensemble · deposit", number("tokens.deposit", "0.10%"))}
-      {mark("Ensemble · withdrawal", number("tokens.withdrawal", "0.30%"))}
-      <p>
-        Earn {number("tokens.boost", "2× LOL")} on the world.lol fee only. Ensemble fees earn no LOL.
-      </p>
-    </section>
-  );
-  const packCard = (
-    <article className="card packCard">
-      <h2>Solana pack</h2>
-      {pack.length === 3 ? (
-        <>
-          <p>The last slot goes to the highest trending Solana coin you don’t already own.</p>
-          {pack.map((x, i) => (
-            <div key={x.symbol} className="pair packLine">
-              <span>
-                <img src={x.icon} alt="" width={29} />
-                <strong>{x.symbol}</strong>
-                {i === 2 && <small>Trending</small>}
-              </span>
-              {number("pack.allocation." + i, money(x.cents))}
-            </div>
-          ))}
-          {mark("Shop fees", number("pack.costs", money(packFee)))}
-          <button className="cta" onClick={() => open("pack")}>
-            Preview cart · {number("pack.total", money(packTotal))} <ArrowRight size={16} />
-          </button>
-        </>
-      ) : (
-        <p>No eligible pack in this example.</p>
-      )}
-    </article>
-  );
+  )
+}
+function FillSheet() {
+  const d = useData(),
+    f = d.fill,
+    m = d.markets.find((x) => x.s === 'BTC')!,
+    base = f.entry * f.filled
   return (
-    <main className={"wlPerps" + (night ? " night" : "")}>
-      <style>
-        {`@font-face{font-family:WLBody;font-weight:100 900;src:url("${s.brand.body}") format("woff2")}@font-face{font-family:WLHead;font-weight:200 800;src:url("${s.brand.head}") format("woff2")}` +
-          styles}
-      </style>
-
-      <div className="top">
-        <div className="wrap row">
-          <button className="logo" onClick={() => navigate("/")} aria-label="world.lol home">
-            <img src={night ? s.brand.night : s.brand.logo} width={132} height={30} alt="world.lol" />
-          </button>
-          <nav className="row">
-            <button aria-current={home ? "page" : undefined} onClick={() => navigate("/")}>
-              Home
-            </button>
-            <button aria-current={spot ? "page" : undefined} onClick={() => navigate("/shop")}>
-              Shop
-            </button>
-            <button
-              aria-current={grid || advanced ? "page" : undefined}
-              onClick={() => navigate("/perps")}
-            >
-              Perps
-            </button>
-            <button aria-current={tokens ? "page" : undefined} onClick={() => navigate("/perp-tokens")}>
-              Perp Tokens <span className="boost">{number("token.multiplier", "2× LOL")}</span>
-            </button>
-          </nav>
-          <div className="utilities row">
-            <span className="demo">
-              <i />
-              Demo
-            </span>
-            <button className="theme" aria-label="Switch theme" onClick={() => dark(!night)}>
-              {night ? <Sun size={19} /> : <Moon size={19} />}
-            </button>
-            <button className="wallet row" onClick={() => open("balance")}>
-              <Wallet size={17} />
-              {number("balance", demoCash)}
-              <ChevronDown size={15} />
-            </button>
-            <button aria-label="Cart preview" className="cart" onClick={() => open("pack")}>
-              <ShoppingCart size={20} />
-            </button>
-          </div>
-        </div>
+    <>
+      <h2>Your stop is not active yet</h2>
+      <p>
+        Only part of your BTC long has filled. The filled amount is exposed to price changes. The requested
+        stop can’t protect it until the stop is confirmed active.
+      </p>
+      <div className="progress">
+        <div style={{ width: (f.filled / f.total) * 100 + '%' }} />
       </div>
-      <div className="wrap">
-        {(grid || advanced) && !blocked && (
-          <div className="viewBar row">
-            <h1>Perps</h1>
-            <div className="viewToggle seg" role="group" aria-label="Perps view">
-              <button aria-pressed={grid} onClick={() => navigate("/perps")}>
-                <LayoutGrid size={16} />
-                Market grid
-              </button>
-              <button aria-pressed={advanced} onClick={() => setMarket(sym)}>
-                <CandlestickChart size={17} />
-                Advanced chart
-              </button>
-            </div>
-            {grid ? (
-              <div className="gridControls row">
-                <label className="row find">
-                  <Search size={17} />
-                  <input
-                    aria-label="Find market"
-                    type="search"
-                    placeholder="Find market"
-                    value={search}
-                    onChange={(e) => query(e.target.value)}
-                  />
-                </label>
-                <label className="row ranking">
-                  <ArrowDownWideNarrow size={17} />
-                  <span>
-                    {rank === "volume"
-                      ? number("grid.period", "24h volume")
-                      : rank === "openInterest"
-                        ? "Open interest"
-                        : number("grid.gain", "24h change")}
-                  </span>
-                  <ChevronDown size={15} />
-                  <select
-                    aria-label="Sort markets"
-                    value={rank}
-                    onChange={(e) => sortBy(e.target.value as typeof rank)}
-                  >
-                    <option data-field="sort.volume" value="volume">
-                      24h volume
-                    </option>
-                    <option value="openInterest">Open interest</option>
-                    <option data-field="sort.change" value="change">
-                      24h change
-                    </option>
-                  </select>
-                </label>
-              </div>
-            ) : (
-              <div className="advancedTools row">
-                {replayButton}
-                {indicatorButton}
-              </div>
-            )}
-          </div>
-        )}
-        <section className="tiles" aria-label="Perpetual markets" hidden={!grid || blocked}>
-          {filtered.map((x) => (
-            <button
-              type="button"
-              className="card tile"
-              key={x.symbol}
-              data-market={x.symbol}
-              onClick={() => setMarket(x.symbol)}
-            >
-              <span className="row tileName">
-                <img alt="" src={x.icon} width={37} height={37} />
-                <span>
-                  {x.symbol}
-                  <small>{x.name}</small>
-                </span>
-                <b>{number("grid." + x.symbol + ".max", x.maxLeverage + "×")} max</b>
-              </span>
-              <span className="tileQuote">
-                {number("grid." + x.symbol + ".price", usd(x.price, x.decimals))}
-              </span>
-              <span className={"movement row " + (x.change < 0 ? "red" : "green")}>
-                {x.change < 0 ? <ArrowDownRight size={16} /> : <ArrowUpRight size={16} />}
-                {number("grid." + x.symbol + ".change", pct(x.change))}
-                <small>{number("grid." + x.symbol + ".period", "24h")}</small>
-              </span>
-              <span className={"mini " + (x.change >= 0 ? "green" : "red")}>
-                <Spark market={x} />
-              </span>
-              <span className="statsLine row">
-                <span>
-                  <small>Volume</small>
-                  {number("grid." + x.symbol + ".volume", compact(x.volume))}
-                </span>
-                <span>
-                  <small>Open interest</small>
-                  {number("grid." + x.symbol + ".oi", compact(x.openInterest))}
-                </span>
-              </span>
-            </button>
-          ))}
-          {filtered.length === 0 && (
-            <div className="card empty">
-              No matching markets. <button onClick={() => query("")}>Clear search</button>
-            </div>
-          )}
-        </section>
-        <div className="layout" hidden={!advanced || blocked}>
-          <section className="card graph">
-            <header className="row pairHeader">
-              <button
-                ref={marketAnchor}
-                aria-expanded={panel === "markets"}
-                aria-haspopup="dialog"
-                className="row selector"
-                onClick={() => open("markets")}
-                aria-label="Select perpetual market"
-              >
-                <img alt="" width={42} height={42} src={m.icon} />
-                <span>
-                  <span className="pairName">
-                    {sym}-PERP <ChevronDown size={18} strokeWidth={2.6} />
-                  </span>
-                  <small>{m.name} perpetual</small>
-                </span>
-              </button>
-              <div className="mainQuote">
-                <b>{number("market.price", priceText)}</b>
-                <small className={m.change >= 0 ? "green" : "red"}>
-                  {number("market.change", sign(m.change) + num(Math.abs(m.change)) + "%")}{" "}
-                  <span>{number("market.period", "24h")}</span>
-                </small>
-              </div>
-              <div className="stats row">
-                <div>
-                  <small>{number("market.window", "24h")} volume</small>
-                  {number("market.volume", compact(m.volume))}
-                </div>
-                <div>
-                  <small>Open interest</small>
-                  {number("market.oi", compact(m.openInterest))}
-                </div>
-                <div>
-                  <small>Funding / {number("market.interval", "1h")}</small>
-                  <span className={m.annualFunding >= 0 ? "green" : "red"}>
-                    {number(
-                      "market.funding",
-                      sign(m.annualFunding) + num(Math.abs(m.annualFunding) / 87.6, 5) + "%",
-                    )}
-                  </span>
-                </div>
-              </div>
-            </header>
-            {chart}
-          </section>
-
-          <aside className="card ticket" aria-label="Position preview">
-            <div className="row between title">
-              <h2>{sym} preview</h2>
-              <button className="risk row" onClick={() => open("risk")}>
-                <SlidersHorizontal size={14} />
-                {cross ? "Cross" : "Isolated"}
-                <ChevronDown size={14} />
-              </button>
-            </div>
-            <div className="seg sides">
-              {([1, -1] as const).map((d) => (
-                <button
-                  key={d}
-                  aria-pressed={side === d}
-                  className={d === 1 ? "long" : "short"}
-                  onClick={() => direction(d)}
-                >
-                  {d === 1 ? <ArrowUpRight size={20} /> : <ArrowDownRight size={20} />}
-                  {d === 1 ? "Long" : "Short"}
-                </button>
-              ))}
-            </div>
-            {mark("Shared demo balance", number("ticket.available", demoCash))}
-            <label className="amount">
-              Margin
-              <input
-                data-field="ticket.margin"
-                inputMode="decimal"
-                autoComplete="off"
-                aria-label="Margin in USDC"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-              />
-              <b>USDC</b>
-            </label>
-            <div className="presets row">
-              {[25, 100, 250].map((n) => (
-                <button
-                  key={n}
-                  onClick={() => setAmount(String(n))}
-                  aria-pressed={n * 100 === amountCents}
-                >
-                  {number("ticket.preset." + n, usd(n, 0))}
-                </button>
-              ))}
-            </div>{" "}
-            <div className="row between lev">
-              <b>Leverage</b>
-              <div className="step row">
-                <button
-                  disabled={lev === 1}
-                  aria-label="Decrease leverage"
-                  onClick={() => leverage(lev - 1)}
-                >
-                  <Minus size={14} />
-                </button>
-                {number("ticket.leverage", lev + "×")}
-                <button
-                  disabled={lev === m.maxLeverage}
-                  aria-label="Increase leverage"
-                  onClick={() => leverage(lev + 1)}
-                >
-                  <Plus size={14} />
-                </button>
-              </div>
-            </div>
-            <input
-              className="range"
-              title="Leverage"
-              type="range"
-              data-field="ticket.range"
-              min={1}
-              max={m.maxLeverage}
-              value={lev}
-              aria-label="Leverage"
-              aria-valuetext={lev + " times"}
-              style={{
-                background: `linear-gradient(to right,var(--ink) ${(100 * (lev - 1)) / (m.maxLeverage - 1)}%,var(--rule) 0%)`,
-              }}
-              onChange={(e) => leverage(+e.target.value)}
-            />
-            <div className="between row rangeLabels">
-              {[
-                1,
-                Math.round(m.maxLeverage / 4),
-                Math.round(m.maxLeverage / 2),
-                Math.round(m.maxLeverage * 0.75),
-                m.maxLeverage,
-              ].map((v, i) => (
-                <button key={v} aria-pressed={lev === v} onClick={() => leverage(v)}>
-                  {number("ticket.tick." + i, v + "×")}
-                </button>
-              ))}
-            </div>
-            <div className="summary">
-              {mark("Position size", number("ticket.exposure", usd(exposure)))}
-              {mark("Builder fee per fill", number("fees.rate", "0.10%"))}
-              {mark("world.lol fee", number("fees.builder", usd(eligibleFee, 4)))}
-              <div className="pair rebate">
-                <span>
-                  <img alt="" src={s.brand.lol} width={18} height={18} />
-                  LOL on fill
-                </span>
-                <strong>{number("ticket.reward", num(eligibleFee * rate, 2) + " LOL")}</strong>
-              </div>
-            </div>
-            <button className="cta" onClick={() => open("fees")}>
-              <CircleHelp size={17} />
-              How fees work
-            </button>
-            <small className="disclaimer">
-              {cross
-                ? "Cross margin can put the full shared balance at risk."
-                : "Isolated margin limits the collateral to this position."}
-            </small>
-          </aside>
-          {sym === active.symbol ? (
-            partial
-          ) : (
-            <article className="card other">
-              <strong>{sym} perpetual</strong>
-              <p>Recorded candles · The preview is for practice only.</p>
-            </article>
-          )}
-        </div>
-        <div hidden={!(home || tokens) || (tokens && blocked)} className="tokensPage">
-          <div className="sectionHeading row between">
-            <h1>{home ? "Perp Tokens" : "Ensemble Perp Tokens"}</h1>
-            <span className="boost">{number("home.multiplier", "2× LOL")}</span>
-          </div>
-          <p>Daily leveraged exposure through Ensemble. You can lose the full amount.</p>
-          <div className="shelf">
-            {s.ensemble.map((t) => (
-              <button
-                className={"tokenCard " + (t.description.includes("short") ? "bearish" : "bullish")}
-                key={t.symbol}
-                onClick={() => (blocked ? navigate("/perp-tokens") : showToken(t.symbol))}
-              >
-                <span className="row between">
-                  <b>{t.symbol}</b>
-                  {t.description.includes("short") ? (
-                    <ArrowDownRight size={24} />
-                  ) : (
-                    <ArrowUpRight size={24} />
-                  )}
-                </span>
-                {number("tokens." + t.symbol + ".exposure", t.description)}
-                <span className="row between">
-                  View fees <ChevronRight size={16} />
-                </span>
-              </button>
-            ))}
-          </div>
-          <div className="bottomCards">
-            {feeNote}
-            {home && packCard}
-          </div>
-        </div>
-        {spot && (
-          <div className="shopPage">
-            <h1>Spot shop</h1>
-            {packCard}
-          </div>
-        )}
-        {(["Perps", "Perp Tokens"] as const).map((product) => (
-          <section
-            className="card closed"
-            key={product}
-            hidden={!blocked || (product === "Perps" ? !(advanced || grid) : !tokens)}
-          >
-            <ShieldAlert size={36} />
-            <h1>{product} not offered in your region</h1>
-            <p>You can still browse spot coins and preview a Solana pack.</p>
-            <button className="cta" onClick={() => navigate("/shop")}>
-              Explore spot coins <ArrowRight size={16} />
-            </button>
-          </section>
-        ))}
-        <footer className="row between">
-          {(grid || advanced) && !blocked ? (
-            <span>
-              <Clock3 size={14} /> Recorded ·{" "}
-              {number("asOf", s.asOf.slice(0, 10) + " · " + s.asOf.slice(11, 16) + " UTC")}
-            </span>
-          ) : (
-            <span>world.lol</span>
-          )}
-          <span>Demo only · No orders are sent</span>
-        </footer>
+      <Summary name="Filled" field="partial">
+        {fmt(f.filled, 3)} of {fmt(f.total, 3)} BTC · {fmt((100 * f.filled) / f.total, 0)}%
+      </Summary>
+      <Summary name="Still open" field="partial">
+        {fmt(f.total - f.filled, 3)} BTC
+      </Summary>
+      <Summary name="Active stop coverage" field="partial">
+        <span className="rose">0.000 BTC</span>
+      </Summary>
+      <Summary name="Requested stop" field="levels">
+        <span className="rose">{usd(f.stop)} · Pending</span>
+      </Summary>
+      <Summary name="Take profit target" field="levels">
+        {usd(f.target)} · Pending
+      </Summary>
+      <Summary name="Open P&L before fees" field="pnl">
+        {signed((m.last - f.entry) * f.filled)}
+      </Summary>
+      <Summary name="Builder fee on this fill · 0.10%" field="fillFee">
+        {money6(base * 0.001)}
+      </Summary>
+      <Summary name="Demo LOL on this fill" field="fillFee">
+        <Money n={base * 0.1} />
+      </Summary>
+      <p>
+        Check the stop status before relying on it. Canceling the unfilled part would leave the filled
+        position open.
+      </p>
+    </>
+  )
+}
+const money6 = (v: number) => '$' + num(+v.toFixed(6))
+function Ticket({ m, go, period }: { m: Market; go: Go; period: (p: number) => void }) {
+  const [review, show] = useState(false)
+  const d = useData(),
+    [preset, pick] = useState('Quick Scalp'),
+    [side, choose] = useState('Long'),
+    [mode, marginMode] = useState('Isolated'),
+    [lev, leverage] = useState(Math.min(5, m.max)),
+    [amount, input] = useState('250')
+  const long = side === 'Long',
+    quick = preset === 'Quick Scalp',
+    cross = mode === 'Cross',
+    sign = long ? 1 : -1
+  const dollars = Number(amount),
+    valid =
+      Number.isFinite(dollars) &&
+      dollars >= 0.01 &&
+      dollars <= d.balance &&
+      Math.abs(Math.round(dollars * 100) - dollars * 100) < 1e-7
+  const sample = valid ? dollars * lev : 0,
+    fee = sample / 1000,
+    venue = sample * 0.00045
+  const fund = sample * m.fund * sign,
+    link = d.tokens.find((t) => t.side === sign && t.assets.includes(m.s))
+  const tp = quick ? 0.006 : 0.04,
+    sl = quick ? 0.003 : 0.02
+  return (
+    <aside className="panel ticket">
+      <div className="pair">
+        <h2>{m.s} ticket</h2>
+        <span className="badge">Preview</span>
       </div>
-      {panel && (!blocked || panel === "balance" || panel === "pack") && (
-        <Sheet
-          key={panel}
-          anchor={panel === "markets" ? marketAnchor.current : null}
-          wide={panel === "chart" || panel === "replay"}
-          close={close}
-          title={titles[panel]}
+      <Seg
+        label="Preset"
+        options={['Quick Scalp', 'Swing']}
+        value={preset}
+        set={(v) => {
+          pick(v)
+          period(v === 'Quick Scalp' ? 5 : 60)
+        }}
+      />
+      <div className="sides">
+        <Seg label="Direction" options={['Long', 'Short']} value={side} set={choose} />
+      </div>
+      <div className="pair balance">
+        <span>
+          Available <b data-field="cash">{usd(d.balance)}</b>
+        </span>
+        <Flyout
+          title="Margin mode"
+          kind="modes"
+          trigger={
+            <>
+              <I n="shield" />
+              {mode}
+              <I n="down" size={14} />
+            </>
+          }
         >
-          {panel === "chart" && chart}
-          {panel === "replay" && (
+          {({ close }) => (
             <>
-              <div className="replayInfo row between">
-                <span>
-                  {number("replay.frame", frame)} ·{" "}
-                  {number(
-                    "replay.time",
-                    new Date(replayBar[0] * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC",
-                  )}
-                </span>
-                <b>{number("replay.close", usd(replayBar[4], m.decimals))}</b>
-              </div>
-              <Chart
-                market={m}
-                frame={frame}
-                averages={avg}
-                lines={lines}
-                weighted={weighted}
-                volume={volume}
-                end={end}
-              />
-              <div className="playback row">
+              {['Isolated', 'Cross'].map((v) => (
                 <button
-                  aria-label="Previous candle"
-                  disabled={!offset}
+                  key={v}
+                  aria-pressed={v === mode}
                   onClick={() => {
-                    play(false);
-                    seek(offset - 1);
+                    marginMode(v)
+                    close()
                   }}
                 >
-                  <StepBack size={18} />
-                </button>
-                <button
-                  className="play"
-                  aria-label={playing ? "Pause" : "Play"}
-                  onClick={() => {
-                    if (offset === lastStep) seek(0);
-                    play(!playing);
-                  }}
-                >
-                  {playing ? <Pause size={18} /> : <Play size={18} fill="currentColor" />}
-                </button>
-                <button
-                  aria-label="Next candle"
-                  disabled={offset === lastStep}
-                  onClick={() => {
-                    play(false);
-                    seek(offset + 1);
-                  }}
-                >
-                  <StepForward size={18} />
-                </button>
-                <input
-                  aria-label="Replay progress"
-                  type="range"
-                  min={0}
-                  max={lastStep}
-                  step={1}
-                  data-field="replay.slider"
-                  value={offset}
-                  onChange={(e) => {
-                    play(false);
-                    seek(Number(e.target.value));
-                  }}
-                />
-                {number("replay.step", offset + " / " + lastStep)}
-              </div>
-              <small className="replayNote">
-                Recorded candles only. The preview stays at the snapshot price.
-              </small>
-            </>
-          )}
-          {panel === "markets" && (
-            <>
-              <div className="marketCols">
-                <span>Market</span>
-                <span>Mark</span>
-                <span>{number("picker.window", "24h")} volume ↓</span>
-              </div>
-              {sorted.map((x) => (
-                <button
-                  key={x.symbol}
-                  className="option marketRow"
-                  data-market={x.symbol}
-                  aria-pressed={x.symbol === sym}
-                  onClick={() => setMarket(x.symbol)}
-                >
-                  <span className="row">
-                    <img src={x.icon} width="26" alt="" />
-                    <span>
-                      {x.symbol}
-                      <small>{x.name}</small>
-                    </span>
-                  </span>
-                  <b>{number("picker." + x.symbol + ".price", usd(x.price, x.decimals))}</b>
-                  <b>{number("picker." + x.symbol + ".volume", compact(x.volume))}</b>
+                  {v}
+                  {v === 'Cross' ? ' · Advanced' : ''}
                 </button>
               ))}
             </>
           )}
-
-          {panel === "risk" && (
-            <>
-              <button
-                className="option"
-                onClick={() => {
-                  setCross(false);
-                  close();
-                }}
-              >
-                Isolated {!cross && <Check size={16} />}
-              </button>
-              <p>Use only the margin assigned to this position.</p>
-              <button
-                className="option"
-                onClick={() => {
-                  setCross(true);
-                  close();
-                }}
-              >
-                Cross · Advanced {cross && <Check size={16} />}
-              </button>
-              <p>Your full available balance can be at risk.</p>
-            </>
-          )}
-          {panel === "balance" && (
-            <>
-              {mark("Shared demo balance", number("balance.detail", demoCash))}
-              <p>Spot, Perp Tokens and Perps share this balance. Previews don’t change it.</p>
-            </>
-          )}
-          {panel === "fees" && (
-            <>
-              <p>
-                Each fill has its own builder fee. The preview shows the world.lol portion only. Venue
-                fees and funding are separate.
-              </p>
-              {mark("Example position", number("ticket.exposure", usd(exposure)))}
-              {mark("Builder fee", number("fees.rate", "0.10%"))}
-              {mark("world.lol fee", number("fees.builder", usd(eligibleFee, 4)))}
-              <p>
-                Only collected world.lol fees earn LOL. The demo uses{" "}
-                {number("fees.rateLOL", num(rate, 0))} LOL per dollar of fees.
-              </p>
-            </>
-          )}
-          {panel === "stop" && (
-            <>
-              <div className="warning">
-                <TriangleAlert size={22} />
-                <h2>Your stop is not active yet</h2>
-                <p>The filled portion has no active stop. Check the stop status before relying on it.</p>
-              </div>
-              {mark(
-                "Requested",
-                number("stop.requested", num(active.requested, 3) + " " + active.symbol),
-              )}
-              {mark("Filled", number("stop.filled", num(active.filled, 3) + " " + active.symbol))}
-              {mark(
-                "Still open",
-                number("stop.remaining", num(active.requested - active.filled, 3) + " " + active.symbol),
-              )}
-              <button className="cta" onClick={close}>
-                Back to chart
-              </button>
-            </>
-          )}
-          {panel === "pack" &&
-            (pack.length === 3 ? (
-              <>
-                {pack.map((x, i) => mark(x.symbol, number("pack.allocation." + i, money(x.cents))))}
-                {mark("Shop fees", number("pack.costs", money(packFee)))}
-                {mark("Cart total", number("cart.total", money(packTotal)))}
-                {mark("Shared demo balance", number("cart.balance", demoCash))}
-                <button className="cta" onClick={close}>
-                  Close preview · {number("cart.button", money(packTotal))}
-                </button>
-              </>
-            ) : (
-              <p>No eligible pack in this example.</p>
-            ))}
-          {panel === "token" && (
-            <>
-              <div className="seg sides">
-                <button aria-pressed={!withdraw} onClick={() => showWithdrawal(false)}>
-                  Buy
-                </button>
-                <button aria-pressed={withdraw} onClick={() => showWithdrawal(true)}>
-                  Sell
-                </button>
-              </div>
-              <p>
-                Illustrative fees on {number("token.example", "$100.00")} of {token}.
-              </p>
-              {mark("world.lol · shop fee", number("token.shop", "0.25% · $0.25"))}
-              {mark(
-                withdraw ? "Ensemble · withdrawal" : "Ensemble · deposit",
-                withdraw
-                  ? number("token.withdraw", "0.30% · $0.30")
-                  : number("token.deposit", "0.10% · $0.10"),
-              )}
-              {mark(
-                "Combined fees",
-                withdraw ? number("token.sellTotal", "$0.55") : number("token.buyTotal", "$0.35"),
-              )}
-              {mark("Demo rebate", number("token.reward", num(0.25 * rate * 2, 2) + " LOL"))}
-              <p>Only the world.lol shop fee earns {number("token.boost", "2× LOL")}.</p>
-            </>
-          )}
-        </Sheet>
+        </Flyout>
+      </div>
+      {cross && <small className="rose">Cross margin can put the entire shared balance at risk.</small>}
+      <label className="amount">
+        Margin{' '}
+        <span>
+          <b>$</b>
+          <input
+            type="number"
+            inputMode="decimal"
+            min=".01"
+            step=".01"
+            max={d.balance}
+            value={amount}
+            data-field="margin"
+            onChange={(e) => input(e.target.value)}
+            aria-label="Preview margin"
+            aria-invalid={!valid}
+          />
+          <em>USDC</em>
+        </span>
+      </label>
+      {!valid && <small className="loss">Use dollars and cents within your Demo balance.</small>}
+      <div className="pair leverage" data-field="leverage">
+        <b>Leverage</b>
+        <span className="step">
+          <button aria-label="Less leverage" disabled={lev === 1} onClick={() => leverage(lev - 1)}>
+            <I n="minus" />
+          </button>
+          {lev}×
+          <button aria-label="More leverage" disabled={lev >= m.max} onClick={() => leverage(lev + 1)}>
+            <I n="plus" />
+          </button>
+        </span>
+      </div>
+      <input
+        type="range"
+        aria-label="Leverage"
+        min={1}
+        max={m.max}
+        step={1}
+        value={lev}
+        onChange={(e) => leverage(Number(e.target.value))}
+        style={{
+          background:
+            'linear-gradient(to right,var(--brand) ' + ((lev - 1) * 100) / (m.max - 1) + '%,var(--rule) 0%)',
+        }}
+      />
+      <div className="pair scale" data-field="max">
+        <span>1×</span>
+        <span>{m.max}× market max</span>
+      </div>
+      <div className="targets" data-field="targets">
+        <span>
+          Take profit <em className="gain">{fmt(tp * 100, 1)}%</em>
+          <b>{px(m.last * (1 + sign * tp))}</b>
+        </span>
+        <span>
+          Stop loss <em className="loss">{fmt(sl * 100, 1)}%</em>
+          <b>{px(m.last * (1 - sign * sl))}</b>
+        </span>
+      </div>
+      <small>New trade preview only. Existing stops stay unchanged.</small>
+      <div className="receipt">
+        <Summary name="Position size" field="notional">
+          {valid ? usd(sample) : '—'}
+        </Summary>
+        <Summary name="Venue fee estimate" field="venue">
+          {valid ? usd(venue) : '—'}
+        </Summary>
+        <Summary name="Builder fee · 0.10% per fill" field="builder">
+          {valid ? money6(fee) : '—'}
+        </Summary>
+        <Summary name="LOL on a full fill" field="lol">
+          {valid ? <Money n={fee * 100} /> : '—'}
+        </Summary>
+      </div>
+      <button className={'primary ' + (long ? 'buy' : 'sell')} onClick={() => show(true)} disabled={!valid}>
+        Review {m.s} fees <I n="arrow" />
+      </button>
+      <p data-field="funding" className="funding">
+        At this rate, {fund > 0 ? 'you’d pay' : fund < 0 ? 'you’d receive' : 'funding is'}{' '}
+        {money6(Math.abs(fund))} per hour. Funding can change.
+      </p>
+      <button className="alt" onClick={() => go(link ? '/perp-tokens/' + link.name : '/perp-tokens')}>
+        <I n="box" size={21} />
+        <span>
+          Prefer a token instead?<b>{link ? 'Explore Ensemble ' + link.name : 'Explore Perp Tokens'}</b>
+        </span>
+        <I n="right" />
+      </button>
+      {review && (
+        <Overlay title="Fee preview" close={() => show(false)}>
+          <h2>
+            {m.s} {side.toLowerCase()} · Fee preview
+          </h2>
+          <Summary field="notional" name="Example full fill">
+            {usd(sample)}
+          </Summary>
+          <Summary field="builder" name="Builder fee · 0.10%">
+            {money6(fee)}
+          </Summary>
+          <Summary field="venue" name="Venue estimate · 0.045%">
+            {money6(venue)}
+          </Summary>
+          <Summary field="combined" name="Estimated fees">
+            {usd(fee + venue)}
+          </Summary>
+          <Summary field="lol" name="Full fill">
+            <Money n={fee * 100} />
+          </Summary>
+          <p data-field="builder">
+            Only the filled amount counts. Each dollar of builder fees earns 100 Demo LOL. The venue fee
+            earns none.
+          </p>
+          <p>No order is sent. Funding and closing fees are separate.</p>
+        </Overlay>
       )}
-    </main>
-  );
+    </aside>
+  )
 }
 
-const styles = `
-body:has(>.wlPerps),body:has(#__next>.wlPerps){margin:0}
-.wlPerps{--bg:#f6f5f1;--ink:#1b1a1f;--paper:#fff;--sub:#f6f5f2;--muted:#696872;--rule:#e5e3de;--grid:#ebeae8;--accent:#cc1a36;--pale:#fff0f2;--green:#007859;--up:#009e76;--down:#e3445b;--red:#c62742;--mint:#e5f7ef;--violet:#7854d8;--orange:#ac6209;--top:#fff;--shadow:0 2px 5px #271c0d06;
-font:500 14px/1.35 WLBody,system-ui,sans-serif;letter-spacing:-.012em;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);min-height:100svh;padding-bottom:7px;
-&.night{--bg:#111115;--paper:#1b1b20;--top:#19191d;--ink:#faf9f5;--rule:#38383f;--sub:#28282f;--muted:#b3b3be;--green:#42d5ab;--mint:#16392e;--up:#39cda2;--red:#ff7787;--down:#ff6377;--grid:#323137;--accent:#ff7386;--pale:#41242b;--violet:#b7a1ff;--orange:#f2ad45;color-scheme:dark}
-&, & * {box-sizing:border-box}
-& h1,& h2,& p{margin:0}
-& h1,& h2,& .mainQuote b,& .pairName{font:750 24px/1.15 WLHead,WLBody,sans-serif;letter-spacing:-.047em}
-& b,& strong{font-weight:720}
-& small{display:block;color:var(--muted);font-size:13px;font-weight:520}
-& img{display:block}
-& button,& input{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;min-width:0}
-& button{cursor:pointer;font-weight:680;transition:background-color .12s,color .12s,box-shadow .12s;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;white-space:nowrap}
-& button:hover:not(:disabled){background-color:var(--sub)}
-& button:disabled{cursor:not-allowed;opacity:.47}
-& :is(input,button,[tabindex]):focus-visible{outline:3px solid #678bfc;outline-offset:2px}
-& svg{flex-shrink:0}
-& .wrap{max-width:1432px;padding:0 clamp(18px,3.2vw,48px);margin:auto}
-& .row,& .pair{display:flex;align-items:center}
-& .between,& .pair{justify-content:space-between}
-& .green{color:var(--green)}
-& .red{color:var(--red)}
-& .top{background:var(--top);border-bottom:1px solid var(--rule)}
-& .top>.wrap{height:72px;gap:42px}
-& .logo{flex:none}
-& .logo:hover{background:none!important}
-& nav{gap:26px;align-self:stretch}
-& nav button{font-size:15px;height:100%;position:relative;border-radius:0;gap:8px}
-& nav button:hover{background:none!important;color:var(--accent)}
-& nav [aria-current]{color:var(--accent)}
-& nav [aria-current]:after,& .tabs button[aria-pressed=true]:after,& .ordertype button[aria-pressed=true]:after{content:"";height:3px;border-radius:4px 4px 0 0;position:absolute;bottom:-1px;left:0;right:0;background:var(--accent)}
-& .boost,& .demo{display:inline-flex;align-items:center;gap:6px;padding:4px 7px;font-weight:780;font-size:11px;background:var(--pale);color:var(--accent);border-radius:6px}
-& .demo{font-size:13px;border-radius:30px;padding:6px 11px;background:var(--sub);color:var(--ink)}
-& .demo i{width:7px;height:7px;border-radius:50%;background:#e39b24}
-& .utilities{margin-left:auto;gap:14px}
-& .utilities button{min-height:38px;min-width:34px}
-& .utilities .wallet{color:var(--paper);background:var(--ink);gap:9px;padding:0 14px;border-radius:22px;font-size:14px}
-& .utilities .wallet:hover{background:var(--accent);color:var(--paper)}
-& .cart{position:relative}
-& .cart b{position:absolute;right:-3px;top:-2px;background:var(--accent);color:var(--paper);font-size:11px;min-width:16px;border-radius:15px}
-& .strip{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 0;gap:10px}
-& .strip button{gap:10px;padding:9px 14px;border:1px solid transparent;border-radius:12px;font-weight:590;justify-content:start;background:transparent}
-& .strip button:hover,& .strip button[aria-pressed=true]{border-color:var(--rule);background:var(--paper);box-shadow:var(--shadow)}
-& .strip img{border-radius:50%}
-& .strip b{font-size:15px;font-weight:790}
-& .strip strong{font-size:13px}
-& .strip svg{margin-left:auto;color:var(--up);width:clamp(44px,5vw,78px)}
-& .strip .red+svg{color:var(--down)}
-& .layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(358px,29vw,414px);gap:18px;align-items:start;grid-template-rows:auto 1fr}
-& .card{background:var(--paper);border:1px solid var(--rule);border-radius:19px;box-shadow:var(--shadow);min-width:0}
-& .graph{overflow:hidden;grid-area:1/1}
-& .pairHeader{gap:25px;padding:22px 22px 20px;border-bottom:1px solid var(--rule)}
-& .selector img{border-radius:50%}
-& .selector{gap:12px;text-align:left}
-& .selector .pairName{display:flex;align-items:center;gap:5px;font-size:23px}
-& .selector small,& .mainQuote small{margin-top:4px}
-& .mainQuote{border-left:1px solid var(--rule);padding-left:25px}
-& .mainQuote b{font-size:25px;font-weight:730}
-& .mainQuote small{font-size:14px;font-weight:720;line-height:1.2}
-& .mainQuote small>span:last-child{color:var(--muted);margin-left:4px;font-weight:560;font-size:12px}
-& .stats{margin-left:auto;gap:clamp(18px,2.6vw,43px);font-weight:710;font-size:15px}
-& .stats small,& .pos small{margin-bottom:4px;color:var(--muted);font-size:12px}
-& .tools{gap:20px;padding:15px 22px 12px}
-& .seg{display:flex;padding:3px;background:var(--sub);border:1px solid var(--rule);border-radius:11px;gap:3px}
-& .seg button{font-size:13px;color:var(--muted);height:29px;padding:0 15px}
-& .seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #17171e1a}
-& .frames{gap:4px}
-& .frames button,& .icons button{font-size:13px;border-radius:8px;height:32px;padding:0 10px;color:var(--muted)}
-& .frames button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
-& .icons{margin-left:auto;gap:4px}
-& .icons button{padding:0;width:32px;color:var(--ink)}
-& .icons button[aria-pressed=true]{background:var(--sub)}
-& .visual{padding:0 20px 39px 23px;user-select:none}
-& .readout{min-height:23px;display:flex;align-items:center;gap:18px;font-size:12px;color:var(--muted);margin-bottom:9px}
-& .readout b{display:inline-flex;align-items:center;gap:5px;font-weight:650}
-& .ema9{color:var(--violet)}
-& .ema21{color:var(--orange)}
-& .readout b:before{content:"";width:14px;height:2px;border-radius:2px;background:currentColor}
-& .utc{margin-left:auto}
-& .plot{position:relative;margin-right:78px;height:clamp(290px,37.2vh,445px);cursor:crosshair}
-& .plot svg{width:100%;height:100%;overflow:visible}
-& .tick,& .time{position:absolute;pointer-events:none;color:var(--muted);font-size:12px;font-weight:560;line-height:1.2}
-& .tick{transform:translateY(-50%);right:-78px;min-width:72px;text-align:right;padding-right:4px}
-& .priceTag{font-weight:750;background:#00835f;color:white;min-width:77px;padding:5px 6px;text-align:center;border-radius:5px}
-& .time{bottom:-23px;transform:translateX(-50%)}
-& .ticket{grid-area:1/2/3/3;padding:21px 22px 17px}
-& .title h1{font-size:23px}
-& .risk{padding:7px 10px;background:var(--sub);font-size:13px;border:1px solid var(--rule)}
-& .sides{margin:17px 0 12px;gap:6px;border:0;padding:4px;border-radius:13px}
-& .sides button{flex:1;font-size:16px;height:41px;border-radius:10px;font-weight:760}
-& .sides .long{color:var(--green)}
-& .sides .short{color:var(--red)}
-& .sides .long[aria-pressed=true]{background:var(--mint);box-shadow:inset 0 0 0 1.5px var(--green)}
-& .sides .short[aria-pressed=true]{background:var(--pale);box-shadow:inset 0 0 0 1.5px var(--red)}
-& .ordertype{gap:20px;border-bottom:1px solid var(--rule);margin-bottom:15px}
-& .ordertype button,& .tabs button{position:relative;height:40px;color:var(--muted);border-radius:0}
-& .tabs button:hover,& .ordertype button:hover{color:var(--ink);background:none!important}
-& .ordertype button[aria-pressed=true],& .tabs button[aria-pressed=true]{color:var(--ink);font-weight:780}
-& .ordertype button[aria-pressed=true]:after{background:var(--ink);height:2px}
-& .ordertype .free{margin-left:auto;gap:4px;font-size:12px;font-weight:550}
-& .free span{color:var(--ink);font-weight:730}
-& .amount{display:flex;align-items:center;gap:9px;border:1px solid var(--rule);border-radius:11px;background:var(--sub);padding:0 15px;font-size:14px;font-weight:660;min-height:56px;margin-bottom:9px}
-& .amount input{flex:1;font-size:23px;font-weight:750;line-height:1.3;text-align:right;outline:none;letter-spacing:-.03em}
-& .amount:focus-within{outline:2px solid var(--ink)}
-& .amount b{font-size:13px;color:var(--muted)}
-& .presets{gap:7px}
-& .presets button,& .subtle{border:1px solid var(--rule);border-radius:9px;flex:1;height:34px;font-size:13px;font-weight:670}
-& .presets button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-& .lev{margin:18px 0 10px}
-& .step{gap:7px;font-weight:780;font-size:15px}
-& .step>span{min-width:32px;text-align:center}
-& .step button{border:1px solid var(--rule);width:28px;height:27px}
-& .range{display:block;appearance:none;border-radius:7px;height:5px;cursor:pointer;width:calc(100% - 8px);margin:15px 4px 7px;accent-color:var(--ink);border-block:8px solid transparent;background-clip:content-box!important;box-sizing:content-box}
-& .range::-webkit-slider-thumb{appearance:none;width:17px;height:17px;background:var(--paper);border:4px solid var(--ink);border-radius:100%;box-shadow:0 1px 4px #0002}
-& .rangeLabels{margin-top:-7px}
-& .rangeLabels button{height:27px;color:var(--muted);font-size:12px}
-& .rangeLabels button[aria-pressed=true]{color:var(--ink);font-weight:800}
-& .summary{border-top:1px solid var(--rule);margin:13px 0 16px;padding-top:10px}
-& .pair{gap:8px;width:100%;font-weight:560;min-height:31px;border-radius:0;font-size:14px}
-& .pair>span{color:var(--muted);display:flex;align-items:center;gap:6px}
-& .pair strong{font-weight:720}
-& .pair.rebate{border-radius:9px;background:var(--sub);padding:0 10px;min-height:41px;margin-top:8px}
-& .pair.rebate>span{color:var(--ink);font-weight:680}
-& .cta{width:100%;background:var(--ink);color:var(--paper);border-radius:12px;min-height:50px;gap:10px;font-size:16px;font-weight:740}
-& .cta.buy{background:#007959;color:white}
-& .cta.sell{background:#c31c39;color:white}
-& .cta:hover:not(:disabled){filter:brightness(1.12);background-color:#43434a}
-& .disclaimer{font-size:12px;text-align:center;margin-top:11px}
-& .activity{grid-area:2/1;padding:0 21px 4px}
-& .tabs{gap:24px;border-bottom:1px solid var(--rule)}
-& .tabs button{height:51px;font-size:14px}
-& .tabs b{display:inline-grid;place-items:center;background:var(--sub);font-size:12px;min-width:20px;height:20px;border-radius:6px}
-& .tabs button:last-child{margin-left:auto;padding:5px}
-& .pos{display:grid;align-items:center;grid-template-columns:1.32fr repeat(4,1fr) 70px;gap:14px;padding:17px 0;font-weight:690}
-& .pos+.pos{border-top:1px solid var(--rule)}
-& .posName{text-align:left;gap:9px;justify-content:flex-start}
-& .posName small{color:var(--green);margin:2px 0 0;font-weight:700}
-& .posName small.red{color:var(--red)}
-& .posName img{border-radius:50%}
-& .activity p{margin:25px 0;color:var(--muted)}
-& .activity>.pair{min-height:56px}
-& .activity .subtle{flex:none;padding:0 14px}
-& footer{margin:15px 4px 0;font-size:12px;color:var(--muted)}
-& footer>span{display:flex;align-items:center;gap:6px}
-& dialog{background:var(--paper);color:var(--ink);border-radius:21px;width:min(450px,94vw);padding:0;border:1px solid var(--rule);box-shadow:0 18px 90px #08081829;max-height:90svh}
-& dialog::backdrop{background:#18172070;backdrop-filter:blur(3px)}
-& dialog.wide{width:min(1200px,97vw)}
-& .wide .plot{height:54vh}
-& .sheet{padding:23px}
-& .sheet header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-& .sheet header button{width:34px;height:34px;background:var(--sub)}
-& .sheet .option{display:flex;align-items:center;gap:11px;width:100%;padding:13px 0;min-height:55px;border-top:1px solid var(--rule);text-align:left;border-radius:0;justify-content:flex-start}
-& .option strong{margin-left:auto}
-& .option svg:last-child{margin-left:auto}
-& .sheet .option small{white-space:normal}
-& .sheet p,& .ticket p{margin:12px 0;line-height:1.5}
-& .sheet .cta{margin:15px 0}
-& .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);z-index:10;max-width:94vw;min-width:min(320px,90vw);border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px;padding:16px 22px;box-shadow:0 8px 25px #0002;font-weight:700}
+function Pack({ open, cart = false }: { open: Open; cart?: boolean }) {
+  const data = useData(),
+    next = data.spots.filter((t) => !data.held.includes(t.symbol)).sort((a, b) => b.spike - a.spike)[0]
+  const names = [...data.held.slice(0, 2), next?.symbol],
+    cents = [5000, 2500, 2500],
+    principal = cents.reduce((a, b) => a + b, 0),
+    shop = Math.round((principal * 25) / 10000),
+    route = 1,
+    total = usd((principal + shop + route) / 100)
+  if (!next || data.held.length !== 2) return null
+  return (
+    <section className={'pack ' + (cart ? '' : 'panel')}>
+      <h2>{cart ? 'Demo cart' : 'Solana pack'}</h2>
+      <p data-field="pack">
+        Two coins you hold, plus {next.symbol}, the top trending Solana coin you don’t own in this snapshot.
+      </p>
+      {names.map((s, i) => (
+        <div key={s} className="pair" data-field="pack">
+          <span className="row">
+            <Coin symbol={s!} size={27} />
+            <b>{s}</b>
+            {i === 2 && <small className="gain">#1 eligible · Auto-filled</small>}
+          </span>
+          <strong>{usd(cents[i]! / 100)}</strong>
+        </div>
+      ))}
+      <Summary field="pack" name="Shop fee">
+        {usd(shop / 100)}
+      </Summary>
+      <Summary field="pack" name="Network estimate">
+        {usd(route / 100)}
+      </Summary>
+      {cart ? (
+        <Summary field="pack" name="Cart total">
+          {total}
+        </Summary>
+      ) : (
+        <button className="primary" data-field="pack" onClick={() => open('cart')}>
+          Preview cart · {total}
+        </button>
+      )}
+    </section>
+  )
+}
+function TokenShelf({ go, selected }: { go: Go; selected: Token | undefined }) {
+  const data = useData(),
+    [side, choose] = useState('Buy'),
+    buy = side === 'Buy'
+  return (
+    <section className="shop">
+      <div className="pair">
+        <h1>Perp Tokens</h1>
+        <span className="reward" data-field="ensemble">
+          <img src={data.logos.lol} alt="" width={22} />
+          2× LOL on buys · 1× on sells
+        </span>
+      </div>
+      <p>Leveraged tokens by Ensemble. Values can move sharply. You can lose the amount you spend.</p>
+      <div className="shelf">
+        {data.tokens.map((t) => (
+          <button
+            key={t.name}
+            className="w-pk"
+            data-coin={'pt-' + t.name.toLowerCase()}
+            onClick={() => go('/perp-tokens/' + t.name)}
+            aria-pressed={selected?.name === t.name}
+          >
+            <span className="pair">
+              <span className="discs">
+                {t.assets.map((s) => (
+                  <Coin key={s} size={30} symbol={s} />
+                ))}
+              </span>
+              <I n="right" size={20} />
+            </span>
+            <strong>{t.name}</strong>
+            <b data-field="token">
+              {t.multiple}× {t.side > 0 ? 'long' : 'short'} · {t.assets.join(' / ')}
+            </b>
+            <span className="tokenrate" data-field="ensemble">
+              0.25% shop fee each way
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="panel tokenfees">
+        <div className="pair">
+          <h2>{selected?.name ?? 'Ensemble'} fees</h2>
+          <Seg options={['Buy', 'Sell']} value={side} set={choose} label="Token direction" />
+        </div>
+        <Summary field="ensemble" name="Demo amount">
+          $100.00
+        </Summary>
+        <Summary field="ensemble" name="world.lol shop fee · 0.25% each way">
+          $0.25
+        </Summary>
+        <Summary field="ensemble" name={buy ? 'Ensemble deposit · 0.10%' : 'Ensemble withdrawal · 0.30%'}>
+          {buy ? '$0.10' : '$0.30'}
+        </Summary>
+        {buy && (
+          <Summary field="ensemble" name="Token value after deposit fee">
+            $99.90
+          </Summary>
+        )}
+        <Summary field="ensemble" name={buy ? 'Total paid' : 'Amount received'}>
+          {buy ? '$100.25' : '$99.45'}
+        </Summary>
+        <Summary field="ensemble" name={buy ? '2× LOL on the shop fee only' : '1× LOL on the shop fee only'}>
+          <Money n={buy ? 50 : 25} />
+        </Summary>
+        <p data-field="ensemble">
+          Ensemble charges 0.10% on deposits and 0.30% on withdrawals. Network costs are excluded from this
+          example.
+        </p>
+      </div>
+    </section>
+  )
+}
+function Overlay({
+  title,
+  close,
+  children,
+}: {
+  title: string
+  close: () => void
+  children: React.ReactNode
+}) {
+  const node = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const dialog = node.current!
+    dialog.showModal()
+    return () => dialog.close()
+  }, [])
+  return (
+    <dialog
+      ref={node}
+      aria-label={title}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === node.current) close()
+      }}
+    >
+      <div className="overlay">
+        <div className="pair">
+          <span className="badge">Demo</span>
+          <button aria-label="Close" onClick={close}>
+            <I n="close" size={20} />
+          </button>
+        </div>
+        {children}
+        <button className="primary" onClick={close}>
+          Back to preview
+        </button>
+      </div>
+    </dialog>
+  )
+}
+function Unavailable({ token, go }: { token: boolean; go: Go }) {
+  return (
+    <section className="panel empty">
+      <I n="lock" size={32} />
+      <h1>{token ? 'Perp Tokens' : 'Perps'} aren’t offered here</h1>
+      <p>Spot is still available.</p>
+      <button className="chip" onClick={() => go('/')}>
+        Back to Home
+      </button>
+    </section>
+  )
+}
+function MarketHeader({ m, go }: { m: Market; go: Go }) {
+  const move = m.plots[1440]!.change
+  return (
+    <div className="stats">
+      <Picker m={m} go={go} />
+      <div className="last">
+        <h1 data-field="mark">{px(m.last)}</h1>
+        <span data-field="move" className={color(move)}>
+          {pct(move)} <em>24h</em>
+        </span>
+      </div>
+      <div className="wide" data-field="range">
+        24h high<b>{px(m.hi)}</b>
+      </div>
+      <div className="wide" data-field="range">
+        24h low<b>{px(m.lo)}</b>
+      </div>
+      <div data-field="volume">
+        24h volume<b>{compact(m.volume)}</b>
+      </div>
+      <div data-field="rate">
+        Funding / hr
+        <b className="accent">
+          {m.fund > 0 ? '+' : ''}
+          {fmt(m.fund * 100, 5)}%
+        </b>
+      </div>
+    </div>
+  )
+}
+export function PerpsDesk({
+  snapshot,
+  initialPath = '/perps',
+  geoBlockEnabled = false,
+  restricted = false,
+  onNavigate,
+}: PerpsDeskProps) {
+  const [path, view] = useState(initialPath),
+    [last, remember] = useState('BTC'),
+    [tools, set] = useState(initialTools),
+    [theme, apply] = useState('dark'),
+    [sheet, open] = useState<Sheet>(null)
+  const [grid, update] = useState<GridOptions>({
+    sort: 'volume',
+    span: HOUR,
+    candles: false,
+    stars: [],
+    only: false,
+  })
+  const data = snapshot,
+    markets = data.markets
+  const token = path.startsWith('/perp-tokens'),
+    home = path === '/',
+    m = markets.find((a) => '/perps/' + a.s === path),
+    desk = !!m,
+    shop = home || token
+  const activeToken = data.tokens.find((t) => path === '/perp-tokens/' + t.name)
+  const blocked = geoBlockEnabled && restricted
+  function visit(dest: string) {
+    const clean = dest.replace(/\/+$/, '') || '/'
+    open(null)
+    view(clean)
+    if (clean.startsWith('/perps/')) remember(clean.split('/')[2]!)
+    if (!clean.startsWith('/perps/')) set((prev) => ({ ...prev, focus: false }))
+    window.scrollTo(0, 0)
+  }
+  function go(dest: string) {
+    visit(dest)
+    onNavigate?.(dest)
+  }
+  useEffect(() => {
+    if (!onNavigate) return
+    function restore() {
+      visit(
+        location.hash.startsWith('#/')
+          ? location.hash.slice(1)
+          : location.pathname.endsWith('.html') || location.protocol === 'file:'
+            ? initialPath
+            : location.pathname,
+      )
+    }
+    window.addEventListener('popstate', restore)
+    return () => window.removeEventListener('popstate', restore)
+  }, [initialPath, onNavigate])
+  const name = home ? 'Home' : token ? 'Perp Tokens' : 'Perps'
+
+  return (
+    <Snapshot.Provider value={data}>
+      <main className={'wl50 ' + theme + (tools.focus ? ' focus' : '')} aria-label={name + ' Demo'}>
+        <style>{styles(data.fonts)}</style>
+        <header className="top">
+          <div className="wrap row">
+            <button className="word" aria-label="world.lol Home" onClick={() => go('/')}>
+              <img src={data.logos[theme]} alt="world.lol" />
+            </button>
+            <span className="badge">Demo</span>
+            <nav>
+              {[
+                ['Home', '/'],
+                ['Perps', '/perps'],
+                ['Perp Tokens', '/perp-tokens'],
+              ].map(([label, dest]) => (
+                <button
+                  key={label}
+                  aria-current={label === name ? 'page' : undefined}
+                  onClick={() => go(dest!)}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
+            <button
+              className="wallet"
+              aria-label="Shared Demo balance"
+              onClick={() => open('cash')}
+              data-field="cash"
+            >
+              <I n="wallet" size={18} />
+              {usd(data.balance)}
+              <I n="down" size={14} />
+            </button>
+            <button
+              aria-label="Switch theme"
+              className="theme"
+              onClick={() => apply(theme === 'dark' ? 'light' : 'dark')}
+            >
+              <I n={theme === 'dark' ? 'sun' : 'moon'} size={21} />
+            </button>
+          </div>
+        </header>
+        <div className="wrap content">
+          {blocked && !home ? (
+            <Unavailable token={token} go={go} />
+          ) : shop ? (
+            <>
+              {!blocked && <TokenShelf selected={activeToken} go={go} />}
+              {home && <Pack open={open} />}
+            </>
+          ) : (
+            <>
+              <div className="bar">
+                <h1>Perps</h1>
+                <div className="seg dual" role="group" aria-label="Perps view">
+                  <button aria-pressed={!desk} onClick={() => go('/perps')}>
+                    <I n="grid" />
+                    Market grid
+                  </button>
+                  <button aria-pressed={desk} onClick={() => go('/perps/' + (m?.s ?? last))}>
+                    <I n="candles" />
+                    Chart desk
+                  </button>
+                </div>
+                {m && m.s !== 'BTC' && (
+                  <button className="rose pending" onClick={() => go('/perps/BTC')}>
+                    <I n="shieldAlert" />
+                    BTC · Stop pending
+                  </button>
+                )}
+                <span className="date" data-field="stamp">
+                  <I n="clock" size={15} />
+                  Recorded<span> · {data.stamp}</span>
+                </span>
+              </div>
+              {!m ? (
+                <MarketGrid go={go} state={grid} update={update} />
+              ) : (
+                <div className="desk">
+                  <section className="panel graphpanel">
+                    <MarketHeader key={m.s} m={m} go={go} />
+                    {m.s === 'BTC' && <Warning open={open} />}
+                    <Chart m={m} settings={tools} set={set} key={'chart' + m.s} />
+                    {m.s === 'BTC' ? (
+                      <Position m={m} open={open} />
+                    ) : (
+                      <div className="flat">
+                        No open {m.s} position in this Demo.{' '}
+                        <button onClick={() => go('/perps/BTC')}>
+                          Review BTC fill <I n="right" />
+                        </button>
+                      </div>
+                    )}
+                  </section>
+                  <Ticket key={m.s} m={m} go={go} period={(period) => set({ ...tools, period })} />
+                </div>
+              )}
+            </>
+          )}
+          <footer data-field="stamp">Demo · Recorded {data.stamp} · No real trades</footer>
+        </div>
+        {sheet && (
+          <Overlay
+            title={{ fill: 'BTC fill details', cash: 'Demo balance', cart: 'Cart preview' }[sheet]}
+            close={() => open(null)}
+          >
+            {sheet === 'fill' ? (
+              <FillSheet />
+            ) : sheet === 'cart' ? (
+              <Pack open={open} cart />
+            ) : (
+              <>
+                <h2>Shared Demo balance</h2>
+                <Summary field="cash" name="Available">
+                  {usd(data.balance)}
+                </Summary>
+                <p>Spot, Perp Tokens and Perps use this same balance. Previews don’t move funds.</p>
+              </>
+            )}
+          </Overlay>
+        )}
+      </main>
+    </Snapshot.Provider>
+  )
+}
+export default PerpsDesk
+
+function styles(fonts: string[]) {
+  return `@font-face{font-family:WLBody;src:url(${fonts[0]}) format("woff2");font-weight:300 900} @font-face{font-family:WLTitle;src:url(${fonts[1]}) format("woff2");font-weight:300 900} .wl50{
+&, & *{box-sizing:border-box}
+&{--bg:#0c0e12;--plate:#16191f;--raised:#20242d;--soft:#101318;--ink:#f8f8fb;--sub:#acb4c4;--rule:#2a2f39;--up:#38dcb0;--down:#ff707e;--blue:#84b9ff;--rose:#ffb8cb;--accent:#ffbdd2;--violet:#be9cff;--brand:#e5203f;--active:#ff4960;--tint:#351624;--alert:#391d2d;--alertedge:#76445c;--radius:17px;--display:'WLTitle',sans-serif;
+background:var(--bg);color:var(--ink);color-scheme:dark;min-height:100vh;font:550 14px/1.32 'WLBody',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-synthesis:none}
+&.light{--bg:#fbfaf6;--soft:#fbfaf6;--plate:white;--raised:#f3f0ea;--ink:#1b1a1f;--sub:#556070;--rule:#dededc;--blue:#2256b0;--up:#05745b;--down:#c52643;--rose:#981736;--accent:#961637;--violet:#7449bb;--active:#cc1a36;--alert:#fff1f6;--alertedge:#eab4dc;color-scheme:light}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0;min-width:0;border-radius:9px}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:670;transition:background-color .14s,color .14s,border-color .14s}
+button:disabled{cursor:default;opacity:.34}
+button:focus-visible,input:focus-visible,.plot:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+a{color:inherit}
+h1,h2,p,strong,b{margin:0}
+h1,h2,strong{font-family:var(--display);font-weight:770;letter-spacing:-.035em;line-height:1.1}
+h1{font-size:30px}h2{font-size:23px}
+b{font-weight:720}
+em{font-style:normal;color:var(--sub)}small,footer{color:var(--sub);font-size:13px}
+svg,.coin{flex:none;display:block}
+.coin{display:inline-block;border-radius:50%;background-color:#212733}
+.gain{color:var(--up)}.loss{color:var(--down)}.accent{color:var(--accent)}.violet{color:var(--violet)}.rose{color:var(--rose)}.blue{color:var(--blue)}
+.wrap{width:100%;max-width:1664px;margin:auto;padding:0 clamp(18px,2.25vw,40px)}
+.row,.pair,.reward,.date,.times,.seg,.sorting,.charttools,.zoom,.bar,.scale,.step,.discs{display:flex;align-items:center;gap:9px}
+.pair{justify-content:space-between}
+.top{background:var(--plate);border-bottom:1px solid var(--rule)}
+.top .wrap{height:66px;gap:16px}
+.word img{width:128px;display:block}
+.badge,.cap{font-size:11px;line-height:1;font-weight:780}
+.badge{letter-spacing:.085em;text-transform:uppercase;padding:6px 8px;border-radius:7px;color:var(--rose);background:var(--alert);border:1px solid var(--alertedge)}
+nav{display:flex;gap:25px;height:100%;margin-left:26px;align-items:stretch}
+nav button{position:relative;font-size:15px;color:var(--sub)}
+nav button[aria-current],nav button:hover{color:var(--ink)}
+nav button[aria-current]:after{position:absolute;height:3px;background:var(--brand);bottom:0;left:0;right:0;content:'';border-radius:3px}
+.wallet,.chip{margin-left:auto;background:var(--raised);padding:0 15px;gap:10px;height:38px;border:1px solid var(--rule)}
+.theme{color:var(--sub);height:36px;width:36px}
+.bar{min-height:79px;gap:22px}
+.date{color:var(--sub);font-size:13px;margin-left:auto;gap:6px}
+.seg,.find{background:var(--plate);border:1px solid var(--rule);border-radius:12px;padding:4px;gap:3px;color:var(--sub)}
+.seg button,.times button,.sorting button,.charttools button,.trigger{height:33px;padding:0 13px}
+.seg button[aria-pressed=true],.times button[aria-pressed=true],.sorting button[aria-pressed=true],.trigger{background:var(--raised);color:var(--ink)}
+.seg button[aria-pressed=true] svg,.sorting button[aria-pressed=true] svg{color:var(--active)}
+.seg button:hover,.times button:hover,.sorting button:hover,.charttools button:hover,.theme:hover,.wallet:hover,.chip:hover,.lookup:hover,.drop button:hover,.alt:hover,.star:hover{color:var(--ink);background-color:var(--raised)}
+.tools{display:flex;align-items:center;border-top:1px solid var(--rule);padding:12px 0 16px;gap:17px}
+.sorting,.times,.zoom{color:var(--sub);gap:4px}
+.sorting button[aria-pressed=true]:nth-child(3) svg,.star[aria-pressed=true] svg{color:var(--rose);fill:var(--rose)}
+.find{margin-left:auto;display:flex;align-items:center;gap:7px;padding:0 12px;height:36px;border-radius:10px}
+.find input{max-width:140px;width:100%}
+.find:focus-within,.amount>span:focus-within{outline:1px solid var(--blue)}
+.find input:focus-visible,.amount input:focus-visible{outline:0}
+input::placeholder{color:var(--sub)}
+.times button{padding:0 11px}
+.lines{padding:2px}
+.lines button{height:30px;padding:0 10px}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel,.tile{border:1px solid var(--rule);border-radius:var(--radius);background:var(--plate);min-width:0}
+.tile{position:relative;transition:border-color .15s}
+.tile:has(.tilemain:hover){border-color:var(--sub)}
+.tilemain{display:flex;flex-direction:column;width:100%;overflow:hidden;gap:0;padding:15px 0 0;align-items:stretch;text-align:left;justify-content:start;border-radius:inherit}
+.tile .title,.price,.floor{padding:0 16px}
+.title strong{font-size:19px}
+.cap{font-size:12px;padding:4px 6px;border-radius:6px;color:var(--sub);background:var(--raised);white-space:nowrap}
+.tiny{display:flex;align-items:center;gap:3px;font-size:12px}
+.star{position:absolute;right:5px;top:7px;height:44px;width:44px;color:var(--sub)}
+.price{line-height:1;margin:10px 0 3px}
+.price b{font-family:var(--display);letter-spacing:-.045em;font-size:clamp(23px,1.95vw,31px);font-weight:760}
+.price span{font-size:15px;font-weight:770}
+.mini{width:100%;height:clamp(85px,7vw,125px)}
+.floor{border-top:1px solid var(--rule);height:37px;color:var(--sub);font-weight:570;font-size:13px}
+.floor b{color:var(--ink);font-weight:670;margin-left:3px}
+.floor span:last-child,.foot svg{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+footer,.foot{text-align:center;padding:18px;color:var(--sub);font-size:13px}
+.foot{padding-bottom:0}
+.empty{text-align:center;padding:65px 20px}
+.empty>*{margin:15px auto}
 
 
-@media(min-width:941px){
- & .ticket{align-self:stretch;display:flex;flex-direction:column}
- & .summary{flex-grow:1;display:flex;flex-direction:column;justify-content:space-evenly}
- & .ticket .presets button{height:38px}
- & .ticket .sides{margin-top:20px}
- & .ticket .lev{margin-top:22px}
- & .ticket .step button{width:32px;height:31px}
- & .ticket .rangeLabels button{height:32px}
-}
-@media(max-width:1210px){
- & .wrap{padding:0 22px}
- & .pairHeader{gap:15px}
- & .mainQuote{padding-left:15px}
- & .stats{gap:16px}
- & .strip button{gap:7px;padding:9px 7px}
- & .strip svg{width:41px}
- & .tools{gap:10px}
- & .frames button{padding:0 7px}
- & .pos{gap:6px}
-}
-@media(max-width:1080px){
- & .top>.wrap{gap:23px}
- & nav{gap:16px}
- & .strip svg,& .stats>div:nth-child(2){display:none}
- & .strip button{justify-content:center}
- & .stats>div{font-size:13px}
- & .selector .pairName,& .mainQuote b{font-size:20px}
- & .pos{grid-template-columns:1.4fr repeat(3,1fr) 62px}
- & .pos>div:nth-child(2){display:none}
- & .icons button{width:25px}
- & .tools{padding:12px}
- & .seg.mode button{padding:0 8px}
- & .graph .pairHeader{padding:19px 14px}
-}
-@media(max-width:940px){
- & .layout{display:flex;flex-direction:column;align-items:stretch;gap:14px}
- & .top>.wrap{flex-wrap:wrap;gap:0;height:auto;padding-top:10px}
- & nav{order:3;width:100%;justify-content:space-around;height:49px}
- & .strip button{font-size:12px;gap:5px}
- & .ticket{padding:18px}
- & .stats>div:nth-child(2){display:block}
- & .presets button{height:40px}
- & .pos{grid-template-columns:1.32fr repeat(4,1fr) 70px}
- & .pos>div:nth-child(2){display:block}
- & .tools{padding:13px 18px}
- & .ordertype .free{font-size:14px}
- & .pair{min-height:37px}
- & .rangeLabels button{height:36px}
-}
-@media(max-width:760px){
- & .wrap{padding:0 12px}
- & .strip{display:none}
- & .layout{margin-top:12px}
- & .stats{display:none}
- & .pairHeader{justify-content:space-between}
- & .mainQuote{text-align:right;border:0;padding:0}
- & .selector{text-align:left}
- & .pos{grid-template-columns:repeat(4,1fr);gap:13px 5px;font-size:13px;padding:14px 0}
- & .posName{grid-area:1/1/2/4}
- & .pos button:last-child{grid-area:1/4}
- & .activity{padding:0 14px}
- & .tabs{gap:18px}
- & .tabs button{font-size:13px}
- & .pos small{font-size:11px}
- & footer{font-size:11px;flex-wrap:wrap;gap:10px}
- & .sheet{padding:15px}
- & .sheet .pair,& .activity>.pair{font-size:13px}
- & .wide .sheet{padding:12px 3px}
- & .wide header{padding:0 12px}
-}
-@media(max-width:600px){
- & .logo img{width:103px;height:25px}
- & .utilities{gap:7px}
- & .utilities .wallet{min-height:34px;padding:0 11px;font-size:13px;gap:6px}
- & .wallet svg:last-child{display:none}
- & .utilities button{min-width:29px}
- & .utilities .demo{font-size:11px;padding:4px 6px;gap:4px}
- & .demo i{width:6px;height:6px}
- & nav{height:44px;gap:7px;justify-content:space-between}
- & nav button{font-size:13px;gap:4px}
- & .boost{font-size:10px;padding:3px 5px}
- & .card{border-radius:16px}
- & .selector{gap:8px}
- & .selector img{width:32px;height:32px}
- & .graph .pairHeader{padding:14px}
- & .selector .pairName{font-size:18px;gap:3px}
- & .selector small,& .mainQuote small{font-size:12px;margin-top:2px}
- & .mainQuote b{font-size:21px}
- & .tools{gap:6px;padding:8px 10px 5px;justify-content:space-between}
- & .mode.seg{padding:2px;gap:1px;border-radius:9px}
- & .mode.seg button{font-size:12px;padding:0 7px;height:29px}
- & .frames{gap:0}
- & .frames button{font-size:12px;height:30px;padding:0 6px}
- & .icons{gap:2px;margin-left:0}
- & .icons button{width:25px}
- & .icons button:first-child{display:none}
- & .visual{padding:0 11px 30px 14px}
- & .readout{gap:10px;font-size:10px;margin:0 0 4px}
- & .readout b:before{width:8px}
- & .readout b{gap:3px}
- & .volumeLabel{display:none}
- & .plot{height:clamp(142px,24vh,220px);margin-right:55px}
- & .tick,& .time{font-size:10px}
- & .tick{right:-57px;padding-right:0;min-width:54px}
- & .priceTag{right:-60px;padding:4px;min-width:59px}
- & .time{bottom:-19px}
- & .ticket{padding:14px}
- & .title h1{font-size:21px}
- & .risk{font-size:12px}
- & .sides{margin:10px 0 4px}
- & .sides button{height:39px;font-size:15px}
- & .ordertype{margin-bottom:12px}
- & .ordertype .free{font-size:12px}
- & .amount{min-height:49px}
- & .lev{margin-top:14px}
- & .disclaimer{font-size:11px}
- & .sheet .cta{font-size:15px}
-}
-@media(max-width:380px){
- & .theme,& .icons button:nth-child(2),& .boost{display:none}
- & .logo img{width:96px}
- & .frames button{padding:0 5px}
- & .ordertype{gap:11px}
- & .ordertype .free{font-size:11px}
- & .readout{gap:5px}
- & .tabs{gap:10px}
-}
-}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,28vw,415px);gap:16px;align-items:start}
+.focus .desk{grid-template-columns:minmax(0,1fr)}
+.focus .plot{height:52vh}
+.focus .ticket{display:none}
+.graphpanel{--edge:20px}
+.stats{display:flex;align-items:center;padding:15px var(--edge);justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule)}
+.stats>div{color:var(--sub);font-size:13px}
+.stats>div>b{display:block;margin-top:4px;font-size:14px}
+.stats>div>b:not(.accent){color:var(--ink)}
+.last h1{font-size:26px;color:var(--ink);margin-bottom:2px}
+.last span{font-weight:720}
+.last em{font-weight:510}
+.fly{position:relative}
+.picker .trigger{background:var(--soft);border:1px solid var(--rule);height:56px;gap:10px;text-align:left;font-size:19px;font-weight:800;line-height:1.1;border-radius:13px}
+.picker .trigger:hover{border-color:var(--sub)}
+.trigger em{font-size:14px}
+.trigger small{display:block;font-weight:540;font-size:12px;margin-top:3px}
+.drop{position:absolute;top:calc(100% + 6px);left:0;z-index:12;background:var(--plate);border:1px solid var(--rule);color:var(--ink);box-shadow:0 18px 52px #0006;border-radius:15px;padding:10px}
+.picker .drop{width:min(380px,calc(100vw - 46px));padding:12px}
+.picker input{max-width:none}
+.picker .find{background:var(--soft);height:40px}
+.lookup{display:grid;width:100%;grid-template-columns:1fr 1fr .85fr;align-items:center;font-size:14px;gap:6px;height:42px;padding:0 8px;text-align:right}
+.lookup span:first-child{display:flex;align-items:center;gap:8px}
+.lookup[aria-pressed=true]{color:var(--blue);background:var(--raised)}
+div.lookup{font-size:12px;color:var(--sub);height:34px}
+.scroll{max-height:min(51vh,450px);overflow:auto;overscroll-behavior:contain}
+.picker .drop small{display:block;text-align:center;padding:12px 0 1px}
+.notice{margin:13px var(--edge) 0;border:1px solid var(--alertedge);border-radius:12px;width:calc(100% - 2 * var(--edge));background:var(--alert);padding:11px 14px;color:var(--rose);text-align:left;gap:12px}
+.notice:hover{border-color:var(--rose)}
+.notice strong{display:block;font:760 16px/1.3 'WLBody',sans-serif;letter-spacing:-.015em}
+.notice>span>span{display:block;color:var(--ink);font-weight:540;font-size:13px;margin-top:2px}
+.notice b{display:flex;align-items:center;gap:4px;margin-left:auto;font-size:13px;white-space:nowrap}
+.graphs{padding:0 var(--edge);--scale:91px;--line:var(--up)}
+.charttools{gap:16px;margin:11px 0 9px}
+.charttools button{font-size:14px;padding:0 11px}
+.zoom{margin-left:auto;gap:1px}
+.zoom button{width:35px;padding:0}
+.ind .trigger b{font-size:12px;color:var(--blue)}
+.ind .drop{width:218px}
+.ind .drop .pair{padding-left:11px}
+.ind .study{display:flex;width:100%;justify-content:space-between;height:39px}
+.ind .study[aria-pressed=true]{color:var(--blue)}
+.ind .reset{font-size:12px;margin-top:5px;color:var(--sub)}
+.quote,.studytext,.timeaxis,.osc,.tick,.tag,.current{font-size:12px;line-height:1.25}
+.quote,.studytext{display:flex;align-items:center;flex-wrap:wrap;gap:3px 15px;color:var(--sub)}
+.quote b{font-weight:680}
+.studytext{margin-top:6px;font-weight:680}
+.studytext:empty{display:none}
+.plot{position:relative;height:clamp(242px,31vh,420px);margin:8px var(--scale) 0 0;cursor:crosshair;touch-action:pan-y;user-select:none;isolation:isolate}
+.candleplot{width:100%;height:100%;display:block}
+.tick,.tag,.current b{position:absolute;transform:translateY(-50%);white-space:nowrap}
+.tick,.current b{left:calc(100% + 5px);width:var(--scale);text-align:center;color:var(--sub)}
+.guide{border-top:1px dashed;position:absolute;left:0;right:0;opacity:.6;pointer-events:none}
+.current{color:var(--line);opacity:1}
+.current b{background:var(--line);color:var(--bg);padding:4px 0;border-radius:5px;top:0;font-weight:790}
+.tag{border:1px solid currentColor;background:var(--soft);border-radius:5px;padding:2px 6px;left:0;font-weight:700}
+.tag.rose{border-style:dashed}
+.timeaxis{display:flex;justify-content:space-between;margin:7px var(--scale) 9px 0;color:var(--sub)}
+.osc{border-top:1px solid var(--rule);position:relative;padding-top:6px;font-weight:690}
+.osc svg{height:45px;width:calc(100% - var(--scale));display:block}
+.osc b{position:absolute;font-weight:500;color:var(--sub);right:calc(var(--scale) / 2 - 8px);bottom:24px}
+.osc b:last-child{bottom:6px}
+.position,.flat{padding:14px var(--edge);border-top:1px solid var(--rule)}
+.position strong{font-size:18px}
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);margin:16px 0 10px;font-size:12px;font-weight:660}
+.ladder span{position:relative;text-align:center}
+.ladder i{width:11px;height:11px;margin:0 auto 7px;border-radius:50%;display:block;background:currentColor;position:relative}
+.ladder span:not(:last-child):before{content:'';position:absolute;left:50%;right:-50%;top:5px;border-top:2px solid var(--rule)}
+.ladder .rose i,.ladder .gain i{background:var(--plate);border:2px dashed currentColor}
+.ladder span:nth-child(4) i{box-shadow:0 0 0 2px var(--plate),0 0 0 3px var(--blue)}
+.ladder b{display:block;color:var(--ink);margin-top:3px;font-size:14px}
+.legend small,.legend button{font-size:12px}
+.legend button,.flat button{color:var(--blue);gap:3px}
+.flat{font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:12px;align-items:center}
 
-.wlPerps{
- --blue:#0c6ab4;
- &.night{--blue:#62beff}
- & [hidden]{display:none!important}
- & .switchRow{min-height:74px;gap:16px;justify-content:flex-start}
- & .switchRow .strip{flex:1;gap:5px;padding:0;min-width:0}
- & .strip button{font-size:13px;gap:8px;padding:9px 9px}
- & .strip b{font-size:14px}
- & .strip svg{max-width:50px}
- & .viewToggle{background:var(--paper);border:1px solid var(--rule);border-radius:13px;box-shadow:var(--shadow);padding:4px;flex-shrink:0}
- & .viewToggle button{height:36px;padding:0 11px;font-size:13px;gap:7px;color:var(--muted)}
- & .viewToggle button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none}
- & .phoneTools{display:none}
- & .replayBtn,& .indicatorBtn{width:auto!important;font-size:13px;gap:6px;height:32px;padding:0 9px;border:1px solid var(--rule)}
- & .replayBtn{color:var(--accent);border-color:transparent;background:var(--pale)}
- & .indicatorBtn[aria-expanded=true]{background:var(--sub)}
- & .studies{margin:0 22px 10px;gap:6px;border:1px solid var(--rule);border-radius:11px;padding:5px}
- & .studies button{min-height:32px;gap:5px;font-size:13px;padding:0 12px;color:var(--muted)}
- & .studies button:last-child{margin-left:auto}
- & .studies button[aria-pressed=true]{background:var(--sub);color:var(--ink)}
- & .vwap{color:var(--blue)}
- & .cursorDot{border:1.5px solid var(--paper);background:var(--green);position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--up) 14%,transparent)}
- & .inspecting{background:var(--ink);width:12px;height:12px;box-shadow:0 0 0 6px color-mix(in srgb,var(--ink) 16%,transparent)}
- & .closed{max-width:494px;margin:12vh auto;padding:28px}
- & .closed p{margin:16px 0 25px;line-height:1.6;color:var(--muted);font-size:15px}
- & .sortHint{margin-left:auto;font-weight:670}
- & .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
- & .tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 24px;padding:24px 26px 19px;text-align:left;white-space:normal;transition:transform .15s,box-shadow .15s}
- & .tile:hover:not(:disabled){background:var(--paper);box-shadow:0 4px 22px #0904080d;border-color:color-mix(in srgb,var(--ink) 22%,var(--rule));transform:translateY(-2px)}
- & .tileName{gap:12px;font:760 21px/1.25 WLHead,system-ui;letter-spacing:-.035em}
- & .tile img,& .marketRow img{border-radius:50%}
- & .tileName small{font:550 14px/1.3 WLBody;letter-spacing:0;margin-top:2px}
- & .tileName svg{display:none}
- & .tileQuote{font:735 27px/1.1 WLHead;letter-spacing:-.045em;text-align:right;display:flex;flex-direction:column;gap:4px}
- & .tileQuote b{font:750 14px/1.3 WLBody;letter-spacing:0}
- & .mini{grid-column:span 2;display:block;background:repeating-linear-gradient(transparent 0 31px,var(--grid) 31px 32px);margin:8px 0}
- & .mini svg{display:block;width:100%;height:clamp(105px,15.8vh,220px)}
- & .tileInfo{display:flex;justify-content:space-between;align-items:center;font-weight:730;font-size:15px;border-top:1px solid var(--rule);padding-top:15px}
- & .marketCols,& .sheet .option.marketRow{display:grid;grid-template-columns:1.12fr 1fr 1fr;align-items:center;gap:7px}
- & .marketCols{color:var(--muted);font-size:13px;padding:4px 0 10px}
- & .marketRow .row{gap:9px}
- & .marketRow>b,& .marketCols>span:not(:first-child){text-align:right}
- & .marketRow[aria-pressed=true] .row{color:var(--accent)}
- & .replayInfo{padding:0 22px 14px;color:var(--muted)}
- & .replayInfo b{font:745 21px WLHead;color:var(--ink)}
- & .playback{gap:12px;margin:8px 22px}
- & .playback button{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);flex-shrink:0}
- & .playback .play{background:var(--ink);color:var(--paper)}
- & .playback input{flex:1;min-width:40px;accent-color:var(--accent);cursor:pointer}
- & .playback>span{min-width:52px;text-align:right}
- & .replayNote{margin:12px 22px 0;text-align:center}
- @media(prefers-reduced-motion:reduce){& *{transition:none!important;animation:none!important}}
- @media(max-width:1330px){
-  & .strip svg{display:none}
-  & .strip button{justify-content:center}
-  & .tools{gap:12px}
-  & .icons{gap:3px}
-  & .icons button{padding:0 5px}
- }
- @media(max-width:1190px){
-  & .strip button{font-size:12px;gap:6px;padding:11px 5px}
-  & .strip strong{font-size:12px}
-  & .viewToggle button{padding:0 8px}
-  & .switchRow{gap:8px}
-  & .tools{gap:8px;padding-inline:12px}
-  & .mode.seg button{padding:0 9px}
-  & .icons button{font-size:12px;padding:0 5px;gap:4px}
-  & .frames button{padding:0 6px}
- }
- @media(max-width:1100px){
-  & .graph .icons .indicatorBtn,& .graph .icons .replayBtn{display:none}
-  & .phoneTools{display:flex;gap:7px;margin-left:auto}
-  & .switchRow .strip{display:none}
-  & .tile{gap:10px 14px;padding:20px}
-  & .tileInfo{font-size:14px}
- }
- @media(max-width:760px){
-  & .switchRow{min-height:60px}
-  & .layout{margin-top:0}
-  & .tools{gap:6px;padding-inline:10px}
-  & .viewToggle{padding:3px;border-radius:11px}
-  & .viewToggle button{font-size:12px;gap:5px;height:32px}
-  & .phoneTools{gap:4px}
-  & .phoneTools button{font-size:12px;padding:0 6px;gap:4px;height:34px}
-  & .phoneTools svg{width:14px}
-  & .icons button:first-child{display:inline-flex}
-  & .wide .indicatorBtn{display:inline-flex;font-size:0;gap:0;width:24px!important;border:0}
-  & .mode.seg button{padding:0 7px}
-  & .studies{margin:3px 8px 6px;padding:4px;gap:2px}
-  & .studies button{font-size:11px;padding-inline:6px;gap:3px}
-  & .studies button svg{width:13px}
-  & .tiles{gap:10px}
-  & .tile{grid-template-columns:1fr;gap:6px;padding:15px 13px}
-  & .tileName{font-size:16px;gap:7px}
-  & .tileName img{width:28px;height:28px}
-  & .tileName small{font-size:11px}
-  & .tileName svg{display:block;margin-left:auto;color:var(--muted);width:14px}
-  & .tileQuote{text-align:left;gap:3px;font-size:22px;margin-top:7px}
-  & .tileQuote b{font-size:13px}
-  & .mini{grid-column:span 1;margin:0 0 5px}
-  & .mini svg{height:clamp(50px,10vh,100px)}
-  & .tileInfo{font-size:12px;padding-top:10px}
-  & .tileInfo:last-child{border-top:0;padding-top:0}
-  & .tileInfo small{font-size:11px}
-  & .marketCols,& .sheet .option.marketRow{font-size:12px}
-  & .marketRow .row{gap:6px}
-  & .sheet .option small{font-size:11px}
-  & .replayInfo{padding-inline:14px;font-size:12px}
-  & .replayInfo b{font-size:17px}
-  & .playback{margin:8px 12px;gap:6px;font-size:12px}
-  & .playback button{width:35px;height:35px}
-  & .replayNote{font-size:12px}
-  & .wide .plot{height:clamp(170px,44vh,420px)}
- }
- @media(max-width:600px){
-  & .icons button{padding:0}
-  & .readout{gap:7px;flex-wrap:wrap}
-  & .wide .frames button{padding:0 5px}
-  & .wide .mode.seg button{padding:0 4px}
- }
- @media(max-width:389px){
-  & .viewToggle button{padding:0 6px;gap:4px}
-  & .phoneTools button{padding-inline:5px}
-  & .replayBtn svg{display:none}
-  & .tile{padding:12px 9px}
- }
- @media(max-width:355px){
-  & .viewToggle button svg,& .phoneTools svg,& .tileName svg{display:none}
-  & .tileQuote{font-size:19px}
-  & .mode.seg button{padding:0 4px}
-  & .frames button{padding:0 3px}
-  & .tools{padding-inline:6px;gap:2px}
-  & .mainQuote b{font-size:18px}
-  & .selector .pairName{font-size:16px}
-  & .sheet .marketRow img{width:20px}
-  & .phoneTools button{font-size:11px}
- }
+
+.ticket{padding:18px;display:grid;gap:11px}
+.ticket .badge{color:var(--sub);border:1px solid var(--rule);background:var(--raised)}
+.ticket .seg,.tokenfees .seg{background:var(--soft);border:0;gap:6px;padding:4px}
+.ticket .seg button{flex:1}
+.ticket .sides .seg{background:none;padding:0}
+.sides button{background:var(--raised);height:40px;border:1px solid var(--rule);font-size:16px}
+
+
+.sides button:first-child[aria-pressed=true]{color:var(--up);border-color:var(--up);background:color-mix(in srgb,var(--up) 12%,var(--plate))}
+.sides button+button[aria-pressed=true]{color:var(--down);border-color:var(--down);background:color-mix(in srgb,var(--down) 12%,var(--plate))}
+.balance{font-size:13px;color:var(--sub)}
+.balance b{color:var(--ink);margin-left:2px}
+.modes .drop,.ind .drop{right:0;left:auto}
+.modes .drop button{width:170px;height:40px;display:flex;justify-content:start;padding-left:9px}
+.modes .drop button[aria-pressed=true]{color:var(--blue)}
+.amount{font-weight:680}
+.amount>span{display:flex;align-items:center;gap:9px;height:45px;font-size:19px;font-weight:730;padding:0 13px;margin:6px 0 0;border:1px solid var(--rule);border-radius:10px;background:var(--soft)}
+.amount b{font-size:16px;color:var(--sub)}
+.amount input{width:100%}
+.amount em{font-size:12px}
+.step{font-size:15px;font-weight:720;gap:0;background:var(--soft);border-radius:9px}
+.step button{background:var(--raised);width:30px;height:29px;margin:0 10px 0 0}
+.step button+button{margin:0 0 0 10px}
+input[type=range]{appearance:none;width:100%;margin:0;height:5px;accent-color:var(--brand);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;background:white;border:4px solid var(--brand);border-radius:50%}
+.scale{color:var(--sub);font-size:12px}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.targets>span{border-radius:10px;background:var(--soft);border:1px solid var(--rule);padding:10px;font-size:13px}
+.targets b{font-size:16px;display:block;margin-top:3px}
+.targets em{float:right}
+.targets+small{font-size:12px;margin-top:-6px}
+.receipt{border-top:1px solid var(--rule);padding-top:6px}
+.desc{font-size:14px;padding:5px 0;color:var(--sub)}
+.desc b{color:var(--ink);text-align:right}
+.reward{color:var(--ink);gap:6px;font-weight:730}
+.primary{background:var(--ink);color:var(--bg);min-height:44px;font-size:16px;width:100%;border-radius:11px;font-weight:750}
+.primary:hover{filter:brightness(1.09)}
+.buy{background:var(--up)}
+.sell{background:var(--down)}
+.funding{font-size:13px;color:var(--sub)}
+.alt{display:flex;justify-content:flex-start;padding:11px 12px;gap:11px;border:1px solid var(--rule);text-align:left}
+.alt span{font-size:13px;font-weight:550;color:var(--sub)}
+.alt b{display:block;margin-top:3px;color:var(--ink);font-size:14px}
+.alt>svg:last-child{margin-left:auto}
+dialog{width:min(450px,calc(100% - 24px));padding:0;color:var(--ink);background:var(--plate);border-radius:20px;border:1px solid var(--rule);max-height:92dvh}
+dialog::backdrop{background:#020409bb;backdrop-filter:blur(4px)}
+.overlay{padding:20px}
+.overlay>.pair:first-child button{width:38px;height:38px}
+.overlay h2{margin:14px 0}
+.overlay p,.shop p,.pack p{line-height:1.5;color:var(--sub);margin:10px 0 17px}
+.overlay .primary,.pack .primary{margin-top:12px}
+.progress{height:7px;background:var(--rule);border-radius:8px;overflow:hidden;margin:18px 0 9px}
+.progress>div{background:var(--rose);height:100%}
+.shop{margin-top:28px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.shop .w-pk{display:flex;flex-direction:column;text-align:left;gap:7px;align-items:stretch;border-radius:18px;padding:20px;position:relative;isolation:isolate;overflow:hidden}
+.w-pk:after{content:'';position:absolute;right:-48px;top:9px;border-radius:50%;width:128px;height:128px;border:18px solid #ffffff0a;box-shadow:0 0 0 22px #ffffff07,0 0 0 45px #ffffff05;z-index:-1}
+.w-pk:hover,.w-pk[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.w-pk strong{font-size:32px;margin-top:8px}
+.tokenrate{margin-top:9px;font-size:13px}
+.discs{gap:0;padding-left:6px}
+.discs .coin{margin-left:-6px;box-shadow:0 0 0 2px #fff}
+.tokenfees,.pack.panel{max-width:640px;padding:22px;margin:26px auto}
+.tokenfees>.pair:first-child{margin-bottom:15px}
+.pack .pair{min-height:39px}
+
+
+/* Load after market.css. Stable dark palettes also work without the theme paint variables. */
+.w-pk[data-coin^="pt-"] {
+  --p1: #34355c; --p2: #1c1a35; --pi: #fff;
+  background-color: #221f38;
+  background-image: linear-gradient(135deg,var(--p1,#34355c),var(--p2,#1c1a35));
+  color: var(--pi,#fff);
 }
-.wlPerps{
- & .icons button.indicatorBtn,& .icons button.replayBtn{padding:0 10px}
- & .icons button.replayBtn{color:var(--accent)}
- & .icons button.replayBtn:hover{background-color:var(--pale);filter:brightness(.97)}
- & .dropdown{border-radius:16px;box-shadow:0 15px 60px #18131a24}
- & .dropdown::backdrop{backdrop-filter:none;background:#10091722}
- & .dropdown h2{font-size:20px}
- & .dropdown .sheet{padding:15px 18px 6px}
- & .sheet .marketRow{min-height:64px}
- @media(max-width:1200px){
-  & .icons button.indicatorBtn,& .icons button.replayBtn{padding-inline:6px}
- }
- @media(max-width:760px){
-  & .wide .icons button.indicatorBtn{padding:0}
- }
+.w-pk[data-coin="pt-ivol"] { --p1:#523999; --p2:#271c52 }
+.w-pk[data-coin="pt-vol"] { --p1:#7c2e64; --p2:#3e1735 }
+.w-pk[data-coin="pt-bull"] { --p1:#006658; --p2:#062f33 }
+.w-pk[data-coin="pt-ibull"] { --p1:#293b8a; --p2:#1c234e }
+.w-pk[data-coin="pt-bear"] { --p1:#942a46; --p2:#40162d }
+.w-pk[data-coin="pt-ibear"] { --p1:#225291; --p2:#182a52 }
+
+@media(max-width:1240px){
+.wide,.tiny span{display:none}
+.tiles{gap:12px}
+.price span{font-size:14px}
+.graphpanel{--edge:15px}
+.stats{gap:9px}
+.ticket{padding:15px}
+.desk{gap:14px}
 }
-.wlPerps{
- & .viewBar{gap:24px;min-height:92px}
- & .viewBar h1,& .sectionHeading h1,& .shopPage h1{font-size:36px;letter-spacing:-.055em}
- & .gridControls,& .advancedTools{margin-left:auto;gap:10px}
- & .viewToggle button{padding:0 14px;font-size:14px}
- & .find,& .ranking{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:12px;min-height:45px;gap:9px;padding:0 14px;font-size:14px;cursor:pointer}
- & .ranking{font-weight:670}
- & .find{color:var(--muted)}
- & .find input{outline:none;font-size:14px;width:162px;color:var(--ink)}
- & .find input::placeholder{color:var(--muted)}
- & .ranking select{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
- & .find:focus-within,& .ranking:focus-within{outline:2px solid var(--ink)}
- & .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
- & .tile{display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:0;padding:19px 20px 16px}
- & .tileName{font:745 19px/1.15 WLHead;gap:11px}
- & .tileName small{margin-top:3px;font:550 13px/1.1 WLBody;color:var(--muted)}
- & .tileName>b{margin-left:auto;align-self:center;letter-spacing:0;font:660 12px WLBody;color:var(--muted);background:var(--sub);border-radius:7px;padding:5px 8px}
- & .tileQuote{text-align:left;font:760 31px/1.15 WLHead;letter-spacing:-.042em;margin-top:19px}
- & .movement{gap:4px;font-size:15px;font-weight:750;margin-top:4px}
- & .movement small{font-size:12px;margin-left:3px;font-weight:560}
- & .mini{margin:12px -5px 13px;background:transparent}
- & .mini svg{height:clamp(72px,9.7vh,130px)}
- & .statsLine{justify-content:space-between;border-top:1px solid var(--rule);padding-top:12px;font-size:14px;font-weight:715}
- & .statsLine small{font-size:12px;line-height:1.2;margin-bottom:4px}
- & .statsLine>span:last-child{text-align:right}
- & .empty{padding:34px;grid-column:1/-1}
- & .empty button{color:var(--accent)}
- & .advancedTools{display:none}
- & .partial,& .other{padding:17px 21px;grid-area:2/1}
- & .other p{color:var(--muted);margin-top:6px}
- & .fillLine{gap:12px}
- & .fillLine>b{margin-left:auto}
- & .track{height:5px;border-radius:5px;background:var(--rule);margin:9px 0 13px}
- & .track i{background:#ca7d09;height:100%;display:block;border-radius:inherit}
- & .warning{background:#fff5dd;color:#6c4108;padding:13px 15px;border-radius:11px;gap:12px}
- & .warning p{margin:3px 0 0;line-height:1.35;font-size:13px}
- & .warning h2{margin:7px 0}
- & .warning .subtle{margin-left:auto;flex:none;padding:0 9px;gap:4px;border-color:#ac7b31}
- & .warning button.subtle:hover{background:#d59b2022}
- & .sheet .warning{margin-bottom:10px}
- &.night .warning{background:#392c18;color:#ffd891}
- & .title h2{font-size:23px}
- & .ticket>.pair{margin:2px 0 10px}
- & .presets button{flex:1}
- & .ticket .summary{margin-top:18px}
- & .ticket .summary .pair{min-height:32px}
- & .ticket .summary .rebate{min-height:41px}
- & .sectionHeading,& .shopPage h1{margin:32px 0 10px}
- & .tokensPage>p,& .packCard p,& .feeNote p{color:var(--muted);margin:10px 0 18px;font-size:15px}
- & .sectionHeading .boost{font-size:14px;padding:7px 12px}
- & .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
- & .tokenCard{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;gap:12px;color:white;border-radius:17px;white-space:normal;padding:21px 22px;font-size:15px;min-height:174px;background-color:#451629;background-image:linear-gradient(125deg,#301326 0%,#5c1836 65%,#83233c 100%)}
- & .tokenCard.bullish{background-color:#083b36;background-image:linear-gradient(125deg,#062e32,#094846 65%,#006151)}
- & .tokenCard:after{content:"";position:absolute;z-index:-1;width:160px;height:160px;border-radius:50%;top:-80px;right:-56px;border:1px solid #ffffff44;box-shadow:0 0 0 15px #ffffff0c,0 0 0 31px #ffffff0c,0 0 0 48px #ffffff0c}
- & .tokenCard:hover:not(:disabled){filter:brightness(1.12)}
- & .tokenCard b{font:780 27px/1 WLHead;letter-spacing:-.035em}
- & .tokenCard>span:last-child{font-size:13px;margin-top:auto;padding-top:11px;border-top:1px solid #ffffff44}
- & .bottomCards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
- & .packCard,& .feeNote{padding:25px;max-width:670px;width:100%}
- & .packCard>.pair,& .feeNote>.pair{margin-block:5px}
- & .feeNote h2{margin-bottom:15px}
- & .packLine strong{color:var(--ink)}
- & .packLine img{border-radius:50%}
- & .packLine small{color:var(--green)}
- & .packCard .cta{margin-top:13px}
- & .closed h1{margin-top:12px}
- & footer{margin-top:17px;padding-bottom:9px}
- @media(max-width:1160px){
-  & .tile{padding:15px 14px 14px}
-  & .tileName{gap:8px;font-size:17px}
-  & .tileName small{font-size:12px}
-  & .tileName>b{font-size:11px;padding:4px 6px}
-  & .tileQuote{font-size:26px}
-  & .find input{width:105px}
-  & .viewBar{gap:13px}
-  & .viewToggle button{font-size:13px;padding:0 9px}
- }
- @media(max-width:1100px){& .advancedTools{display:flex}}
- @media(max-width:940px){
-  & .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  & .viewBar{flex-wrap:wrap;min-height:0;padding:15px 0}
-  & .viewBar h1{font-size:29px}
-  & .viewToggle button{padding:0 8px;font-size:12px}
-  & .gridControls{gap:6px}
-  & .find,& .ranking{font-size:13px;min-height:40px;padding-inline:10px}
-  & .partial{order:1}
-  & .ticket{order:2}
-  & .other{order:3}
-  & .shelf{grid-template-columns:repeat(2,1fr)}
- }
- @media(max-width:760px){
-  & .viewBar{gap:12px;justify-content:space-between}
-  & .viewBar h1{font-size:28px}
-  & .gridControls{width:100%;gap:8px}
-  & .find{flex:1;min-width:0}
-  & .find input{width:100%;flex:1}
-  & .ranking{gap:6px}
-  & .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  & .tile{padding:14px 12px 12px}
-  & .tileName img{width:29px;height:29px}
-  & .tileName{gap:6px;font-size:16px;letter-spacing:-.035em}
-  & .tileName small{font-size:11px}
-  & .tileName>b{font-size:10px;padding:4px 5px}
-  & .tileQuote{font-size:23px;margin-top:14px}
-  & .movement{font-size:13px;gap:2px;margin-top:2px}
-  & .movement small{font-size:11px}
-  & .mini{margin:7px -3px 8px}
-  & .mini svg{height:clamp(43px,6.4vh,69px)}
-  & .statsLine{font-size:12px;padding-top:9px}
-  & .statsLine small{font-size:10px;margin-bottom:3px}
-  & .advancedTools{width:100%;justify-content:flex-end}
-  & .partial{padding:12px}
-  & .warning.row{display:grid;grid-template-columns:20px 1fr;gap:6px 9px;padding:11px}
-  & .warning .subtle{grid-column:2;margin:0;justify-self:start;padding:0;height:25px;border:none}
-  & .shelf{gap:10px}
-  & .tokenCard{padding:15px 13px;min-height:155px;font-size:13px}
-  & .tokenCard b{font-size:22px}
-  & .bottomCards{grid-template-columns:1fr}
-  & .feeNote,& .packCard{padding:18px}
-  & .sectionHeading h1,& .shopPage h1{font-size:27px}
-  & .sectionHeading{margin-top:22px}
-  & .title h2{font-size:21px}
-  & .sectionHeading .boost{font-size:12px}
- }
- @media(max-width:370px){
-  & .viewToggle button{padding:0 6px;gap:3px}
-  & .viewToggle svg{display:none}
-  & .tile{padding:12px 9px}
-  & .tileName{font-size:14px}
-  & .tileName small{font-size:10px}
-  & .tileName img{height:24px;width:24px}
-  & .tileQuote{font-size:20px}
-  & .statsLine{font-size:11px}
- }
+@media(max-width:1000px){
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.desk{grid-template-columns:minmax(0,1fr)}
+.stats .wide{display:block}
+.ticket{max-width:650px;width:100%;margin:auto}
+.bar{gap:13px}
+.date span{display:none}
+.tools{gap:8px}
+.tools .find{max-width:160px}
+nav{margin-left:8px;gap:14px}
+.top .wrap{gap:10px}
+.seg button,.times button,.sorting button{padding:0 9px}
 }
-`;
+@media(max-width:800px){
+nav{margin:0;gap:11px}nav button{font-size:13px}
+.stats .wide{display:none}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools{flex-wrap:wrap}
+.sorting{width:100%}
+.tools .find{margin-left:0;flex:1;margin-right:auto}
+.bar h1{display:none}
+.word img{width:104px}
+.wallet{font-size:13px;padding:0 8px}
+.shelf{grid-template-columns:1fr 1fr}
+}
+@media(max-width:660px){
+&{--radius:14px}
+.wrap{padding:0 12px}
+.top .wrap{display:flex;flex-wrap:wrap;height:auto;gap:0 8px;padding-top:10px}
+.word img{width:99px}
+.badge{font-size:9px;padding:5px 6px}
+nav{width:100%;order:9;gap:25px;height:40px;justify-content:center}
+nav button{font-size:14px}
+.wallet{font-size:13px;height:34px;gap:6px;margin-left:auto}
+.wallet svg:last-child{display:none}
+.theme{width:31px}
+.bar{min-height:61px;gap:6px}
+.date{font-size:12px}
+.pending+.date{display:none}
+.pending{font-size:11px;line-height:1.1;margin-left:auto;max-width:94px}
+.dual{gap:2px}
+.dual button{font-size:13px;padding:0 10px;height:32px;gap:6px}
+.tools{padding:7px 0 12px;gap:8px 6px}
+.sorting{gap:5px}
+.sorting button{font-size:13px;height:36px;padding:0 10px}
+.sorting button:last-child{margin-left:auto;width:40px}
+.sorting .wide{display:none}
+.times{gap:0}
+.times button{font-size:13px;padding:0 10px;height:36px}
+.lines{gap:0}.lines button{padding:0 9px}
+.tools .find{min-width:0;font-size:12px;gap:5px;padding:0 7px}
+.tiles{gap:10px}
+.title .coin{width:24px!important;height:24px!important}
+.tilemain{padding-top:10px}
+.tile .title,.price,.floor{padding:0 10px}
+.title{gap:5px}.title strong{font-size:16px}
+.tiny{position:absolute;top:36px;left:10px;display:none}
+.star{top:1px;right:0;width:34px;height:40px}
+.star svg{width:16px}
+.cap{font-size:10px;padding:3px 4px}
+.price{margin-top:10px;align-items:start;flex-direction:column;gap:5px}
+.price b{font-size:22px}
+.price span{font-size:13px}
+.mini{height:76px}
+.floor{gap:2px;font-size:11px;height:32px}
+.floor b{margin:0}
+.floor span:last-child{gap:1px}
+.floor svg{width:12px}
+.foot,footer{font-size:12px;line-height:1.5;padding:16px 3px 0}
+footer{padding-bottom:16px}
+.graphpanel{--edge:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;padding:10px var(--edge) 0;gap:8px 5px;border:none}
+.stats>div[data-field]{font-size:11px;display:flex;gap:4px;justify-content:start;align-items:baseline}
+.stats>div[data-field]:last-child{justify-content:end}
+.stats>div[data-field] b{font-size:12px;margin:0}
+.last{text-align:right}
+.last h1{font-size:23px}
+.picker .trigger{height:47px;gap:7px;padding:0 8px;font-size:17px}
+.picker .trigger .coin{width:29px!important;height:29px!important}
+.trigger small{font-size:11px}
+.trigger em{font-size:13px}
+.picker .drop{padding:9px;top:52px}
+.lookup{font-size:13px}
+.notice{align-items:start;gap:8px;padding:9px;margin-top:9px}
+.notice>svg{width:20px;height:20px}
+.notice strong{font-size:15px}
+.notice>span>span{font-size:12px;line-height:1.32}
+.notice b{align-self:center}
+.notice b span{display:none}
+.graphs{--scale:64px}
+.charttools{gap:5px;justify-content:space-between;margin:7px 0}
+.charttools .times{flex:1;justify-content:space-between}
+.charttools button{padding:0 6px;font-size:12px;height:34px}
+.zoom{margin-left:0}
+.zoom button{width:26px}
+.zoom button:nth-child(-n+2){display:none}
+.ind .trigger{gap:4px;padding:0 8px}
+.ind .trigger b{display:none}
+.ind .trigger svg{width:14px}
+.quote,.studytext{gap:4px 10px;font-size:11px;min-height:14px}
+.quote span:last-child{display:none}
+.plot{height:235px}
+.tick,.current b,.tag,.timeaxis,.osc,.osc b{font-size:10px}
+.tick,.current b{left:calc(100% + 1px);letter-spacing:-.025em}
+.tag{padding:2px 4px;font-size:10px;line-height:1}
+.timeaxis{margin-top:5px;margin-bottom:5px}
+.timeaxis span:nth-child(even){display:none}
+.osc svg{height:39px}
+.position,.flat{padding:12px var(--edge)}
+.position .row{gap:5px;font-size:12px}
+.position strong{font-size:15px}
+.ladder{margin-top:13px;font-size:10px}
+.ladder b{font-size:11px;letter-spacing:-.025em}
+.legend button,.legend small{font-size:10px}
+.legend button{min-height:29px}
+.ticket{gap:13px;padding:16px}
+.ticket .seg button{height:40px}
+.step button{height:37px;width:38px}
+input[type=range]{margin:6px 0}
+.shop .pair h1{font-size:23px}
+.shop .reward{font-size:12px}
+.shop .w-pk{padding:14px}
+.w-pk strong{font-size:25px}
+.w-pk b,.tokenrate{font-size:12px}
+.shelf{gap:10px}
+.tokenfees,.pack.panel{padding:14px}
+.tokenfees .pair:first-child{align-items:start}
+.tokenfees .desc,.pack .desc,.overlay .desc{font-size:13px}
+}
+@media(max-width:365px){
+.wrap{padding:0 8px}
+.top .wrap{gap:0 5px}
+.word img{width:87px}
+.tiles{gap:7px}
+.floor{font-size:10px}
+.floor,.tile .title,.price{padding:0 7px}
+.tools .times button{padding:0 6px}
+.price b{font-size:19px}
+.dual button{padding:0 6px}
+.charttools button{padding:0 4px}
+.ind .trigger svg,.date svg{display:none}
+.tick,.current b,.tag,.ladder b{font-size:9px}
+.notice strong{font-size:14px}
+.stats>div[data-field]{font-size:10px}
+.stats>div[data-field] b{font-size:11px}
+}
+@media(min-width:1001px) and (max-height:940px){
+.top .wrap{height:59px}.bar{min-height:65px}.tools{padding:8px 0 12px}
+.tilemain{padding-top:12px}.mini{height:clamp(74px,10.5vh,95px)}.floor{height:34px}
+.tiles{gap:12px}
+.ticket{gap:9px;padding:16px}
+.stats{padding-block:12px}.notice{margin-top:11px;padding-block:9px}
+.position{padding-block:13px}.ladder{margin:13px 0 9px}
+.plot{height:clamp(240px,30vh,288px)}
+.charttools{margin:8px 0}
+}
+@media(max-width:660px){
+.stats>.wide[data-field]{display:none}
+.tile[data-symbol="BTC"] .tiny{display:flex;left:auto;right:12px;top:73px}
+.tile[data-symbol="BTC"] .tiny span{display:inline;font-size:10px}
+.tile[data-symbol="BTC"] .tiny svg{width:12px}
+.focus .zoom button:nth-child(-n+2){display:inline-flex}
+.focus .ind .trigger span{display:none}
+.focus .ind .trigger svg{display:block}
+.zoom button:last-child{min-width:28px}
+.charttools .times button{min-width:25px}
+}
+@media(max-width:370px){.tile[data-symbol="BTC"] .tiny span{display:none}}
+
+}`
+}

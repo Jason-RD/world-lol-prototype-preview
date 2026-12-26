@@ -49,7 +49,7 @@ export default function PerpsDesk({markets,wallet,view,symbol='BTC',root='./',si
  <small>Design preview · No real funds</small></aside></div></>}
  <section className="tokens48"><div><h2>Perp Tokens</h2><p>Ensemble manages leverage. No liquidation management for you. You can still lose your entire position.</p><a className="sub48" href={page('perp-tokens')}>Compare all →</a></div>
  <PerpTokenCard symbol="iVOL" exposure="6× long BTC" tone="blue" href={page('ivol')}/><PerpTokenCard symbol="VOL" exposure="6× short BTC" tone="ink" href={page('vol')}/><PerpTokenCard symbol="BEAR" exposure="2× short basket" tone="red" href={page('bear')}/></section>
- <p>world.lol charges 0.25% each way. Earn 2× LOL on that fee. Ensemble charges 0.10% on deposit and 0.30% on withdrawal separately.</p>
+ <p>world.lol charges 0.25% each way. Earn 2× LOL on buys and 1× on sells. Ensemble charges 0.10% on deposit and 0.30% on withdrawal separately.</p>
  </main></div>
 }
 export {PerpsDesk}

@@ -15,6 +15,8 @@
       d.head.append(el);
     }))).then(async()=>{
       await W.need('js/shop');
+      // The complete stylesheet has loaded before the shop renders.
+      d.getElementById('guest-style')?.remove();
       if(!location.hash||location.hash==='#/')W.draw(true);
       complete=true;
       events.abort();

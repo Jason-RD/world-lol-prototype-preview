@@ -1,0 +1,22 @@
+{
+  "name": "world-lol-token-design-lane54",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "tsc --noEmit && node verify.cjs",
+    "browser": "node browser.cjs && node sweep.cjs",
+    "build": "node rebuild.cjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "1.96.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  }
+}

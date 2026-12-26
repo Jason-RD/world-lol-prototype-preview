@@ -1,0 +1,51 @@
+[
+  {
+    "log": "1440x900-light-1.interrupted",
+    "rows": [
+      {
+        "place": "home",
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "t": 1,
+        "ms": 18.5,
+        "charts": 5
+      },
+      {
+        "place": "home",
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "t": 2,
+        "ms": 15.6,
+        "charts": 5
+      },
+      {
+        "place": "home",
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "t": 3,
+        "ms": 15.8,
+        "charts": 5
+      },
+      {
+        "place": "home",
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "t": 0,
+        "ms": 15,
+        "charts": 5
+      }
+    ]
+  },
+  {
+    "log": "390x664-light-1.interrupted",
+    "rows": []
+  },
+  {
+    "log": "393x852-dark-1.interrupted",
+    "rows": []
+  }
+]

@@ -1,33 +1,48 @@
-# Static design baseline
+# Reproducing Pass 25
 
-This file preserves the original Lane 48 review for its annotated screen fixtures. For Pass 23 interactive results and extraction checks see TEST-REPORT.md.
+Start from an extracted copy. Open index.html → Open interactive Demo or launch pages/home/phone.html or pages/home/desktop.html. No network is required to shop. For validation, use Node 24, Playwright 1.62.1 available in the parent folder and CHROME_BIN set to a compatible local Chromium executable. The recorded matrix used headless Chromium 158.0.8127.0 on Linux.
 
-# Lane 48 validation
+## Unmodified performance probe
 
-## Checker identity
+From the extracted root, run the following on an idle worker. The release run used CPUs 4 and 5. Choose available cores on the worker if its CPU numbering differs. The command without taskset works on systems without affinity controls. Leave the timing thresholds unchanged.
 
-The original redesign kit supplied `10-handback-template/check.py`. Its digest matches the unmodified copy at the root. Run `python3 check.py` on the extraction. It validates the older handback template. `package-audit.mjs` is a separate local integrity check written for this delivery.
+```sh
+taskset -c 4,5 node qa/measure.cjs > ../chart-check.json
+```
 
-World Manager’s `design-check.mjs` was not present in the Lane 42 archive, the supplied redesign kit, the standalone samples or the accessible project sources. Neither official mode has an observed result. The local commands below do not certify World Manager acceptance. See open.json.
+The wrapper starts qa/periods.cjs once per viewport and theme. It requires exactly 80 unique transitions in the original order and the expected chart count. A threshold miss yields exit code 1 even if all charts update. An individual run can be replayed with `node qa/periods.cjs 390x844-dark`. No clock substitutions, warmup clicks, outlier trimming or reranking of samples are used. Each original action is a tap on the phone and a click on desktop. The probe ends at the first animation frame with updated content and measured geometry. Results include host delays.
 
-| Command on a clean extraction | What it checks |
-|---|---|
-| `python3 check.py` | Original handback rules, state pictures, copy references, required keys and SHA-256 manifest |
-| `node package-audit.mjs --part` | Local inspection of the six files in samples/, including typed props, content before scripts, field references and PNG dimensions |
-| `node package-audit.mjs` | Local sample checks plus the full route inventory, dormant screens, components, fee examples, totals, copy and local links |
-| `sha256sum -c --quiet SHA256SUMS.txt` | One digest for every payload, excluding the checksum file and the manifest itself |
+## Layout and integration checks
 
-## Evidence
+Run these on a disposable extraction because the sale and integration probes record screenshots and JSON. Review TEST-REPORT.md for the scope of completed checks.
 
-- 24 of 24 Chromium interaction checks passed across 390 × 844 and 1440 × 900. These cover the grid, selector, market limits, margin options, chart periods, indicators, pending stop, two checkout examples, portfolio and Home cards. The test also opened the standalone sample and changed to BTC. No external requests or page exceptions were observed. See qa/browser-output.txt.
-- 246 primary captures passed the document-width, missing-image, page-error and Tab-focus checks. This covers 37 page designs × two widths × two themes, 12 components × two views × two widths × two themes and the two root BTC sample images. Several aborted Chromium sessions required smaller batches. qa/screens.json lists the successful captures. Four additional shelf crops and two original Lane 47 captures bring the PNG count to 252.
-- All six Home card backgrounds appeared at each width and theme. The lowest calculated contrast for a white heading against the lighter gradient endpoint is 7.2 to 1. This check is specific to those heading backgrounds. See qa/card-contrast.json.
-- Root TSX passed strict TypeScript checking with tsc --noEmit using React types in the working environment. The separate Lane 47 source and original images are preserved byte for byte. Its HTML was tested in Chromium. It was not recompiled here.
-- The 7,055 mapped fields include alternate chart windows, component states and the primary sample. The separate Lane 47 map holds 179 definitions. Both interface labels and prices are display strings. Opening text coverage excludes decorative SVG geometry. OHLCV observations are in data/markets.json. The standalone sample carries its own data.
-- The newer fee decision replaces Lane 42’s proposed rate. Both fixtures count only world.lol’s 0.25% fee for doubled credit. The Lane 42 PUMP pack includes a three-cent network cost. The separate Lane 47 ORCA example has no network line. Each pair of button and cart totals matches within that quote.
+```sh
+for size in 320x740 360x800 390x664 390x844 393x852 1440x900
+do
+  node qa/sell-layout.cjs "$size" ../layout-results
+done
+node qa/sell.cjs 390
+node qa/sell.cjs 1440
+node qa/quote.cjs
+node qa/fees.mjs . ../fee-results
+node qa/parity.cjs . phone
+node qa/parity.cjs . desktop
+node qa/series.cjs
+node qa/home.cjs .
+for size in 390x664 390x844 393x852 1440x900
+do
+  for theme in light dark
+  do
+    node qa/browser.cjs "${size%x*}" "${size#*x}" "$theme"
+  done
+done
+```
 
-## Review boundaries
+To compare SVG geometry against the prior implementation, run `node qa/bar-parity.cjs ../world-lol-R4-Pass24-candidate` with that extraction next to this one. The test compares raw numeric coordinates, directions, labels, indicator lines and volume bars. It uses generated test bars only in memory.
 
-These are offline designs. Representative navigation, tabs and study controls are interactive. Remaining store actions are visual examples. Native hardware, connected order behavior, geographic enforcement, external service availability and third-party mark rights are outside this verification. The geography switch is off. No screens request user location.
+## Evidence and integrity
 
-The twelve component roles were selected from the five prior examples and the new requirements. Compare their names in components.json with the World Manager registry when available. Do not treat the 63 inherited state decisions as fresh screen captures.
+- qa/layout contains the new text-zoom matrix plus the comparison captures. In before.json the first two coordinates are left and top, followed by width, height and bottom.
+- qa/chart-switches.json records the last complete Pass 25 chart matrix. qa/p25 contains the separate runs, interrupted attempts, the raw checkout evidence and the integration results. The inherited Lane 61 matrix is labeled separately.
+- qa/sell-390.json, qa/sell-1440.json and the associated redemption captures were refreshed. Other inherited evidence such as wallet-switches.json is retained for history.
+- Run `node qa/verify.mjs` and `sha256sum -c SHA256SUMS.txt` on an untouched extraction. The SHA list covers all payloads except itself and manifest.json. The manifest also hashes the SHA list. This interactive candidate has its own integrity checks. World Manager's design-only archive is a separate format.

@@ -39,9 +39,10 @@
     "ensembleShopPct": "0.25",
     "ensembleDepositPct": "0.10",
     "ensembleWithdrawalPct": "0.30",
-    "ensembleMultiplier": 2,
     "builderPct": "0.10",
     "builderUnits": 100,
-    "era1DemoLOLPerFeeDollar": 100
+    "era1DemoLOLPerFeeDollar": 100,
+    "ensembleBuyMultiplier": 2,
+    "ensembleSellMultiplier": 1
   }
 }

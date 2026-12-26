@@ -14,7 +14,7 @@ const key=m=>[m.width,m.height,m.theme,m.id].join('/');
 const reference=process.argv[4]?new Map(fs.readFileSync(process.argv[4],'utf8').trim().split('\n').map(s=>{const m=JSON.parse(s);return [key(m),m]})):null;
 const fail=m=>!m.kept||m.ms>=50||m.layoutMs>=50||m.checkedMs>=50||m.picks!==12||!m.view||m.offset!==0||m.pending||m.hydrated!==12||m.logos!==12||m.charts!==12||m.badHour||m.firstCharts!==12||new Set(m.order).size!==12;
 async function run(round,width,height,theme){
- const phone=width<720,b=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--disable-gpu','--js-flags=--max-old-space-size=384']});
+ const phone=width<720,b=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--disable-gpu','--no-zygote','--single-process','--num-raster-threads=1','--disable-dev-shm-usage','--js-flags=--max-old-space-size=300']});
  try{
   const p=await b.newPage({viewport:{width,height},hasTouch:phone,isMobile:phone,offline:true,colorScheme:theme,reducedMotion:'reduce'});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(30000);

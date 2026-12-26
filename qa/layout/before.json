@@ -1,0 +1,119 @@
+[
+  {
+    "title": "Sell 6× long BTC · iVOL\n\nYou hold 4,451 shares, $100.00. The vault takes them back and pays USDC on HyperEVM.\n\n+3.8%\n24H",
+    "box": [
+      0,
+      205,
+      390,
+      206,
+      411
+    ],
+    "text": [
+      80,
+      272.03125,
+      186,
+      92.75,
+      364.78125
+    ],
+    "head": [
+      0,
+      205,
+      390,
+      173.78125,
+      378.78125
+    ],
+    "chart": [
+      0,
+      205,
+      390,
+      206,
+      411
+    ],
+    "trace": [
+      0,
+      303.8800048828125,
+      378.29998779296875,
+      82.39999389648438,
+      386.2799987792969
+    ],
+    "svg": "<svg class=\"w-spark is-down\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><path class=\"w-spark__a\" d=\"M0 55.9L0.4 52.4L2.2 "
+  },
+  {
+    "title": "Sell Solana\n\nYou hold 6.20 SOL, $363.13\n\n+2.3%\n24H",
+    "box": [
+      0,
+      205,
+      390,
+      206,
+      411
+    ],
+    "text": [
+      80,
+      245.515625,
+      186,
+      46.375,
+      291.890625
+    ],
+    "head": [
+      0,
+      205,
+      390,
+      100.890625,
+      305.890625
+    ],
+    "chart": [
+      0,
+      205,
+      390,
+      206,
+      411
+    ],
+    "trace": [
+      0,
+      303.8800048828125,
+      378.29998779296875,
+      82.39999389648438,
+      386.2799987792969
+    ],
+    "svg": "<svg class=\"w-spark is-up\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><path class=\"w-spark__a\" d=\"M0 84.2L2 88L4 85.5L6.1"
+  },
+  {
+    "title": "Sell Ethereum\n\nYou hold 0.42 ETH, $629.84\n\n+2.1%\n24H",
+    "box": [
+      0,
+      205,
+      390,
+      206,
+      411
+    ],
+    "text": [
+      80,
+      245.515625,
+      186,
+      46.375,
+      291.890625
+    ],
+    "head": [
+      0,
+      205,
+      390,
+      100.890625,
+      305.890625
+    ],
+    "chart": [
+      0,
+      205,
+      390,
+      206,
+      411
+    ],
+    "trace": [
+      0,
+      303.8800048828125,
+      378.29998779296875,
+      82.39999389648438,
+      386.2799987792969
+    ],
+    "svg": "<svg class=\"w-spark is-up\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><path class=\"w-spark__a\" d=\"M0 88L2 86.7L4 84.8L6.1"
+  }
+]

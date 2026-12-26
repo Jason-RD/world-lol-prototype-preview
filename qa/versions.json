@@ -1,18 +1,43 @@
 {
-  "design": "rev2.48",
+  "release": "R4 Pass 25 candidate",
   "demoOnly": true,
-  "connectedServices": false,
   "geoBlock": false,
-  "worldManager": {
-    "officialChecker": "design-check.mjs",
-    "fullRun": "not available",
-    "partRun": "not available"
+  "official": "Interactive engineering preview. No certification or release approval is implied.",
+  "masterSHA256": "530b2f25687da03551e3e134ea0ff379f9c85a7523b3b7305c7c43a63b994d92",
+  "lanes": {
+    "50": {
+      "input": "world-lol-lane50-dual-perps.zip",
+      "sha256": "ba68be2b78a4385a9b3e58be3b942f7aba9cc3ada271eff0353c6aa9bb88ae56"
+    },
+    "51": {
+      "input": "world-lol-lane51-geo-off.zip",
+      "sha256": "a88c4dce517ffd43fe508277b1db22c97171670a7f39ba3d7b9cd9a49641a598"
+    },
+    "52": {
+      "input": "world-lol-lane52-chart-speed.zip",
+      "sha256": "04a57d7cda7685d6cb3435f069a7ae3f6aa0a39d28a7ff432a8886556ca60a52"
+    },
+    "53": {
+      "input": "world-lol-lane53-home-perp-tokens.zip",
+      "sha256": "841cd5f56259167d5fb1f765b4bd49fd75dcb1a7c2e1b73a98a9ed6b219630df"
+    },
+    "54": {
+      "input": "world-lol-lane54-advanced-token-pages.zip",
+      "sha256": "3203a72376f2c514cb2039ea8a5c85db3af634576c9ae39cd89464c44d16b1b0"
+    },
+    "61": {
+      "input": "world-lol-lane61-chart-speed.zip",
+      "sha256": "b585981b6dd956169d34f3c22984661d6b75bbe55bbe4e72107a8df7cbac0a4a"
+    }
   },
-  "local": {
-    "checker": "check.py",
-    "localAudit": "package-audit.mjs",
-    "browserPassed": 24,
-    "browserFailed": 0,
-    "rootTypescriptExit": 0
+  "baseSHA256": "530b2f25687da03551e3e134ea0ff379f9c85a7523b3b7305c7c43a63b994d92",
+  "preview": "Pass 23 per brief",
+  "deployed": false,
+  "base": "world-lol-R4-Pass24-candidate.zip",
+  "toolchain": {
+    "node": "24.24.0",
+    "playwright": "1.62.1",
+    "chromium": "158.0.8127.0",
+    "platform": "Linux · headless"
   }
 }

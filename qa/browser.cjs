@@ -9,7 +9,7 @@ async function run(width,height,theme){
  const p=await b.newPage({viewport:{width,height},colorScheme:theme,isMobile:phone,hasTouch:phone,offline:true,reducedMotion:'reduce'});
  p.setDefaultTimeout(55000);p.on('pageerror',e=>errors.push(e.stack));
  const L=s=>p.locator(s).first(), tap=s=>L(s)[phone?'tap':'click']();
- const shot=async name=>{if(!process.env.CAPTURE_STOPS||name!=="stop")return;await p.waitForTimeout(270);await p.screenshot({path:dir+'pass23-'+tag+'-'+name+'.png',animations:'disabled'})};
+ const shot=async name=>{if(!process.env.CAPTURE_STOPS||name!=="stop")return;await p.waitForTimeout(270);await p.screenshot({path:dir+'pass24-'+tag+'-'+name+'.png',animations:'disabled'})};
  const go=async(route,sel)=>{await p.evaluate(r=>location.hash='#/'+r,route);await p.waitForTimeout(220);await L(sel).waitFor()};
  await p.goto(pathToFileURL(root+'/pages/home/'+(phone?'phone':'desktop')+'.html').href,{timeout:60000});
  await p.waitForFunction(()=>window.SH&&window.P13);await p.waitForTimeout(350);
@@ -58,11 +58,14 @@ async function run(width,height,theme){
    await go('perps/tokens/iVOL','.s-token');pass(country+' token fees',/0.25%/.test(await p.locator('body').innerText()));if(country==='US')await shot('buybox');
  }
  await p.evaluate(()=>window.WORLD_FEATURES={productGate:true});
- await go('perps','.pause23');pass('offered state hidden unless requested',!await p.locator('.g22-tile').count());await shot('inactive');
- await go('perps/tokens','.pause23');pass('token placeholder',!await p.locator('.s-token').count());await shot('inactive-tokens');
+ await go('perps','.g22-tile');pass('no browser override',await p.locator('.pause23').count()===0);
  await go('','.wallet-choice');pass('spot unchanged',!!await p.locator('.p-card').count());
+ for(const id of ['perps','tokens']){
+  await p.goto(pathToFileURL(root+'/pages/not-offered-'+id+'/'+(phone?'phone':'desktop')+'.html').href);
+  pass(id+' dormant review',/not offered|unavailable|offered here/i.test(await L('body').innerText()));
+ }
  pass('no page errors',!errors.length);
- fs.writeFileSync(dir+'pass23-'+tag+'.result.json',JSON.stringify({tag,ok,errors},null,2));
+ fs.writeFileSync(dir+'pass24-'+tag+'.result.json',JSON.stringify({tag,ok,errors},null,2));
  }catch(e){console.error('page errors',errors);throw e}finally{await b.close()}
 }
 const [w,h,t]=process.argv.slice(2);run(+w,+h,t).catch(e=>{console.error(e);process.exitCode=1})
