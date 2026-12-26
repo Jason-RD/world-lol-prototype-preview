@@ -1,4 +1,4 @@
-/* world.lol Pass 29 — Deep Token Pages, Interactive Wallet Pages, Demo Personas & Instant Home Reorganization */
+/* world.lol Pass 30 (built on Pass 29) — Deep Token Pages, Interactive Wallet Pages, Demo Personas & Instant Home Reorganization */
 (() => {
   'use strict';
 
@@ -257,7 +257,7 @@
     },
     'w-whale-1': {
       id: 'w-whale-1',
-      label: 'Whale Vault · Long-Term Fund',
+      label: 'Whale Wallet · Long-Term Fund',
       shortLabel: 'Whale #1',
       addr: '0x1A4c88F2b70E9d3315C4a6E2b8F01D77c94E22A0',
       cluster: 'whale',
@@ -332,17 +332,17 @@
     },
     'w-ex-1': {
       id: 'w-ex-1',
-      label: 'Exchange Custody · Hot Vault',
+      label: 'Exchange Custody · Hot Wallet',
       shortLabel: 'Exchange',
       addr: '0x28C6c06298d514Db089934071355E5743bf21d60',
       cluster: 'exchange',
-      clusterName: 'Exchange / Vault',
+      clusterName: 'Exchange',
       color: '#94a3b8',
       chains: ['Ethereum', 'Arbitrum', 'Solana'],
       supplyShare: 11.40,
       totalUsd: 310000000,
       net7d: '-$6.20M (outflows to self-custody)',
-      pnl30d: 'Custody vault (Demo)',
+      pnl30d: 'Custody wallet (Demo)',
       winRate: 'Exchange settlement',
       linked: ['w-lp-1'],
       holdings: [
@@ -542,9 +542,9 @@
     saveState(state);
     const p = PERSONAS[personaId];
     if (personaId === 'guest') {
-      showToast('Disconnected demo wallet — back to default storefront');
+      showToast('Disconnected · default Home restored');
     } else {
-      showToast('Connected ' + p.name + ' · Homepage reorganized');
+      showToast('Connected ' + p.shortName.split('·')[0].trim() + ' · Home reordered');
     }
   }
 
@@ -617,6 +617,16 @@
     modalEl.showModal();
   }
 
+  // Pass 30: compact address so a lone character never wraps onto a second line.
+  function shortAddr(a) {
+    a = String(a || '');
+    if (a.length <= 18) return a;
+    return a.slice(0, 8) + '…' + a.slice(-7);
+  }
+  function addrHtml(a) {
+    return '<span class="p29-bm-addr" title="' + esc(a) + '">' + esc(shortAddr(a)) + '</span>';
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
@@ -646,9 +656,9 @@
     const demoBtn = document.querySelector('.wallet-choice[data-act="demo.people"]');
     if (demoBtn) {
       demoBtn.setAttribute('title', 'Switch Demo shopper persona');
-      demoBtn.innerHTML = p.id !== 'guest'
-        ? '<span class="p29-dot" aria-hidden="true"></span>' + esc(p.shortName.split('·')[0].trim()) + ' <svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-dn"></use></svg>'
-        : 'Demo <svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-dn"></use></svg>';
+      // Pass 30: the persona name lives only in the right-hand wallet pill; the left control stays "Demo".
+      demoBtn.innerHTML = 'Demo <svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-dn"></use></svg>';
+      if (p.id !== 'guest') demoBtn.setAttribute('title', 'Switch Demo shopper persona (now ' + p.name + ')');
     }
 
     // Update Cart badge across header, mobile nav, and wallet View Cart buttons
@@ -735,6 +745,17 @@
     });
   }
 
+  // Pass 30: phone "For you" drawer state (collapsed by default so full-bleed tiles stay above the fold)
+  let phoneForYouOpen = false;
+
+  function compactUsd(n) {
+    if (n >= 1000) {
+      const k = n / 1000;
+      return '$' + (k >= 100 ? Math.round(k) : (Math.round(k * 10) / 10).toString().replace(/\.0$/, '')) + 'k';
+    }
+    return '$' + n.toLocaleString();
+  }
+
   function renderHomePersonalizationBar(bar, p) {
     const rPrefix = rootPrefix();
     const vf = viewFile();
@@ -769,6 +790,12 @@
     const packCoins = p.pack ? p.pack.coins.map((id) => COINS[id]?.sym || id).join(' + ') : '';
     const perpCoin = p.perpPitch ? COINS[p.perpPitch.coinId] : null;
 
+    const phone = isPhone();
+    bar.classList.toggle('p29-bar--phone', phone);
+    if (phone) {
+      renderPhonePersonalizationBar(bar, p, { vf, unownedHtml, ownedHtml, packTotal, packCoins, perpCoin });
+      return;
+    }
     bar.innerHTML =
       '<div class="p29-bar__card">' +
         '<div class="p29-bar__top">' +
@@ -812,6 +839,55 @@
       '</div>';
   }
 
+  function renderPhonePersonalizationBar(bar, p, bits) {
+    const vf = bits.vf;
+    const shortLabel = p.shortName.split('·')[0].trim();
+    const drawerInner =
+      '<div class="p29-subbox">' +
+        '<div class="p29-subbox__head"><h3>Popping tokens you don’t own yet</h3><span class="p29-pill p29-pill--up">24h movers</span></div>' +
+        '<div class="p29-unowned-list">' + bits.unownedHtml + '</div>' +
+        '<div class="p29-owned-strip"><span>You hold:</span>' + bits.ownedHtml + '</div>' +
+      '</div>' +
+      (p.pack ? '<div class="p29-subbox">' +
+        '<div class="p29-subbox__head"><h3>Buy 3 as a pack</h3><span class="p29-pill p29-pill--ink">$' + bits.packTotal + '</span></div>' +
+        '<div style="font-weight:800;font-size:13px;margin-bottom:4px;">' + esc(p.pack.title) + '</div>' +
+        '<p class="p29-pitch-copy">' + esc(p.pack.subtitle) + '</p>' +
+        '<div class="p29-pitch-row">' +
+          '<button type="button" class="p29-btn p29-btn--primary p29-btn--sm" data-p29-add-pack="' + esc(p.pack.coins.join(',')) + '" data-p29-usd="' + p.pack.usdEach + '">Add ' + esc(bits.packCoins) + ' ($' + bits.packTotal + ')</button>' +
+        '</div>' +
+      '</div>' : '') +
+      (p.perpPitch && bits.perpCoin ? '<div class="p29-subbox">' +
+        '<div class="p29-subbox__head"><h3>Perp Tokens · Ensemble</h3><span class="p29-pill p29-pill--violet">2× LOL buys</span></div>' +
+        '<div style="font-weight:800;font-size:13px;margin-bottom:4px;">' + esc(p.perpPitch.title) + '</div>' +
+        '<p class="p29-pitch-copy">' + esc(p.perpPitch.body) + '</p>' +
+        '<div class="p29-pitch-row">' +
+          '<button type="button" class="p29-btn p29-btn--ink p29-btn--sm" data-p29-add="' + esc(p.perpPitch.coinId) + '" data-p29-usd="25">Add ' + esc(bits.perpCoin.sym) + ' $25</button>' +
+          '<a class="p29-btn p29-btn--sm" href="../' + esc(p.perpPitch.page) + '/' + vf + '">Inspect ' + esc(bits.perpCoin.sym) + ' →</a>' +
+        '</div>' +
+      '</div>' : '');
+    bar.innerHTML =
+      '<div class="p29-bar__card p29-bar__card--compact">' +
+        '<div class="p29-compact" role="group" aria-label="Personalized for ' + esc(p.name) + '">' +
+          '<span class="p29-dot" aria-hidden="true"></span>' +
+          '<strong class="p29-compact__name">' + esc(shortLabel) + '</strong>' +
+          '<span class="p29-compact__sep" aria-hidden="true">·</span>' +
+          '<span class="p29-compact__bal">' + compactUsd(p.totalUsd) + '</span>' +
+          '<span class="p29-compact__sep" aria-hidden="true">·</span>' +
+          '<span class="p29-compact__re">Reordered</span>' +
+          '<button type="button" class="p29-btn p29-btn--sm p29-compact__switch" data-p29-open-personas aria-label="Switch persona">Switch</button>' +
+          '<button type="button" class="p29-btn p29-btn--sm p29-compact__toggle" data-p29-toggle-foryou aria-expanded="' + (phoneForYouOpen ? 'true' : 'false') + '" aria-controls="p29-foryou">' +
+            'For you <span class="p29-compact__caret" aria-hidden="true">' + (phoneForYouOpen ? '▴' : '▾') + '</span></button>' +
+        '</div>' +
+        '<div class="p29-foryou" id="p29-foryou"' + (phoneForYouOpen ? '' : ' hidden') + '>' +
+          '<div class="p29-foryou__tools">' +
+            '<a class="p29-btn p29-btn--sm" href="../wallet/' + vf + '?addr=' + encodeURIComponent(p.walletId) + '">Open wallet</a>' +
+            '<button type="button" class="p29-btn p29-btn--sm" data-p29-disconnect>Disconnect</button>' +
+          '</div>' +
+          '<div class="p29-bar__grid">' + drawerInner + '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
   // --- Feature Group A: Deep Token Page Intelligence Suite ---
   const PULSE_BY_SPAN = {
     '15m': { rank: '#2 trending', mult: '2.9× normal', holders: '+118 wallets / 15m', buyPct: 68, volLabel: '$312M / 15m' },
@@ -846,7 +922,7 @@
   function getStoryItems(coin) {
     return [
       { kind: 'catalyst', date: 'Dec 26, 2026', tag: 'Catalyst', title: coin.sym + ' cross-chain DEX volume surges 2.2× above 30-day average', body: 'Spot swaps accelerated across Ethereum, Arbitrum, and Base pools with net smart-money inflows leading the move.' },
-      { kind: 'milestone', date: 'Dec 24, 2026', tag: 'Milestone', title: 'Top-50 holder distribution widens as exchange balances drop', body: 'Over $6.2M moved out of centralized exchange hot vaults into self-custody and DEX liquidity pools over the past 7 days.' },
+      { kind: 'milestone', date: 'Dec 24, 2026', tag: 'Milestone', title: 'Top-50 holder distribution widens as exchange balances drop', body: 'Over $6.2M moved out of centralized exchange hot wallets into self-custody and DEX liquidity pools over the past 7 days.' },
       { kind: 'drama', date: 'Dec 22, 2026', tag: 'Community drama', title: 'Debate on X over fee-switch & liquidity routing incentives', body: 'Large LP providers pushed back on a proposed routing rebate tweak, sparking 14k+ replies before builders published a compromise schedule.' },
       { kind: 'catalyst', date: 'Dec 18, 2026', tag: 'Catalyst', title: 'Fresh-wallet buyer cohort hits 30-day high', body: 'More than 1,800 newly funded addresses entered ' + coin.sym + ' in a single session, averaging $2,300 per buy.' },
     ];
@@ -861,11 +937,29 @@
     ];
   }
 
+  // Pass 30: blue chips never show the yellow "Not checked yet" chip in the Buy Box.
+  const BLUE_CHIPS = new Set(['ethereum', 'bitcoin', 'solana', 'chainlink', 'aave', 'uniswap', 'usd-coin']);
+  function fixBlueChipBuyBadge(coinId) {
+    if (!BLUE_CHIPS.has(coinId)) return;
+    document.querySelectorAll('.w-buy__check .w-tag').forEach((tag) => {
+      if (!/not checked yet/i.test(tag.textContent || '')) return;
+      tag.classList.remove('w-tag--none', 'w-tag--warn');
+      tag.classList.add('w-tag--good', 'p30-sell-tested');
+      const label = tag.querySelector('[data-string]') || tag;
+      label.textContent = 'Sell-tested';
+      tag.setAttribute('title', 'Blue chip · sells tested on live pools');
+    });
+  }
+
   function initCoinDeepPage() {
-    if (document.documentElement.dataset.page !== 'coin') return;
+    const pageId = document.documentElement.dataset.page;
+    if (pageId !== 'coin') return;
     const qs = new URLSearchParams(location.search);
+    const at = document.documentElement.dataset.at || '';
     const slug = qs.get('coin') || 'ethereum';
     const coin = COINS[slug] || COINS.ethereum;
+    // Buy Box badge follows the page's own coin (the Solana page is data-at="coin/solana").
+    fixBlueChipBuyBadge(qs.get('coin') || (at.startsWith('coin/') ? at.slice(5) : 'ethereum'));
 
     // If navigated with a different coin slug, update the hero heading cleanly
     if (slug !== 'ethereum' && COINS[slug]) {
@@ -930,9 +1024,9 @@
         const isLinked = linkedSet.has(n.id);
         const dim = !isLinked;
         return '<g class="p29-bm-node' + (isSel ? ' is-selected' : '') + (dim ? ' is-dim' : '') + '" data-p29-bubble="' + n.id + '" role="button" tabindex="0" aria-label="Inspect ' + esc(n.label) + ' (' + n.pct + ')">' +
-          '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="' + n.color + '" fill-opacity="0.88" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"></circle>' +
+          '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="' + n.color + '" fill-opacity="' + (isSel ? '1' : '0.96') + '" stroke="' + (isSel ? '#ffffff' : 'rgba(255,255,255,0.85)') + '" stroke-width="' + (isSel ? '3.5' : '2') + '""></circle>' +
           '<text x="' + n.x + '" y="' + (n.y - 2) + '" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="Figtree,sans-serif">' + esc(n.label) + '</text>' +
-          '<text x="' + n.x + '" y="' + (n.y + 12) + '" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="10" font-weight="700" font-family="Figtree,sans-serif">' + esc(n.pct) + '</text>' +
+          '<text x="' + n.x + '" y="' + (n.y + 12) + '" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Figtree,sans-serif">' + esc(n.pct) + '</text>' +
         '</g>';
       }).join('');
 
@@ -1044,7 +1138,7 @@
               '<div>' +
                 '<span class="p29-pill p29-pill--violet">' + esc(selWallet.clusterName) + '</span>' +
                 '<h4 style="margin-top:6px;">' + esc(selWallet.label) + '</h4>' +
-                '<div class="p29-bm-addr">' + esc(selWallet.addr) + '</div>' +
+                addrHtml(selWallet.addr) +
               '</div>' +
               '<div class="p29-bm-stats">' +
                 '<div class="p29-bm-stat"><span>Supply share</span><b>' + selWallet.supplyShare + '%</b></div>' +
@@ -1223,7 +1317,7 @@
             const lw = WALLETS[lid];
             if (!lw) return '';
             return '<div class="p29-ev-row">' +
-              '<div><strong>' + esc(lw.label) + '</strong><div class="p29-bm-addr">' + esc(lw.addr) + '</div></div>' +
+              '<div><strong>' + esc(lw.label) + '</strong>' + addrHtml(lw.addr) + '</div>' +
               '<button type="button" class="p29-btn p29-btn--ink p29-btn--sm" data-p29-switch-wallet="' + esc(lid) + '">Inspect wallet →</button>' +
             '</div>';
           }).join('')
@@ -1245,7 +1339,7 @@
               '</div>' +
               '<h1>' + esc(w.label) + '</h1>' +
               '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-                '<span class="p29-bm-addr">' + esc(w.addr) + '</span>' +
+                addrHtml(w.addr) +
                 '<button type="button" class="p29-btn p29-btn--sm" data-p29-copy="' + esc(w.addr) + '">Copy address</button>' +
               '</div>' +
             '</div>' +
@@ -1358,6 +1452,18 @@
       ev.preventDefault();
       ev.stopImmediatePropagation();
       openPersonaModal();
+      return;
+    }
+
+    // 1b. Phone "For you" drawer toggle (Pass 30)
+    const forYou = t.closest('[data-p29-toggle-foryou]');
+    if (forYou) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      phoneForYouOpen = !phoneForYouOpen;
+      const bar = document.getElementById('p29-home-bar');
+      const st = loadState();
+      if (bar) renderHomePersonalizationBar(bar, PERSONAS[st.personaId] || PERSONAS.guest);
       return;
     }
 

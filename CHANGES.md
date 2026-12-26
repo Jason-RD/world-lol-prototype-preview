@@ -1,3 +1,13 @@
+## Pass 30 (Dec 26, 2026 MT) — Seven polish fixes on top of Pass 29
+- **Phone toast:** Sits above the fixed bottom tab bar (`bottom: 78px`), wraps within `calc(100vw - 24px)`, and uses shorter copy (`Connected Solana Degen · Home reordered`) so it never clips or covers nav icons.
+- **Wallet naming:** `Whale Vault · Long-Term Fund` is now `Whale Wallet · Long-Term Fund`. Exchange custody labels no longer say Vault. “Vault” remains only for Ensemble ERC-4626 vaults.
+- **Phone Home personalization:** Connected phone Home shows one compact row right above the first reordered shelf: `● Solana Degen · $14.8k · Reordered [Switch] [For you ▾]`. The “Popping tokens you don’t own yet”, “Buy 3 as a pack”, and Ensemble pitch live in the collapsed `For you` drawer. Pass 19 full-bleed tiles stay above the fold. Desktop keeps the 3-column personalization bar.
+- **Bubblemaps:** Unselected bubbles raised from 0.24 opacity to 0.9, with brighter fill, stroke, and white labels.
+- **Addresses:** Inspector and Wallet Page show `0x71C9a4…5a48B21`, with the full address in `title`; Copy address still copies the full address.
+- **Desktop header:** The left Demo control no longer repeats the persona name. The single wallet pill stays on the right.
+- **Blue-chip Buy Box:** ETH and SOL no longer show the yellow `Not checked yet` chip; they show a green `Sell-tested`.
+- **Locks kept:** iVOL Dec 4 forced-close sentence stays out; no Compare; no leaderboard in UI; KEY: SHARED.
+
 ## Pass 29 (Dec 26, 2026 MT) — Deep Token Pages, Interactive Wallet Pages & Instant Wallet-Connect Homepage Reorganization
 - **Deep Token Pages (Feature Group A):** Added interactive SVG Bubblemaps / Holder Cluster Map (with transfer links, cluster filters, exchange/LP toggle, live inspector, and Wallet Page deep links), AI + Software Holder Analysis (plain-English summary, whale concentration, fresh inflows, smart-money net flow, diamond-hand vs flipper split, momentum/distribution meter, expandable evidence drawer), Story / Drama & Catalysts filterable timeline, X Feed with All/Whales/Builders/Drama tabs, and Popularity & Momentum Pulse with timeframe toggle and live Refresh button.
 - **Working Interactive Wallet Pages:** Added `pages/wallet/phone.html` and `pages/wallet/desktop.html` with holdings, recent swaps, Demo PnL, win rate, linked cluster wallet switching, copyable address, and one-tap Add to Cart / Copy Trade Pack actions hooked into the shared Demo Cart.

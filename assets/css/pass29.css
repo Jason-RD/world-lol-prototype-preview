@@ -410,7 +410,8 @@
   transition: opacity .15s ease, transform .15s ease;
 }
 .p29-bm-node:hover circle { stroke-width: 3; }
-.p29-bm-node.is-dim { opacity: .24; }
+.p29-bm-node.is-dim { opacity: .9; }
+.p29-bm-node.is-dim text { fill: #ffffff; }
 .p29-bm-node.is-selected circle { stroke: #ffffff; stroke-width: 3.5; }
 .p29-bm-link { stroke: rgba(255,255,255,.28); stroke-width: 1.6; stroke-dasharray: 4 3; }
 .p29-bm-link.is-hi { stroke: #75dfc6; stroke-width: 2.6; stroke-dasharray: none; }
@@ -470,10 +471,13 @@
   font-weight: 800;
 }
 .p29-bm-addr {
+  display: inline-block;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
   color: var(--p29-muted);
-  word-break: break-all;
+  white-space: nowrap;
+  word-break: keep-all;
+  max-width: 100%;
 }
 .p29-bm-stats {
   display: grid;
@@ -822,3 +826,101 @@
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+
+/* ===== Pass 30 polish ===== */
+/* 1. Phone toast sits above the fixed bottom tab bar and wraps instead of clipping */
+@media (max-width: 719px) {
+  .p29-toast {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    text-align: center;
+    border-radius: 18px;
+    line-height: 1.3;
+    padding: 9px 14px;
+    width: max-content;
+  }
+}
+
+/* 3. Compact phone personalization row + collapsible For you drawer */
+.p29-bar--phone {
+  margin: 8px auto 6px;
+  padding: 0 10px;
+}
+.p29-bar__card--compact {
+  padding: 6px 6px 6px 10px;
+  border-radius: 999px;
+}
+.p29-bar__card--compact:has(.p29-foryou:not([hidden])) {
+  border-radius: 16px;
+  padding-bottom: 10px;
+}
+.p29-compact {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  font-size: 12.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--p29-ink);
+}
+.p29-compact__name {
+  font-family: Bricolage, Figtree, sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  flex: none;
+  white-space: nowrap;
+}
+.p29-compact__sep { color: var(--p29-muted); }
+.p29-compact__bal { font-weight: 700; }
+.p29-compact__re { color: var(--p29-violet); font-weight: 700; font-size: 12px; }
+.p29-compact__switch { margin-left: auto; }
+.p29-compact .p29-btn--sm { padding: 4px 9px; font-size: 11.5px; min-height: 28px; }
+.p29-compact__toggle { background: #1b1a1f; border-color: #1b1a1f; color: #fbfaf6; }
+.p29-compact__toggle:hover { background: #2c2a33; }
+:root[data-theme="dark"] .p29-compact__toggle { background: #fbfaf6; border-color: #fbfaf6; color: #1b1a1f; }
+.p29-compact__caret { font-size: 10px; }
+.p29-foryou { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--p29-rule); }
+.p29-foryou[hidden] { display: none; }
+.p29-foryou__tools { display: flex; justify-content: flex-end; gap: 6px; }
+.p29-foryou .p29-bar__grid { margin-top: 8px; }
+
+/* 7. Blue-chip Buy Box: clean green Sell-tested */
+.w-buy__check .p30-sell-tested::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+/* Keep the phone strip inside the viewport: grid items default to min-width:auto and would grow to the nowrap row */
+#p29-home-bar.p29-bar--phone {
+  min-width: 0;
+  max-width: 100%;
+  width: auto;
+  box-sizing: border-box;
+}
+.p29-bar--phone .p29-bar__card--compact { min-width: 0; max-width: 100%; }
+.p29-compact { min-width: 0; max-width: 100%; }
+.p29-compact { gap: 4px; }
+.p29-compact .p29-btn--sm { padding: 4px 8px; }
+.w-buy__check .p30-sell-tested svg { display: none; }
+
+.p29-compact .p29-btn--sm { flex: none; }
+.p29-compact__toggle { padding-left: 9px; padding-right: 9px; overflow: visible; }
+.p29-compact { gap: 4px; }
+/* Fit the full compact row, including the For you caret, for every persona on a 390px phone */
+.p29-bar--phone { padding-left: 6px; padding-right: 6px; }
+.p29-bar__card--compact { padding-left: 8px; padding-right: 5px; }
+.p29-compact { gap: 3px; font-size: 12px; }
+.p29-compact__name { font-size: 12.5px; }
+.p29-compact__re { font-size: 11.5px; }
+.p29-compact .p29-btn--sm { padding: 4px 7px; font-size: 11px; }
+.p29-compact__toggle { padding-left: 8px; padding-right: 8px; }
