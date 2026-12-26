@@ -1,4 +1,4 @@
-# world.lol · Round 4 · Pass 25 candidate
+# world.lol · Round 4 · Pass 27 local candidate
 
 Unzip first. Open **index.html** and choose **Open interactive Demo**. The same shop opens from **store/home.html**. The phone and desktop links in the directory are annotated design references. Open **pages/home/phone.html** or **pages/home/desktop.html** without a review query to start the interactive shop at those entry points. No server or login is needed.
 
@@ -11,10 +11,18 @@ Unzip first. Open **index.html** and choose **Open interactive Demo**. The same 
 5. Open ONDO from search, select Explore ONDO research and choose a holder. Research opens as a separate offline view. Browser Back retraces that path. The logo returns to Home. Research and the chart sample use dated data.
 6. The two unavailable designs can be inspected in pages/not-offered-perps and pages/not-offered-tokens. They cannot restrict a visitor. Both product areas remain enabled.
 
-## What to check in Pass 25
+## What to check in Pass 27
 
-Open **Your coins** with a funded Demo wallet. Choose a holding, then **Sell**. The amount and network explanation now have their own row above the chart. The chart keeps its original series and fills the width beneath the sentence. Review the [phone capture](qa/layout/ivol-390x844-light.png) or [dark version](qa/layout/ivol-390x844-dark.png).
+Pass 27 is built on the Pass 26 clean candidate. Home keeps the Pass 19 full-bleed coin tiles. On a phone, the sell page keeps the holding sentence on its own row above the chart. A $100 Ensemble buy earns 2× LOL, and a sell earns 1× LOL, both at the 0.25% shop fee. The holder Home basket link reads **View basket breakdown**.
 
-Try the period buttons above Market, then open Perps → BTC. Change a time interval and switch from day to swing with the ticket open. The switch keeps the amount and never submits an order. [Test results](TEST-REPORT.md) include the complete timing distribution and the device coverage.
+New in Pass 27, each Perp Token detail page now says:
 
-The hosted preview remains on Pass 23 according to the project brief. Pass 24 awaits independent audit. This local Pass 25 candidate was built on the Pass 24 archive and includes Lane 61. Nothing was deployed. The demo has no real account connection or execution.
+> If this vault is shut down, you are paid only when its owner opens the payout. The code sets no time limit for that.
+
+The same pages replace the old "Large redemptions may wait" note with the free-cash rule: a sale back larger than the vault's free cash is refused in full, not paid in part and not paid later, and one shopper can buy at most the smaller of 10% of the vault's worth and the remaining free dollars. The interactive pages get this from **store/js/ptok.js**. The static references are **pages/vol**, **pages/ivol** and **pages/bear** (phone and desktop). The homepage does not show this text.
+
+Open **Your coins** with a funded Demo wallet. Choose a holding, then **Sell**. The amount and network explanation have their own row above the chart, and the chart fills the width beneath the sentence. Review the [phone capture](qa/layout/ivol-390x844-light.png) or [dark version](qa/layout/ivol-390x844-dark.png).
+
+## Status
+
+This is a local Pass 27 candidate built on Pass 26 clean. The independent audit is recorded outside this package, in `next-pass/master-pass27-local/PASS27-INDEPENDENT-AUDIT.md`. The demo has no real account connection or execution.

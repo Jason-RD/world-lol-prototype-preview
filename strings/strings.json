@@ -2441,7 +2441,7 @@
   },
   {
     "key": "s.5e1f75e6a44a",
-    "text": "Large redemptions may wait for the cash reserve to refill. There is no queue: you try again later.",
+    "text": "A sale back larger than this vault’s free cash is refused in full. It is not paid in part and not paid later. One shopper can buy at most the smaller of 10% of this vault’s worth and the remaining free dollars.",
     "where": "pages/bear/phone.html"
   },
   {
@@ -11666,7 +11666,7 @@
   },
   {
     "key": "s.840ca8613b99",
-    "text": "Compare states →",
+    "text": "View states →",
     "where": "components/shop-header/index.html"
   },
   {
