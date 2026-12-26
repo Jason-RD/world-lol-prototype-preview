@@ -2069,7 +2069,7 @@
       document.title = 'world.lol · Wallet · ' + w.shortLabel;
 
       const walletState = loadState();
-      const matchedPersona = Object.values(PERSONAS).find((pp) => pp.walletId === w.id);
+      const matchedPersona = w.id ? Object.values(PERSONAS).find((pp) => pp.id !== 'guest' && pp.walletId && pp.walletId === w.id) : null;
       const liveWalletHoldings = matchedPersona ? getPersonaHoldings(walletState, matchedPersona.id) : w.holdings;
       const copyPackIds = liveWalletHoldings.slice(0, 3).map((h) => h.id);
       const totalHold = roundCents(liveWalletHoldings.reduce((s, h) => s + h.usd, 0));
