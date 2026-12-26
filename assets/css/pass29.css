@@ -1735,3 +1735,25 @@ body.p34-live-cart main > nav.w-crumbs { display: none !important; }
   color: #0d7a5f;
   background: #f0fdf4;
 }
+
+/* === Pass 38.1: Phone coin-page Buy CTA must stay inside the buy box at 390px (scoped to the coin buy box only; Home .p-card/.p-stats tiles untouched) === */
+@media (max-width: 719px) {
+  .w-cp .w-buy .w-buy__in2 > button[data-act="direct"],
+  .w-cp__side .w-buy .w-buy__in2 > button[data-act="direct"] {
+    grid-column: 1 / -1 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    justify-self: stretch;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 2px 14px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+  }
+}

@@ -3509,26 +3509,81 @@
         if (st.personaId && st.personaId !== 'guest') syncHomePage(st);
       }, 120);
     }, { passive: true });
+    // Pass 38.1: the runtime Home hero still renders the ONDO tile (then relabels it LINK).
+    // Rewrite that whole tile with LINK's synced Dec 25 values so it matches LINK's coin page.
+    const LINK_SPARK_A = 'M0 75.5L4 76.1L8.1 78L12.1 74.8L16.2 71.7L20.2 53.9L24.3 38L28.3 47.5L32.3 55.1L36.4 60.2L40.4 67.8L44.5 67.2L48.5 65.9L52.5 66.6L56.6 65.9L60.6 65.9L64.7 62.1L68.7 60.9L72.8 62.8L76.8 64.7L80.8 63.4L84.9 65.3L88.9 71.7L93 73.6L97 68.5H100V100H0Z';
+    const LINK_SPARK_L = 'M0 75.5L4 76.1L8.1 78L12.1 74.8L16.2 71.7L20.2 53.9L24.3 38L28.3 47.5L32.3 55.1L36.4 60.2L40.4 67.8L44.5 67.2L48.5 65.9L52.5 66.6L56.6 65.9L60.6 65.9L64.7 62.1L68.7 60.9L72.8 62.8L76.8 64.7L80.8 63.4L84.9 65.3L88.9 71.7L93 73.6L97 68.5';
+    const paintLinkHeroTile = (tile) => {
+      if (!tile || tile.dataset.p381Link === '1') return;
+      tile.dataset.p381Link = '1';
+      tile.dataset.coin = 'chainlink';
+      tile.dataset.k = 't-chainlink';
+      tile.dataset.move = '1.325';
+      tile.dataset.cue = '';
+      if (tile.classList.contains('w-paint--blush') && !location.pathname.includes('/store/')) {
+        tile.classList.remove('w-paint--blush');
+        tile.classList.add('w-paint--cobalt');
+      }
+      const setD = (sel, d) => { const el = tile.querySelector(sel); if (el) el.setAttribute('d', d); };
+      setD('.w-spark__a', LINK_SPARK_A);
+      setD('.w-spark__l', LINK_SPARK_L);
+      setD('.w-spark__e', 'M97 68.5h.01');
+      const look = tile.querySelector('a.w-tile__look');
+      if (look) {
+        look.setAttribute('data-look', 'chainlink');
+        look.setAttribute('href', '../coin/' + viewFile() + '?coin=chainlink');
+        const label = 'Chainlink · $7.98 · 24H +1.3% · from ≈$7.87 · ethereum';
+        look.setAttribute('title', label);
+        look.setAttribute('aria-label', 'Learn more about ' + label);
+        if (look.hasAttribute('data-preview-label')) look.setAttribute('data-preview-label', '/coin/chainlink');
+      }
+      const logo = tile.querySelector('.w-coin__f img');
+      if (logo) {
+        logo.classList.remove('w-coin__s');
+        logo.removeAttribute('style');
+        logo.setAttribute('width', '32');
+        logo.setAttribute('height', '32');
+        logo.src = '../../assets/logos/chainlink.webp';
+      }
+      const h3 = tile.querySelector('h3');
+      if (h3) h3.textContent = 'LINK';
+      const cap = tile.querySelector('.p-idtext .s-caption > span');
+      if (cap) cap.textContent = 'Chainlink';
+      tile.querySelectorAll('.s-cue').forEach((el) => el.remove());
+      tile.querySelectorAll('[data-a="ondo-finance"]').forEach((el) => el.setAttribute('data-a', 'chainlink'));
+      const buy = tile.querySelector('.p-buy');
+      if (buy) buy.dataset.k = 'chainlink';
+      tile.querySelectorAll('[title*="ONDO"], [aria-label*="ONDO"]').forEach((el) => {
+        if (el.hasAttribute('title')) el.setAttribute('title', el.getAttribute('title').replace(/ONDO/g, 'LINK'));
+        if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.getAttribute('aria-label').replace(/ONDO/g, 'LINK'));
+      });
+      const price = tile.querySelector('[data-testid="tile-price"], .p-price');
+      if (price) price.textContent = '$7.98';
+      const ch = tile.querySelector('[data-testid="tile-change"], .p-change');
+      if (ch) { ch.textContent = '+1.3%'; ch.classList.remove('down'); ch.classList.add('up'); }
+      const from = tile.querySelector('.p-window small');
+      if (from) from.textContent = 'from $7.87';
+      tile.querySelectorAll('.p-stats > div').forEach((d) => {
+        const dt = (d.querySelector('dt')?.textContent || '').trim();
+        const dd = d.querySelector('dd');
+        if (!dd) return;
+        if (/Vol/i.test(dt)) dd.textContent = '$168M';
+        else if (/Pool/i.test(dt)) dd.textContent = '~$24.1M';
+        else if (/Pace/i.test(dt)) dd.textContent = '0.59×';
+      });
+    };
     const enforceHeroFloor = () => {
       const hero = document.querySelector('section.p-picks');
       if (!hero) return;
-      const ondo = hero.querySelector('article[data-coin="ondo-finance"]');
-      if (ondo) {
-        ondo.dataset.coin = 'chainlink';
-        const img = ondo.querySelector('img[src*="ondo-finance"]');
-        if (img) img.src = img.src.replace('ondo-finance', 'chainlink');
-        const look = ondo.querySelector('a.w-tile__look');
-        if (look) look.setAttribute('href', '../coin/' + viewFile() + '?coin=chainlink');
-        ondo.querySelectorAll('h3, strong, b, span').forEach((el) => {
-          if (el.children.length === 0) {
-            if (el.textContent.trim() === 'Ondo') el.textContent = 'Chainlink';
-            else if (el.textContent.trim() === 'ONDO') el.textContent = 'LINK';
-          }
-        });
-      }
+      hero.querySelectorAll('article[data-coin="ondo-finance"], article[data-k="t-ondo-finance"]').forEach(paintLinkHeroTile);
     };
     enforceHeroFloor();
-    [200, 700, 1500].forEach((ms) => setTimeout(enforceHeroFloor, ms));
+    [200, 700, 1500, 3000].forEach((ms) => setTimeout(enforceHeroFloor, ms));
+    const heroWatch = document.querySelector('main') || document.body;
+    if (heroWatch && !heroWatch.dataset.p381HeroWatch) {
+      heroWatch.dataset.p381HeroWatch = '1';
+      new MutationObserver(() => enforceHeroFloor()).observe(heroWatch, { childList: true, subtree: true });
+    }
   }
 
   function upgradeAllOldHeaders() {
