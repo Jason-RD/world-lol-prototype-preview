@@ -929,3 +929,92 @@
 .p29-linked-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .p29-linked-meta strong { line-height: 1.3; }
 .p29-linked-addr { display: block; line-height: 1.25; }
+
+/* ===== Pass 32 fixes ===== */
+/* 1. Connect wallet modal: styled even if the page stylesheet is swapped out (critical copy is also inlined by pass29.js) */
+dialog#p29-persona-modal.p29-modal {
+  padding: 0;
+  border: 1px solid #e3ded2;
+  border-radius: 20px;
+  background: #fbfaf6;
+  color: #1b1a1f;
+  max-width: 560px;
+  width: calc(100vw - 24px);
+  max-height: calc(100dvh - 32px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.28);
+  margin: auto;
+}
+dialog#p29-persona-modal.p29-modal::backdrop {
+  background: rgba(20,19,25,.58);
+  backdrop-filter: blur(3px);
+}
+
+/* 2. Toasts: slim ink pill, never clickable, placed by JS in a free spot */
+.p29-toast {
+  pointer-events: none;
+  background: #1b1a1f;
+  color: #fbfaf6;
+  border: 1px solid rgba(251,250,246,.14);
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  line-height: 1.25;
+  border-radius: 999px;
+}
+.p29-toast.p29-toast--placed {
+  top: var(--p29-toast-top, auto);
+  bottom: auto;
+}
+@media (max-width: 719px) {
+  .p29-toast {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 999px;
+    padding: 8px 14px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* 3. Phone category strip: the 76px edge fade sat on top of "Blue chips" (pill ends at 382 of 390).
+      Keep the chevron, but shrink the edge overlay to a 14px gutter past the pill so every label renders in full. */
+@media (max-width: 719px) {
+  nav.w-aisles .w-aisles__go {
+    width: 14px;
+    min-width: 14px !important; /* beats .wl button { min-width: 44px !important } */
+    padding: 0;
+    background: linear-gradient(270deg, var(--paper, #fbfaf6) 70%, transparent);
+    justify-items: end;
+  }
+  nav.w-aisles .w-aisles__go--l {
+    background: linear-gradient(90deg, var(--paper, #fbfaf6) 70%, transparent);
+    justify-items: start;
+  }
+  nav.w-aisles .w-aisles__go svg, nav.w-aisles .w-aisles__go .w-i { width: 14px; height: 14px; }
+}
+
+/* 4. Connected phone Home: one tight 42px row so the tile grid keeps the fold */
+#p29-home-bar.p29-bar--phone { margin: 6px auto 4px; }
+#p29-home-bar.p29-bar--phone .p29-bar__card--compact {
+  padding: 3px 4px 3px 10px;
+  min-height: 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#p29-home-bar.p29-bar--phone .p29-compact { min-height: 34px; }
+#p29-home-bar.p29-bar--phone .p29-compact .p29-btn--sm {
+  min-height: 32px !important; /* beats .wl button { min-height: 44px } */
+  height: 32px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* 5. Phone coin page lays its column out with grid order (chart=1, Buy Box=2, pack=3).
+      The deep suite defaults to order 0, which put it above the chart. Keep it below
+      the chart, Buy Box and pack, ahead of the later detail blocks (order 4+). */
+#p29-deep-suite.p29-deep { order: 3; }

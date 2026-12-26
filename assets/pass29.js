@@ -1,4 +1,4 @@
-/* world.lol Pass 31 (built on Pass 30) — Token Quality & Ordering Audit, Clean Wallet Cluster & Copy Toast, Deep Token Pages & Personalization */
+/* world.lol Pass 32 (built on Pass 31) — Token Quality & Ordering Audit, Clean Wallet Cluster & Copy Toast, Deep Token Pages & Personalization */
 (() => {
   'use strict';
 
@@ -561,8 +561,73 @@
     }
     toastEl.textContent = msg;
     toastEl.classList.add('is-show');
+    placeToast(toastEl);
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2800);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+  }
+
+  // Pass 32: park the toast in a free spot so it never covers buttons, prices, headings,
+  // the category strip, or the bottom nav. Tries the usual bottom-center slot first, then
+  // walks upward through the gaps between content blocks.
+  function placeToast(t) {
+    const vw = innerWidth, vh = innerHeight;
+    const phone = vw < 720 || location.pathname.includes('/phone.html');
+    t.classList.add('p29-toast--placed');
+    const tw = t.offsetWidth, th = t.offsetHeight;
+    const nav = document.querySelector('.w-tabs');
+    const navTop = nav && getComputedStyle(nav).position !== 'static' && nav.getBoundingClientRect().height ? nav.getBoundingClientRect().top : vh;
+    const head = document.querySelector('header.w-head');
+    const headBottom = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
+    const obstacles = [];
+    const sel = 'button, a, input, select, summary, h1, h2, h3, h4, [role="button"], .p-price, [data-testid="tile-price"], .p-change, .w-aisles, .w-tabs, .w-head, .p29-compact, .p29-persona-opt';
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el === t || t.contains(el)) return;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none') return;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) return;
+      obstacles.push(r);
+    });
+    // Every visible run of text (labels, stats, card copy) counts as content the toast must not cover.
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let tn;
+    while ((tn = walker.nextNode())) {
+      if (!tn.textContent.trim()) continue;
+      const pe = tn.parentElement;
+      if (!pe || pe === t || t.contains(pe) || pe.closest('script, style, svg, dialog:not([open]), [hidden], [aria-hidden="true"]')) continue;
+      const pcs = getComputedStyle(pe);
+      if (pcs.visibility === 'hidden' || pcs.display === 'none' || Number(pcs.opacity) === 0) continue;
+      const rg = document.createRange();
+      rg.selectNodeContents(tn);
+      const r = rg.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+      obstacles.push(r);
+    }
+    // Charts and coin logos are content too.
+    document.querySelectorAll('article[data-coin], .w-spark, canvas, svg.w-spark').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > vh) return;
+      obstacles.push(r);
+    });
+    const left = Math.round((vw - tw) / 2);
+    const hits = (top) => {
+      const a = { left: left - 4, right: left + tw + 4, top: top - 3, bottom: top + th + 3 };
+      let n = 0;
+      for (const r of obstacles) if (a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top) n++;
+      return n;
+    };
+    const bottomSlot = Math.round((phone ? navTop : vh) - th - (phone ? 12 : 22));
+    const candidates = [bottomSlot];
+    // gaps: just above the bottom slot, stepping up 6px at a time, down to below the sticky header
+    for (let y = bottomSlot - 6; y >= headBottom + 6; y -= 6) candidates.push(y);
+    let best = bottomSlot, bestHits = Infinity;
+    for (const y of candidates) {
+      const h = hits(y);
+      if (h === 0) { best = y; bestHits = 0; break; }
+      if (h < bestHits) { bestHits = h; best = y; }
+    }
+    t.style.setProperty('--p29-toast-top', best + 'px');
+    t.dataset.p29Slot = bestHits === 0 ? 'clear' : 'best-' + bestHits;
   }
 
   // --- Persona Switcher Modal ---
@@ -614,6 +679,7 @@
         modalEl.close();
       });
     });
+    ensureCss();
     modalEl.showModal();
   }
 
@@ -1546,17 +1612,65 @@
 
   // --- Boot & State Reactivity ---
 
+  // Pass 32: Home swaps in store/store.css and removes the original <link> tags (pass29.css included)
+  // after this script boots, which left the Connect wallet modal as an unstyled browser dialog.
+  // Keep a critical inline copy of the modal/toast rules, and re-attach pass29.css whenever it is removed.
+  const P29_CRITICAL_CSS = [
+    'dialog#p29-persona-modal.p29-modal{padding:0;border:1px solid #e3ded2;border-radius:20px;background:#fbfaf6;color:#1b1a1f;max-width:560px;width:calc(100vw - 24px);max-height:calc(100dvh - 32px);box-shadow:0 24px 60px rgba(0,0,0,.28);margin:auto;font-family:Figtree,system-ui,-apple-system,sans-serif}',
+    'dialog#p29-persona-modal.p29-modal::backdrop{background:rgba(20,19,25,.58);backdrop-filter:blur(3px)}',
+    'dialog#p29-persona-modal .p29-modal__in{padding:18px}',
+    'dialog#p29-persona-modal .p29-modal__head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}',
+    'dialog#p29-persona-modal .p29-modal__head h2{margin:0;font-family:Bricolage,Figtree,sans-serif;font-size:19px;font-weight:800}',
+    'dialog#p29-persona-modal .p29-persona-list{display:flex;flex-direction:column;gap:8px}',
+    'dialog#p29-persona-modal .p29-persona-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px;border-radius:14px;border:1.5px solid #dddad3;background:#fbfaf6;color:#1b1a1f;cursor:pointer;font:inherit}',
+    'dialog#p29-persona-modal .p29-persona-opt.is-selected{border-color:#e5203f;background:rgba(229,32,63,.06)}',
+    'dialog#p29-persona-modal .p29-persona-opt__title{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
+    'dialog#p29-persona-modal .p29-persona-opt__sub{font-size:12px;color:#5a5762;margin-top:2px}',
+    'dialog#p29-persona-modal .p29-pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#f3f0ea;color:#1b1a1f;font-size:11px;font-weight:700}',
+    'dialog#p29-persona-modal .p29-pill--violet{background:rgba(111,75,215,.12);color:#6f4bd7}',
+    'dialog#p29-persona-modal .p29-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border-radius:999px;border:1px solid #dddad3;background:#fbfaf6;color:#1b1a1f;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2}',
+    'dialog#p29-persona-modal .p29-btn--sm{padding:4px 9px;font-size:11.5px}',
+    'dialog#p29-persona-modal .p29-btn--primary{background:#e5203f;border-color:#e5203f;color:#fff}',
+    '.p29-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#1b1a1f;color:#fbfaf6;padding:8px 14px;border-radius:999px;font:700 12.5px/1.25 Figtree,system-ui,sans-serif;opacity:0;pointer-events:none;z-index:9999;white-space:nowrap}',
+    '.p29-toast.is-show{opacity:1;transform:translateX(-50%) translateY(0)}',
+    '.p29-toast.p29-toast--placed{top:var(--p29-toast-top,auto);bottom:auto}'
+  ].join('\n');
+
+  function pass29CssHref() {
+    const tag = document.querySelector('script[src*="pass29.js"]');
+    if (tag && tag.src) return tag.src.replace(/pass29\.js.*$/, 'css/pass29.css');
+    return '../../assets/css/pass29.css';
+  }
+
   function ensureCss() {
-    if (!document.querySelector('link[href*="pass29.css"]')) {
+    if (!document.getElementById('p29-critical-css')) {
+      const st = document.createElement('style');
+      st.id = 'p29-critical-css';
+      st.textContent = P29_CRITICAL_CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    const links = document.querySelectorAll('link[href*="pass29.css"]');
+    const loaded = Array.from(links).some((l) => !l.disabled);
+    if (!loaded) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = '../../assets/css/pass29.css';
-      document.head.appendChild(link);
+      link.href = pass29CssHref();
+      link.setAttribute('data-p29-css', 'reattached');
+      (document.head || document.documentElement).appendChild(link);
     }
+  }
+
+  function watchCss() {
+    if (!document.head || window.__p29CssWatch) return;
+    window.__p29CssWatch = true;
+    new MutationObserver(() => ensureCss()).observe(document.head, { childList: true });
+    // The Home swap can also land after late hydration; re-check a few times.
+    [120, 400, 1000, 2200].forEach((ms) => setTimeout(ensureCss, ms));
   }
 
   function syncAll() {
     ensureCss();
+    watchCss();
     const state = loadState();
     syncHeader(state);
     syncHomePage(state);
