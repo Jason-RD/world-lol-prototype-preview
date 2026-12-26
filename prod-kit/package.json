@@ -1,1 +1,30 @@
-{"name":"world-lol-components","version":"1.1.0","type":"module","private":true,"scripts":{"test":"node --test"}}
+{
+  "name": "world-lol-components",
+  "version": "1.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build:store": "node verify-holder-inputs.mjs && cd source && node tools/index16.mjs && node tools/index17.mjs && node tools/build.mjs",
+    "build": "npm run build:store && node prepare-next.mjs && next build --webpack",
+    "start": "next start",
+    "test": "node --test *.test.js",
+    "test:host": "node --test qa/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node qa/next.cjs",
+    "lint": "node d55.mjs",
+    "demo": "node start-demo.mjs",
+    "build:guest": "node source/tools/home.mjs",
+    "verify:holders": "node verify-holder-inputs.mjs"
+  },
+  "dependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "next": "16.5.3",
+    "playwright": "1.63.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3"
+  }
+}

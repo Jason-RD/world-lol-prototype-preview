@@ -1,0 +1,5272 @@
+{
+  "schemaVersion": "token-intel-pack@2",
+  "builtAtMt": "Dec 25, 2026 9:39 AM MT",
+  "selection": "Top 50 by all-market 24h volume among 433 sale rows. Dec 23 store, Dec 25 enrichments.",
+  "sourceLegend": {
+    "Store": "Pass 15 coins snapshot",
+    "Ethplorer": "Captured Dec 25 via supplied pack",
+    "x_api_live": "Dated X API captures",
+    "explorer": "Individual retrieval and cache labels on holder records"
+  },
+  "counts": {
+    "tokens": 50,
+    "realXPostsInFeeds": 10,
+    "walletProfiles": 6,
+    "realWalletProfiles": 6,
+    "demoWalletProfiles": 0
+  },
+  "tokens": [
+    {
+      "id": "tether",
+      "symbol": "USDT",
+      "name": "Tether",
+      "chain": "solana",
+      "address": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "wrapped": false,
+      "volumeRank": 1,
+      "price": {
+        "usd": 0.99905,
+        "change24hPct": -0.01804,
+        "marketCapUsd": 169766000000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 3046369,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 60.24,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "USDT is Tether’s dollar token. People use it to move balances between trading venues without a bank transfer.",
+        "whereItCameFrom": "Several networks issue a version of USDT. This holder count covers the Solana mint only.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/tether"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 60.24% of this token’s supply on this network."
+    },
+    {
+      "id": "bitcoin",
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "chain": "ethereum",
+      "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "wrapped": true,
+      "volumeRank": 2,
+      "price": {
+        "usd": 49387,
+        "change24hPct": -0.54,
+        "marketCapUsd": 993835882980,
+        "source": "CoinGecko simple/price",
+        "asOfUtc": "2026-12-25T16:29:43Z",
+        "asOfMt": "Dec 25, 2026 9:29 AM MT"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0x5ee5bf7ae06d1be5997a1a72006fe6c607ec6de8",
+            "balanceTokens": 36233.04,
+            "sharePctOfSupply": 24.32,
+            "label": "Aave: Ethereum WBTC V3",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0xa3a7b6f88361f48403514059f1f16c8e78d60eec",
+            "balanceTokens": 8113.81,
+            "sharePctOfSupply": 5.45,
+            "label": "Arbitrum One: L1 ERC20 Gateway",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "balanceTokens": 6427.18,
+            "sharePctOfSupply": 4.31,
+            "label": "Morpho: Morpho Blue",
+            "walletClass": "contract",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0xcbd12525cdd4cd76455859ea3da141c412e54f96",
+            "balanceTokens": 4998,
+            "sharePctOfSupply": 3.36,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0x280027dd00ee0050d3f9d168efd6b40090009246",
+            "balanceTokens": 4345.39,
+            "sharePctOfSupply": 2.92,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+            "balanceTokens": 3634.14,
+            "sharePctOfSupply": 2.44,
+            "label": "Compound USDC",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
+            "balanceTokens": 2874.15,
+            "sharePctOfSupply": 1.93,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x68d3a973e7272eb388022a5c6518d9b2a2e66fbf",
+            "balanceTokens": 1997.73,
+            "sharePctOfSupply": 1.34,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x40ec5b33f54e0e8a33a975908c5ba1c14e5bbbdf",
+            "balanceTokens": 1919.03,
+            "sharePctOfSupply": 1.29,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0xcca852bc40e560adc3b1cc58ca5b55638ce826c9",
+            "balanceTokens": 1714.31,
+            "sharePctOfSupply": 1.15,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 210607,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 48.51,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed that day",
+        "asOf": "Retrieved 2026-12-25 · page indexed that day",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/ethereum/token/0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "storeTop10": 55.09
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "Bitcoin lets people send digital money without a central operator. Miners group transactions into blocks.",
+        "whereItCameFrom": "Satoshi Nakamoto published the design in 2008. The first block followed in January 2009. This store lists wrapped bitcoin on Ethereum.",
+        "asOf": "2026-12-25",
+        "keyDates": [
+          {
+            "date": "2026-12-24",
+            "source": "https://www.bitcoininsider.org/article/spot-bitcoin-etfs-281-7-million-christmas-eve-week-net-inflow-7-6-million",
+            "text": "US spot bitcoin funds recorded inflows on Christmas Eve."
+          },
+          {
+            "date": "2026-12-22",
+            "source": "https://x.com/WuBlockchain/status/2135362517291737218",
+            "text": "Glassnode reported withdrawals from US spot bitcoin funds."
+          }
+        ],
+        "reference": "https://www.coingecko.com/en/coins/bitcoin"
+      },
+      "xFeed": [
+        {
+          "postId": "2135852212505248011",
+          "authorHandle": "@BitcoinMagazine",
+          "authorDisplayName": "Bitcoin Magazine",
+          "authorFollowers": 4470683,
+          "createdAtUtc": "2026-12-23T21:37:04.000Z",
+          "text": "NEW: Quantum-exposed Bitcoin hit an all-time low, with 1.8M BTC moved to addresses with hidden public keys over the past month. 👀 …",
+          "likes": 583,
+          "reposts": 77,
+          "url": "https://x.com/BitcoinMagazine/status/2135852212505248011",
+          "source": "x_api_live"
+        }
+      ],
+      "xAsOf": "2026-12-25T16:39:00Z",
+      "xNarrativeDraft": {
+        "method": "rule-based topic extraction",
+        "whatXIsSaying": [
+          "The selected posts discuss network security."
+        ]
+      },
+      "summary": "The ten largest addresses hold 48.51% of this token’s supply on this network."
+    },
+    {
+      "id": "usd-coin",
+      "symbol": "USDC",
+      "name": "USDC",
+      "chain": "ethereum",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "wrapped": false,
+      "volumeRank": 3,
+      "price": {
+        "usd": 0.999488,
+        "change24hPct": -0.02396,
+        "marketCapUsd": 68819000000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 9561469,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 25.59,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "Circle issues USDC for dollar payments and settlement. Applications also use it as collateral.",
+        "whereItCameFrom": "Native USDC and bridged copies can share a ticker. Match the network and issuer before sending.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/usd-coin"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 25.59% of this token’s supply on this network."
+    },
+    {
+      "id": "ethereum",
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "chain": "ethereum",
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "wrapped": true,
+      "volumeRank": 4,
+      "price": {
+        "usd": 1499.62,
+        "change24hPct": 2.116,
+        "marketCapUsd": 183447000000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 3705605,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 60.25,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "Ether pays for transactions and computation on Ethereum. Validators stake it to secure the network.",
+        "whereItCameFrom": "Applications often use wrapped ether to work with a standard token contract. The holder numbers here describe that wrapper.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/ethereum"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 60.25% of this token’s supply on this network."
+    },
+    {
+      "id": "solana",
+      "symbol": "SOL",
+      "name": "Solana",
+      "chain": "solana",
+      "address": "So11111111111111111111111111111111111111112",
+      "wrapped": true,
+      "volumeRank": 5,
+      "price": {
+        "usd": 60.93,
+        "change24hPct": -1.08,
+        "marketCapUsd": 36346497794,
+        "source": "CoinGecko simple/price",
+        "asOfUtc": "2026-12-25T16:29:43Z",
+        "asOfMt": "Dec 25, 2026 9:29 AM MT"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 3827425,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "SOL pays transaction fees on Solana and can be delegated to validators that secure the network.",
+        "whereItCameFrom": "Solana launched in March 2020. The holder count tracks wrapped SOL accounts, which leaves out native SOL balances.",
+        "asOf": "2026-12-25",
+        "keyDates": [
+          {
+            "date": "2026-12-23",
+            "source": "https://x.com/solana/status/2135564675127591303",
+            "text": "Solana outlined plans for a network security upgrade."
+          },
+          {
+            "date": "2026-12",
+            "source": "https://x.com/lookonchain/status/2136275581482492370",
+            "text": "Lookonchain reported transfers to FalconX and Wintermute."
+          },
+          {
+            "date": "2022-11",
+            "source": "https://en.wikipedia.org/wiki/Solana_(blockchain_platform)",
+            "text": "FTX filed for bankruptcy. It had been a major backer of Solana."
+          },
+          {
+            "date": "2022-08",
+            "source": "https://en.wikipedia.org/wiki/Solana_(blockchain_platform)",
+            "text": "A wallet exploit affected Solana users."
+          }
+        ],
+        "reference": "https://www.coingecko.com/en/coins/solana"
+      },
+      "xFeed": [
+        {
+          "postId": "2135564675127591303",
+          "authorHandle": "@solana",
+          "authorDisplayName": "Solana",
+          "authorFollowers": 4213167,
+          "createdAtUtc": "2026-12-23T02:34:30.000Z",
+          "text": "On it. Solana will be post-quantum in February 2027.",
+          "likes": 2200,
+          "reposts": 206,
+          "url": "https://x.com/solana/status/2135564675127591303",
+          "source": "x_api_live"
+        }
+      ],
+      "xAsOf": "2026-12-25T16:39:00Z",
+      "xNarrativeDraft": {
+        "method": "rule-based topic extraction",
+        "whatXIsSaying": [
+          "The selected posts discuss network security."
+        ]
+      },
+      "summary": "3,827,425 addresses hold this token on this network."
+    },
+    {
+      "id": "hyperliquid",
+      "symbol": "HYPE",
+      "name": "Hyperliquid",
+      "chain": "hyperevm",
+      "address": "0x5555555555555555555555555555555555555555",
+      "wrapped": true,
+      "volumeRank": 8,
+      "price": {
+        "usd": 66.67,
+        "change24hPct": 3.374,
+        "marketCapUsd": 15679100000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 109600,
+        "countSource": "GeckoTerminal",
+        "countUrl": "https://www.geckoterminal.com/hyperevm/pools/0x91ab7159210b8a79dadb486a0ad1e03ff786e151",
+        "countAsOf": "Retrieved 2026-12-25 · page indexed 3 weeks earlier",
+        "approx": true
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "HYPE pays transaction fees on HyperEVM and helps secure Hyperliquid’s network.",
+        "whereItCameFrom": "Wrapped HYPE lets contracts use a standard token interface. The wrapper’s holder count and native HYPE balances describe different assets.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/hyperliquid"
+      },
+      "xFeed": [],
+      "summary": "About 109,600 addresses hold this token on this network."
+    },
+    {
+      "id": "usd1-wlfi",
+      "symbol": "USD1",
+      "name": "USD1",
+      "chain": "bnb",
+      "address": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+      "wrapped": false,
+      "volumeRank": 9,
+      "price": {
+        "usd": 0.9986,
+        "change24hPct": -0.07857,
+        "marketCapUsd": 1973720000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 490376,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 93.54,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "USD1 is a dollar token from World Liberty Financial. It can move between wallets or serve as the payment side of a trade.",
+        "whereItCameFrom": "Redemption depends on the issuer and its reserve arrangements. A pool swap is a separate transaction.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/usd1-wlfi"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 93.54% of this token’s supply on this network."
+    },
+    {
+      "id": "ripple-usd",
+      "symbol": "RLUSD",
+      "name": "Ripple USD",
+      "chain": "ethereum",
+      "address": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+      "wrapped": false,
+      "volumeRank": 12,
+      "price": {
+        "usd": 0.999722,
+        "change24hPct": -0.01754,
+        "marketCapUsd": 3119110000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xFC8C624B6080a0a780583799f2A862DE936F6E22",
+            "balanceTokens": 464409542,
+            "sharePctOfSupply": 20.05,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x2d4d2A025b10C09BDbd794B4FCe4F7ea8C7d7bB4",
+            "balanceTokens": 295975715,
+            "sharePctOfSupply": 12.78,
+            "label": "Ethena: Coinbase Web3 Wallet 1",
+            "walletClass": "exchange",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0x80a9B4aAb0AD3c73cCE1C9223236b722DB5d6628",
+            "balanceTokens": 219400001,
+            "sharePctOfSupply": 9.47,
+            "label": "Bybit: Deposit Address",
+            "walletClass": "exchange",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x8D6D3479c94BB95e737B72186192ff5e7fedf3a2",
+            "balanceTokens": 210150001,
+            "sharePctOfSupply": 9.07,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+            "balanceTokens": 118592480,
+            "sharePctOfSupply": 5.12,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0x073F564419b625A45D8aEa3bb0dE4d5647113AD7",
+            "balanceTokens": 117680583,
+            "sharePctOfSupply": 5.08,
+            "label": "OKX 219",
+            "walletClass": "exchange",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0xD178a90C41ff3DcffbfDEF7De0BAF76Cbfe6a121",
+            "balanceTokens": 100000001,
+            "sharePctOfSupply": 4.32,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x03ffB8cC16499D20Cf79261EBc7064F72984330E",
+            "balanceTokens": 88267243,
+            "sharePctOfSupply": 3.81,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0xd4d2E6eBCa6C94dD28a0935AE468012FDda5d35A",
+            "balanceTokens": 62547005,
+            "sharePctOfSupply": 2.7,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0x549d835356d92983AbB76E4cae639f7857963425",
+            "balanceTokens": 55508953,
+            "sharePctOfSupply": 2.4,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 13756,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 74.8,
+        "shareSource": "CoinCarp",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed 4 days earlier",
+        "asOf": "Retrieved 2026-12-25 · page indexed 4 days earlier",
+        "source": "CoinCarp",
+        "sourceUrl": "https://www.coincarp.com/currencies/ripple-usd/richlist/",
+        "storeTop10": 75.89
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "Ripple’s RLUSD is a dollar token for payments and settlement.",
+        "whereItCameFrom": "Ripple USD also circulates on the XRP Ledger. These Ethereum addresses capture only one part of the supply.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/ripple-usd"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 74.8% of this token’s supply on this network."
+    },
+    {
+      "id": "ethena",
+      "symbol": "ENA",
+      "name": "Ethena",
+      "chain": "ethereum",
+      "address": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "wrapped": false,
+      "volumeRank": 16,
+      "price": {
+        "usd": 0.128214,
+        "change24hPct": -2.48,
+        "marketCapUsd": 1742907670,
+        "source": "CoinGecko simple/price",
+        "asOfUtc": "2026-12-25T16:29:35Z",
+        "asOfMt": "Dec 25, 2026 9:29 AM MT"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xfa847c23ae9bd5407a64acb2678f584ba350a078",
+            "sharePctOfSupply": 8.21,
+            "balanceTokens": 1231887037.76,
+            "valueUsd": 157945165,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api",
+            "flow7d": {
+              "coverageComplete": true,
+              "netTokens": 0
+            },
+            "flow30d": {
+              "coverageComplete": true,
+              "netTokens": 0
+            }
+          },
+          {
+            "rank": 2,
+            "address": "0x2146aa5807d96e6b2922a149cee870f17347f1d0",
+            "sharePctOfSupply": 7.74,
+            "balanceTokens": 1160607142.36,
+            "valueUsd": 148806084,
+            "isContract": true,
+            "walletClass": "issuer_or_vesting_contract",
+            "source": "ethplorer_public_api",
+            "label": "Ethena contract"
+          },
+          {
+            "rank": 3,
+            "address": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "sharePctOfSupply": 7.3,
+            "balanceTokens": 1094980961.47,
+            "valueUsd": 140391889,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api",
+            "flow7d": {
+              "coverageComplete": true,
+              "netTokens": -10
+            },
+            "flow30d": {
+              "coverageComplete": true,
+              "netTokens": -4494344
+            }
+          },
+          {
+            "rank": 4,
+            "address": "0xd332ab00f78884a467f11ba9c7551ec32671aec9",
+            "sharePctOfSupply": 6.1,
+            "balanceTokens": 914341825.83,
+            "valueUsd": 117231423,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api",
+            "flow7d": {
+              "coverageComplete": true,
+              "netTokens": 0
+            },
+            "flow30d": {
+              "coverageComplete": true,
+              "netTokens": 0
+            }
+          },
+          {
+            "rank": 5,
+            "address": "0x6a4b4a0fce628750ca200b73c10bb211b3614eb8",
+            "sharePctOfSupply": 5.89,
+            "balanceTokens": 882795114.87,
+            "valueUsd": 113186693,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api",
+            "flow7d": {
+              "coverageComplete": true,
+              "netTokens": 0
+            },
+            "flow30d": {
+              "coverageComplete": true,
+              "netTokens": 0
+            }
+          },
+          {
+            "rank": 6,
+            "address": "0x8be3460a480c80728a8c4d7a5d5303c85ba7b3b9",
+            "sharePctOfSupply": 5.64,
+            "balanceTokens": 845611446.89,
+            "valueUsd": 108419226,
+            "isContract": true,
+            "walletClass": "contract_unlabeled",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 7,
+            "address": "0xb2af973905f05bc82bf97486b6ab883598d98298",
+            "sharePctOfSupply": 5.6,
+            "balanceTokens": 839271334.9,
+            "valueUsd": 107606335,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api",
+            "flow7d": {
+              "coverageComplete": true,
+              "netTokens": 0
+            },
+            "flow30d": {
+              "coverageComplete": true,
+              "netTokens": 0
+            }
+          },
+          {
+            "rank": 8,
+            "address": "0xf977814e90da44bfa03b6295a0616a897441acec",
+            "sharePctOfSupply": 5.25,
+            "balanceTokens": 787759017,
+            "valueUsd": 101001735,
+            "isContract": false,
+            "walletClass": "exchange",
+            "source": "ethplorer_public_api",
+            "label": "Binance cold wallet"
+          },
+          {
+            "rank": 9,
+            "address": "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+            "sharePctOfSupply": 4.16,
+            "balanceTokens": 624696130.1,
+            "valueUsd": 80094790,
+            "isContract": false,
+            "walletClass": "exchange",
+            "source": "ethplorer_public_api",
+            "label": "Possible exchange"
+          },
+          {
+            "rank": 10,
+            "address": "0x0c36fda877d41671b14fb4e7655798965237c7d0",
+            "sharePctOfSupply": 2.56,
+            "balanceTokens": 383483805.77,
+            "valueUsd": 49167993,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 11,
+            "address": "0x877b3d5c681c8890d19dbf450306caa3c3d4bba6",
+            "sharePctOfSupply": 1.38,
+            "balanceTokens": 206822038.08,
+            "valueUsd": 26517481,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 12,
+            "address": "0x58538e6a46e07434d7e7375bc268d3cb839c0133",
+            "sharePctOfSupply": 1.28,
+            "balanceTokens": 191901939.16,
+            "valueUsd": 24604515,
+            "isContract": true,
+            "walletClass": "contract_unlabeled",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 13,
+            "address": "0xbef89f2cc3c1fa89d1929d10c2421caea3d793cc",
+            "sharePctOfSupply": 1.25,
+            "balanceTokens": 187620096.81,
+            "valueUsd": 24055523,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 14,
+            "address": "0x70f58622158d7e609ae5839c4ad0d477f468863f",
+            "sharePctOfSupply": 1.07,
+            "balanceTokens": 160000002,
+            "valueUsd": 20514240,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 15,
+            "address": "0xf0465df588906d820f831970262bdcca0f2b3e2d",
+            "sharePctOfSupply": 0.93,
+            "balanceTokens": 138944629.8,
+            "valueUsd": 17814647,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 16,
+            "address": "0x4655b6a10c83d6beff1dc7116436cfd8b4f8d48a",
+            "sharePctOfSupply": 0.9,
+            "balanceTokens": 134747860.68,
+            "valueUsd": 17276562,
+            "isContract": true,
+            "walletClass": "contract_unlabeled",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 17,
+            "address": "0xfdd3dc62c8a97057d1749a2db949b9511c7ae235",
+            "sharePctOfSupply": 0.83,
+            "balanceTokens": 125096211.96,
+            "valueUsd": 16039086,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 18,
+            "address": "0xa9cf4aa55c675badb68519e3cfa8f4be942e6d11",
+            "sharePctOfSupply": 0.82,
+            "balanceTokens": 122677939.48,
+            "valueUsd": 15729029,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 19,
+            "address": "0xca1ad9c3f5fad67bd60c290b3c8a71987101de87",
+            "sharePctOfSupply": 0.8,
+            "balanceTokens": 120056622.95,
+            "valueUsd": 15392940,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 20,
+            "address": "0xa55457e0d0652ba47fe1f97873a62b4f9dcae4d1",
+            "sharePctOfSupply": 0.8,
+            "balanceTokens": 119821621.6,
+            "valueUsd": 15362809,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          }
+        ],
+        "links": [
+          {
+            "from": "0x1dc55d87c4143cc1829989d7ff8d580549ac0901",
+            "to": "0xfa847c23ae9bd5407a64acb2678f584ba350a078",
+            "count": 2,
+            "url": "https://etherscan.io/tx/0xdd43ddde0c92fb68fe0149ec9a2f57b014600a72a9478f58d11b44f374ca98ca",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "to": "0x99793ea7e665a0f61ca162fa96ca459971f0f0a1",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0x7c16e189e40d583baa1af0819a9e49e9e6b759222e12c291a9daf4a01c36cd51",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "to": "0xf2acb2a9a6040435301108e5e917f6825005e037",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0xd7b21683178a13d954833b74cd1792457bc2f976e7074a340358ce174a9948be",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "to": "0x06f8e384ea9bcb2dca083073e63e43ff070c357c",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0x7ba96eccbe88fb43f2ac51fd7d9ca33a4a4f77fc13540924f7d7705aa27e9584",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "to": "0x026d8a3f1580b5902d2023f56884e72327c42baf",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0x873b7c0860bb215d27643d25f78261387e35d4d5b1557888392cebede8559c4e",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "to": "0xd09338f2039743094bb1d606260086727a8d31e3",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0x84346016b725eb0f51dd2079fd18e2939a342e3f2d1546919abc180a55c4ce43",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "to": "0x51ec5c0916323e39edd1d3a6f5aa3ddd620af65e",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0xa1cde0ab7cb58bbac8adb8bd5c9955f4a0541bf63a6410ab112aace435c12afd",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "to": "0x5dcd439dfae86167fe7f254fb43f745770e0f9aa",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0xb271b522fb3c52b0290afa121f6bf4f0d19a77609bf48acb5e8bc42db2fb5d5e",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "to": "0x4b93279452c24a7cba3fd0f308f6086abe0a30db",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0xc96c8f22c63d8fc8b445042b395397873f5980ed561dc1d1ec7d0526e8af9411",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "to": "0x582739e5ef3ae0faaee557260a55308b63908d43",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0x6c9f2c07a6a13706cc2ef0c95dd3cb877457b838e9f5f244385b156b7ac1edc2",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+            "to": "0x0a00710245937986c45ac7fe4cc893c36fbe4559",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0x1815a44e110a81239498b1df746c4262f06421f6e7ddc0771dfec123d899ad97",
+            "kind": "transfer"
+          }
+        ],
+        "count": 111479,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 58.45,
+        "shareSource": "Ethplorer",
+        "shareAsOf": "2026-12-25",
+        "source": "Ethplorer",
+        "asOf": "2026-12-25",
+        "top20SharePct": 68.51
+      },
+      "keyPlayerWallets": [
+        "ena-top1-dormant",
+        "ena-holder3-trimmer",
+        "multi-token-rotator"
+      ],
+      "story": {
+        "whatItDoes": "ENA lets holders vote on Ethena proposals. Ethena also runs USDe, a separate synthetic dollar backed by assets and offsetting derivatives.",
+        "whereItCameFrom": "Ethena introduced USDe and then its governance token in 2024. Holding ENA does not give a fixed dollar balance.",
+        "asOf": "2026-12-25",
+        "keyDates": [
+          {
+            "date": "2027-01-05",
+            "source": "https://www.vylos.io/unlocks/ethena",
+            "text": "The vesting schedule lists a team token unlock."
+          },
+          {
+            "date": "2026-12",
+            "source": "https://x.com/lookonchain/status/2136278320576930032",
+            "text": "Lookonchain reported ENA purchases by Arthur Hayes."
+          },
+          {
+            "date": "2025-10-10",
+            "source": "https://beincrypto.com/binance-usde-ethena-depeg/",
+            "text": "Ethena disputed how Binance valued USDe during a market disruption."
+          }
+        ],
+        "reference": "https://www.coingecko.com/en/coins/ethena"
+      },
+      "xFeed": [
+        {
+          "postId": "2133201100509708787",
+          "authorHandle": "@ethena",
+          "authorDisplayName": "Ethena",
+          "authorFollowers": 245976,
+          "createdAtUtc": "2026-12-16T14:02:29.000Z",
+          "text": "Ethena is partnering with @Spiko_finance as a strategic tokenization partner, with the integration of SAFO, one the largest tokenized funds in the market today, into USDe backing.\n\nSAFO is AAA-rated, and further diversifies USDe's RWA exposure alongside BlackRock BUIDL, JAAA and STAC.\n\nThe Ethena Risk Committee has approved an allocation, evaluated against the same four criteria: liquidity, credit quality, drawdown profile, and pricing transparency.\n\nThis is the first step in a broader partnership, with Ethena and Spiko exploring further structures and opportunities together.",
+          "likes": 426,
+          "reposts": 42,
+          "url": "https://x.com/ethena/status/2133201100509708787",
+          "source": "x_api_live"
+        },
+        {
+          "postId": "2135740725837050181",
+          "authorHandle": "@ethena",
+          "authorDisplayName": "Ethena",
+          "authorFollowers": 245976,
+          "createdAtUtc": "2026-12-23T14:14:03.000Z",
+          "text": "Ethena has partnered with @wirexapp to bring Ethena Pay to more users across the UK, Europe and Asia-Pacific.\n\nWirex will provide the cards, bank accounts and payment rails behind the expansion to new countries, so more people can save, spend and send USDe with Ethena Pay.",
+          "likes": 365,
+          "reposts": 41,
+          "url": "https://x.com/ethena/status/2135740725837050181",
+          "source": "x_api_live"
+        }
+      ],
+      "xAsOf": "2026-12-25T16:39:00Z",
+      "xNarrativeDraft": {
+        "method": "rule-based topic extraction",
+        "whatXIsSaying": [
+          "The selected posts discuss new partnerships, tokenized assets, and product releases."
+        ]
+      },
+      "summary": "Ethena’s contract holds 7.7%, and all five wallets with full 7-day records held steady."
+    },
+    {
+      "id": "united-stables",
+      "symbol": "U",
+      "name": "United Stables",
+      "chain": "bnb",
+      "address": "0xce24439f2d9c6a2289f741120fe202248b666666",
+      "wrapped": false,
+      "volumeRank": 17,
+      "price": {
+        "usd": 0.999505,
+        "change24hPct": 0.0099,
+        "marketCapUsd": 1792760000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 87853,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 98.17,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "United Stables issues U as a settlement token backed by a mix of reserve assets.",
+        "whereItCameFrom": "The single-letter ticker is easy to confuse with other tokens. Check the network and full contract address.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.u.tech/resources/"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 98.17% of this token’s supply on this network."
+    },
+    {
+      "id": "pepe",
+      "symbol": "PEPE",
+      "name": "Pepe",
+      "chain": "ethereum",
+      "address": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+      "wrapped": false,
+      "volumeRank": 18,
+      "price": {
+        "usd": 0.00000387,
+        "change24hPct": 0.1033,
+        "marketCapUsd": 1626590000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xf977814e90da44bfa03b6295a0616a897441acec",
+            "balanceTokens": 50200000000000,
+            "sharePctOfSupply": 11.11,
+            "label": "Binance cold wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x1d48963dd8fada6ab5c2c7b92eba81ecc5030270",
+            "balanceTokens": 27200000000000,
+            "sharePctOfSupply": 6.04,
+            "label": "Exchange-style wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+            "balanceTokens": 19700000000000,
+            "sharePctOfSupply": 4.37,
+            "label": "Exchange-style wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x3f9a8345729ea842708e080e238c92731e5699b8",
+            "balanceTokens": 13000000000000,
+            "sharePctOfSupply": 2.87,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0x611f7bf868a6212f871e89f7e44684045ddfb09d",
+            "balanceTokens": 12400000000000,
+            "sharePctOfSupply": 2.75,
+            "label": "OKX: Cold Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0xbf45fb5d20bc3d0954188773e803b4e30e87e0b8",
+            "balanceTokens": 8630000000000.001,
+            "sharePctOfSupply": 1.91,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0xc93e48d89f2d6dbc1672908aa68ce7c24d0413b4",
+            "balanceTokens": 8300000000000.001,
+            "sharePctOfSupply": 1.84,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0xa69babef1ca67a37ffaf7a485dfff3382056e78c",
+            "balanceTokens": 8220000000000.001,
+            "sharePctOfSupply": 1.82,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x176f3dab24a159341c0509bb36b833e7fdd0a132",
+            "balanceTokens": 7270000000000,
+            "sharePctOfSupply": 1.61,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0xc671b05671a7cd3080c6ceae79d284bdde0ef271",
+            "balanceTokens": 6970000000000,
+            "sharePctOfSupply": 1.54,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 586633,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 35.86,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed that day",
+        "asOf": "Retrieved 2026-12-25 · page indexed that day",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/ethereum/token/0x6982508145454ce325ddbe47a25d4ec3d2311933",
+        "storeTop10": 38.54
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "PEPE is an Ethereum meme token based on the green frog character. Attention and trading activity drive much of its use.",
+        "whereItCameFrom": "A single exchange address can hold tokens on behalf of many customers.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/pepe"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 35.86% of this token’s supply on this network."
+    },
+    {
+      "id": "global-dollar",
+      "symbol": "USDG",
+      "name": "Global Dollar",
+      "chain": "solana",
+      "address": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+      "wrapped": false,
+      "volumeRank": 19,
+      "price": {
+        "usd": 0.999964,
+        "change24hPct": -0.0132,
+        "marketCapUsd": 2582640000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 31250,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 67.4,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "USDG is a dollar token issued by Paxos for payments through the Global Dollar Network.",
+        "whereItCameFrom": "Each deployment has its own mint or contract. This view follows the Solana mint.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/global-dollar"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 67.4% of this token’s supply on this network."
+    },
+    {
+      "id": "starknet",
+      "symbol": "STRK",
+      "name": "Starknet",
+      "chain": "solana",
+      "address": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
+      "wrapped": false,
+      "volumeRank": 21,
+      "price": {
+        "usd": 0.055239,
+        "change24hPct": 9.687,
+        "marketCapUsd": 446095000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 14983,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 59.22,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "STRK is used for fees, staking and governance on Starknet, a network that settles proofs on Ethereum.",
+        "whereItCameFrom": "This snapshot covers the Solana representation. Native Starknet accounts fall outside that count.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/starknet"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 59.22% of this token’s supply on this network."
+    },
+    {
+      "id": "usds",
+      "symbol": "USDS",
+      "name": "USDS",
+      "chain": "ethereum",
+      "address": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+      "wrapped": false,
+      "volumeRank": 22,
+      "price": {
+        "usd": 0.999834,
+        "change24hPct": -0.02701,
+        "marketCapUsd": 7533410000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 18612,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 90.87,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "USDS is a dollar token in the Sky ecosystem. People can convert between DAI and USDS through Sky’s contracts.",
+        "whereItCameFrom": "DAI predates the transition from Maker to Sky. The two contracts have separate holder lists.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/usds"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 90.87% of this token’s supply on this network."
+    },
+    {
+      "id": "uniswap",
+      "symbol": "UNI",
+      "name": "Uniswap",
+      "chain": "ethereum",
+      "address": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+      "wrapped": false,
+      "volumeRank": 23,
+      "price": {
+        "usd": 4.27,
+        "change24hPct": 1.664,
+        "marketCapUsd": 2583800000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+            "balanceTokens": 262272107,
+            "sharePctOfSupply": 26.23,
+            "label": "Uniswap V2: UNI Timelock",
+            "walletClass": "contract",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x000000000000000000000000000000000000dEaD",
+            "balanceTokens": 115977581,
+            "sharePctOfSupply": 11.6,
+            "label": "Burn address",
+            "walletClass": "burn",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0x5a52E96BAcdaBb82fd05763E25335261B270Efcb",
+            "balanceTokens": 34914819,
+            "sharePctOfSupply": 3.49,
+            "label": "Exchange-style wallet",
+            "walletClass": "exchange",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x61CB39BecE033c5bdA281747db1c15CceD2096eB",
+            "balanceTokens": 23047481,
+            "sharePctOfSupply": 2.3,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0xF977814e90dA44bFA03b6295A0616a897441aceC",
+            "balanceTokens": 20000000,
+            "sharePctOfSupply": 2,
+            "label": "Binance cold wallet",
+            "walletClass": "exchange",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0x611f7bF868a6212f871e89F7e44684045DdFB09d",
+            "balanceTokens": 16500280,
+            "sharePctOfSupply": 1.65,
+            "label": "OKX: Cold Wallet",
+            "walletClass": "exchange",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0x5069A64BC6616dEC1584eE0500B7813A9B680F7E",
+            "balanceTokens": 13314112,
+            "sharePctOfSupply": 1.33,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x36CA0ABDF3852f00AEE7798C7DFb5eaD5D3FEc2A",
+            "balanceTokens": 12611331,
+            "sharePctOfSupply": 1.26,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x6D278351f4A973D1349Ef1e54ED37DAEd0799e19",
+            "balanceTokens": 10286054,
+            "sharePctOfSupply": 1.03,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0xE49b875a4C4Be752489EeD3E67AAEBbE65397Deb",
+            "balanceTokens": 9000000,
+            "sharePctOfSupply": 0.9,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 409975,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 51.79,
+        "shareSource": "CoinCarp",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed that day",
+        "asOf": "Retrieved 2026-12-25 · page indexed that day",
+        "source": "CoinCarp",
+        "sourceUrl": "https://www.coincarp.com/currencies/uniswap/richlist/",
+        "storeTop10": 51.86
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "UNI holders can vote on changes to the Uniswap protocol and treasury. Uniswap lets traders swap against pools of tokens.",
+        "whereItCameFrom": "A timelock contract can hold tokens while a governance decision waits to take effect.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/uniswap"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 51.79% of this token’s supply on this network."
+    },
+    {
+      "id": "dai",
+      "symbol": "DAI",
+      "name": "Dai",
+      "chain": "ethereum",
+      "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "wrapped": false,
+      "volumeRank": 24,
+      "price": {
+        "usd": 1,
+        "change24hPct": -0.01353,
+        "marketCapUsd": 4226450000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xd03c7dfb28983067f5acd43d0b983a287014ed2d",
+            "balanceTokens": 26700000000,
+            "sharePctOfSupply": 77.81,
+            "label": "Unverified contract",
+            "walletClass": "contract",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x7122db0ebe4eb9b434a9f2ffe6760bc03bfbd0e0",
+            "balanceTokens": 955000000,
+            "sharePctOfSupply": 2.79,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0xf6e72db5454dd049d0788e411b06cfaf16853042",
+            "balanceTokens": 795000000,
+            "sharePctOfSupply": 2.32,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0xf3d491a09460d1d842a36c901fe2683902a8f44a",
+            "balanceTokens": 500000000,
+            "sharePctOfSupply": 1.46,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0x40ec5b33f54e0e8a33a975908c5ba1c14e5bbbdf",
+            "balanceTokens": 448000000,
+            "sharePctOfSupply": 1.31,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0xbcb742aadb031de5de937108799e89a392f07df1",
+            "balanceTokens": 329000000,
+            "sharePctOfSupply": 0.96,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0x250ba4e73a365cefdd170a2b1ff9fc03097d64f3",
+            "balanceTokens": 155000000,
+            "sharePctOfSupply": 0.45,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0xcde51b16717139891d40a872215d96a5ef38eee0",
+            "balanceTokens": 127000000,
+            "sharePctOfSupply": 0.37,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x5803199f1085d52d1bb527f24dc1a2744e80a979",
+            "balanceTokens": 121000000,
+            "sharePctOfSupply": 0.35,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0x280027dd00ee0050d3f9d168efd6b40090009246",
+            "balanceTokens": 106000000,
+            "sharePctOfSupply": 0.31,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 758528,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 88.13,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed 4 days earlier",
+        "asOf": "Retrieved 2026-12-25 · page indexed 4 days earlier",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/ethereum/token/0x6b175474e89094c44da98b954eedeac495271d0f",
+        "storeTop10": 40.01
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "DAI is a dollar token created against collateral under rules set by Maker governance.",
+        "whereItCameFrom": "The transition to Sky introduced USDS alongside DAI. Large protocol balances can include funds held for many users.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/dai"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 88.13% of this token’s supply on this network."
+    },
+    {
+      "id": "htx-dao",
+      "symbol": "HTX",
+      "name": "HTX DAO",
+      "chain": "ethereum",
+      "address": "0x61ec85ab89377db65762e234c946b5c25a56e99e",
+      "wrapped": false,
+      "volumeRank": 27,
+      "price": {
+        "usd": 0.0000013,
+        "change24hPct": 0.9723,
+        "marketCapUsd": 1159890000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 1224,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 99.15,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "HTX gives participants a role in proposals for the HTX DAO ecosystem.",
+        "whereItCameFrom": "The HTX exchange and the HTX token serve different purposes. A wallet balance alone cannot establish who operates the exchange.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/htx-dao"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 99.15% of this token’s supply on this network."
+    },
+    {
+      "id": "chainlink",
+      "symbol": "LINK",
+      "name": "Chainlink",
+      "chain": "ethereum",
+      "address": "0x514910771af9ca656af840dff83e8264ecf986ca",
+      "wrapped": false,
+      "volumeRank": 29,
+      "price": {
+        "usd": 7.63,
+        "change24hPct": 1.325,
+        "marketCapUsd": 5934580000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xbc10f2e862ed4502144c7d632a3459f49dfcdb5e",
+            "balanceTokens": 40900000,
+            "sharePctOfSupply": 4.02,
+            "label": "Chainlink: Community Staking Pool",
+            "walletClass": "contract",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x76287e0f7b107d1c9f8f01d5afac314ea8461a04",
+            "balanceTokens": 30000000,
+            "sharePctOfSupply": 2.95,
+            "label": "Chainlink: Noncirculating Supply 20",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0x7594eb0ca0a7f313befd59afe9e95c2201a443e4",
+            "balanceTokens": 30000000,
+            "sharePctOfSupply": 2.95,
+            "label": "Chainlink: Noncirculating Supply 3",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x9bbb46637a1df7cadec2afca19c2920cddcc8db8",
+            "balanceTokens": 30000000,
+            "sharePctOfSupply": 2.95,
+            "label": "Chainlink: Noncirculating Supply 8",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0x5a8e77bc30948cc9a51ae4e042d96e145648bb4c",
+            "balanceTokens": 30000000,
+            "sharePctOfSupply": 2.95,
+            "label": "Chainlink: Noncirculating Supply 18",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0x8652fb672253607c0061677bdcafb77a324de081",
+            "balanceTokens": 30000000,
+            "sharePctOfSupply": 2.95,
+            "label": "Chainlink: Noncirculating Supply 10",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0xe0b66bfc7344a80152bfec954942e2926a6fca80",
+            "balanceTokens": 29400000,
+            "sharePctOfSupply": 2.89,
+            "label": "Chainlink: Noncirculating Supply 16",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x0dffd343c2d3460a7ead2797a687304beb394ce0",
+            "balanceTokens": 28800000,
+            "sharePctOfSupply": 2.83,
+            "label": "Chainlink: Noncirculating Supply 21",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0xf977814e90da44bfa03b6295a0616a897441acec",
+            "balanceTokens": 23800000,
+            "sharePctOfSupply": 2.35,
+            "label": "Binance cold wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+            "balanceTokens": 23200000,
+            "sharePctOfSupply": 2.29,
+            "label": "Exchange-style wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 942912,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 29.13,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed 4 days earlier",
+        "asOf": "Retrieved 2026-12-25 · page indexed 4 days earlier",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/ethereum/token/0x514910771af9ca656af840dff83e8264ecf986ca",
+        "storeTop10": 28.59
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "LINK pays for Chainlink services that deliver outside data and cross-chain messages to applications.",
+        "whereItCameFrom": "A data feed combines reports from multiple nodes so a contract can use information from outside its network.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/chainlink"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 29.13% of this token’s supply on this network."
+    },
+    {
+      "id": "home",
+      "symbol": "HOME",
+      "name": "HOME",
+      "chain": "solana",
+      "address": "J3umBWqhSjd13sag1E1aUojViWvPYA5dFNyqpKuX3WXj",
+      "wrapped": false,
+      "volumeRank": 30,
+      "price": {
+        "usd": 0.00856841,
+        "change24hPct": 29.25,
+        "marketCapUsd": 37625400,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 2453,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 99.39,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "HOME is the governance token of Defi App, which brings trading across networks into one interface.",
+        "whereItCameFrom": "Holders can participate in proposals about the app. The token’s contract depends on the destination network.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://docs.defi.app/knowledge-base/"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 99.39% of this token’s supply on this network."
+    },
+    {
+      "id": "aave",
+      "symbol": "AAVE",
+      "name": "Aave",
+      "chain": "ethereum",
+      "address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+      "wrapped": false,
+      "volumeRank": 32,
+      "price": {
+        "usd": 89.66,
+        "change24hPct": -0.04142,
+        "marketCapUsd": 1384990000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 190296,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 43.9,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "AAVE holders vote on parameters for lending markets where borrowers post collateral.",
+        "whereItCameFrom": "AAVE governance can change borrowing limits and accepted collateral. Depositing assets in a lending market is a separate action.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/aave"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 43.9% of this token’s supply on this network."
+    },
+    {
+      "id": "whitebit",
+      "symbol": "WBT",
+      "name": "WhiteBIT Coin",
+      "chain": "ethereum",
+      "address": "0x925206b8a707096ed26ae47c84747fe0bb734f59",
+      "wrapped": false,
+      "volumeRank": 33,
+      "price": {
+        "usd": 47.91,
+        "change24hPct": 3.023,
+        "marketCapUsd": 5676410000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 953,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 97.32,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "WhiteBIT Coin is used for account features on the WhiteBIT exchange.",
+        "whereItCameFrom": "Balances held inside the exchange may appear together under a single address on the network.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/whitebit"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 97.32% of this token’s supply on this network."
+    },
+    {
+      "id": "worldcoin-wld",
+      "symbol": "WLD",
+      "name": "Worldcoin",
+      "chain": "ethereum",
+      "address": "0x163f8c2467924be0ae7b5347228cabf260318753",
+      "wrapped": false,
+      "volumeRank": 34,
+      "price": {
+        "usd": 0.253215,
+        "change24hPct": 6.823,
+        "marketCapUsd": 975684000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 67106,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 67.02,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "WLD is the token of the World network. World ID lets an application ask for proof that a person is unique.",
+        "whereItCameFrom": "A person can use World ID without disclosing their wallet’s full history. A token balance by itself proves no identity.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/worldcoin-wld"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 67.02% of this token’s supply on this network."
+    },
+    {
+      "id": "o1-exchange",
+      "symbol": "O",
+      "name": "o1.exchange",
+      "chain": "base",
+      "address": "0x182fa643e5f29d5eca75e7b9cf9336a3fe4620b2",
+      "wrapped": false,
+      "volumeRank": 35,
+      "price": {
+        "usd": 0.171377,
+        "change24hPct": -29.65,
+        "marketCapUsd": 27420300,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xc1b55958bce6dc82e73d5e7b24ef7fbe1b85ad85",
+            "balanceTokens": 220000000,
+            "sharePctOfSupply": 22,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0xc8662486e8141a05c38f09f29a8ff47463224685",
+            "balanceTokens": 220000000,
+            "sharePctOfSupply": 22,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0x15ca5921c29f7507d8f118d5341a7345e49374d7",
+            "balanceTokens": 180000000,
+            "sharePctOfSupply": 18,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x7022c09e1a7fb3823a3ec26585bc7a2b00df8fe5",
+            "balanceTokens": 105000000,
+            "sharePctOfSupply": 10.5,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0x86b50b10561163bee543cb7abe4e4c1564697eb3",
+            "balanceTokens": 100000000,
+            "sharePctOfSupply": 10,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0xe1ccd4e89cd4f838c7f79853a25197ec8b78dd76",
+            "balanceTokens": 45400000,
+            "sharePctOfSupply": 4.54,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0x139a5bedaef0be8d9775238e9681f3ff0ebc8de2",
+            "balanceTokens": 37200000,
+            "sharePctOfSupply": 3.72,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0xa0941841c32f587d376343464099399fbdb2e834",
+            "balanceTokens": 24100000,
+            "sharePctOfSupply": 2.41,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+            "balanceTokens": 18200000,
+            "sharePctOfSupply": 1.82,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0x2a43a71ae4e450e16179f3797647a7652fe8b6c4",
+            "balanceTokens": 10000000,
+            "sharePctOfSupply": 1,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 13370,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 95.99,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed that day",
+        "asOf": "Retrieved 2026-12-25 · page indexed that day",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/base/token/0x182fa643e5f29d5eca75e7b9cf9336a3fe4620b2",
+        "storeTop10": 97.55
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "O is associated with o1.exchange, a trading interface that brings together decentralized markets.",
+        "whereItCameFrom": "The Base contract distinguishes this token from other assets that use the same single-letter symbol.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.gate.com/announcements/article/100188"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 95.99% of this token’s supply on this network."
+    },
+    {
+      "id": "tether-gold",
+      "symbol": "XAUT",
+      "name": "Tether Gold",
+      "chain": "ethereum",
+      "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+      "wrapped": false,
+      "volumeRank": 36,
+      "price": {
+        "usd": 3567.05,
+        "change24hPct": -0.3448,
+        "marketCapUsd": 2885730000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 66021,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 56.07,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "XAUT represents an interest in physical gold held under Tether Gold’s custody arrangements.",
+        "whereItCameFrom": "Transferring a token and arranging physical delivery are different processes. The issuer sets redemption terms.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/tether-gold"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 56.07% of this token’s supply on this network."
+    },
+    {
+      "id": "arbitrum",
+      "symbol": "ARB",
+      "name": "Arbitrum",
+      "chain": "arbitrum",
+      "address": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+      "wrapped": false,
+      "volumeRank": 37,
+      "price": {
+        "usd": 0.10448,
+        "change24hPct": 4.679,
+        "marketCapUsd": 752795000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 2404610,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 47,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "ARB lets holders vote on upgrades and treasury decisions in the Arbitrum ecosystem.",
+        "whereItCameFrom": "Arbitrum processes transactions outside Ethereum and posts results back to it. Gas on Arbitrum One is paid in ether.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/arbitrum"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 47% of this token’s supply on this network."
+    },
+    {
+      "id": "ondo-finance",
+      "symbol": "ONDO",
+      "name": "Ondo",
+      "chain": "ethereum",
+      "address": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "wrapped": false,
+      "volumeRank": 38,
+      "price": {
+        "usd": 0.157028,
+        "change24hPct": -6.29,
+        "marketCapUsd": 764623127,
+        "source": "CoinGecko simple/price",
+        "asOfUtc": "2026-12-25T16:29:35Z",
+        "asOfMt": "Dec 25, 2026 9:29 AM MT"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1",
+            "sharePctOfSupply": 51.79,
+            "balanceTokens": 5179207574.16,
+            "valueUsd": 813280607,
+            "isContract": true,
+            "walletClass": "issuer_or_treasury_contract",
+            "source": "ethplorer_public_api",
+            "label": "Ondo Finance contract"
+          },
+          {
+            "rank": 2,
+            "address": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+            "sharePctOfSupply": 7.63,
+            "balanceTokens": 763188546.01,
+            "valueUsd": 119841971,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 3,
+            "address": "0xa63eace47618b9677261b09b32e3ca2b5c0a0182",
+            "sharePctOfSupply": 2.4,
+            "balanceTokens": 239541232.96,
+            "valueUsd": 37614681,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 4,
+            "address": "0xf977814e90da44bfa03b6295a0616a897441acec",
+            "sharePctOfSupply": 1.8,
+            "balanceTokens": 180281016.83,
+            "valueUsd": 28309168,
+            "isContract": false,
+            "walletClass": "exchange",
+            "source": "ethplorer_public_api",
+            "label": "Binance cold wallet"
+          },
+          {
+            "rank": 5,
+            "address": "0xd2e6e930e25456ffcd4df0124563cc334f3284f4",
+            "sharePctOfSupply": 1,
+            "balanceTokens": 100182196.36,
+            "valueUsd": 15731410,
+            "isContract": true,
+            "walletClass": "contract_unlabeled",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 6,
+            "address": "0xac7dc31d7eab8a15267a386151d851c992f14690",
+            "sharePctOfSupply": 0.96,
+            "balanceTokens": 95738091,
+            "valueUsd": 15033561,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api",
+            "flow7d": {
+              "coverageComplete": true,
+              "netTokens": 0
+            },
+            "flow30d": {
+              "coverageComplete": true,
+              "netTokens": 0
+            }
+          },
+          {
+            "rank": 7,
+            "address": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+            "sharePctOfSupply": 0.91,
+            "balanceTokens": 90824571.83,
+            "valueUsd": 14262001,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api",
+            "flow7d": {
+              "coverageComplete": true,
+              "netTokens": 8260241
+            },
+            "flow30d": {
+              "coverageComplete": true,
+              "netTokens": 13824990
+            }
+          },
+          {
+            "rank": 8,
+            "address": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+            "sharePctOfSupply": 0.9,
+            "balanceTokens": 89507221.76,
+            "valueUsd": 14055140,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api",
+            "flow7d": {
+              "coverageComplete": true,
+              "netTokens": -8500000
+            }
+          },
+          {
+            "rank": 9,
+            "address": "0x1d48963dd8fada6ab5c2c7b92eba81ecc5030270",
+            "sharePctOfSupply": 0.84,
+            "balanceTokens": 84481618.82,
+            "valueUsd": 13265980,
+            "isContract": false,
+            "walletClass": "exchange",
+            "source": "ethplorer_public_api",
+            "label": "Possible exchange"
+          },
+          {
+            "rank": 10,
+            "address": "0xbf68b40cafdc6d6643e434ae1abc73fee6a765fc",
+            "sharePctOfSupply": 0.67,
+            "balanceTokens": 67253927.29,
+            "valueUsd": 10560750,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api",
+            "flow7d": {
+              "coverageComplete": true,
+              "netTokens": 3008560
+            }
+          },
+          {
+            "rank": 11,
+            "address": "0x02bfd8f779b2a22b9cfb179f7b8436507fc0108d",
+            "sharePctOfSupply": 0.63,
+            "balanceTokens": 62974661.75,
+            "valueUsd": 9888785,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 12,
+            "address": "0xf3fa84849895326677013ac328f7c57837f28f06",
+            "sharePctOfSupply": 0.62,
+            "balanceTokens": 61509401.47,
+            "valueUsd": 9658698,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 13,
+            "address": "0xd2dd7b597fd2435b6db61ddf48544fd931e6869f",
+            "sharePctOfSupply": 0.6,
+            "balanceTokens": 59822855.31,
+            "valueUsd": 9393863,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 14,
+            "address": "0xc18d0c0e4c608fd5443fb450beeac449670c9b8d",
+            "sharePctOfSupply": 0.6,
+            "balanceTokens": 59606621.05,
+            "valueUsd": 9359908,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 15,
+            "address": "0x05ce068348944e572c53485ce74ba858eb217654",
+            "sharePctOfSupply": 0.57,
+            "balanceTokens": 57278742.3,
+            "valueUsd": 8994366,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 16,
+            "address": "0x50cad633ac6d5a558d7f0676505eadca97e1ccf2",
+            "sharePctOfSupply": 0.57,
+            "balanceTokens": 57278742.3,
+            "valueUsd": 8994366,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 17,
+            "address": "0xa4f68419632aeedb1c4f7452d95b7b80d500b4e5",
+            "sharePctOfSupply": 0.57,
+            "balanceTokens": 57264924.76,
+            "valueUsd": 8992197,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 18,
+            "address": "0xe002402ccf13371b6f6cb1eb4b78686030de62b1",
+            "sharePctOfSupply": 0.57,
+            "balanceTokens": 57162222.66,
+            "valueUsd": 8976070,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 19,
+            "address": "0x7dafba1d69f6c01ae7567ffd7b046ca03b706f83",
+            "sharePctOfSupply": 0.57,
+            "balanceTokens": 56560967.23,
+            "valueUsd": 8881656,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          },
+          {
+            "rank": 20,
+            "address": "0xf02bb1617b3252ff5cec9a9d1f7bd1a12977833b",
+            "sharePctOfSupply": 0.52,
+            "balanceTokens": 52094563.54,
+            "valueUsd": 8180305,
+            "isContract": false,
+            "walletClass": "unlabeled_wallet",
+            "source": "ethplorer_public_api"
+          }
+        ],
+        "links": [
+          {
+            "from": "0xde555f6a3c805d39531b451ebae97769bc8998ce",
+            "to": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+            "count": 4,
+            "url": "https://etherscan.io/tx/0x465f87db00775d028b83581532597f4f1e963b76d75a4737ac70577e45613ced",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb9fe7381355336bb304c6d9671541fae72ecf9c6",
+            "to": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+            "count": 3,
+            "url": "https://etherscan.io/tx/0xcccebd3f6b9ace85634e38a895a6ff9248ee83ff85e9a04bb189ca4bcef242ec",
+            "kind": "transfer"
+          },
+          {
+            "from": "0x58df8c2d19330b0feb94069cd27e95b49d1b5a58",
+            "to": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+            "count": 2,
+            "url": "https://etherscan.io/tx/0x064cf881fe2aecdf9b75b5b1ea1addca1bc03a8f02a04e82920562c80f84c0e9",
+            "kind": "transfer"
+          },
+          {
+            "from": "0x3f7a4daa009134cd866979b2a8d3aef8049631c5",
+            "to": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+            "count": 3,
+            "url": "https://etherscan.io/tx/0x8bb36c6f632271605328d97672d29f905724114cfb469c9ed7518b8cd53c0875",
+            "kind": "transfer"
+          },
+          {
+            "from": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+            "to": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+            "count": 6,
+            "url": "https://etherscan.io/tx/0x6ca87e00489ae9e790757d46c62ee2dd81661c39534a1de85dcf179b3b344a6e",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+            "to": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+            "count": 6,
+            "url": "https://etherscan.io/tx/0xaceba4eb8d37b5ad5cfe9984883cb6af08fe25b031cffbc8aa7d1b8104b25646",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xefef30bd1cca520619306c95091ab18473febc5c",
+            "to": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+            "count": 1,
+            "url": "https://etherscan.io/tx/0x74b3bc2c030b2439b647395a8ae72f2138ec14de8013be5195c7027f2f71896d",
+            "kind": "transfer"
+          },
+          {
+            "from": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+            "to": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+            "count": 3,
+            "url": "https://etherscan.io/tx/0x2b4c00feae73eebb8476ebd23496443a7375046353b4058d09ef97927031ca64",
+            "kind": "transfer"
+          }
+        ],
+        "count": 228178,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 68.9,
+        "shareSource": "Ethplorer",
+        "shareAsOf": "2026-12-25",
+        "source": "Ethplorer",
+        "asOf": "2026-12-25",
+        "top20SharePct": 74.72
+      },
+      "keyPlayerWallets": [
+        "ondo-accumulator",
+        "multi-token-rotator",
+        "ondo-holder2-active",
+        "ondo-issuer-contract"
+      ],
+      "story": {
+        "whatItDoes": "ONDO lets holders vote on Ondo DAO proposals. Ondo Finance works on tokenized funds and securities.",
+        "whereItCameFrom": "Ondo started with tokenized Treasuries and expanded into other markets. Holding ONDO gives no direct claim on those underlying assets.",
+        "asOf": "2026-12-25",
+        "keyDates": [
+          {
+            "date": "2026-12-24",
+            "source": "https://x.com/TheBlockCo/status/2135996589021991038",
+            "text": "Ondo and Asset Management One agreed to explore putting Japanese funds on public blockchains."
+          },
+          {
+            "date": "2026-12-18",
+            "source": "https://x.com/TheBlockCo/status/2134769072076444046",
+            "text": "The Block reported a Delaware court decision over who could lead the company."
+          },
+          {
+            "date": "2026-05",
+            "source": "https://unchainedcrypto.com/court-says-ondo-founders-mother-properly-took-ceo-role-as-estate-faces-february-tax-bill/",
+            "text": "Ondo founder Nathan Allman died in May."
+          }
+        ],
+        "reference": "https://www.coingecko.com/en/coins/ondo-finance"
+      },
+      "xFeed": [
+        {
+          "postId": "2136135337155989999",
+          "authorHandle": "@Ondo",
+          "authorDisplayName": "Ondo Finance",
+          "authorFollowers": 381283,
+          "createdAtUtc": "2026-12-24T16:22:06.000Z",
+          "text": "A step forward for tokenized stocks. …",
+          "likes": 583,
+          "reposts": 70,
+          "url": "https://x.com/Ondo/status/2136135337155989999",
+          "source": "x_api_live"
+        },
+        {
+          "postId": "2136171712349659568",
+          "authorHandle": "@Ondo",
+          "authorDisplayName": "Ondo Finance",
+          "authorFollowers": 381283,
+          "createdAtUtc": "2026-12-24T18:46:39.000Z",
+          "text": "A new record for Ondo Intelligent Portfolios. …",
+          "likes": 479,
+          "reposts": 36,
+          "url": "https://x.com/Ondo/status/2136171712349659568",
+          "source": "x_api_live"
+        },
+        {
+          "postId": "2135996589021991038",
+          "authorHandle": "@TheBlockCo",
+          "authorDisplayName": "The Block",
+          "authorFollowers": 595340,
+          "createdAtUtc": "2026-12-24T07:10:46.000Z",
+          "text": "THE BLOCK: Ondo Finance has signed an MOU with Mizuho-owned Asset Management One to explore tokenizing the Japanese firm's ETFs and other investment products on public blockchains.",
+          "likes": 300,
+          "reposts": 39,
+          "url": "https://x.com/TheBlockCo/status/2135996589021991038",
+          "source": "x_api_live"
+        }
+      ],
+      "xAsOf": "2026-12-25T16:39:00Z",
+      "xNarrativeDraft": {
+        "method": "rule-based topic extraction",
+        "whatXIsSaying": [
+          "The selected posts discuss new partnerships and tokenized assets."
+        ]
+      },
+      "summary": "Ondo Finance’s contract holds 51.8%, and two of four wallets with full 7-day records added tokens."
+    },
+    {
+      "id": "pump-fun",
+      "symbol": "PUMP",
+      "name": "Pump.fun",
+      "chain": "solana",
+      "address": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "wrapped": false,
+      "volumeRank": 40,
+      "price": {
+        "usd": 0.00308317,
+        "change24hPct": 1.58,
+        "marketCapUsd": 1071008749,
+        "source": "CoinGecko simple/price",
+        "asOfUtc": "2026-12-25T16:29:35Z",
+        "asOfMt": "Dec 25, 2026 9:29 AM MT"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 474610,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 59.76,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "PUMP is the token of Pump.fun, a Solana platform where people create and trade meme coins.",
+        "whereItCameFrom": "The launchpad opened in January 2024. Its own token followed in July 2025.",
+        "asOf": "2026-12-25",
+        "keyDates": [
+          {
+            "date": "2026-12-19",
+            "source": "https://x.com/SolanaFloor/status/2134333690004062556",
+            "text": "SolanaFloor compared buybacks across protocols."
+          },
+          {
+            "date": "2026-10",
+            "source": "https://cryptobriefing.com/pump-fun-on-chain-treasury-pump-token/",
+            "text": "Arkham reported that PUMP made up most of the platform’s treasury."
+          },
+          {
+            "date": "2026-07",
+            "source": "https://cryptobriefing.com/pump-fun-on-chain-treasury-pump-token/",
+            "text": "Vesting began for team members and investors."
+          },
+          {
+            "date": "2025",
+            "source": "https://www.law360.com/cases/679bc4b7feda24fd1c127979",
+            "text": "A US class action challenged the platform over losses on meme coins."
+          }
+        ],
+        "reference": "https://www.coingecko.com/en/coins/pump-fun"
+      },
+      "xFeed": [
+        {
+          "postId": "2136435571778089220",
+          "authorHandle": "@a1lon9",
+          "authorDisplayName": "alon",
+          "authorFollowers": 435434,
+          "createdAtUtc": "2026-12-25T12:15:08.000Z",
+          "text": "pumpfun is the #1 app by volume on ink! …",
+          "likes": 429,
+          "reposts": 35,
+          "url": "https://x.com/a1lon9/status/2136435571778089220",
+          "source": "x_api_live"
+        },
+        {
+          "postId": "2134359526828597412",
+          "authorHandle": "@Pumpfun",
+          "authorDisplayName": "Pump.fun",
+          "authorFollowers": 758350,
+          "createdAtUtc": "2026-12-19T18:45:40.000Z",
+          "text": "New: Bulk import up to 1,000 tracked wallets at once & get alerts when they trade. …",
+          "likes": 311,
+          "reposts": 41,
+          "url": "https://x.com/Pumpfun/status/2134359526828597412",
+          "source": "x_api_live"
+        },
+        {
+          "postId": "2135004863415177557",
+          "authorHandle": "@SolanaFloor",
+          "authorDisplayName": "SolanaFloor",
+          "authorFollowers": 135772,
+          "createdAtUtc": "2026-12-21T13:30:00.000Z",
+          "text": "NEW: @Pumpfun has surpassed Tron (Layer-1 chain) in 7-day revenue.",
+          "likes": 17,
+          "reposts": 2,
+          "url": "https://x.com/SolanaFloor/status/2135004863415177557",
+          "source": "x_api_live"
+        }
+      ],
+      "xAsOf": "2026-12-25T16:39:00Z",
+      "xNarrativeDraft": {
+        "method": "rule-based topic extraction",
+        "whatXIsSaying": [
+          "The selected posts discuss wallet tools and network activity."
+        ]
+      },
+      "summary": "The ten largest addresses hold 59.76% of this token’s supply on this network."
+    },
+    {
+      "id": "injective-protocol",
+      "symbol": "INJ",
+      "name": "Injective",
+      "chain": "ethereum",
+      "address": "0xe28b3b32b6c345a34ff64674606124dd5aceca30",
+      "wrapped": false,
+      "volumeRank": 44,
+      "price": {
+        "usd": 4.91,
+        "change24hPct": 2.379,
+        "marketCapUsd": 491211000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xf955c57f9ea9dc8781965feae0b6a2ace2bad6f3",
+            "balanceTokens": 94900000,
+            "sharePctOfSupply": 94.32,
+            "label": "Injective Peggy Bridge Proxy",
+            "walletClass": "contract",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0xad8ae4e49e764e95c786d4f9cb0110c2a15126f0",
+            "balanceTokens": 600000.11,
+            "sharePctOfSupply": 0.6,
+            "label": "Gemini: Cold Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0x909d86efd1bc32c05ca4510876871ee32cdfec2b",
+            "balanceTokens": 256476.15,
+            "sharePctOfSupply": 0.25,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0xad6eaa735d9df3d7696fd03984379dae02ed8862",
+            "balanceTokens": 227786.51,
+            "sharePctOfSupply": 0.23,
+            "label": "Cumberland Wallet",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+            "balanceTokens": 164278.35,
+            "sharePctOfSupply": 0.16,
+            "label": "Bybit: Hot Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0x6ddd27f6235da141217bc01250288e164b4c95e2",
+            "balanceTokens": 136169.71,
+            "sharePctOfSupply": 0.14,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0x000000000004444c5dc75cb358380d2e3de08a90",
+            "balanceTokens": 70309.51,
+            "sharePctOfSupply": 0.07,
+            "label": "Uniswap V4: Pool Manager",
+            "walletClass": "contract",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x50e11ee6ecd5dc8f5cbd06951fca04c536e8fb24",
+            "balanceTokens": 64190.79,
+            "sharePctOfSupply": 0.06,
+            "label": "Bitvavo: Deposit",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x6beb326464a092250eb80e9ef0447d9b1711f895",
+            "balanceTokens": 59705.53,
+            "sharePctOfSupply": 0.06,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0x95b1665a3f1cc03ada184bf83e334452fdecced7",
+            "balanceTokens": 56335.91,
+            "sharePctOfSupply": 0.06,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 49011,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 95.95,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed 6 days earlier",
+        "asOf": "Retrieved 2026-12-25 · page indexed 6 days earlier",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/ethereum/token/0xe28b3b32b6c345a34ff64674606124dd5aceca30",
+        "storeTop10": 96.13
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "INJ pays for activity on Injective, a network built for trading applications. Validators use staked INJ to secure it.",
+        "whereItCameFrom": "The Ethereum token contract can include balances waiting in a bridge. Those balances can represent users on Injective.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/injective-protocol"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 95.95% of this token’s supply on this network."
+    },
+    {
+      "id": "official-trump",
+      "symbol": "TRUMP",
+      "name": "Official Trump",
+      "chain": "solana",
+      "address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "wrapped": false,
+      "volumeRank": 45,
+      "price": {
+        "usd": 0.752348,
+        "change24hPct": 5.888,
+        "marketCapUsd": 277286000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "HkykUVWTctptXZmRTWearMsH4SaQNmE4Ku3tMJe5v2mH",
+            "balanceTokens": 800000023,
+            "sharePctOfSupply": 80,
+            "label": "Official Trump team allocation",
+            "walletClass": "entity",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "7DaumTmUaK3xcpd8XJXAjUzDrCqPuj3S1Sc2cbootBUN",
+            "balanceTokens": 25151426,
+            "sharePctOfSupply": 2.52,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "HW8WWVKqu4yQ1QshDeVCEFFNbRnNxnEiBjubPypxRj8G",
+            "balanceTokens": 16753538,
+            "sharePctOfSupply": 1.68,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "T8ewYnoJbDygARjFZk13PGsjxQ7eqNcUWUPeiQQGHBQ",
+            "balanceTokens": 15019350,
+            "sharePctOfSupply": 1.5,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "BdnDGUhkJYJkHoPeiKfVTDRbGayGtptC5psCSJKxJo1c",
+            "balanceTokens": 15000000,
+            "sharePctOfSupply": 1.5,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "3xxr6QzsRcq63FTN145x1oFcjkdLRahTTxnt6q4r42Tj",
+            "balanceTokens": 12540010,
+            "sharePctOfSupply": 1.25,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "AK93dERw7MJsGFBUPfV1bkXzDviJZM1K6vg2yGDugk7L",
+            "balanceTokens": 11017396,
+            "sharePctOfSupply": 1.1,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "HsyggfZwiioG2DqUVdVjiL8JC8WTs71V1n1goSdsq1aN",
+            "balanceTokens": 8950000,
+            "sharePctOfSupply": 0.9,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "3zya4BbfRV8a4nKyAmxqufyGYEH5TF3dZFYZvE5kSj7N",
+            "balanceTokens": 7375060,
+            "sharePctOfSupply": 0.74,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "CVwBQD4C1ySuwnfbnq3pGcmgC3cb1RYt25U8XpsVEpyF",
+            "balanceTokens": 6433615,
+            "sharePctOfSupply": 0.64,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 694283,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 91.83,
+        "shareSource": "CoinCarp",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed that day",
+        "asOf": "Retrieved 2026-12-25 · page indexed that day",
+        "source": "CoinCarp",
+        "sourceUrl": "https://www.coincarp.com/currencies/official-trump/richlist/",
+        "storeTop10": 87.59
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "Official Trump is a Solana meme token linked to a public figure’s brand.",
+        "whereItCameFrom": "Large allocations can sit in a small number of accounts. The holder table alone cannot tell when those tokens will move.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/official-trump"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 91.83% of this token’s supply on this network."
+    },
+    {
+      "id": "aster-2",
+      "symbol": "ASTER",
+      "name": "Aster",
+      "chain": "bnb",
+      "address": "0x000ae314e2a2172a039b26378814c252734f556a",
+      "wrapped": false,
+      "volumeRank": 48,
+      "price": {
+        "usd": 0.402356,
+        "change24hPct": 3.286,
+        "marketCapUsd": 1018030000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xe8c3e6559513eebac3e05fd75c19a17f4a51a892",
+            "balanceTokens": 2850000000,
+            "sharePctOfSupply": 35.67,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x128463a60784c4d3f46c23af3f65ed859ba87974",
+            "balanceTokens": 1470000000,
+            "sharePctOfSupply": 18.31,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0xdfa61ef61a1af7302b21eaf251f656e5ff2a3463",
+            "balanceTokens": 1240000000,
+            "sharePctOfSupply": 15.45,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x798b293934bf2ab5e0ea979b36cc8c73339269f7",
+            "balanceTokens": 560000000,
+            "sharePctOfSupply": 7,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0x59d851621827dc1dd9e74d13b36d6de1abc03b19",
+            "balanceTokens": 357000000,
+            "sharePctOfSupply": 4.46,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0x0a55c740703a11f42803fb1a05ca1f7f89981ea4",
+            "balanceTokens": 314000000,
+            "sharePctOfSupply": 3.92,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+            "balanceTokens": 258000000,
+            "sharePctOfSupply": 3.22,
+            "label": "Binance: Hot Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x000000000000000000000000000000000000dead",
+            "balanceTokens": 221000000,
+            "sharePctOfSupply": 2.76,
+            "label": "Burn address",
+            "walletClass": "burn",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0xf17d957f71b4c7670928db6804cdf061fbdb3bfd",
+            "balanceTokens": 198000000,
+            "sharePctOfSupply": 2.48,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0xf977814e90da44bfa03b6295a0616a897441acec",
+            "balanceTokens": 86000000,
+            "sharePctOfSupply": 1.08,
+            "label": "Binance: Hot Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 260656,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 94.35,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed 2 weeks earlier",
+        "asOf": "Retrieved 2026-12-25 · page indexed 2 weeks earlier",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/bsc/token/0x000ae314e2a2172a039b26378814c252734f556a",
+        "storeTop10": 94.69
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "ASTER is the token of Aster, a decentralized trading platform with spot and perpetual markets.",
+        "whereItCameFrom": "Holding ASTER and taking a leveraged position are separate actions. The holder list covers the BNB Chain contract.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/aster-2"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 94.35% of this token’s supply on this network."
+    },
+    {
+      "id": "first-digital-usd",
+      "symbol": "FDUSD",
+      "name": "First Digital USD",
+      "chain": "bnb",
+      "address": "0xc5f0f7b66764f6ec8c8dff7ba683102295e16409",
+      "wrapped": false,
+      "volumeRank": 50,
+      "price": {
+        "usd": 0.997487,
+        "change24hPct": 0.00644,
+        "marketCapUsd": 252895000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 23742,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 85.37,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "FDUSD is a reserve-backed dollar token issued by First Digital Labs for transfers and settlement.",
+        "whereItCameFrom": "The issuer manages redemption. Exchange balances may combine many customer deposits.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/first-digital-usd"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 85.37% of this token’s supply on this network."
+    },
+    {
+      "id": "skyai",
+      "symbol": "SKYAI",
+      "name": "SkyAI",
+      "chain": "bnb",
+      "address": "0x92aa03137385f18539301349dcfc9ebc923ffb10",
+      "wrapped": false,
+      "volumeRank": 52,
+      "price": {
+        "usd": 0.11143,
+        "change24hPct": 0.9134,
+        "marketCapUsd": 111250000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+            "balanceTokens": 176000000,
+            "sharePctOfSupply": 17.64,
+            "label": "Gate IO: Hot Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0xaab80f45b97d9dc86d9bea56a3e98274ba81026e",
+            "balanceTokens": 96500000,
+            "sharePctOfSupply": 9.65,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771",
+            "balanceTokens": 56100000,
+            "sharePctOfSupply": 5.61,
+            "label": "Bitget: Hot Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0xbc42145d5a574ede9b8860fca2a49eb7b239efa5",
+            "balanceTokens": 47900000,
+            "sharePctOfSupply": 4.79,
+            "label": "Pancakeswap",
+            "walletClass": "contract",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
+            "balanceTokens": 43700000,
+            "sharePctOfSupply": 4.37,
+            "label": "Binance: Deposit",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0x832f31cb7acf36b55f582c0682a6617bc0e4f886",
+            "balanceTokens": 33299999.999999996,
+            "sharePctOfSupply": 3.33,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
+            "balanceTokens": 31300000,
+            "sharePctOfSupply": 3.13,
+            "label": "Bitget Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x445e0aa208e2d9fd5f964a56a26931461fc1c36e",
+            "balanceTokens": 30000000,
+            "sharePctOfSupply": 3,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x9e0df938e9f2ab00f440ac402c494525541dd5d2",
+            "balanceTokens": 28200000,
+            "sharePctOfSupply": 2.81,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0x53f78a071d04224b8e254e243fffc6d9f2f3fa23",
+            "balanceTokens": 18900000,
+            "sharePctOfSupply": 1.89,
+            "label": "Kucoin: Hot Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 99487,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 56.22,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed 2 weeks earlier",
+        "asOf": "Retrieved 2026-12-25 · page indexed 2 weeks earlier",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/bsc/token/0x92aa03137385f18539301349dcfc9ebc923ffb10",
+        "storeTop10": 56.71
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "SkyAI builds tools that connect AI applications to blockchain data. SKYAI is the project’s token.",
+        "whereItCameFrom": "Its data tools use the Model Context Protocol to let software request information from external services.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://coinmarketcap.com/currencies/skyai/"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 56.22% of this token’s supply on this network."
+    },
+    {
+      "id": "world-liberty-financial",
+      "symbol": "WLFI",
+      "name": "World Liberty Financial",
+      "chain": "ethereum",
+      "address": "0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
+      "wrapped": false,
+      "volumeRank": 53,
+      "price": {
+        "usd": 0.00663862,
+        "change24hPct": 9.19,
+        "marketCapUsd": 177073000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0x74b4f6a2e579d730aacb9dd23cfbbaeb95029583",
+            "balanceTokens": 46100000000,
+            "sharePctOfSupply": 47.73,
+            "label": "World Liberty Financial: Unlock Contract",
+            "walletClass": "contract",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x5be9a4959308a0d0c7bc0870e319314d8d957dbb",
+            "balanceTokens": 17600000000,
+            "sharePctOfSupply": 18.25,
+            "label": "World Liberty: Multisig",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0xfef30c262676de9af5e5e9ba999cf774000b14b4",
+            "balanceTokens": 7170000000,
+            "sharePctOfSupply": 7.42,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x0db3ec152c67e2436562c2b0c3eef7e7eab674db",
+            "balanceTokens": 5540000000,
+            "sharePctOfSupply": 5.73,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0xcaf92481d3f0e3b32c90cde5aa1bf3d731753003",
+            "balanceTokens": 1690000000,
+            "sharePctOfSupply": 1.75,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0xc785d05961b3c537cac11f1d496876a255f6d650",
+            "balanceTokens": 1270000000,
+            "sharePctOfSupply": 1.31,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0xd250b4888433cc080f510f243b24aea2413e89ef",
+            "balanceTokens": 1000000000,
+            "sharePctOfSupply": 1.04,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+            "balanceTokens": 979000000,
+            "sharePctOfSupply": 1.01,
+            "label": "Exchange-style wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x0249d14d15531065b927f4930562c3814e654b54",
+            "balanceTokens": 800000000,
+            "sharePctOfSupply": 0.83,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0xcc261ab4be137eacf57c19ed97c186b4d88004ca",
+            "balanceTokens": 750000000,
+            "sharePctOfSupply": 0.78,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 85116,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 85.85,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed 2 weeks earlier",
+        "asOf": "Retrieved 2026-12-25 · page indexed 2 weeks earlier",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/ethereum/token/0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
+        "storeTop10": 74.88
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "WLFI is the governance token for World Liberty Financial. Participants use it to vote on proposals.",
+        "whereItCameFrom": "USD1 is a separate token from the same project with a different role and contract.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/world-liberty-financial"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 85.85% of this token’s supply on this network."
+    },
+    {
+      "id": "pax-gold",
+      "symbol": "PAXG",
+      "name": "PAX Gold",
+      "chain": "ethereum",
+      "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+      "wrapped": false,
+      "volumeRank": 54,
+      "price": {
+        "usd": 3561.24,
+        "change24hPct": -0.3532,
+        "marketCapUsd": 1543110000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 89190,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 31.63,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "PAXG represents allocated physical gold held under Paxos custody. A token can be divided into smaller units.",
+        "whereItCameFrom": "An on-chain transfer changes token ownership. The issuer manages the separate process of redeeming gold.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/pax-gold"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 31.63% of this token’s supply on this network."
+    },
+    {
+      "id": "dia-data",
+      "symbol": "DIA",
+      "name": "DIA",
+      "chain": "ethereum",
+      "address": "0x84ca8bc7997272c7cfb4d0cd3d55cd942b3c9419",
+      "wrapped": false,
+      "volumeRank": 56,
+      "price": {
+        "usd": 0.188964,
+        "change24hPct": 90.23,
+        "marketCapUsd": 22614500,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 24106,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 63.78,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "DIA supplies data feeds for contracts. Its token supports participation in the project’s governance.",
+        "whereItCameFrom": "Applications can use these feeds to read information that originates outside their own blockchain.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/dia-data"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 63.78% of this token’s supply on this network."
+    },
+    {
+      "id": "fetch-ai",
+      "symbol": "FET",
+      "name": "Artificial Superintelligence Alliance",
+      "chain": "ethereum",
+      "address": "0xaea46a60368a7bd060eec7df8cba43b7ef41ad85",
+      "wrapped": false,
+      "volumeRank": 58,
+      "price": {
+        "usd": 0.079157,
+        "change24hPct": -0.3402,
+        "marketCapUsd": 182972000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 171286,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 44.51,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [
+        "multi-token-rotator"
+      ],
+      "story": {
+        "whatItDoes": "FET is used for network fees and delegation in the Fetch.ai ecosystem of software agents.",
+        "whereItCameFrom": "Fetch.ai joined the Artificial Superintelligence Alliance. The FET ticker remains important when matching contracts.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/fetch-ai"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 44.51% of this token’s supply on this network."
+    },
+    {
+      "id": "quant-network",
+      "symbol": "QNT",
+      "name": "Quant",
+      "chain": "ethereum",
+      "address": "0x4a220e6096b25eadb88358cb44068a3248254675",
+      "wrapped": false,
+      "volumeRank": 59,
+      "price": {
+        "usd": 117.01,
+        "change24hPct": 1.661,
+        "marketCapUsd": 1703210000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0x4a220e6096b25eadb88358cb44068a3248254675",
+            "balanceTokens": 9550000,
+            "sharePctOfSupply": 39,
+            "walletClass": "contract",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x826678ad6b1aaa5e1f20e079333d9b66ab22d78b",
+            "balanceTokens": 600000,
+            "sharePctOfSupply": 2.45,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0x48e9af81fb93d144ad4683fcf219974c8304a170",
+            "balanceTokens": 599999,
+            "sharePctOfSupply": 2.45,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x7513ae7e87290094b17b35e26cdb537170634c57",
+            "balanceTokens": 454798.26,
+            "sharePctOfSupply": 1.86,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+            "balanceTokens": 336131.23,
+            "sharePctOfSupply": 1.37,
+            "label": "Exchange-style wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0xf3516fb9d0c114a38033e1252851447dc669e930",
+            "balanceTokens": 281277.94,
+            "sharePctOfSupply": 1.15,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0x33d13254497f486867608c9bec8fd97c2836ffdd",
+            "balanceTokens": 280797.96,
+            "sharePctOfSupply": 1.15,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0xaf99cc3b1786736a7acab781fa771e7c9c43f4e1",
+            "balanceTokens": 280401.21,
+            "sharePctOfSupply": 1.15,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x9ed7f474cf149ba8b8c86ab3c2b8d533211494fe",
+            "balanceTokens": 265089.15,
+            "sharePctOfSupply": 1.08,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0x94e11ec19e399df87e701b4ce095a06f63823e38",
+            "balanceTokens": 255675.24,
+            "sharePctOfSupply": 1.04,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 193910,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 52.7,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed last week",
+        "asOf": "Retrieved 2026-12-25 · page indexed last week",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/ethereum/token/0x4a220e6096b25eadb88358cb44068a3248254675",
+        "storeTop10": 28.39
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "QNT is associated with Quant’s Overledger software, which connects applications to different distributed ledgers.",
+        "whereItCameFrom": "Access to the software and ownership of its Ethereum token are distinct.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/quant-network"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 52.7% of this token’s supply on this network."
+    },
+    {
+      "id": "towns",
+      "symbol": "TOWNS",
+      "name": "Towns",
+      "chain": "bnb",
+      "address": "0x00000000bca93b25a6694ca3d2109d545988b13b",
+      "wrapped": false,
+      "volumeRank": 60,
+      "price": {
+        "usd": 0.00070913,
+        "change24hPct": 32.96,
+        "marketCapUsd": 1495810,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 2365,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 95.97,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "Towns is a messaging network where communities set rules for membership. TOWNS helps coordinate the network.",
+        "whereItCameFrom": "Community spaces use on-chain rules to decide which accounts can join or participate.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://docs.towns.com/introduction"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 95.97% of this token’s supply on this network."
+    },
+    {
+      "id": "ethena-usde",
+      "symbol": "USDE",
+      "name": "Ethena USDe",
+      "chain": "ethereum",
+      "address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+      "wrapped": false,
+      "volumeRank": 61,
+      "price": {
+        "usd": 0.999388,
+        "change24hPct": 0.02771,
+        "marketCapUsd": 4806770000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 48725,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 95.9,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "USDe is Ethena’s synthetic dollar. The protocol pairs collateral with offsetting derivatives positions.",
+        "whereItCameFrom": "Funding costs and the venues holding collateral affect how the system works. ENA is the separate governance token.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/ethena-usde"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 95.9% of this token’s supply on this network."
+    },
+    {
+      "id": "genlayer",
+      "symbol": "GEN",
+      "name": "GenLayer",
+      "chain": "base",
+      "address": "0xdcdd3a0425770fea7f4d90fd8810e08fde6b2ca9",
+      "wrapped": false,
+      "volumeRank": 62,
+      "price": {
+        "usd": 0.03196481,
+        "change24hPct": -7.662,
+        "marketCapUsd": 21520000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 1350,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 87.58,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "GEN pays for computation on GenLayer. Validators and delegators stake it to participate in the network.",
+        "whereItCameFrom": "GenLayer’s contracts can evaluate tasks that involve natural language. The token was initially minted on Ethereum.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://docs.genlayer.com/gen-token"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 87.58% of this token’s supply on this network."
+    },
+    {
+      "id": "lighter",
+      "symbol": "LIT",
+      "name": "Lighter",
+      "chain": "ethereum",
+      "address": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+      "wrapped": false,
+      "volumeRank": 63,
+      "price": {
+        "usd": 2.28,
+        "change24hPct": 1.546,
+        "marketCapUsd": 569622000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xe554dcb002e4f3546d67e6deed84323eed989d62",
+            "balanceTokens": 232000000,
+            "sharePctOfSupply": 23.18,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
+            "balanceTokens": 135000000,
+            "sharePctOfSupply": 13.47,
+            "label": "Lighter",
+            "walletClass": "entity",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0xa9f5beb22c396ab05552fce0fe8b4335875e44e8",
+            "balanceTokens": 58900000,
+            "sharePctOfSupply": 5.89,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x47fa2aaa7acd628a1e72683cdb3c4d7fc9fab2d6",
+            "balanceTokens": 51200000,
+            "sharePctOfSupply": 5.12,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0xe5fd7437d0ee86b4789a9f489ed0670b0966fa59",
+            "balanceTokens": 42400000,
+            "sharePctOfSupply": 4.24,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0xb3058a7f08df0e252bfc012ec44314ee827019e4",
+            "balanceTokens": 36100000,
+            "sharePctOfSupply": 3.61,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0x1aab61267a3b58af8102dc9f58e0abb18e24b04c",
+            "balanceTokens": 23400000,
+            "sharePctOfSupply": 2.34,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x72b23aebbd4abfc1cea755686710e74c93696fae",
+            "balanceTokens": 18300000,
+            "sharePctOfSupply": 1.83,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x000000000000000000000000000000000000dead",
+            "balanceTokens": 18100000,
+            "sharePctOfSupply": 1.81,
+            "label": "Burn address",
+            "walletClass": "burn",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0xcb8e76416f4a2511a6d01e879c48c92b4acfaa17",
+            "balanceTokens": 10200000,
+            "sharePctOfSupply": 1.02,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 13658,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 62.51,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed last week",
+        "asOf": "Retrieved 2026-12-25 · page indexed last week",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/ethereum/token/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+        "storeTop10": 62.61
+      },
+      "keyPlayerWallets": [
+        "multi-token-rotator"
+      ],
+      "story": {
+        "whatItDoes": "LIT is the token of Lighter, an exchange that uses proofs to verify trading and settlement.",
+        "whereItCameFrom": "The exchange’s order book tracks positions separately from LIT balances on Ethereum.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/lighter"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 62.51% of this token’s supply on this network."
+    },
+    {
+      "id": "venice-token",
+      "symbol": "VVV",
+      "name": "Venice Token",
+      "chain": "base",
+      "address": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf",
+      "wrapped": false,
+      "volumeRank": 65,
+      "price": {
+        "usd": 29.68,
+        "change24hPct": 1.783,
+        "marketCapUsd": 1474960000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 163362,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 89.51,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "VVV belongs to Venice, a service that provides access to AI models. Staked tokens can be used to allocate computing capacity.",
+        "whereItCameFrom": "The Base token and the app’s usage credits serve different purposes.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/venice-token"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 89.51% of this token’s supply on this network."
+    },
+    {
+      "id": "chiliz",
+      "symbol": "CHZ",
+      "name": "Chiliz",
+      "chain": "base",
+      "address": "0x70c8392de9b39a1e48d12a70af6ff4be25d6d0a2",
+      "wrapped": false,
+      "volumeRank": 70,
+      "price": {
+        "usd": 0.00621452,
+        "change24hPct": -0.4388,
+        "marketCapUsd": 66326800,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 1516,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 93.92,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "CHZ powers transactions on Chiliz Chain, a network used for sports fan tokens.",
+        "whereItCameFrom": "A club’s fan token can have its own voting features. Holding CHZ alone does not grant those rights.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/chiliz"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 93.92% of this token’s supply on this network."
+    },
+    {
+      "id": "shiba-inu",
+      "symbol": "SHIB",
+      "name": "Shiba Inu",
+      "chain": "ethereum",
+      "address": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+      "wrapped": false,
+      "volumeRank": 71,
+      "price": {
+        "usd": 0.00000316,
+        "change24hPct": 1.998,
+        "marketCapUsd": 1862100000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xdead000000000000000042069420694206942069",
+            "balanceTokens": 410000000000000,
+            "sharePctOfSupply": 40.75,
+            "label": "Burn address",
+            "walletClass": "burn",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x02e2201576fbbefb52812f2ee7f08eb4774b481e",
+            "balanceTokens": 63900000000000,
+            "sharePctOfSupply": 6.35,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0x40b38765696e3d5d8d9d834d8aad4bb6e418e489",
+            "balanceTokens": 39300000000000,
+            "sharePctOfSupply": 3.9,
+            "label": "Robinhood: Cold Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+            "balanceTokens": 34100000000000,
+            "sharePctOfSupply": 3.38,
+            "label": "Exchange-style wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0xa023f08c70a23abc7edfc5b6b5e171d78dfc947e",
+            "balanceTokens": 27000000000000,
+            "sharePctOfSupply": 2.68,
+            "label": "Crypto COM Exchange: Hot Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0x1d48963dd8fada6ab5c2c7b92eba81ecc5030270",
+            "balanceTokens": 17700000000000,
+            "sharePctOfSupply": 1.76,
+            "label": "Exchange-style wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0xa7060aece919e4b7d9928b8418a9d30731471fa9",
+            "balanceTokens": 16700000000000,
+            "sharePctOfSupply": 1.66,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x47ac0fb4f2d84898e4d9e7b4dab3c24507a6d503",
+            "balanceTokens": 9240000000000,
+            "sharePctOfSupply": 0.92,
+            "walletClass": "unclassified",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x611f7bf868a6212f871e89f7e44684045ddfb09d",
+            "balanceTokens": 7530000000000,
+            "sharePctOfSupply": 0.75,
+            "label": "OKX: Cold Wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0xf977814e90da44bfa03b6295a0616a897441acec",
+            "balanceTokens": 7460000000000,
+            "sharePctOfSupply": 0.74,
+            "label": "Binance cold wallet",
+            "walletClass": "exchange",
+            "source": "Bitquery",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 1709781,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 62.89,
+        "shareSource": "Bitquery",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed last week",
+        "asOf": "Retrieved 2026-12-25 · page indexed last week",
+        "source": "Bitquery",
+        "sourceUrl": "https://explorer.bitquery.io/ethereum/token/0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+        "storeTop10": 64.26
+      },
+      "keyPlayerWallets": [
+        "multi-token-rotator"
+      ],
+      "story": {
+        "whatItDoes": "SHIB is an Ethereum community token built around a dog meme. Its ecosystem later expanded to include Shibarium.",
+        "whereItCameFrom": "Transfers to a burn address can leave a large balance visible on the holder list.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/shiba-inu"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 62.89% of this token’s supply on this network."
+    },
+    {
+      "id": "aero",
+      "symbol": "AERO",
+      "name": "Aero",
+      "chain": "base",
+      "address": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+      "wrapped": false,
+      "volumeRank": 72,
+      "price": {
+        "usd": 0.373241,
+        "change24hPct": -1.243,
+        "marketCapUsd": 296634000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 22639,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 78.44,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "AERO is the token listed for Aero’s trading pools on Base. Liquidity providers place assets in pools for others to swap.",
+        "whereItCameFrom": "Several assets share the AERO ticker. This entry follows the Base contract ending in a4ee.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/aero"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 78.44% of this token’s supply on this network."
+    },
+    {
+      "id": "polygon-ecosystem-token",
+      "symbol": "POL",
+      "name": "POL (ex-MATIC)",
+      "chain": "ethereum",
+      "address": "0x455e53cbb86018ac2b8092fdcd39d8444affc3f6",
+      "wrapped": false,
+      "volumeRank": 74,
+      "price": {
+        "usd": 0.055769,
+        "change24hPct": 3.36,
+        "marketCapUsd": 590392000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0x5e3Ef299fDDf15eAa0432E6e66473ace8c13D908",
+            "balanceTokens": 3923878236,
+            "sharePctOfSupply": 36.43,
+            "label": "Polygon (Matic): PoS Staking Contract",
+            "walletClass": "contract",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x401F6c983eA34274ec46f84D70b31C151321188b",
+            "balanceTokens": 3086764073,
+            "sharePctOfSupply": 28.66,
+            "label": "Polygon (Matic): Plasma Bridge",
+            "walletClass": "contract",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0xF977814e90dA44bFA03b6295A0616a897441aceC",
+            "balanceTokens": 425438465,
+            "sharePctOfSupply": 3.95,
+            "label": "Binance cold wallet",
+            "walletClass": "exchange",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x29e7DF7b6A1B2b07b731457f499E1696c60E2C4e",
+            "balanceTokens": 359437284,
+            "sharePctOfSupply": 3.34,
+            "label": "Polygon: POL Migrator",
+            "walletClass": "contract",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0x4c569c1e541A19132AC893748E0ad54C7c989FF4",
+            "balanceTokens": 174924804,
+            "sharePctOfSupply": 1.62,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0x57F1aD8d95Ebd0aB51e7Ab131D2faB89a15De3B1",
+            "balanceTokens": 144118355,
+            "sharePctOfSupply": 1.34,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0x0ba98B0067778eD0Da2093c1F1600D4D17cCBf01",
+            "balanceTokens": 121650031,
+            "sharePctOfSupply": 1.13,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x58a3cABaC2D8a807b73a44D26526B1ea7b7B6938",
+            "balanceTokens": 113240008,
+            "sharePctOfSupply": 1.05,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0x8be2b97333eBCC6af2441e4018961FF39D63e883",
+            "balanceTokens": 111703826,
+            "sharePctOfSupply": 1.04,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0x5a52E96BAcdaBb82fd05763E25335261B270Efcb",
+            "balanceTokens": 104701192,
+            "sharePctOfSupply": 0.97,
+            "label": "Exchange-style wallet",
+            "walletClass": "exchange",
+            "source": "CoinCarp",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 111590,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 79.53,
+        "shareSource": "CoinCarp",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed 2 days earlier",
+        "asOf": "Retrieved 2026-12-25 · page indexed 2 days earlier",
+        "source": "CoinCarp",
+        "sourceUrl": "https://www.coincarp.com/currencies/polygon-ecosystem-token/richlist/",
+        "storeTop10": 79.51
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "POL pays for transactions and supports staking on Polygon PoS.",
+        "whereItCameFrom": "The transition from MATIC introduced POL. A migration contract can hold tokens for many participants.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/polygon-ecosystem-token"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 79.53% of this token’s supply on this network."
+    },
+    {
+      "id": "paypal-usd",
+      "symbol": "PYUSD",
+      "name": "PayPal USD",
+      "chain": "ethereum",
+      "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+      "wrapped": false,
+      "volumeRank": 75,
+      "price": {
+        "usd": 0.999831,
+        "change24hPct": -0.02216,
+        "marketCapUsd": 2436860000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "read",
+        "topHolders": [
+          {
+            "rank": 1,
+            "address": "0xAFBb1a7E9ddEf38D9bC4A220E702B18DAcaa2a62",
+            "balanceTokens": 573992504,
+            "sharePctOfSupply": 36.47,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 2,
+            "address": "0x2fb074FA59c9294c71246825C1c9A0c7782d41a4",
+            "balanceTokens": 365480195,
+            "sharePctOfSupply": 23.22,
+            "label": "Paxos 7",
+            "walletClass": "entity",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 3,
+            "address": "0xffBc24d96F9b08789b3b80562C0cE86F22D03C61",
+            "balanceTokens": 78296285,
+            "sharePctOfSupply": 4.97,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 4,
+            "address": "0x779224df1c756b4EDD899854F32a53E8c2B2ce5d",
+            "balanceTokens": 70079331,
+            "sharePctOfSupply": 4.45,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 5,
+            "address": "0xb576765fB15505433aF24FEe2c0325895C559FB2",
+            "balanceTokens": 68548458,
+            "sharePctOfSupply": 4.36,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 6,
+            "address": "0x20416463d7042cEc1C4Cec0e66f53d96EF88DeB9",
+            "balanceTokens": 60000000,
+            "sharePctOfSupply": 3.81,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 7,
+            "address": "0x000000000004444c5dc75cB358380D2e3dE08A90",
+            "balanceTokens": 59226521,
+            "sharePctOfSupply": 3.76,
+            "label": "Uniswap V4: Pool Manager",
+            "walletClass": "contract",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 8,
+            "address": "0x95839aF28d977739c6456b19c780Da3B77BA9831",
+            "balanceTokens": 56089309,
+            "sharePctOfSupply": 3.56,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 9,
+            "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+            "balanceTokens": 42095286,
+            "sharePctOfSupply": 2.67,
+            "label": "Morpho: Morpho Blue",
+            "walletClass": "contract",
+            "source": "CoinCarp",
+            "approx": true
+          },
+          {
+            "rank": 10,
+            "address": "0x8D0be82e1ea979898285BE2e97C8F3F82f2bB979",
+            "balanceTokens": 41299999,
+            "sharePctOfSupply": 2.62,
+            "walletClass": "unclassified",
+            "source": "CoinCarp",
+            "approx": true
+          }
+        ],
+        "links": [],
+        "count": 121204,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 89.89,
+        "shareSource": "CoinCarp",
+        "shareAsOf": "Retrieved 2026-12-25 · page indexed 4 days earlier",
+        "asOf": "Retrieved 2026-12-25 · page indexed 4 days earlier",
+        "source": "CoinCarp",
+        "sourceUrl": "https://www.coincarp.com/currencies/paypal-usd/richlist/",
+        "storeTop10": 92.16
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "PYUSD is a dollar token issued by Paxos for PayPal. It can move between supported payment accounts and wallets.",
+        "whereItCameFrom": "A balance inside a payment service may share an on-chain address with many other customers.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/paypal-usd"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 89.89% of this token’s supply on this network."
+    },
+    {
+      "id": "layerzero",
+      "symbol": "ZRO",
+      "name": "LayerZero",
+      "chain": "base",
+      "address": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "wrapped": false,
+      "volumeRank": 76,
+      "price": {
+        "usd": 0.608433,
+        "change24hPct": -1.581,
+        "marketCapUsd": 398777000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 443696,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 46.71,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "ZRO is the token of LayerZero, a protocol for passing messages between applications on different networks.",
+        "whereItCameFrom": "Each application chooses how messages are verified. This holder snapshot covers Base only.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/layerzero"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 46.71% of this token’s supply on this network."
+    },
+    {
+      "id": "societe-generale-forge-eurcv",
+      "symbol": "EURCV",
+      "name": "EUR CoinVertible",
+      "chain": "ethereum",
+      "address": "0x5f7827fdeb7c20b443265fc2f40845b715385ff2",
+      "wrapped": false,
+      "volumeRank": 79,
+      "price": {
+        "usd": 1.066,
+        "change24hPct": -0.2978,
+        "marketCapUsd": 712482000,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 7396,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 98.86,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "EUR CoinVertible is a euro token issued by Societe Generale–FORGE. Institutions can use it for on-chain settlement.",
+        "whereItCameFrom": "The issuer sets access and redemption conditions. Transferring the token does not open a bank account.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/societe-generale-forge-eurcv"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 98.86% of this token’s supply on this network."
+    },
+    {
+      "id": "memecoin-2",
+      "symbol": "MEME",
+      "name": "Memecoin",
+      "chain": "ethereum",
+      "address": "0xb131f4a55907b10d1f0a50d8ab8fa09ec342cd74",
+      "wrapped": false,
+      "volumeRank": 80,
+      "price": {
+        "usd": 0.00036423,
+        "change24hPct": 2.017,
+        "marketCapUsd": 23886100,
+        "source": "Store",
+        "asOfUtc": "2026-12-23T16:23:46Z"
+      },
+      "holders": {
+        "state": "aggregate",
+        "topHolders": [],
+        "links": [],
+        "count": 709722,
+        "countSource": "Store",
+        "countAsOf": "2026-12-23",
+        "approx": false,
+        "top10SharePct": 63.23,
+        "shareSource": "Store",
+        "shareAsOf": "2026-12-23"
+      },
+      "keyPlayerWallets": [],
+      "story": {
+        "whatItDoes": "MEME is the token connected to Memeland, a community project from the team behind 9GAG.",
+        "whereItCameFrom": "The word memecoin also describes an entire category. The Ethereum contract identifies this specific asset.",
+        "asOf": "2026-12-25",
+        "keyDates": [],
+        "reference": "https://www.coingecko.com/en/coins/memecoin-2"
+      },
+      "xFeed": [],
+      "summary": "The ten largest addresses hold 63.23% of this token’s supply on this network."
+    }
+  ],
+  "wallets": [
+    {
+      "walletId": "ena-top1-dormant",
+      "address": "0xfa847c23ae9bd5407a64acb2678f584ba350a078",
+      "chain": "ethereum",
+      "archetype": "Long-dormant large holder",
+      "source": "real_onchain",
+      "sourceDetail": "Ethplorer public API (top holders, address info, address history), pulled Dec 25, 2026 ~9:30 AM MT",
+      "portfolio": [
+        {
+          "token": "ENA",
+          "name": "Ethena",
+          "chain": "ethereum",
+          "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+          "balance": 1231887037.76,
+          "usd": 157629999,
+          "sharePct": 100,
+          "change7dPct": null
+        }
+      ],
+      "route": "#/wallet/ethereum/0xfa847c23ae9bd5407a64acb2678f584ba350a078",
+      "hiddenSpamOrDustTokens": [],
+      "recentMoves": [
+        {
+          "atUtc": "2026-07-09T11:35:59Z",
+          "atMt": "Jul 9 5:35 AM MT",
+          "direction": "received",
+          "token": "ENA",
+          "amount": 1231886937.76,
+          "counterparty": "0x1dc55d87c4143cc1829989d7ff8d580549ac0901",
+          "txHash": "0xdd43ddde0c92fb68fe0149ec9a2f57b014600a72a9478f58d11b44f374ca98ca",
+          "explorer": "https://etherscan.io/tx/0xdd43ddde0c92fb68fe0149ec9a2f57b014600a72a9478f58d11b44f374ca98ca"
+        },
+        {
+          "atUtc": "2026-07-07T22:13:59Z",
+          "atMt": "Jul 7 4:13 PM MT",
+          "direction": "received",
+          "token": "ENA",
+          "amount": 100,
+          "counterparty": "0x1dc55d87c4143cc1829989d7ff8d580549ac0901",
+          "txHash": "0x8da5609a4b42e9b8bd973560290497054160b9e8505c73c0fec5d4e02baa8f36",
+          "explorer": "https://etherscan.io/tx/0x8da5609a4b42e9b8bd973560290497054160b9e8505c73c0fec5d4e02baa8f36"
+        }
+      ],
+      "newPositions7d": []
+    },
+    {
+      "walletId": "ena-holder3-trimmer",
+      "address": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "chain": "ethereum",
+      "archetype": "Large holder, mostly holding",
+      "source": "real_onchain",
+      "sourceDetail": "Ethplorer public API (top holders, address info, address history), pulled Dec 25, 2026 ~9:30 AM MT",
+      "portfolio": [
+        {
+          "token": "ENA",
+          "name": "Ethena",
+          "chain": "ethereum",
+          "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+          "balance": 1094980961.47,
+          "usd": 140111749,
+          "sharePct": 100,
+          "change7dPct": null
+        }
+      ],
+      "route": "#/wallet/ethereum/0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "hiddenSpamOrDustTokens": [
+        "ZIK",
+        "HEX",
+        "SEND",
+        "PEAK",
+        "密马.com",
+        "Ainance",
+        "AFK",
+        "⁪Ε‍Ν⁪Α⁣⁠",
+        "QAI",
+        "AIG",
+        "BlackGold"
+      ],
+      "recentMoves": [
+        {
+          "atUtc": "2026-12-21T21:20:11Z",
+          "atMt": "Dec 21 2:20 PM MT",
+          "direction": "sent",
+          "token": "ENA",
+          "amount": 10,
+          "counterparty": "0x99793ea7e665a0f61ca162fa96ca459971f0f0a1",
+          "txHash": "0x7c16e189e40d583baa1af0819a9e49e9e6b759222e12c291a9daf4a01c36cd51",
+          "explorer": "https://etherscan.io/tx/0x7c16e189e40d583baa1af0819a9e49e9e6b759222e12c291a9daf4a01c36cd51"
+        },
+        {
+          "atUtc": "2026-12-17T19:41:11Z",
+          "atMt": "Dec 17 12:41 PM MT",
+          "direction": "sent",
+          "token": "ENA",
+          "amount": 127604.17,
+          "counterparty": "0xf2acb2a9a6040435301108e5e917f6825005e037",
+          "txHash": "0xd7b21683178a13d954833b74cd1792457bc2f976e7074a340358ce174a9948be",
+          "explorer": "https://etherscan.io/tx/0xd7b21683178a13d954833b74cd1792457bc2f976e7074a340358ce174a9948be"
+        },
+        {
+          "atUtc": "2026-12-17T19:36:11Z",
+          "atMt": "Dec 17 12:36 PM MT",
+          "direction": "sent",
+          "token": "ENA",
+          "amount": 100,
+          "counterparty": "0x06f8e384ea9bcb2dca083073e63e43ff070c357c",
+          "txHash": "0x7ba96eccbe88fb43f2ac51fd7d9ca33a4a4f77fc13540924f7d7705aa27e9584",
+          "explorer": "https://etherscan.io/tx/0x7ba96eccbe88fb43f2ac51fd7d9ca33a4a4f77fc13540924f7d7705aa27e9584"
+        },
+        {
+          "atUtc": "2026-12-07T12:37:11Z",
+          "atMt": "Dec 7 5:37 AM MT",
+          "direction": "sent",
+          "token": "ENA",
+          "amount": 833333.33,
+          "counterparty": "0x026d8a3f1580b5902d2023f56884e72327c42baf",
+          "txHash": "0x873b7c0860bb215d27643d25f78261387e35d4d5b1557888392cebede8559c4e",
+          "explorer": "https://etherscan.io/tx/0x873b7c0860bb215d27643d25f78261387e35d4d5b1557888392cebede8559c4e"
+        },
+        {
+          "atUtc": "2026-12-07T12:30:59Z",
+          "atMt": "Dec 7 5:30 AM MT",
+          "direction": "sent",
+          "token": "ENA",
+          "amount": 390625,
+          "counterparty": "0xd09338f2039743094bb1d606260086727a8d31e3",
+          "txHash": "0x84346016b725eb0f51dd2079fd18e2939a342e3f2d1546919abc180a55c4ce43",
+          "explorer": "https://etherscan.io/tx/0x84346016b725eb0f51dd2079fd18e2939a342e3f2d1546919abc180a55c4ce43"
+        },
+        {
+          "atUtc": "2026-12-07T12:24:11Z",
+          "atMt": "Dec 7 5:24 AM MT",
+          "direction": "sent",
+          "token": "ENA",
+          "amount": 250000,
+          "counterparty": "0x51ec5c0916323e39edd1d3a6f5aa3ddd620af65e",
+          "txHash": "0xa1cde0ab7cb58bbac8adb8bd5c9955f4a0541bf63a6410ab112aace435c12afd",
+          "explorer": "https://etherscan.io/tx/0xa1cde0ab7cb58bbac8adb8bd5c9955f4a0541bf63a6410ab112aace435c12afd"
+        },
+        {
+          "atUtc": "2026-12-07T12:18:23Z",
+          "atMt": "Dec 7 5:18 AM MT",
+          "direction": "sent",
+          "token": "ENA",
+          "amount": 608062.7,
+          "counterparty": "0x5dcd439dfae86167fe7f254fb43f745770e0f9aa",
+          "txHash": "0xb271b522fb3c52b0290afa121f6bf4f0d19a77609bf48acb5e8bc42db2fb5d5e",
+          "explorer": "https://etherscan.io/tx/0xb271b522fb3c52b0290afa121f6bf4f0d19a77609bf48acb5e8bc42db2fb5d5e"
+        },
+        {
+          "atUtc": "2026-12-07T12:13:11Z",
+          "atMt": "Dec 7 5:13 AM MT",
+          "direction": "sent",
+          "token": "ENA",
+          "amount": 954421.21,
+          "counterparty": "0x4b93279452c24a7cba3fd0f308f6086abe0a30db",
+          "txHash": "0xc96c8f22c63d8fc8b445042b395397873f5980ed561dc1d1ec7d0526e8af9411",
+          "explorer": "https://etherscan.io/tx/0xc96c8f22c63d8fc8b445042b395397873f5980ed561dc1d1ec7d0526e8af9411"
+        },
+        {
+          "atUtc": "2026-12-07T12:08:11Z",
+          "atMt": "Dec 7 5:08 AM MT",
+          "direction": "sent",
+          "token": "ENA",
+          "amount": 20312.5,
+          "counterparty": "0x582739e5ef3ae0faaee557260a55308b63908d43",
+          "txHash": "0x6c9f2c07a6a13706cc2ef0c95dd3cb877457b838e9f5f244385b156b7ac1edc2",
+          "explorer": "https://etherscan.io/tx/0x6c9f2c07a6a13706cc2ef0c95dd3cb877457b838e9f5f244385b156b7ac1edc2"
+        },
+        {
+          "atUtc": "2026-12-07T12:03:11Z",
+          "atMt": "Dec 7 5:03 AM MT",
+          "direction": "sent",
+          "token": "ENA",
+          "amount": 468750,
+          "counterparty": "0x0a00710245937986c45ac7fe4cc893c36fbe4559",
+          "txHash": "0x1815a44e110a81239498b1df746c4262f06421f6e7ddc0771dfec123d899ad97",
+          "explorer": "https://etherscan.io/tx/0x1815a44e110a81239498b1df746c4262f06421f6e7ddc0771dfec123d899ad97"
+        }
+      ],
+      "newPositions7d": []
+    },
+    {
+      "walletId": "ondo-accumulator",
+      "address": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "chain": "ethereum",
+      "archetype": "Steady accumulator",
+      "source": "real_onchain",
+      "sourceDetail": "Ethplorer public API (top holders, address info, address history), pulled Dec 25, 2026 ~9:30 AM MT",
+      "portfolio": [
+        {
+          "token": "ONDO",
+          "name": "Ondo Finance",
+          "chain": "ethereum",
+          "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+          "balance": 90824571.83,
+          "usd": 14275027,
+          "sharePct": 100,
+          "change7dPct": null
+        }
+      ],
+      "route": "#/wallet/ethereum/0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "hiddenSpamOrDustTokens": [
+        "PUPPIES",
+        "TOWN"
+      ],
+      "recentMoves": [
+        {
+          "atUtc": "2026-12-23T17:38:47Z",
+          "atMt": "Dec 23 10:38 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 9668188.95,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0x6ca87e00489ae9e790757d46c62ee2dd81661c39534a1de85dcf179b3b344a6e",
+          "explorer": "https://etherscan.io/tx/0x6ca87e00489ae9e790757d46c62ee2dd81661c39534a1de85dcf179b3b344a6e"
+        },
+        {
+          "atUtc": "2026-12-23T08:32:11Z",
+          "atMt": "Dec 23 1:32 AM MT",
+          "direction": "sent",
+          "token": "ONDO",
+          "amount": 1600000,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0xaceba4eb8d37b5ad5cfe9984883cb6af08fe25b031cffbc8aa7d1b8104b25646",
+          "explorer": "https://etherscan.io/tx/0xaceba4eb8d37b5ad5cfe9984883cb6af08fe25b031cffbc8aa7d1b8104b25646"
+        },
+        {
+          "atUtc": "2026-12-22T17:39:11Z",
+          "atMt": "Dec 22 10:39 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 3056077.91,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0xfb27bcfd70189d8d790ed4f4479a173a939914eb667b586e668e1c932bdf6d93",
+          "explorer": "https://etherscan.io/tx/0xfb27bcfd70189d8d790ed4f4479a173a939914eb667b586e668e1c932bdf6d93"
+        },
+        {
+          "atUtc": "2026-12-21T17:38:23Z",
+          "atMt": "Dec 21 10:38 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 2585974.25,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0x02bd048bc1bf3ddd6cd7b1968d4b67f0bebec23b17e75bbde7ebc08427b65c9e",
+          "explorer": "https://etherscan.io/tx/0x02bd048bc1bf3ddd6cd7b1968d4b67f0bebec23b17e75bbde7ebc08427b65c9e"
+        },
+        {
+          "atUtc": "2026-12-21T15:53:11Z",
+          "atMt": "Dec 21 8:53 AM MT",
+          "direction": "sent",
+          "token": "ONDO",
+          "amount": 1400000,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0x3f9ebf19cc57e3288bed59c8641ed4b7074bfc0216d3d7abfebd7e735bcb1352",
+          "explorer": "https://etherscan.io/tx/0x3f9ebf19cc57e3288bed59c8641ed4b7074bfc0216d3d7abfebd7e735bcb1352"
+        },
+        {
+          "atUtc": "2026-12-21T14:52:11Z",
+          "atMt": "Dec 21 7:52 AM MT",
+          "direction": "sent",
+          "token": "ONDO",
+          "amount": 1800000,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0x9fe6d95a9835dbda2e9cff94d07ca34c7ff52f3022eb45079a3faf8c0d87c91c",
+          "explorer": "https://etherscan.io/tx/0x9fe6d95a9835dbda2e9cff94d07ca34c7ff52f3022eb45079a3faf8c0d87c91c"
+        },
+        {
+          "atUtc": "2026-12-21T11:08:11Z",
+          "atMt": "Dec 21 4:08 AM MT",
+          "direction": "sent",
+          "token": "ONDO",
+          "amount": 1700000,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0x19bff0d5ca007667e26b0a276407456c05cad8888b8109ae95f261863d193d80",
+          "explorer": "https://etherscan.io/tx/0x19bff0d5ca007667e26b0a276407456c05cad8888b8109ae95f261863d193d80"
+        },
+        {
+          "atUtc": "2026-12-21T09:04:11Z",
+          "atMt": "Dec 21 2:04 AM MT",
+          "direction": "sent",
+          "token": "ONDO",
+          "amount": 550000,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0x47f8a9ea28df5f17fb42ad917425797a456be4c9f5ce4443fa6dd6809b9fc5ad",
+          "explorer": "https://etherscan.io/tx/0x47f8a9ea28df5f17fb42ad917425797a456be4c9f5ce4443fa6dd6809b9fc5ad"
+        },
+        {
+          "atUtc": "2026-12-10T09:20:23Z",
+          "atMt": "Dec 10 2:20 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 1950569.49,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0xfc8ecbe1bb9a490fd6306a3d71fb212a7318472009cff5940d1869eb9572e74c",
+          "explorer": "https://etherscan.io/tx/0xfc8ecbe1bb9a490fd6306a3d71fb212a7318472009cff5940d1869eb9572e74c"
+        },
+        {
+          "atUtc": "2026-12-08T18:50:11Z",
+          "atMt": "Dec 8 11:50 AM MT",
+          "direction": "sent",
+          "token": "ONDO",
+          "amount": 600000,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0x4808e69edd8d5916c8ce28ef21b334d804ee468e2ac245535de2bc207c0ce7f3",
+          "explorer": "https://etherscan.io/tx/0x4808e69edd8d5916c8ce28ef21b334d804ee468e2ac245535de2bc207c0ce7f3"
+        },
+        {
+          "atUtc": "2026-12-06T15:15:59Z",
+          "atMt": "Dec 6 8:15 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 1384760.87,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0x3f39c75520b239065fecef8d530e1ff0aad1335961a006ac0c6010813f02a028",
+          "explorer": "https://etherscan.io/tx/0x3f39c75520b239065fecef8d530e1ff0aad1335961a006ac0c6010813f02a028"
+        },
+        {
+          "atUtc": "2026-12-05T15:15:59Z",
+          "atMt": "Dec 5 8:15 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 1829106.71,
+          "counterparty": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+          "txHash": "0x23eb1e6a9822a24381f6f3c714d036201fbea0a4e1673d84b61991e3bddc282a",
+          "explorer": "https://etherscan.io/tx/0x23eb1e6a9822a24381f6f3c714d036201fbea0a4e1673d84b61991e3bddc282a"
+        }
+      ],
+      "newPositions7d": []
+    },
+    {
+      "walletId": "multi-token-rotator",
+      "address": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "chain": "ethereum",
+      "archetype": "Multi-token fund-style wallet",
+      "source": "real_onchain",
+      "sourceDetail": "Ethplorer public API (top holders, address info, address history), pulled Dec 25, 2026 ~9:30 AM MT",
+      "portfolio": [
+        {
+          "token": "CAP",
+          "name": "Cap",
+          "chain": "ethereum",
+          "contract": "0x99991c6aabba5a096f24f250b73580f5179b9999",
+          "balance": 232999990,
+          "usd": 24300325,
+          "sharePct": 24.5,
+          "change7dPct": null
+        },
+        {
+          "token": "SENT",
+          "name": "Sentient",
+          "chain": "ethereum",
+          "contract": "0x56a3ba04e95d34268a19b2a4474dc979babdaf76",
+          "balance": 662999900,
+          "usd": 18170596,
+          "sharePct": 18.3,
+          "change7dPct": null
+        },
+        {
+          "token": "LIT",
+          "name": "Lighter",
+          "chain": "ethereum",
+          "contract": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+          "balance": 5940001,
+          "usd": 14491303,
+          "sharePct": 14.6,
+          "change7dPct": null
+        },
+        {
+          "token": "ONDO",
+          "name": "Ondo Finance",
+          "chain": "ethereum",
+          "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+          "balance": 89507221.76,
+          "usd": 14067978,
+          "sharePct": 14.2,
+          "change7dPct": null
+        },
+        {
+          "token": "ZRO",
+          "name": "LayerZero",
+          "chain": "ethereum",
+          "contract": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+          "balance": 10953338.84,
+          "usd": 6842164,
+          "sharePct": 6.9,
+          "change7dPct": null
+        },
+        {
+          "token": "ENA",
+          "name": "Ethena",
+          "chain": "ethereum",
+          "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+          "balance": 52000002,
+          "usd": 6655795,
+          "sharePct": 6.7,
+          "change7dPct": null
+        },
+        {
+          "token": "SHIB",
+          "name": "Shiba Inu",
+          "chain": "ethereum",
+          "contract": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+          "balance": 1461262808836.94,
+          "usd": 4674786,
+          "sharePct": 4.7,
+          "change7dPct": null
+        },
+        {
+          "token": "FET",
+          "name": "Fetch.ai",
+          "chain": "ethereum",
+          "contract": "0xaea46a60368a7bd060eec7df8cba43b7ef41ad85",
+          "balance": 35308165.58,
+          "usd": 2817097,
+          "sharePct": 2.8,
+          "change7dPct": null
+        },
+        {
+          "token": "EDGE",
+          "name": "edgeX",
+          "chain": "ethereum",
+          "contract": "0xb0076de78dc50581770bba1d211ddc0ad4f2a241",
+          "balance": 9999990,
+          "usd": 2281625,
+          "sharePct": 2.3,
+          "change7dPct": null
+        },
+        {
+          "token": "APEX",
+          "name": "ApeX Token",
+          "chain": "ethereum",
+          "contract": "0x52a8845df664d76c69d2eea607cd793565af42b8",
+          "balance": 15000000,
+          "usd": 1887638,
+          "sharePct": 1.9,
+          "change7dPct": null
+        },
+        {
+          "token": "BEAM",
+          "name": "Beam",
+          "chain": "ethereum",
+          "contract": "0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce",
+          "balance": 500000000,
+          "usd": 1649721,
+          "sharePct": 1.7,
+          "change7dPct": null
+        },
+        {
+          "token": "SKY",
+          "name": "Sky",
+          "chain": "ethereum",
+          "contract": "0x56072c95faa701256059aa122697b133aded9279",
+          "balance": 32500000,
+          "usd": 1419952,
+          "sharePct": 1.4,
+          "change7dPct": null
+        }
+      ],
+      "route": "#/wallet/ethereum/0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "hiddenSpamOrDustTokens": [],
+      "recentMoves": [
+        {
+          "atUtc": "2026-12-25T15:45:47Z",
+          "atMt": "Dec 25 8:45 AM MT",
+          "direction": "received",
+          "token": "SKY",
+          "amount": 4500000,
+          "counterparty": "0x260b364fe0d3d37e6fd3cda0fa50926a06c54cea",
+          "txHash": "0xf11e9872c6a4dabcf4d5785b2612fdfb4a548f12a2427200c1fc524f471b4010",
+          "explorer": "https://etherscan.io/tx/0xf11e9872c6a4dabcf4d5785b2612fdfb4a548f12a2427200c1fc524f471b4010"
+        },
+        {
+          "atUtc": "2026-12-25T15:27:59Z",
+          "atMt": "Dec 25 8:27 AM MT",
+          "direction": "received",
+          "token": "LIT",
+          "amount": 400000,
+          "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+          "txHash": "0x7af4081a719457919a6a0964515de47ef68aebd2906fcd9a961dc3a67c0a567d",
+          "explorer": "https://etherscan.io/tx/0x7af4081a719457919a6a0964515de47ef68aebd2906fcd9a961dc3a67c0a567d"
+        },
+        {
+          "atUtc": "2026-12-25T15:27:11Z",
+          "atMt": "Dec 25 8:27 AM MT",
+          "direction": "received",
+          "token": "FET",
+          "amount": 8000000,
+          "counterparty": "0x187c9fbf5bd0f266883c03f320260c407c7b4100",
+          "txHash": "0x1d53ffcbd1da9efd65a6f58cb773637ea210b9e07d34b21cc70c6aaaa16d0eb8",
+          "explorer": "https://etherscan.io/tx/0x1d53ffcbd1da9efd65a6f58cb773637ea210b9e07d34b21cc70c6aaaa16d0eb8"
+        },
+        {
+          "atUtc": "2026-12-25T15:06:47Z",
+          "atMt": "Dec 25 8:06 AM MT",
+          "direction": "received",
+          "token": "SENT",
+          "amount": 15000000,
+          "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+          "txHash": "0xd11bbc2fd5d5b61898a92b66a7bf904a9e446e1ba9dcb77dbff1d9e8a9cf35ae",
+          "explorer": "https://etherscan.io/tx/0xd11bbc2fd5d5b61898a92b66a7bf904a9e446e1ba9dcb77dbff1d9e8a9cf35ae"
+        },
+        {
+          "atUtc": "2026-12-25T15:06:35Z",
+          "atMt": "Dec 25 8:06 AM MT",
+          "direction": "received",
+          "token": "CAP",
+          "amount": 8000000,
+          "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+          "txHash": "0x77fc95fd681535a9e9bace1a1d5c704b33d93cb0fc70f587caa367195797b08d",
+          "explorer": "https://etherscan.io/tx/0x77fc95fd681535a9e9bace1a1d5c704b33d93cb0fc70f587caa367195797b08d"
+        },
+        {
+          "atUtc": "2026-12-25T15:06:11Z",
+          "atMt": "Dec 25 8:06 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 20000000,
+          "counterparty": "0xefef30bd1cca520619306c95091ab18473febc5c",
+          "txHash": "0x74b3bc2c030b2439b647395a8ae72f2138ec14de8013be5195c7027f2f71896d",
+          "explorer": "https://etherscan.io/tx/0x74b3bc2c030b2439b647395a8ae72f2138ec14de8013be5195c7027f2f71896d"
+        },
+        {
+          "atUtc": "2026-12-25T14:28:11Z",
+          "atMt": "Dec 25 7:28 AM MT",
+          "direction": "received",
+          "token": "CAP",
+          "amount": 40000000,
+          "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+          "txHash": "0x530ec7e5df1127290ea32504216a99f8ef688fa477d2fba72d2da5ef22ea3601",
+          "explorer": "https://etherscan.io/tx/0x530ec7e5df1127290ea32504216a99f8ef688fa477d2fba72d2da5ef22ea3601"
+        },
+        {
+          "atUtc": "2026-12-22T17:30:23Z",
+          "atMt": "Dec 22 10:30 AM MT",
+          "direction": "received",
+          "token": "CAP",
+          "amount": 25000000,
+          "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+          "txHash": "0x3d7f2fd90da96201e8bb69f0015c9e478d9029116b01b324a79f1ba651dae2ac",
+          "explorer": "https://etherscan.io/tx/0x3d7f2fd90da96201e8bb69f0015c9e478d9029116b01b324a79f1ba651dae2ac"
+        },
+        {
+          "atUtc": "2026-12-22T00:51:47Z",
+          "atMt": "Dec 21 5:51 PM MT",
+          "direction": "sent",
+          "token": "ONDO",
+          "amount": 2500000,
+          "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+          "txHash": "0x2b4c00feae73eebb8476ebd23496443a7375046353b4058d09ef97927031ca64",
+          "explorer": "https://etherscan.io/tx/0x2b4c00feae73eebb8476ebd23496443a7375046353b4058d09ef97927031ca64"
+        },
+        {
+          "atUtc": "2026-12-21T14:16:47Z",
+          "atMt": "Dec 21 7:16 AM MT",
+          "direction": "sent",
+          "token": "FET",
+          "amount": 5500000,
+          "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+          "txHash": "0xc93b918908048a4114f3a5e7080b918fcffe0d38471d2bda72296ce268abaf33",
+          "explorer": "https://etherscan.io/tx/0xc93b918908048a4114f3a5e7080b918fcffe0d38471d2bda72296ce268abaf33"
+        },
+        {
+          "atUtc": "2026-12-21T12:54:47Z",
+          "atMt": "Dec 21 5:54 AM MT",
+          "direction": "sent",
+          "token": "ONDO",
+          "amount": 2000000,
+          "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+          "txHash": "0xffb807b08ffd13c7dd363843d74e19bfb7508e30ab55d2be7e6dddabf2ff9964",
+          "explorer": "https://etherscan.io/tx/0xffb807b08ffd13c7dd363843d74e19bfb7508e30ab55d2be7e6dddabf2ff9964"
+        },
+        {
+          "atUtc": "2026-12-21T12:35:11Z",
+          "atMt": "Dec 21 5:35 AM MT",
+          "direction": "sent",
+          "token": "SENT",
+          "amount": 12000000,
+          "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+          "txHash": "0xd713c118527760929d9d04aa35323c4dc465e8652d20045aa8a62d55250107c8",
+          "explorer": "https://etherscan.io/tx/0xd713c118527760929d9d04aa35323c4dc465e8652d20045aa8a62d55250107c8"
+        },
+        {
+          "atUtc": "2026-12-21T00:40:35Z",
+          "atMt": "Dec 20 5:40 PM MT",
+          "direction": "sent",
+          "token": "ONDO",
+          "amount": 5000000,
+          "counterparty": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+          "txHash": "0xb586ca2b0701813ccc962d21d2e928d985720b6bac53a98d19eb66e3bd28ce84",
+          "explorer": "https://etherscan.io/tx/0xb586ca2b0701813ccc962d21d2e928d985720b6bac53a98d19eb66e3bd28ce84"
+        }
+      ],
+      "newPositions7d": [
+        {
+          "token": "CAP",
+          "isNewPosition": false
+        },
+        {
+          "token": "SKY",
+          "isNewPosition": false
+        },
+        {
+          "token": "LIT",
+          "isNewPosition": false
+        }
+      ]
+    },
+    {
+      "walletId": "ondo-holder2-active",
+      "address": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "chain": "ethereum",
+      "archetype": "Very active large holder",
+      "source": "real_onchain",
+      "sourceDetail": "Ethplorer public API (top holders, address info, address history), pulled Dec 25, 2026 ~9:30 AM MT",
+      "portfolio": [
+        {
+          "token": "ONDO",
+          "name": "Ondo Finance",
+          "chain": "ethereum",
+          "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+          "balance": 763188546.01,
+          "usd": 120293025,
+          "sharePct": 100,
+          "change7dPct": null
+        }
+      ],
+      "route": "#/wallet/ethereum/0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hiddenSpamOrDustTokens": [
+        "SOLI",
+        "ZIK",
+        "PUPPIES",
+        "HEX",
+        "WETH",
+        "MER",
+        "HQG",
+        "SEND",
+        "JUMP",
+        "GPT5.6",
+        "GTAVI"
+      ],
+      "recentMoves": [
+        {
+          "atUtc": "2026-12-25T13:23:35Z",
+          "atMt": "Dec 25 6:23 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 69165.98,
+          "counterparty": "0xde555f6a3c805d39531b451ebae97769bc8998ce",
+          "txHash": "0x465f87db00775d028b83581532597f4f1e963b76d75a4737ac70577e45613ced",
+          "explorer": "https://etherscan.io/tx/0x465f87db00775d028b83581532597f4f1e963b76d75a4737ac70577e45613ced"
+        },
+        {
+          "atUtc": "2026-12-25T11:22:47Z",
+          "atMt": "Dec 25 4:22 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 450289.87,
+          "counterparty": "0xde555f6a3c805d39531b451ebae97769bc8998ce",
+          "txHash": "0x6a1cf40a03053de7c15c12ef713952692a9d9a44813cc09440dae9f98dbb988a",
+          "explorer": "https://etherscan.io/tx/0x6a1cf40a03053de7c15c12ef713952692a9d9a44813cc09440dae9f98dbb988a"
+        },
+        {
+          "atUtc": "2026-12-25T06:22:47Z",
+          "atMt": "Dec 24 11:22 PM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 67347.25,
+          "counterparty": "0xb9fe7381355336bb304c6d9671541fae72ecf9c6",
+          "txHash": "0xcccebd3f6b9ace85634e38a895a6ff9248ee83ff85e9a04bb189ca4bcef242ec",
+          "explorer": "https://etherscan.io/tx/0xcccebd3f6b9ace85634e38a895a6ff9248ee83ff85e9a04bb189ca4bcef242ec"
+        },
+        {
+          "atUtc": "2026-12-25T05:58:47Z",
+          "atMt": "Dec 24 10:58 PM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 264768.08,
+          "counterparty": "0x58df8c2d19330b0feb94069cd27e95b49d1b5a58",
+          "txHash": "0x064cf881fe2aecdf9b75b5b1ea1addca1bc03a8f02a04e82920562c80f84c0e9",
+          "explorer": "https://etherscan.io/tx/0x064cf881fe2aecdf9b75b5b1ea1addca1bc03a8f02a04e82920562c80f84c0e9"
+        },
+        {
+          "atUtc": "2026-12-25T05:58:47Z",
+          "atMt": "Dec 24 10:58 PM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 590651.29,
+          "counterparty": "0xb9fe7381355336bb304c6d9671541fae72ecf9c6",
+          "txHash": "0x336403e41604e780121f8644773e8342016337dce61fbe0a0abcbb10f6e821f5",
+          "explorer": "https://etherscan.io/tx/0x336403e41604e780121f8644773e8342016337dce61fbe0a0abcbb10f6e821f5"
+        },
+        {
+          "atUtc": "2026-12-25T05:22:47Z",
+          "atMt": "Dec 24 10:22 PM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 48237.92,
+          "counterparty": "0x3f7a4daa009134cd866979b2a8d3aef8049631c5",
+          "txHash": "0x8bb36c6f632271605328d97672d29f905724114cfb469c9ed7518b8cd53c0875",
+          "explorer": "https://etherscan.io/tx/0x8bb36c6f632271605328d97672d29f905724114cfb469c9ed7518b8cd53c0875"
+        },
+        {
+          "atUtc": "2026-12-25T04:46:35Z",
+          "atMt": "Dec 24 9:46 PM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 312216.96,
+          "counterparty": "0x3f7a4daa009134cd866979b2a8d3aef8049631c5",
+          "txHash": "0x045b10d10cd8f8555e712b0acfcf6461223c897bc65e337a5a8957c5c406a8d1",
+          "explorer": "https://etherscan.io/tx/0x045b10d10cd8f8555e712b0acfcf6461223c897bc65e337a5a8957c5c406a8d1"
+        },
+        {
+          "atUtc": "2026-12-25T03:22:35Z",
+          "atMt": "Dec 24 8:22 PM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 17291.54,
+          "counterparty": "0xde555f6a3c805d39531b451ebae97769bc8998ce",
+          "txHash": "0x0bfe3c30d9c61da32ce9975ccf0b1da2343f9936a7efb6da9875a8ad952bb66e",
+          "explorer": "https://etherscan.io/tx/0x0bfe3c30d9c61da32ce9975ccf0b1da2343f9936a7efb6da9875a8ad952bb66e"
+        },
+        {
+          "atUtc": "2026-12-24T13:22:23Z",
+          "atMt": "Dec 24 6:22 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 27000.47,
+          "counterparty": "0xde555f6a3c805d39531b451ebae97769bc8998ce",
+          "txHash": "0xc9aa05efe405760dc3b93d04b4c577de58a7d14d4d49f239f049541c1c644766",
+          "explorer": "https://etherscan.io/tx/0xc9aa05efe405760dc3b93d04b4c577de58a7d14d4d49f239f049541c1c644766"
+        },
+        {
+          "atUtc": "2026-12-24T13:10:35Z",
+          "atMt": "Dec 24 6:10 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 367514.5,
+          "counterparty": "0x58df8c2d19330b0feb94069cd27e95b49d1b5a58",
+          "txHash": "0xe7b22845daad2c44bcbe4d6f2395f91439cbee4de40049fd4cf69fc6e611ed09",
+          "explorer": "https://etherscan.io/tx/0xe7b22845daad2c44bcbe4d6f2395f91439cbee4de40049fd4cf69fc6e611ed09"
+        },
+        {
+          "atUtc": "2026-12-24T13:10:35Z",
+          "atMt": "Dec 24 6:10 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 360446.05,
+          "counterparty": "0x3f7a4daa009134cd866979b2a8d3aef8049631c5",
+          "txHash": "0x35700a6f295f525874e59adbbeb2f67022bad8cbf9cf3d8c36fd17b7e103bc86",
+          "explorer": "https://etherscan.io/tx/0x35700a6f295f525874e59adbbeb2f67022bad8cbf9cf3d8c36fd17b7e103bc86"
+        },
+        {
+          "atUtc": "2026-12-24T13:10:35Z",
+          "atMt": "Dec 24 6:10 AM MT",
+          "direction": "received",
+          "token": "ONDO",
+          "amount": 130684.51,
+          "counterparty": "0xb9fe7381355336bb304c6d9671541fae72ecf9c6",
+          "txHash": "0x1c8c0fb8649bd6824a9dd79d8445eab96f7152437bd95a59fbc95cc9104ed088",
+          "explorer": "https://etherscan.io/tx/0x1c8c0fb8649bd6824a9dd79d8445eab96f7152437bd95a59fbc95cc9104ed088"
+        }
+      ],
+      "newPositions7d": []
+    },
+    {
+      "walletId": "ondo-issuer-contract",
+      "address": "0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1",
+      "chain": "ethereum",
+      "archetype": "Issuer / treasury contract (not a person)",
+      "source": "real_onchain",
+      "sourceDetail": "Ethplorer public API (top holders, address info, address history), pulled Dec 25, 2026 ~9:30 AM MT",
+      "portfolio": [
+        {
+          "token": "ONDO",
+          "name": "Ondo Finance",
+          "chain": "ethereum",
+          "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+          "balance": 5179207574.16,
+          "usd": 816341584,
+          "sharePct": 100,
+          "change7dPct": null
+        }
+      ],
+      "route": "#/wallet/ethereum/0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1",
+      "hiddenSpamOrDustTokens": [
+        "SYND",
+        "SAFE",
+        "MIR",
+        "SOLI",
+        "ZIK",
+        "NOODLE",
+        "FAM",
+        "Visit website ondoyield .org to claim rewards"
+      ],
+      "recentMoves": [],
+      "newPositions7d": []
+    }
+  ]
+}

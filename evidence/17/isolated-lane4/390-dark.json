@@ -1,0 +1,569 @@
+{
+  "key": "390-dark",
+  "width": 390,
+  "height": 664,
+  "theme": "dark",
+  "browser": "133.0.6943.0",
+  "checks": [
+    {
+      "name": "F1 N15 P6 · Perp Tokens, chart and Buy above visible fold",
+      "pass": true
+    },
+    {
+      "name": "F6 N16 N17 · catalog and panel coverage, five visible holders",
+      "pass": true
+    },
+    {
+      "name": "N7 N8 · ONDO origin, 40 links, contextual holdings, sparse wallets",
+      "pass": true
+    },
+    {
+      "name": "F2 F3 N9 P1 P2 · copy pack, touch targets, idempotence",
+      "pass": true
+    },
+    {
+      "name": "F1 N13 N16 N17 P1 P8 · story, dated social, no quote conflicts",
+      "pass": true
+    },
+    {
+      "name": "K1 P5 P7 · guest amounts and search",
+      "pass": true
+    },
+    {
+      "name": "F4 F5 N11 N12 N14 P4 P8 K2 K3 K4 · all profiles and actual picker",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: {\"p95\":179.1000000089407,\"max\":179.1000000089407}\n    at /workspace/scratch/a3bb873bc52e/lanes17/l4/prod-kit/qa/browser.cjs:164:10\n    at async test (/workspace/scratch/a3bb873bc52e/lanes17/l4/prod-kit/qa/browser.cjs:18:7)\n    at async run (/workspace/scratch/a3bb873bc52e/lanes17/l4/prod-kit/qa/browser.cjs:129:2)\n    at async /workspace/scratch/a3bb873bc52e/lanes17/l4/prod-kit/qa/browser.cjs:238:148"
+    },
+    {
+      "name": "F4 · connect, scrolled rail, disconnect and restricted search",
+      "pass": true
+    },
+    {
+      "name": "N10 P3 · table border and vertical gesture",
+      "pass": true
+    },
+    {
+      "name": "K1 · checkout loading and pressed contrast, transaction map",
+      "pass": true
+    },
+    {
+      "name": "Categories · coverage, data eligibility and windows",
+      "pass": true
+    },
+    {
+      "name": "Category modes · drag, persist, reset, table sort and compact",
+      "pass": true
+    },
+    {
+      "name": "Keep shopping · real navigation, persistence and clear",
+      "pass": true
+    },
+    {
+      "name": "No browser errors or remote calls",
+      "pass": true
+    }
+  ],
+  "wallets": [
+    {
+      "id": "returning",
+      "first": "JUP, USELESS, PUMP",
+      "sub": "Popular coins you don't hold yet · JUP, USELESS, PUMP",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: JUP, USELESS, PUMP. Why?",
+      "above": true,
+      "idea": "2× long BTC + ETH + SOL · iBEAR ›\nYou hold ETH. iBEAR targets about twice the daily move of BTC, ETH and SOL together, in either direction. Made for days, not weeks. It can go to zero.",
+      "reason": true,
+      "heldInPack": [],
+      "pack": [
+        "Solana Momentum 3-Pack",
+        "Big Names 3-Pack",
+        "Solana Meme 3-Pack"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.9000000059604645,
+        "frame": 12.599999994039536
+      },
+      "width": 390
+    },
+    {
+      "id": "buyer",
+      "first": "HYPE, LINK, PUMP",
+      "sub": "Popular coins you don't hold yet · HYPE, LINK, PUMP",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: HYPE, LINK, PUMP. Why?",
+      "above": true,
+      "idea": "2× long BTC + ETH + SOL · iBEAR ›\nYou hold ETH. iBEAR targets about twice the daily move of BTC, ETH and SOL together, in either direction. Made for days, not weeks. It can go to zero.",
+      "reason": true,
+      "heldInPack": [],
+      "pack": [
+        "Starter 3-Pack",
+        "Stablecoin Starter 3-Pack",
+        "Solana Momentum 3-Pack"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.5,
+        "frame": 11.600000008940697
+      },
+      "width": 390
+    },
+    {
+      "id": "holder",
+      "first": "PUMP, SKYAI, DGAI",
+      "sub": "Popular coins you don't hold yet · PUMP, SKYAI, DGAI",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: PUMP, SKYAI, DGAI. Why?",
+      "above": true,
+      "idea": "2× long BTC + ETH + SOL · iBEAR ›\nYou hold ETH. iBEAR targets about twice the daily move of BTC, ETH and SOL together, in either direction. Made for days, not weeks. It can go to zero.",
+      "reason": true,
+      "heldInPack": [],
+      "pack": [
+        "Multi-Chain 3-Pack",
+        "Meme Mix 3-Pack",
+        "Solana DeFi 3-Pack"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.4000000059604645,
+        "frame": 12.200000002980232
+      },
+      "width": 390
+    },
+    {
+      "id": "trouble",
+      "first": "ETH, HYPE, LINK",
+      "sub": "Popular coins you don't hold yet · ETH, HYPE, LINK",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: ETH, HYPE, LINK. Why?",
+      "above": true,
+      "reason": false,
+      "heldInPack": [],
+      "pack": [
+        "Starter 3-Pack",
+        "Blue-Chip 3-Pack",
+        "Ethereum · Volume"
+      ],
+      "packs": "Buy 3 as a pack\n\nThree coins, one order\n\nStarter 3-Pack\nETH\n$50\nJUP\n$25\nRAY\n$25\n\n3 coins · 3 signatu",
+      "perf": {
+        "closed": 0.7999999970197678,
+        "frame": 14.299999997019768
+      },
+      "width": 390
+    },
+    {
+      "id": "btc_hodler",
+      "first": "SOL, HYPE, LINK",
+      "sub": "Popular coins you don't hold yet · SOL, HYPE, LINK",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: SOL, HYPE, LINK. Why?",
+      "above": true,
+      "idea": "Hedge your BTC for a day or two\n6× short BTC · VOL ›\nA short BTC position can offset part of a decline. The suggestion is capped at 10% of the vault. It can drift and lose value even when BTC falls.\n+ $6,235",
+      "reason": true,
+      "heldInPack": [],
+      "pack": [
+        "Majors 3-Pack",
+        "Gold + Blue-Chip 3-Pack",
+        "DeFi Builders 3-Pack"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.3999999910593033,
+        "frame": 11.5
+      },
+      "width": 390
+    },
+    {
+      "id": "eth_maxi",
+      "first": "ENA, MORPHO, SKY",
+      "sub": "DeFi coins you don't hold yet · ENA, MORPHO, SKY",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: ENA, MORPHO, SKY. Why?",
+      "above": true,
+      "idea": "2× long BTC + ETH + SOL · iBEAR ›\nYou hold ETH. iBEAR targets about twice the daily move of BTC, ETH and SOL together, in either direction. Made for days, not weeks. It can go to zero.",
+      "reason": true,
+      "heldInPack": [],
+      "pack": [
+        "DeFi Builders 3-Pack",
+        "Solana DeFi 3-Pack",
+        "Blue-Chip 3-Pack"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.5999999940395355,
+        "frame": 10.599999994039536
+      },
+      "width": 390
+    },
+    {
+      "id": "sol_meme_sniper",
+      "first": "BOME, JUP, STONK",
+      "sub": "Solana movers you don't hold yet · BOME, JUP, STONK",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: BOME, JUP, STONK. Why?",
+      "above": true,
+      "reason": false,
+      "heldInPack": [],
+      "pack": [
+        "Solana Momentum 3-Pack",
+        "Meme Mix 3-Pack",
+        "Blue-Chip 3-Pack"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.5999999940395355,
+        "frame": 8
+      },
+      "width": 390
+    },
+    {
+      "id": "dry_powder_whale",
+      "first": "ORE, SKYAI, AERO",
+      "sub": "Popular coins you don't hold yet · ORE, SKYAI, AERO",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: ORE, SKYAI, AERO. Why?",
+      "above": true,
+      "idea": "2× long BTC + ETH + SOL · iBEAR ›\nYou hold ETH. iBEAR targets about twice the daily move of BTC, ETH and SOL together, in either direction. Made for days, not weeks. It can go to zero.",
+      "reason": true,
+      "heldInPack": [],
+      "pack": [
+        "Stablecoin Starter 3-Pack",
+        "DeFi Builders 3-Pack",
+        "Meme Mix 3-Pack"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.6000000089406967,
+        "frame": 27.900000005960464
+      },
+      "width": 390
+    },
+    {
+      "id": "base_social",
+      "first": "VIRTUAL, VVV, MORPHO",
+      "sub": "Base movers you don't hold yet · VIRTUAL, VVV, MORPHO",
+      "count": 8,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: VIRTUAL, VVV, MORPHO. Why?",
+      "above": true,
+      "idea": "",
+      "reason": true,
+      "heldInPack": [],
+      "pack": [
+        "Base Movers 3-Pack",
+        "Meme Mix 3-Pack",
+        "Base · Volume"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.7000000029802322,
+        "frame": 22.099999994039536
+      },
+      "width": 390
+    },
+    {
+      "id": "bnb_retail",
+      "first": "ASTER, CHEEMS, BROCCOLI",
+      "sub": "BNB Chain coins you don't hold yet · ASTER, CHEEMS, BROCCOLI",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: ASTER, CHEEMS, BROCCOLI. Why?",
+      "above": true,
+      "reason": false,
+      "heldInPack": [],
+      "pack": [
+        "BNB Chain 3-Pack",
+        "BNB Chain · Volume",
+        "BNB Chain · Deep pools"
+      ],
+      "packs": "Buy 3 as a pack\n\nThree coins, one order\n\nBNB Chain 3-Pack\nCHEEMS\n$50\nASTER\n$25\nTWT\n$25\n\n3 coins · 3 ",
+      "perf": {
+        "closed": 0.9000000059604645,
+        "frame": 179.1000000089407
+      },
+      "width": 390
+    },
+    {
+      "id": "hyperevm_perps",
+      "first": "iBEAR, VOL, BEAR",
+      "sub": "Perp Tokens you don't hold yet · iBEAR, VOL, BEAR",
+      "count": 4,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: iBEAR, VOL, BEAR. Why?",
+      "above": true,
+      "reason": true,
+      "heldInPack": [],
+      "pack": [
+        "Blue-Chip 3-Pack",
+        "Solana Momentum 3-Pack",
+        "Solana · Volume"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.5,
+        "frame": 32.30000001192093
+      },
+      "width": 390
+    },
+    {
+      "id": "rwa_allocator",
+      "first": "CARDS, QNT, SYRUP",
+      "sub": "Real-world assets you don't hold yet · CARDS, QNT, SYRUP",
+      "count": 3,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: CARDS, QNT, SYRUP. Why?",
+      "above": true,
+      "reason": false,
+      "heldInPack": [],
+      "pack": [
+        "Gold + Blue-Chip 3-Pack",
+        "Blue-Chip 3-Pack",
+        "Ethereum · Volume"
+      ],
+      "packs": "Buy 3 as a pack\n\nThree coins, one order\n\nGold + Blue-Chip 3-Pack\nPAXG\n$50\nETH\n$25\nBTC\n$25\n\n3 coins ·",
+      "perf": {
+        "closed": 0.5,
+        "frame": 20.099999994039536
+      },
+      "width": 390
+    },
+    {
+      "id": "cycle_whale",
+      "first": "HYPE, ENA, AAVE",
+      "sub": "Popular coins you don't hold yet · HYPE, ENA, AAVE",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: HYPE, ENA, AAVE. Why?",
+      "above": true,
+      "idea": "Hedge your BTC for a day or two\n6× short BTC · VOL ›\nA short BTC position can offset part of a decline. The suggestion is capped at 10% of the vault. It can drift and lose value even when BTC falls.\n+ $7,640",
+      "reason": true,
+      "heldInPack": [],
+      "pack": [
+        "Majors 3-Pack",
+        "Gold + Blue-Chip 3-Pack",
+        "DeFi Builders 3-Pack"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.7000000029802322,
+        "frame": 11.600000008940697
+      },
+      "width": 390
+    },
+    {
+      "id": "ai_gaming",
+      "first": "VVV, AIOT, UB",
+      "sub": "AI coins you don't hold yet · VVV, AIOT, UB",
+      "count": 8,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: VVV, AIOT, UB. Why?",
+      "above": true,
+      "reason": false,
+      "heldInPack": [],
+      "pack": [
+        "Base 3-Pack",
+        "Ethereum · Volume",
+        "Solana · Volume"
+      ],
+      "packs": "Buy 3 as a pack\n\nThree coins, one order\n\nBase 3-Pack\nAERO\n$50\nMORPHO\n$25\nVVV\n$25\n\n3 coins · 1 signat",
+      "perf": {
+        "closed": 0.7000000029802322,
+        "frame": 10.200000002980232
+      },
+      "width": 390
+    },
+    {
+      "id": "micro_degen",
+      "first": "USELESS, BOME, JUP",
+      "sub": "Solana movers you don't hold yet · USELESS, BOME, JUP",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "confirm": "Picked for your wallet: USELESS, BOME, JUP. Why?",
+      "above": true,
+      "reason": false,
+      "heldInPack": [],
+      "pack": [
+        "Small Meme 3-Pack",
+        "Solana Momentum 3-Pack",
+        "Meme Mix 3-Pack"
+      ],
+      "packs": "",
+      "perf": {
+        "closed": 0.4000000059604645,
+        "frame": 12
+      },
+      "width": 390
+    },
+    {
+      "id": "new",
+      "first": "PUMP, SKYAI, DGAI",
+      "sub": "Across the pools we track · Dec 23",
+      "count": 12,
+      "offset": 0,
+      "bad": [],
+      "sparse": [],
+      "above": null,
+      "reason": false,
+      "heldInPack": [],
+      "pack": [
+        "Three majors",
+        "Solana starter",
+        "AI trio",
+        "Meme trio"
+      ],
+      "packs": "Buy 3 as a pack\n\nThree coins, one order\n\nThree majors\nBTC\n$50\nETH\n$25\nSOL\n$25\n\n3 coins · 1 signature",
+      "perf": {
+        "closed": 0.5,
+        "frame": 16.200000002980232
+      },
+      "width": 390
+    }
+  ],
+  "holders": {
+    "absent": [
+      "hyperliquid",
+      "pons",
+      "nillion",
+      "peanut-the-squirrel",
+      "kinetiq",
+      "mowcat",
+      "cash-cat",
+      "brevis",
+      "artificial-inu-3",
+      "open-usd",
+      "felix-feusd",
+      "extended-2",
+      "purr-2"
+    ],
+    "bad": [],
+    "count": 420,
+    "sale": 433
+  },
+  "links": {
+    "bad": [],
+    "total": 40
+  },
+  "copyReceipt": {
+    "n": 4,
+    "total": 10066.5,
+    "lol": 38.5,
+    "amount": 10000
+  },
+  "pickerFrame": {
+    "p95": 179.1000000089407,
+    "max": 179.1000000089407
+  },
+  "coverage": {
+    "blue-chips 24h": 44,
+    "blue-chips 7d": 44,
+    "blue-chips 30d": 43,
+    "layer-1 24h": 45,
+    "layer-1 7d": 44,
+    "layer-1 30d": 43,
+    "memes 5m": 43,
+    "memes 15m": 36,
+    "memes 1h": 43,
+    "memes 6h": 43,
+    "memes 24h": 43,
+    "ai 24h": 45,
+    "ai 7d": 45,
+    "ai 30d": 43,
+    "defi 24h": 45,
+    "defi 7d": 45,
+    "defi 30d": 43,
+    "rwa 24h": 45,
+    "rwa 7d": 44,
+    "rwa 30d": 43,
+    "stocks 24h": 40,
+    "stocks 7d": 40,
+    "stocks 30d": 39,
+    "gaming 24h": 45,
+    "gaming 7d": 45,
+    "gaming 30d": 43,
+    "solana 24h": 45,
+    "solana 7d": 45,
+    "solana 30d": 43,
+    "base 24h": 45,
+    "base 7d": 45,
+    "base 30d": 43,
+    "stablecoins 24h": 43,
+    "stablecoins 7d": 42,
+    "stablecoins 30d": 41,
+    "infrastructure 24h": 45,
+    "infrastructure 7d": 45,
+    "infrastructure 30d": 43,
+    "ethereum 24h": 45,
+    "ethereum 7d": 45,
+    "ethereum 30d": 43,
+    "bnb 24h": 45,
+    "bnb 7d": 45,
+    "bnb 30d": 43,
+    "hyperevm 24h": 42,
+    "hyperevm 7d": 42,
+    "hyperevm 30d": 41,
+    "robinhood 24h": 43,
+    "robinhood 7d": 43,
+    "robinhood 30d": 42,
+    "solana-memes 5m": 42,
+    "solana-memes 15m": 36,
+    "solana-memes 1h": 41,
+    "solana-memes 6h": 40,
+    "solana-memes 24h": 40,
+    "layer-2 24h": 44,
+    "layer-2 7d": 45,
+    "layer-2 30d": 43,
+    "dex 24h": 44,
+    "dex 7d": 43,
+    "dex 30d": 42,
+    "perp-dexs 24h": 43,
+    "perp-dexs 7d": 41,
+    "perp-dexs 30d": 40,
+    "lending 24h": 42,
+    "lending 7d": 43,
+    "lending 30d": 42,
+    "ai-agents 24h": 41,
+    "ai-agents 7d": 40,
+    "ai-agents 30d": 38,
+    "depin 24h": 43,
+    "depin 7d": 43,
+    "depin 30d": 41
+  }
+}

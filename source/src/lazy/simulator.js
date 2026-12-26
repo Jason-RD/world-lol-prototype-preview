@@ -30,7 +30,7 @@ function result(a){
  const low=Math.min(...points.map(x=>x[1])),high=Math.max(...points.map(x=>x[1])),first=points[0][0],length=points.at(-1)[0]-first;
  const line=points.map(([t,v],i)=>((i&&t-points[i-1][0]===36e5)?'L':'M')+(536*(t-first)/length+2).toFixed(1)+' '+(high===low?53:100-95*(v-low)/(high-low)).toFixed(1)).join('');
  const day=s=>new Date(s).toLocaleString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
- return `<div class="sim-value"><h3>${c.sym} · NAV</h3><b>${r.move>0?'+':''}${r.move.toFixed(2)}%</b></div>
+ return `<div class="sim-value"><h3>${c.sym} · NAV</h3><b>$${w.endNavPerShareUsd}</b></div>
  <svg role="img" aria-label="${c.sym} NAV · ${points.length} hourly observations" viewBox="0 0 540 106" preserveAspectRatio="none"><path d="${line}" fill="none" stroke="currentColor" stroke-width="2.6" vector-effect="non-scaling-stroke"/></svg>
  <div class="sim-value"><span>${day(w.baselineIso)} · $${w.baselineNavPerShareUsd.toFixed(4)}</span><span>${day(w.endIso)} · $${w.endNavPerShareUsd.toFixed(4)}</span></div>
  <dl>${[['Starting amount',money(r.principal)],['Dec 25 mark',money(r.marked)],['BTC exposure',money(r.btc)],[a.basis==='btc'?'Net BTC exposure':'Total exposure',money(r.offset??r.notional)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>

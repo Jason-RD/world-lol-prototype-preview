@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'..'),{chromium}=require(require.resolve('play
  try{
  const rows=['viewport,theme,page,window,rows,first_signal,first_items,hydrated_first_and_last,overflow'];
  const cats=require(root+'/ai-formula/snapshot.json').cats.concat('ptoks');
- for(const [width,height,theme] of [[390,844,'dark'],[1440,900,'light']]){
+ for(const [width,height,theme] of [[390,664,'light'],[390,664,'dark'],[1440,900,'light'],[1440,900,'dark']]){
   const p=await browser.newPage({viewport:{width,height},isMobile:width<720,hasTouch:width<720,colorScheme:theme,offline:true,reducedMotion:'reduce'});
   p.setDefaultTimeout(8000);const errors=[];
   p.on('pageerror',e=>errors.push(e.message));
@@ -20,12 +20,12 @@ const root=path.resolve(__dirname,'..'),{chromium}=require(require.resolve('play
    await target.waitFor({state:'attached'});
    await target.evaluate(x=>x.scrollIntoView({behavior:'instant'}));
    await target.locator('.f-loaded').first().waitFor();
-   for(const w of ['1h','24h','7d','30d']){
+   for(const w of ['memes','solana-memes'].includes(k)?['5m','15m','1h','6h','24h','7d','30d']:['1h','24h','7d','30d']){
     const data=await target.evaluate((el,w)=>{
      el.querySelector('[data-win="'+w+'"]').click();
      const all=[...el.querySelectorAll('.f-row')],first=all[0];
      all.at(-1).scrollIntoView({block:'center',behavior:'instant'});
-     return [all.length,first.dataset.row,first.querySelectorAll('.p-card,.f-nav').length]
+     return [all.length,first.dataset.row,first.querySelectorAll('.p-card,.f-nav,.l4-quarter').length]
     },w);
     await p.waitForFunction(sel=>document.querySelector(sel+' .f-row:last-child.f-loaded .f-content article'),s);
     const extra=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
@@ -33,7 +33,7 @@ const root=path.resolve(__dirname,'..'),{chromium}=require(require.resolve('play
     rows.push([width+'x'+height,theme,k,w,...data,true,extra].join(','))
    }
   }
-  assert.deepEqual(errors,[]);console.log(width+'x'+height,theme,'25 pages x 4 windows');await p.close()
+  assert.deepEqual(errors,[]);console.log(width+'x'+height,theme,'25 pages including short windows');await p.close()
  }
  fs.writeFileSync(root+'/evidence/checks/row-sweep.csv',rows.join('\n')+'\n');
  }finally{await browser.close()}

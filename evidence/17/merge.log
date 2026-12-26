@@ -1,0 +1,54 @@
+PASS 390-light All 13 previously empty assets have a contract-backed source and coverage label
+PASS 390-light Top 50 have sourced profiles and all maps have only documented transfer pairs
+PASS 390-light Every address identity resolves, case and origin retained
+PASS 390-light Independent address map, rank tap and browser Back
+PASS 390-light ONDO class filter and recorded edges
+PASS 390-light Six chain filters and linked wallet
+PASS 390-light All six NAV cards have raw USD marks and no gain pitch
+PASS 390-light All editorial statements omit price performance and promise language
+PASS 390-light Drawer review, independent copy and fresh Demo fill
+PASS 390-light All 23 categories, dynamic metric, breadth and scope
+PASS 390-light Real 5m, 15m, 1h, 6h, 1d, 7d and 30d actions
+PASS 390-light Reorder, reset and three views with a real numerical sort
+PASS 390-light No uncaught errors or broken requests
+PASS 390-dark All 13 previously empty assets have a contract-backed source and coverage label
+PASS 390-dark Top 50 have sourced profiles and all maps have only documented transfer pairs
+PASS 390-dark Every address identity resolves, case and origin retained
+PASS 390-dark Independent address map, rank tap and browser Back
+PASS 390-dark ONDO class filter and recorded edges
+PASS 390-dark Six chain filters and linked wallet
+PASS 390-dark All six NAV cards have raw USD marks and no gain pitch
+PASS 390-dark All editorial statements omit price performance and promise language
+PASS 390-dark Drawer review, independent copy and fresh Demo fill
+PASS 390-dark All 23 categories, dynamic metric, breadth and scope
+PASS 390-dark Real 5m, 15m, 1h, 6h, 1d, 7d and 30d actions
+PASS 390-dark Reorder, reset and three views with a real numerical sort
+PASS 390-dark No uncaught errors or broken requests
+PASS 1440-light All 13 previously empty assets have a contract-backed source and coverage label
+PASS 1440-light Top 50 have sourced profiles and all maps have only documented transfer pairs
+PASS 1440-light Every address identity resolves, case and origin retained
+PASS 1440-light Independent address map, rank tap and browser Back
+PASS 1440-light ONDO class filter and recorded edges
+PASS 1440-light Six chain filters and linked wallet
+PASS 1440-light All six NAV cards have raw USD marks and no gain pitch
+PASS 1440-light All editorial statements omit price performance and promise language
+PASS 1440-light Drawer review, independent copy and fresh Demo fill
+PASS 1440-light All 23 categories, dynamic metric, breadth and scope
+PASS 1440-light Real 5m, 15m, 1h, 6h, 1d, 7d and 30d actions
+PASS 1440-light Reorder, reset and three views with a real numerical sort
+PASS 1440-light No uncaught errors or broken requests
+PASS 1440-dark All 13 previously empty assets have a contract-backed source and coverage label
+PASS 1440-dark Top 50 have sourced profiles and all maps have only documented transfer pairs
+PASS 1440-dark Every address identity resolves, case and origin retained
+PASS 1440-dark Independent address map, rank tap and browser Back
+PASS 1440-dark ONDO class filter and recorded edges
+PASS 1440-dark Six chain filters and linked wallet
+PASS 1440-dark All six NAV cards have raw USD marks and no gain pitch
+PASS 1440-dark All editorial statements omit price performance and promise language
+PASS 1440-dark Drawer review, independent copy and fresh Demo fill
+PASS 1440-dark All 23 categories, dynamic metric, breadth and scope
+PASS 1440-dark Real 5m, 15m, 1h, 6h, 1d, 7d and 30d actions
+PASS 1440-dark Reorder, reset and three views with a real numerical sort
+PASS 1440-dark No uncaught errors or broken requests
+52 of 52 passed
+exit 0

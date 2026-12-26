@@ -49,7 +49,25 @@ function relative(c,span,p,median){
  const diff=p-base;
  return ['vs mkt',signed(diff,Math.abs(diff)<100?1:0)+'pt'];
 }
+let deferred=[];
+function finishTiles(){
+ const queue=deferred;
+ deferred=[];
+ const nodes=document.querySelectorAll('[data-tail]');
+ for(const node of nodes){
+  const pair=queue.find(x=>x[0].id===node.dataset.tail);
+  if(pair){ const [c,o]=pair; node.outerHTML=tile(c,{...o,tail:false});queue.splice(queue.indexOf(pair),1) }
+ }
+}
 export function tile(c,o={}){
+ // Phone rails can show at most three cards. Commit offscreen links, prices
+ // and cart buttons with the visible batch. Expand their SVGs before scrolling.
+ if(S.look?.light&&o.tail&&c){
+  const i=c.id;
+  if(!deferred.length)requestAnimationFrame(finishTiles);
+  deferred.push([c,o]);
+  return `<article class="w-tile p-card w-paint--${c.paint}" data-coin="${i}" data-tail="${i}" data-k="t-${i}"><a href="${href('coin/'+i)}">${esc(c.sym)} · ${price(c.px)}</a>${mini(i)}</article>`
+ }
  const wanted=o.span||'w',i=short.indexOf(wanted),isShort=i>=0&&c.intra?.[i]!=null;
  const span=isShort?wanted:spanFor(c,i<0?wanted:'d');
  const label=windows[span],p=isShort?c.intra[i]:changeOf(c,span);

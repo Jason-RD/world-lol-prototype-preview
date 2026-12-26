@@ -1,0 +1,821 @@
+{
+  "zipSha256": "979196093636162f8d12666636d2f17394cb134ebcb946e33fd2e3e4d678e691",
+  "sources": {
+    "data/token-intel-top50.json": "797d23645f254c41624fb9e9c2bbde05b9a6369ae19a2e03cb86545a39940050",
+    "inputs/store.json": "84842326de5b89fed16cf23b6647f5145a9c7fb3f140510950ddaa28ac147cc8",
+    "inputs/labels.json": "1060825761fa55e0a0640e2b30b431715100bd7f3a1a8167d0936966214978bc"
+  },
+  "wallets": [
+    {
+      "chain": "ethereum",
+      "address": "0xfa847c23ae9bd5407a64acb2678f584ba350a078",
+      "positions": [
+        {
+          "id": "ethena",
+          "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+          "symbol": "ENA",
+          "balance": "1231887037.76",
+          "usd": 157629999,
+          "name": "Ethena"
+        }
+      ],
+      "observedAt": "2026-12-25",
+      "source": "Ethplorer · Lane 3",
+      "url": "https://ethplorer.io/address/0xfa847c23ae9bd5407a64acb2678f584ba350a078"
+    },
+    {
+      "chain": "ethereum",
+      "address": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "positions": [
+        {
+          "id": "ethena",
+          "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+          "symbol": "ENA",
+          "balance": "1094980961.47",
+          "usd": 140111749,
+          "name": "Ethena"
+        }
+      ],
+      "observedAt": "2026-12-25",
+      "source": "Ethplorer · Lane 3",
+      "url": "https://ethplorer.io/address/0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936"
+    },
+    {
+      "chain": "ethereum",
+      "address": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "positions": [
+        {
+          "id": "ondo-finance",
+          "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+          "symbol": "ONDO",
+          "balance": "90824571.83",
+          "usd": 14275027,
+          "name": "Ondo Finance"
+        }
+      ],
+      "observedAt": "2026-12-25",
+      "source": "Ethplorer · Lane 3",
+      "url": "https://ethplorer.io/address/0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8"
+    },
+    {
+      "chain": "ethereum",
+      "address": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "positions": [
+        {
+          "id": "cap-4",
+          "contract": "0x99991c6aabba5a096f24f250b73580f5179b9999",
+          "symbol": "CAP",
+          "balance": "232999990",
+          "usd": 24300325,
+          "name": "Cap"
+        },
+        {
+          "id": "sentient",
+          "contract": "0x56a3ba04e95d34268a19b2a4474dc979babdaf76",
+          "symbol": "SENT",
+          "balance": "662999900",
+          "usd": 18170596,
+          "name": "Sentient"
+        },
+        {
+          "id": "lighter",
+          "contract": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+          "symbol": "LIT",
+          "balance": "5940001",
+          "usd": 14491303,
+          "name": "Lighter"
+        },
+        {
+          "id": "ondo-finance",
+          "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+          "symbol": "ONDO",
+          "balance": "89507221.76",
+          "usd": 14067978,
+          "name": "Ondo Finance"
+        },
+        {
+          "id": "layerzero",
+          "contract": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+          "symbol": "ZRO",
+          "balance": "10953338.84",
+          "usd": 6842164,
+          "name": "LayerZero"
+        },
+        {
+          "id": "ethena",
+          "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+          "symbol": "ENA",
+          "balance": "52000002",
+          "usd": 6655795,
+          "name": "Ethena"
+        },
+        {
+          "id": "shiba-inu",
+          "contract": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+          "symbol": "SHIB",
+          "balance": "1461262808836.94",
+          "usd": 4674786,
+          "name": "Shiba Inu"
+        },
+        {
+          "id": "fetch-ai",
+          "contract": "0xaea46a60368a7bd060eec7df8cba43b7ef41ad85",
+          "symbol": "FET",
+          "balance": "35308165.58",
+          "usd": 2817097,
+          "name": "Fetch.ai"
+        },
+        {
+          "id": "edgex",
+          "contract": "0xb0076de78dc50581770bba1d211ddc0ad4f2a241",
+          "symbol": "EDGE",
+          "balance": "9999990",
+          "usd": 2281625,
+          "name": "edgeX"
+        },
+        {
+          "id": null,
+          "contract": "0x52a8845df664d76c69d2eea607cd793565af42b8",
+          "symbol": "APEX",
+          "balance": "15000000",
+          "usd": 1887638,
+          "name": "ApeX Token"
+        },
+        {
+          "id": "beam-2",
+          "contract": "0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce",
+          "symbol": "BEAM",
+          "balance": "500000000",
+          "usd": 1649721,
+          "name": "Beam"
+        },
+        {
+          "id": "sky",
+          "contract": "0x56072c95faa701256059aa122697b133aded9279",
+          "symbol": "SKY",
+          "balance": "32500000",
+          "usd": 1419952,
+          "name": "Sky"
+        }
+      ],
+      "observedAt": "2026-12-25",
+      "source": "Ethplorer · Lane 3",
+      "url": "https://ethplorer.io/address/0xb829e684df8e31b402a4d4aedf3bbc18a52e7589"
+    },
+    {
+      "chain": "ethereum",
+      "address": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "positions": [
+        {
+          "id": "ondo-finance",
+          "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+          "symbol": "ONDO",
+          "balance": "763188546.01",
+          "usd": 120293025,
+          "name": "Ondo Finance"
+        }
+      ],
+      "observedAt": "2026-12-25",
+      "source": "Ethplorer · Lane 3",
+      "url": "https://ethplorer.io/address/0x460ae5a6666fcb9635ba99b541b31279e5966537"
+    },
+    {
+      "chain": "ethereum",
+      "address": "0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1",
+      "positions": [
+        {
+          "id": "ondo-finance",
+          "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+          "symbol": "ONDO",
+          "balance": "5179207574.16",
+          "usd": 816341584,
+          "name": "Ondo Finance"
+        }
+      ],
+      "observedAt": "2026-12-25",
+      "source": "Ethplorer · Lane 3",
+      "url": "https://ethplorer.io/address/0x677fd4ed8ae623f2f625deb2d64f2070e46ca1a1"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0x1dc55d87c4143cc1829989d7ff8d580549ac0901",
+      "recipient": "0xfa847c23ae9bd5407a64acb2678f584ba350a078",
+      "hash": "0xdd43ddde0c92fb68fe0149ec9a2f57b014600a72a9478f58d11b44f374ca98ca",
+      "amount": "1231886937.76",
+      "time": "2026-07-09T11:35:59Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0x1dc55d87c4143cc1829989d7ff8d580549ac0901",
+      "recipient": "0xfa847c23ae9bd5407a64acb2678f584ba350a078",
+      "hash": "0x8da5609a4b42e9b8bd973560290497054160b9e8505c73c0fec5d4e02baa8f36",
+      "amount": "100",
+      "time": "2026-07-07T22:13:59Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "recipient": "0x99793ea7e665a0f61ca162fa96ca459971f0f0a1",
+      "hash": "0x7c16e189e40d583baa1af0819a9e49e9e6b759222e12c291a9daf4a01c36cd51",
+      "amount": "10",
+      "time": "2026-12-21T21:20:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "recipient": "0xf2acb2a9a6040435301108e5e917f6825005e037",
+      "hash": "0xd7b21683178a13d954833b74cd1792457bc2f976e7074a340358ce174a9948be",
+      "amount": "127604.17",
+      "time": "2026-12-17T19:41:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "recipient": "0x06f8e384ea9bcb2dca083073e63e43ff070c357c",
+      "hash": "0x7ba96eccbe88fb43f2ac51fd7d9ca33a4a4f77fc13540924f7d7705aa27e9584",
+      "amount": "100",
+      "time": "2026-12-17T19:36:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "recipient": "0x026d8a3f1580b5902d2023f56884e72327c42baf",
+      "hash": "0x873b7c0860bb215d27643d25f78261387e35d4d5b1557888392cebede8559c4e",
+      "amount": "833333.33",
+      "time": "2026-12-07T12:37:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "recipient": "0xd09338f2039743094bb1d606260086727a8d31e3",
+      "hash": "0x84346016b725eb0f51dd2079fd18e2939a342e3f2d1546919abc180a55c4ce43",
+      "amount": "390625",
+      "time": "2026-12-07T12:30:59Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "recipient": "0x51ec5c0916323e39edd1d3a6f5aa3ddd620af65e",
+      "hash": "0xa1cde0ab7cb58bbac8adb8bd5c9955f4a0541bf63a6410ab112aace435c12afd",
+      "amount": "250000",
+      "time": "2026-12-07T12:24:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "recipient": "0x5dcd439dfae86167fe7f254fb43f745770e0f9aa",
+      "hash": "0xb271b522fb3c52b0290afa121f6bf4f0d19a77609bf48acb5e8bc42db2fb5d5e",
+      "amount": "608062.7",
+      "time": "2026-12-07T12:18:23Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "recipient": "0x4b93279452c24a7cba3fd0f308f6086abe0a30db",
+      "hash": "0xc96c8f22c63d8fc8b445042b395397873f5980ed561dc1d1ec7d0526e8af9411",
+      "amount": "954421.21",
+      "time": "2026-12-07T12:13:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "recipient": "0x582739e5ef3ae0faaee557260a55308b63908d43",
+      "hash": "0x6c9f2c07a6a13706cc2ef0c95dd3cb877457b838e9f5f244385b156b7ac1edc2",
+      "amount": "20312.5",
+      "time": "2026-12-07T12:08:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ethena",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "sender": "0xb805ef84dd9c7de96d8fe79c1b6f2ca52e890936",
+      "recipient": "0x0a00710245937986c45ac7fe4cc893c36fbe4559",
+      "hash": "0x1815a44e110a81239498b1df746c4262f06421f6e7ddc0771dfec123d899ad97",
+      "amount": "468750",
+      "time": "2026-12-07T12:03:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "recipient": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "hash": "0x6ca87e00489ae9e790757d46c62ee2dd81661c39534a1de85dcf179b3b344a6e",
+      "amount": "9668188.95",
+      "time": "2026-12-23T17:38:47Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "recipient": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "hash": "0xaceba4eb8d37b5ad5cfe9984883cb6af08fe25b031cffbc8aa7d1b8104b25646",
+      "amount": "1600000",
+      "time": "2026-12-23T08:32:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "recipient": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "hash": "0xfb27bcfd70189d8d790ed4f4479a173a939914eb667b586e668e1c932bdf6d93",
+      "amount": "3056077.91",
+      "time": "2026-12-22T17:39:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "recipient": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "hash": "0x02bd048bc1bf3ddd6cd7b1968d4b67f0bebec23b17e75bbde7ebc08427b65c9e",
+      "amount": "2585974.25",
+      "time": "2026-12-21T17:38:23Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "recipient": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "hash": "0x3f9ebf19cc57e3288bed59c8641ed4b7074bfc0216d3d7abfebd7e735bcb1352",
+      "amount": "1400000",
+      "time": "2026-12-21T15:53:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "recipient": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "hash": "0x9fe6d95a9835dbda2e9cff94d07ca34c7ff52f3022eb45079a3faf8c0d87c91c",
+      "amount": "1800000",
+      "time": "2026-12-21T14:52:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "recipient": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "hash": "0x19bff0d5ca007667e26b0a276407456c05cad8888b8109ae95f261863d193d80",
+      "amount": "1700000",
+      "time": "2026-12-21T11:08:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "recipient": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "hash": "0x47f8a9ea28df5f17fb42ad917425797a456be4c9f5ce4443fa6dd6809b9fc5ad",
+      "amount": "550000",
+      "time": "2026-12-21T09:04:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "recipient": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "hash": "0xfc8ecbe1bb9a490fd6306a3d71fb212a7318472009cff5940d1869eb9572e74c",
+      "amount": "1950569.49",
+      "time": "2026-12-10T09:20:23Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "recipient": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "hash": "0x4808e69edd8d5916c8ce28ef21b334d804ee468e2ac245535de2bc207c0ce7f3",
+      "amount": "600000",
+      "time": "2026-12-08T18:50:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "recipient": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "hash": "0x3f39c75520b239065fecef8d530e1ff0aad1335961a006ac0c6010813f02a028",
+      "amount": "1384760.87",
+      "time": "2026-12-06T15:15:59Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x4fca851027b52ddcc7bbfad327a31287a00026e7",
+      "recipient": "0xb591a27e474b6254e3b43e6405f87bbf04dcf4b8",
+      "hash": "0x23eb1e6a9822a24381f6f3c714d036201fbea0a4e1673d84b61991e3bddc282a",
+      "amount": "1829106.71",
+      "time": "2026-12-05T15:15:59Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "lighter",
+      "contract": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+      "sender": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "recipient": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "hash": "0x7af4081a719457919a6a0964515de47ef68aebd2906fcd9a961dc3a67c0a567d",
+      "amount": "400000",
+      "time": "2026-12-25T15:27:59Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "fetch-ai",
+      "contract": "0xaea46a60368a7bd060eec7df8cba43b7ef41ad85",
+      "sender": "0x187c9fbf5bd0f266883c03f320260c407c7b4100",
+      "recipient": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "hash": "0x1d53ffcbd1da9efd65a6f58cb773637ea210b9e07d34b21cc70c6aaaa16d0eb8",
+      "amount": "8000000",
+      "time": "2026-12-25T15:27:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xefef30bd1cca520619306c95091ab18473febc5c",
+      "recipient": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "hash": "0x74b3bc2c030b2439b647395a8ae72f2138ec14de8013be5195c7027f2f71896d",
+      "amount": "20000000",
+      "time": "2026-12-25T15:06:11Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "recipient": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "hash": "0x2b4c00feae73eebb8476ebd23496443a7375046353b4058d09ef97927031ca64",
+      "amount": "2500000",
+      "time": "2026-12-22T00:51:47Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "fetch-ai",
+      "contract": "0xaea46a60368a7bd060eec7df8cba43b7ef41ad85",
+      "sender": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "recipient": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "hash": "0xc93b918908048a4114f3a5e7080b918fcffe0d38471d2bda72296ce268abaf33",
+      "amount": "5500000",
+      "time": "2026-12-21T14:16:47Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "recipient": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "hash": "0xffb807b08ffd13c7dd363843d74e19bfb7508e30ab55d2be7e6dddabf2ff9964",
+      "amount": "2000000",
+      "time": "2026-12-21T12:54:47Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+      "recipient": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+      "hash": "0xb586ca2b0701813ccc962d21d2e928d985720b6bac53a98d19eb66e3bd28ce84",
+      "amount": "5000000",
+      "time": "2026-12-21T00:40:35Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xde555f6a3c805d39531b451ebae97769bc8998ce",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0x465f87db00775d028b83581532597f4f1e963b76d75a4737ac70577e45613ced",
+      "amount": "69165.98",
+      "time": "2026-12-25T13:23:35Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xde555f6a3c805d39531b451ebae97769bc8998ce",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0x6a1cf40a03053de7c15c12ef713952692a9d9a44813cc09440dae9f98dbb988a",
+      "amount": "450289.87",
+      "time": "2026-12-25T11:22:47Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb9fe7381355336bb304c6d9671541fae72ecf9c6",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0xcccebd3f6b9ace85634e38a895a6ff9248ee83ff85e9a04bb189ca4bcef242ec",
+      "amount": "67347.25",
+      "time": "2026-12-25T06:22:47Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x58df8c2d19330b0feb94069cd27e95b49d1b5a58",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0x064cf881fe2aecdf9b75b5b1ea1addca1bc03a8f02a04e82920562c80f84c0e9",
+      "amount": "264768.08",
+      "time": "2026-12-25T05:58:47Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb9fe7381355336bb304c6d9671541fae72ecf9c6",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0x336403e41604e780121f8644773e8342016337dce61fbe0a0abcbb10f6e821f5",
+      "amount": "590651.29",
+      "time": "2026-12-25T05:58:47Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x3f7a4daa009134cd866979b2a8d3aef8049631c5",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0x8bb36c6f632271605328d97672d29f905724114cfb469c9ed7518b8cd53c0875",
+      "amount": "48237.92",
+      "time": "2026-12-25T05:22:47Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x3f7a4daa009134cd866979b2a8d3aef8049631c5",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0x045b10d10cd8f8555e712b0acfcf6461223c897bc65e337a5a8957c5c406a8d1",
+      "amount": "312216.96",
+      "time": "2026-12-25T04:46:35Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xde555f6a3c805d39531b451ebae97769bc8998ce",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0x0bfe3c30d9c61da32ce9975ccf0b1da2343f9936a7efb6da9875a8ad952bb66e",
+      "amount": "17291.54",
+      "time": "2026-12-25T03:22:35Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xde555f6a3c805d39531b451ebae97769bc8998ce",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0xc9aa05efe405760dc3b93d04b4c577de58a7d14d4d49f239f049541c1c644766",
+      "amount": "27000.47",
+      "time": "2026-12-24T13:22:23Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x58df8c2d19330b0feb94069cd27e95b49d1b5a58",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0xe7b22845daad2c44bcbe4d6f2395f91439cbee4de40049fd4cf69fc6e611ed09",
+      "amount": "367514.5",
+      "time": "2026-12-24T13:10:35Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0x3f7a4daa009134cd866979b2a8d3aef8049631c5",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0x35700a6f295f525874e59adbbeb2f67022bad8cbf9cf3d8c36fd17b7e103bc86",
+      "amount": "360446.05",
+      "time": "2026-12-24T13:10:35Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    },
+    {
+      "id": "ondo-finance",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "sender": "0xb9fe7381355336bb304c6d9671541fae72ecf9c6",
+      "recipient": "0x460ae5a6666fcb9635ba99b541b31279e5966537",
+      "hash": "0x1c8c0fb8649bd6824a9dd79d8445eab96f7152437bd95a59fbc95cc9104ed088",
+      "amount": "130684.51",
+      "time": "2026-12-24T13:10:35Z",
+      "source": "Lane 3 · Ethplorer",
+      "approx": true
+    }
+  ],
+  "pools": [
+    {
+      "id": "ethena",
+      "chain": "ethereum",
+      "contract": "0x57e114b691db790c35207b2e685d4a43181e6061",
+      "name": "Ethena",
+      "symbol": "ENA",
+      "kind": "defi",
+      "allowed": true,
+      "why": 0,
+      "room": 24888,
+      "depth": 1697878.48,
+      "pair": "0xc3Db44ADC1fCdFd5671f555236eae49f4A8EEa18"
+    },
+    {
+      "id": "ondo-finance",
+      "chain": "ethereum",
+      "contract": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+      "name": "Ondo",
+      "symbol": "ONDO",
+      "kind": "defi",
+      "allowed": false,
+      "why": "trap",
+      "room": 10071,
+      "depth": 775213.61,
+      "pair": "0x7b1E5D984A43eE732de195628d20d05CFaBc3cC7"
+    },
+    {
+      "id": "cap-4",
+      "chain": "ethereum",
+      "contract": "0x99991c6aabba5a096f24f250b73580f5179b9999",
+      "name": "Cap",
+      "symbol": "CAP",
+      "kind": "defi",
+      "allowed": false,
+      "why": "thin",
+      "room": 82,
+      "depth": 8215.17,
+      "pair": "0x222c2d466031f0a01530caf12d1915430e197dd93992045b8c03a96205bc036c"
+    },
+    {
+      "id": "sentient",
+      "chain": "ethereum",
+      "contract": "0x56a3ba04e95d34268a19b2a4474dc979babdaf76",
+      "name": "Sentient",
+      "symbol": "SENT",
+      "kind": "ai",
+      "allowed": false,
+      "why": "thin",
+      "room": 160,
+      "depth": 15745.51,
+      "pair": "0xf9e21161a1c19033892c87184aefa81d12b3891cfd948b8198acdb9b83ac5d95"
+    },
+    {
+      "id": "lighter",
+      "chain": "ethereum",
+      "contract": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+      "name": "Lighter",
+      "symbol": "LIT",
+      "kind": "defi",
+      "allowed": true,
+      "why": 0,
+      "room": 10477,
+      "depth": 411015.03,
+      "pair": "0x0112df46117acf06ac4cfff94a0c250f2bbe0cfe4c83a69815eed28536d5f428"
+    },
+    {
+      "id": "layerzero",
+      "chain": "ethereum",
+      "contract": "0x6985884c4392d348587b19cb9eaaf157f13271cd",
+      "name": "LayerZero",
+      "symbol": "ZRO",
+      "kind": "coin",
+      "allowed": true,
+      "why": 0,
+      "room": 2384,
+      "depth": 195760.47,
+      "pair": "0x82d873Ee46d1187A39787572E426cadDF0d2EeF7"
+    },
+    {
+      "id": "shiba-inu",
+      "chain": "ethereum",
+      "contract": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+      "name": "Shiba Inu",
+      "symbol": "SHIB",
+      "kind": "meme",
+      "allowed": true,
+      "why": 0,
+      "room": 22398,
+      "depth": 1731642.88,
+      "pair": "0xCF6dAAB95c476106ECa715D48DE4b13287ffDEAa"
+    },
+    {
+      "id": "fetch-ai",
+      "chain": "ethereum",
+      "contract": "0xaea46a60368a7bd060eec7df8cba43b7ef41ad85",
+      "name": "Artificial Superintelligence Alliance",
+      "symbol": "FET",
+      "kind": "ai",
+      "allowed": false,
+      "why": "trap",
+      "room": 8042,
+      "depth": 720772.92,
+      "pair": "0x3d8ae8c4fc122cb1d9c905b859680075100839e1853ff13d6351e4d9f5bf9528"
+    },
+    {
+      "id": "edgex",
+      "chain": "ethereum",
+      "contract": "0xb0076de78dc50581770bba1d211ddc0ad4f2a241",
+      "name": "edgeX",
+      "symbol": "EDGE",
+      "kind": "defi",
+      "allowed": false,
+      "why": "thin",
+      "room": 89,
+      "depth": 8326.97,
+      "pair": "0xdee667d3aeb5c9160c652a2c7dda8076bbe732ef4cfcb963a8a6e93f9361a340"
+    },
+    {
+      "id": "beam-2",
+      "chain": "ethereum",
+      "contract": "0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce",
+      "name": "Beam",
+      "symbol": "BEAM",
+      "kind": "game",
+      "allowed": true,
+      "why": 0,
+      "room": 25206,
+      "depth": 2440263.89,
+      "pair": "0x180EFC1349A69390aDE25667487a826164C9c6E4"
+    },
+    {
+      "id": "sky",
+      "chain": "ethereum",
+      "contract": "0x56072c95faa701256059aa122697b133aded9279",
+      "name": "Sky",
+      "symbol": "SKY",
+      "kind": "defi",
+      "allowed": true,
+      "why": 0,
+      "room": 128899,
+      "depth": 7403075.14,
+      "pair": "0x2621CC0B3F3c079c1Db0E80794AA24976F0b9e3c"
+    }
+  ],
+  "poolDate": "2026-12-23T16:23:46Z"
+}

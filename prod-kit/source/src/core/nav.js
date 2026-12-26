@@ -60,7 +60,7 @@ export function attach(){
  })
  ACT.focusBack=()=>{if(history.state?.from)history.back();else visit(S.route.name==='checkout'?'cart':'')}
  function position(){
-  const h=$('.w-head')?.getBoundingClientRect()
+  if(!$('.notice'))return;const h=$('.w-head')?.getBoundingClientRect()
   if(h&&$('.notice')){
    const n=$('.notice'),c=$('.w-cartbtn')?.getBoundingClientRect()
    n.style.top=Math.max(0,h.bottom+(innerWidth<720?2:8))+'px'

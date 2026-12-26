@@ -1,3 +1,5 @@
+import {examples,copyTicket} from '../../../prod-kit/copy17.js';
+import {sampleTraders} from '../../../prod-kit/godcandle.js';
 import {weeklyPanel,practice} from '../../../prod-kit/gc-view.js';
 import {rankPanel,pressurePanel} from '../../../prod-kit/godcandle.js';
 // /perps/ around the trade screen: the start page, money in, positions, LOL for traders, what whales hold, and the permissions of a wallet.
@@ -50,8 +52,8 @@ VIEW.perps = { query:1,
     const a = acc(), h = PW.whales?.hl, W = PW.whales, big4 = h ? [[big(h.vol.at(-1)[1]), 'ph.hl.vol|traded in perps on Dec 22'], [big(h.tvl.at(-1)[1]), 'ph.hl.tvl|locked on Hyperliquid'], [big(h.usd.at(-1)[1]), 'ph.hl.usd|in dollar coins there'], [int(W.wallets), 'ph.hl.wal|whale wallets followed']] : [];
     const q=S.route.q;
     if(q.tab==='quick')return nav15(false)+gc16.draw();
-    if(q.tab==='leaders')return nav15(true)+`<div class="gc15"><div>${weeklyPanel()}${isle('rank15',null,ranks())}</div><div>${pressurePanel(markets().map(x=>({id:x.m,sym:tick(x),stock:secOf(x)==='stock',long:x.w[0],short:x.w[1]})),q.sector==='stock',q.all==='1'?Infinity:6)}${whaleCredit()}</div></div>`;
-    return `<header class="s-top hub15"><h1>Perps</h1><span>Paper ${usd(Math.round(equity()))}</span><a href="#/perps?tab=leaders">Leaderboard</a><a href="${href('perps/fund')}">Fund</a><a href="${href('perps/positions')}">Positions</a></header>${globalThis.SH.feature()}<a class="demo16" href="#/perps?tab=quick">Quick BTC · Long / Short / Close <b>Try $10,000 in paper funds →</b></a>
+    if(q.tab==='leaders')return nav15(true)+`<div class="gc15"><div>${weeklyPanel()}<section class="ideas17"><b>Try a trader’s setup</b><p>BTC · Three independent Demo tickets</p>${examples.map((v,i)=>`<button ${go('study17',String(i))}><b>${sampleTraders[i].name}</b><span>${v.side===1?'Long':'Short'} ${v.leverage}× · $${v.amount}</span>Review ›</button>`).join('')}</section><a class="a-jump" href="#/wallet/leaderboard/all">Explore top holders on six chains →</a>${isle('rank15',null,ranks())}</div><div>${pressurePanel(markets().map(x=>({id:x.m,sym:tick(x),stock:secOf(x)==='stock',long:x.w[0],short:x.w[1]})),q.sector==='stock',q.all==='1'?Infinity:6)}${whaleCredit()}</div></div>`;
+    return `<header class="s-top hub15"><h1>Perps</h1><a class="desk-enter" href="#/perps/desk">BTC trading desk ↗</a><a href="#/perps?tab=leaders">Leaderboard</a><a href="${href('perps/fund')}">Fund</a><a href="${href('perps/positions')}">Positions</a></header>${globalThis.SH.feature()}<a class="demo16" href="#/perps?tab=quick">Quick BTC · Long / Short / Close <b>Markets Demo · ${usd(Math.round(equity()))} →</b></a>
  <nav class="s14-links" aria-label="Trading desk"><a href="#/perps/BTC">Trade BTC</a><a href="#/perps/ETH">Trade ETH</a><a href="#/perps/whales">Whales</a><button data-jump14="markets">All markets ↓</button></nav>
  ${globalThis.Sim14.panel()}
 <section class="w-phs"><div class="w-phs__h"><div><h2 class="w-h2">${esc(t('ph.mk|All markets'))}</h2><p>${esc(t('ph.mk.y|Price, funding, highest leverage and which way whales lean, on every card'))}</p></div><div class="w-phs__q"><label class="w-mks__q">${ico('search')}<input data-in="ph.q" value="${esc(P().q)}" ${at('placeholder', 'mks.q|BTC, Solana, PUMP')} ${at('aria-label', 'mks.label|Search the markets')} autocomplete="off" spellcheck="false"></label><label class="w-pick"><select data-on="ph.by" ${at('aria-label', 'ph.sort|Order of the markets')}>${each(Object.entries(SORT), ([k, [s]]) => `<option value="${k}"${k === P().by ? ' selected' : ''}>${esc(t(s))}</option>`)}</select>${ico('dn')}</label></div></div>${isle('phshelf', null, shelfOf())}</section>
@@ -193,3 +195,9 @@ Object.assign(ACT, {
   'ph.vol': (v) => { P().vol = 10 ** +v; }, 'ph.wby': (v) => { P().wby = v; }, 'ph.wq': (v) => { P().wq = v; P().wn = 15; }, 'ph.wmore': () => { P().wn += 30; }, 'ph.addr': (v) => { P().addr = v; }, 'ph.wallet': (a) => { P().addr = a; },
 });
 document.addEventListener('click',e=>{if(e.target.closest('[data-jump14]'))document.querySelector('.w-phs')?.scrollIntoView({block:'start'})})
+
+ACT.study17=i=>open('setup17',{i});
+OVER.setup17=({i})=>{
+ const t=copyTicket(i,'paper'),a=sampleTraders[+i];
+ return sheet('Practice with this setup',`<div class="draft17"><small>DEMO · BTC PERPETUAL</small><h2>${a.name}</h2><div class="trade17"><b>${t.side>0?'Long':'Short'} · ${t.lev}×</b><b>$${t.stake*t.lev} size</b></div><p>$${t.stake} of practice margin · Market order</p><p>Copy the direction, margin and leverage. Check the new entry and liquidation prices before placing your own order. No future trades are copied.</p><a class="a-jump" href="#/wallet/${a.chain}/${a.address}">Explore wallet ↗</a><a class="fill17" href="#/perps/BTC?copy=${i}&side=${t.side>0?'long':'short'}">Copy trade to ticket</a></div>`)
+};

@@ -1,0 +1,34 @@
+{
+  "engine": "Chromium 133.0.6943.0",
+  "runs": [
+    {
+      "width": 393,
+      "maps": 65,
+      "balances": 1490,
+      "edges": 307,
+      "boards": 6,
+      "wallets": 71,
+      "filters": true,
+      "zoom": true,
+      "darkLight": true,
+      "demoCart": true,
+      "offline": true,
+      "missingPanelHidden": true
+    },
+    {
+      "width": 1440,
+      "maps": 65,
+      "balances": 1490,
+      "edges": 307,
+      "boards": 6,
+      "wallets": 71,
+      "filters": true,
+      "zoom": true,
+      "darkLight": true,
+      "demoCart": true,
+      "offline": true,
+      "missingPanelHidden": true
+    }
+  ],
+  "errors": []
+}

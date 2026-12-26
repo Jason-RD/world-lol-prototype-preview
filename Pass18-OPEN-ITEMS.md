@@ -1,0 +1,15 @@
+# Pass 18 · boundaries and remaining work
+
+## Decisions for this candidate
+
+- Keep the BTC desk’s simulated margin account separate from the checkout wallet. A ticket reserves collateral and can accrue funding. The store tracks chain balances and signs mock order legs. A combined total would suggest the same collateral was spendable in both. The existing Markets practice controls are retained for earlier scenarios. Desk balances do not follow the demo persona. Testers should reset the desk when they need another starting balance.
+- Keep the Home eligibility filter on both Solana examples. SOL and JUP pass, but the third position is USDC, a stablecoin. WIF and POPCAT pass, but the BONK position’s sample pool is about $782K, below the $1M Home floor. Both wallets show a reason in place of the copy control. Re-evaluate if the underlying holdings or liquidity change. Never substitute an asset that wallet does not hold.
+- Treat maps as dated samples, including those on outside networks. Different contracts sharing a ticker are not interchangeable. The HYPE cohort measurement is WHYPE. A separate native HYPE list carries no inferred transfers. WBTC, WETH and WSOL similarly describe wrapped contracts. The absence of a line cannot rule out transfers outside the observation window. A shared sender does not identify an owner.
+- Lane 5 observations were replayed locally against the supplied evidence. Providers were not polled again. Review the 11 approximate inherited amounts and all provider-rounded shares before using these for anything beyond dated display. No invented edge or holder count fills an empty result.
+
+## Still to validate
+
+1. **P0 before public trading**. All buying, copying, margin, prizes, funding and signatures stay in Demo. The kit supplies implementations, contracts, schema and integration tests. A live venue, authentic sell checks, refreshed depth and NAV, authorization, settlement reconciliation and operator gates still need staging review. Keep counsel gates on stock-linked assets, leverage, fees, rewards and referrals.
+2. **P1 device testing**. Playwright used a Chromium phone viewport. Physical iOS Safari and Android paint, touch latency, cold storage and memory pressure remain unmeasured. See the timing table and raw samples for the distinction between a committed selection and completion of offscreen work.
+3. **P1 release coverage**. The older 205-check end-to-end run was interrupted by renderer crashes during concurrent runs. This pass certifies the targeted Pass 16 and Pass 18 suites and the separately listed modules. A complete uninterrupted replay of that longer suite, production Next build and deployed staging walkthrough are still outstanding. No historic result counts as a new pass.
+4. **P2 delivery**. Only a clean guest request uses the compressed guest entry. Deep links, returning sessions and interaction can load additional data. Measure the actual CDN configuration and server headers in staging. The timing and byte budgets apply to the documented paths.

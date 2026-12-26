@@ -1,31 +1,12 @@
-# Claude audit closure · R4 Pass 16
+# Changes from the Pass 17 master
 
-The source baseline was the Pass 15 candidate with all 2,994 supplied digest entries verified. This is an offline revision. The tables follow the numbered findings in [Claude’s report](inputs/claude-pass13-audit.md). Acceptance IDs refer to the paired browser harness. See the saved logs for actual runs.
-
-| Finding | Change and implementation | Proof |
+| Surface | What changed | Files |
 |---|---|---|
-| 1 · iVOL and PUMP | The indexer strips Perp Token commentary. The renderer omits the feed and directional editorial lines on all six pages. The D55 summary gate rejects percentages, prices and promotional copy. Dated chart observations stay separate. | A125–126, policy tests, d55.log |
-| 2 · Thin holdings | Use the shared Home eligibility function and require $1M of pool depth, eligible status, known destination room and at least 10 times the combined line amount in both room and depth. Select the first three eligible distinct coins by wallet order. Recheck on tap. CAP and SENT remain individually discoverable. | A102–103, A129, prod-kit/holder.js |
-| 3 · Overlapping logos | Request 32 px in the grid. Test image decode and the real center hit target. A separate sweep adds all ten individually with a pointer or touch. | A101, A130, holder-sweep.log |
-| 4 · Stale horizontal position | Scroll to the end first, change the persona, measure scrollLeft and the first card’s offset, then check the three tickers and Why link. Guard reloads before the deferred shop module registers. | A39, A119–120 |
-| 5 · VOL sizing | “Hedge your BTC for a day or two” only with an eligible reason. The cap is 10% of the observed size rounded down to $10. No size means no amount. The generic category stays available without a pitch. | A121, position.js and unit cases |
-| 6 · Empty panels | Merge known detail evidence with the catalog by asset ID. Use 30% and 50% as descriptive share bands. Keep holder count, share, flows, and clusters independent. Hide unavailable panels. | A99–100, A127, catalog-pages.csv |
-| 7 · Wrong origin | A holder link carries the originating symbol. Lead with that holding and keep other observed positions. | A128 and holder-sweep.cjs |
-| 8 · Repeated unknowns | Show observation scope once on wallet pages. Omit absent sections. A wallet with one recorded token is a partial observation. | 40 source links to 39 distinct addresses per sweep |
-| 9 · Copy buried | Make the pack visible under the header when three qualify. Show three holdings on phone, then expand. | A129, 103-room.png |
-| 10 · Scroll trap | Phone tables grow with content. Remove the native button frame. | A123 and phone table regression cases |
-| 11 · Shelf promise | Fill theme matches first, then report actual selected coins. Preserve the market opening and first four shelf positions. | A95–97, A119–122 |
-| 12 · Weak spikes | Require both 1.5× pace and $10,000 of observed hourly volume. Hide undersized discovery rows including the sparse HyperEVM row. | A122, formula tests, row-sweep.csv |
-| 13 · Conflicting prices | Keep dollar quotes out of stories and the editorial summary. Retain source time and links. | A126, source/tools/index16.mjs |
-| 14 · Stablecoin copy | “Stablecoin Starter 3-Pack” and “one order” next to pack choices. | A120–121 |
-| 15 · Buy offscreen | Compact NAV chart and amounts retain Buy on the shortest phone across all six. | A125 |
-| 16 · Excess depth | Five initial holder rows, expandable list and four-line posts. | A126, A128 |
-| 17 · Labels | “Top-Holder Pulse”, “What X said, Dec 25” and “Key dates”. No assumption that a large address belongs to an insider. | A126–128 |
+| Token and wallet | Lane 5 replay, UTC source lines, distinct wrapper and native reads, selectable balances, transfer drill-down, labeled address filter, six-chain rankings, exact amounts and source-aware wallet navigation | source/src/shared/atlas18.js, atlas17.js, source/src/lazy/intel.js, source/css/zzzzzz18.css |
+| Home | The initial core uses the existing symbol sheet. Fully diluted valuations load on demand, repeated pool-age fields use a lossless sentinel and the frame helper is minified. The served guest entry derives the first four shelves and retina marks from this store. Scrolling, searching, opening a control or any saved session activates the full catalog. | source/tools/build.mjs, home.mjs, intent.js, engineering/frame-source.js |
+| Wallet switch | Blur the picker before removing its focused node, reuse the Popular rail, avoid an unneeded header measurement and commit the first three full tiles immediately. The remaining cards have working names, prices, links and add controls at commit and gain full charts on the next animation frame. Check the second timing column before drawing conclusions about paint. | source/src/core/state.js, nav.js, tile.js, pulse.js, source/src/lazy/personal.js, shop.js |
+| Perps | Markets and the original BTC practice flow remain accessible. The added desk uses Lane 6’s persistent mount, funding, copy drawer, prize rules, six NAV charts and spot-cart bridge. The desk has a compact phone header. Gradients support the RGB theme. | source/src/lazy/desk.js, perps.js, perp.js, coin.js, shop.js, source/css/perps.css, prod-kit/perps |
+| Guardrails | A consent sheet that still displayed hypothetical and historical percentage gains now describes daily exposure and loss risk. The VOL policy accounts for held and pending amounts. Desk order and checkout quotes validate capacity again. | source/src/lazy/shop.js, pay.js, checkout.js, source/src/core/money.js, prod-kit/perps |
+| Delivery | Reproducible standalone Demo, snapshot gate, home generator, compiled assets, paper service, HTTP and WebSocket contracts, source and tests. | prod-kit/, start-demo.mjs, evidence/18/ |
 
-### Additional polish
-
-- Duplicate copy shows “Already in your cart” with unchanged lines. Search maps “hedge” to VOL first. iBEAR uses “about twice”. Phone amount text identifies what each tap adds. Guest amounts are $10, $25 and $50.
-- Remove version tags from the persona data, builder copy from captions and the blanket one-hour claim. Show the supported timeframe on each card. Keep hourly data gates independent of display fallback.
-- Measure color contrast on wallet header, selected range, post avatar and enabled checkout action. The prize values have ink backgrounds in both themes. See A123–126, A129–134, copy-sweep.log and gallery16.log.
-- A102 retains its earlier harness caption for compatibility. Its current predicate verifies the filtered LIT, ENA and SHIB pack for $100. A98 checks the paired model against the earlier buried positions and publishes the static difference separately.
-- [GodCandle decisions](engineering/GODCANDLE-MERGE.md) cover the delayed-fill Quick BTC book, separate weekly allocation and session volume, margin, holding charge, limits, prize caps and LOL preview. A104–112 cover the configurable terminal. A132–133 exercise the new paths.
+The earlier wallet lists remain available for their dated flows. The newer map links have a chain, complete address and asset context. Source dates travel with each observation. A balance in a ranked sample alone cannot establish an account’s total portfolio or qualify it for a basket.

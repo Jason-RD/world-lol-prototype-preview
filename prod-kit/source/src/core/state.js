@@ -13,10 +13,10 @@ export function forget() { try { localStorage.removeItem(BOX); } catch { /* noth
 export const ACT = {}, ISL = {}, VIEW = {}, OVER = {};
 /** act name before the dot or page name, and the file that holds it */
 export const FILE = { qv: 'quick', rows: 'rows', demo: 'demo', wal: 'demo', pf: 'yours', sell: 'yours', swap: 'yours', reb: 'yours', wals: 'yours', ord: 'pay', sig: 'pay', slow: 'pay', mode: 'pay', co: 'checkout', cart: 'cart', coin: 'coin', br: 'browse', lol: 'lol', more: 'more', pp: 'paper', px: 'perp', ph: 'perps', pt: 'ptok', wh: 'extra' };
-export const PAGE = {wallet:'intel',research:'research', guide:'guides',launch:'launch',ledger:'ledger', c: 'browse', row: 'browse', all: 'browse', search: 'browse', coin: 'coin', cart: 'cart', checkout: 'checkout', order: 'pay', portfolio: 'yours', sell: 'yours', swap: 'yours', rebalance: 'yours', orders: 'yours', slow: 'pay', wallets: 'yours', lol: 'lol', how: 'more', fees: 'more', safety: 'more', help: 'more', settings: 'more', perps: 'perps', perp: 'perp', ppos: 'perps', pfund: 'perps', prew: 'perps', pwhales: 'perps', ptoks: 'ptok', ptok: 'ptok' };
+export const PAGE = {desk:'desk',wallet:'intel',research:'research', guide:'guides',launch:'launch',ledger:'ledger', c: 'browse', row: 'browse', all: 'browse', search: 'browse', coin: 'coin', cart: 'cart', checkout: 'checkout', order: 'pay', portfolio: 'yours', sell: 'yours', swap: 'yours', rebalance: 'yours', orders: 'yours', slow: 'pay', wallets: 'yours', lol: 'lol', how: 'more', fees: 'more', safety: 'more', help: 'more', settings: 'more', perps: 'perps', perp: 'perp', ppos: 'perps', pfund: 'perps', prew: 'perps', pwhales: 'perps', ptoks: 'ptok', ptok: 'ptok' };
 export const LAYER = { csv: 'yours', quick: 'quick', wallet: 'demo', people: 'demo', arrange: 'rows', build: 'rows', sheet: 'cart', sign: 'pay', tx: 'pay', approve: 'paper', pclose: 'perp', pedit: 'perp', pticket: 'perp', pmarkets: 'perp', psettings: 'perps', land: 'cart' };
 /** a file that stands on others: the money pages all share one quote, one signing window and one order; the perps pages share one paper account. Every later page needs the second style sheet */
-const DEP = { 'js/discovery':['js/market'], 'js/ptok':['js/paper','js/simulator'], 'js/intel':['js/shop','data/addr'], 'js/demo':['js/personal','js/market'], 'js/shop':['js/pay','js/personal'], 'js/browse':['js/shop','js/market'], 'js/research':['js/market'], 'js/coin':['js/shop','js/guides'],  'js/checkout': ['js/shop','js/pay'], 'js/yours': ['js/shop','js/pay'], 'js/lol': ['js/pay'], 'js/cart': ['js/shop','js/pay'], 'js/more': ['js/pay'], 'js/paper': ['js/shop','js/pay', 'css/perps', 'data/perps'], 'js/perps': ['js/paper', 'data/whales','js/simulator'], 'js/perp': ['js/paper'] };
+const DEP = { 'js/desk':['js/shop','css/perps'], 'js/market':['data/valuation'], 'js/quick':['data/valuation'], 'js/discovery':['js/market'], 'js/ptok':['js/paper','js/simulator'], 'js/intel':['js/shop','data/addr'], 'js/demo':['js/personal','js/market'], 'js/shop':['js/pay','js/personal'], 'js/browse':['js/shop','js/market'], 'js/research':['js/market'], 'js/coin':['data/valuation','js/shop','js/guides'],  'js/checkout': ['js/shop','js/pay'], 'js/yours': ['js/shop','js/pay'], 'js/lol': ['js/pay'], 'js/cart': ['js/shop','js/pay'], 'js/more': ['js/pay'], 'js/paper': ['js/shop','js/pay', 'css/perps', 'data/perps'], 'js/perps': ['js/paper', 'data/whales','js/simulator'], 'js/perp': ['js/paper'] };
 const got = new Map();
 /** a script, a file of data or a style sheet of the store, once: 'js/coin', 'data/lines-m', 'data/k3', 'css/later' */
 export function need(path) {
@@ -57,6 +57,11 @@ export const href = (to) => '#/' + to;
 const UNDER = { tokens: 'ptoks', positions: 'ppos', fund: 'pfund', rewards: 'prew', whales: 'pwhales' };
 export function parse(hash) {
   const [p, q] = (hash || '').replace(/^#\/?/, '').split('?'); let [name, ...args] = p.split('/').filter(Boolean).map(decodeURIComponent);
+  // The desk owns one session through subroute transitions.
+  if(name==='perp-tokens'||name==='perps'&&['desk','leaderboard'].includes(args[0])){
+    const path=name==='perp-tokens'?p:args[0]==='leaderboard'?'perps/leaderboard':args[1]==='tokens'?'perps/tokens/'+(args[2]||'VOL'):'perps';
+    return {name:'desk',path,args:[],q:{},tokens:path!=='perps'&&!path.includes('leaderboard')};
+  }
   // /perps/ is a small shop of its own: /perps/BTC is a market, /perps/tokens/BULL a vault token
   if (name === 'coin' && args[0]?.startsWith('pt-')) { name = 'ptok'; args = [args[0].slice(3)]; } else if (name === 'coin' && args[0] === 'perp-usdc') name = 'pfund'; else if (name === 'perps' && args.length) { if (UNDER[args[0]]) { name = UNDER[args[0]]; args = args.slice(1); if (name === 'ptoks' && args.length) name = 'ptok'; } else name = 'perp'; }
   return { name: name || 'home', args, q: Object.fromEntries(new URLSearchParams(q || '')) };
@@ -103,7 +108,12 @@ function kids(a, b) {
 }
 const hasKey = (b, k) => [...b.childNodes].some((n) => keyOf(n) === k);
 function same(a, b) {
-  if(a.nodeName==="WL-SIGNALS"&&a.dataset.page===b.dataset.page)return;
+  // A wallet replaces the content within the keyed row. Never diff thousands
+  // of old SVG coordinates and table cells that belong to the previous wallet.
+  if(S.look?.light && (a.dataset?.is==='row'||a.dataset?.is==='pulse')){
+    a.replaceChildren(...b.childNodes);return
+  }
+  if(a.nodeName==="WL-SIGNALS" &&a.dataset.page===b.dataset.page)return;
   if(a.isEqualNode(b)&&!a.matches?.("input,select"))return;
   if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
   for(let i=0;i<b.attributes.length;i++){const {name,value}=b.attributes[i];if(a.getAttribute(name)!==value)a.setAttribute(name,value)}
@@ -121,10 +131,10 @@ export function draw(hard) {
   globalThis.P13?.sync();const key=JSON.stringify([S.who,S.wallet?.accounts]),jump=S.route.name==='checkout'&&walletKey!==null&&key!==walletKey;
   walletKey=key;
   globalThis.WP?.choosePay?.();
-  const was = document.activeElement, home = was && was !== document.body ? was.closest('[data-is]') : null;
+  if(switched&&document.activeElement?.closest('#over'))document.activeElement.blur();const was = document.activeElement, home = was && was !== document.body ? was.closest('[data-is]') : null;
   const id = S.route.name + '/' + S.route.args.join('/') + (v.query ? JSON.stringify(S.route.q) : ''), whole = !v.isles || drawnRoute !== id || hard;
-  if(switched){const panel=document.getElementById('over');if(panel){panel.replaceChildren();panel._s=''}}
   if (whole) { const h = v.html(S.route); if (drawnRoute !== id) { main.innerHTML = h; drawnRoute = id; } else morph(main, h); document.title = v.title(S.route); }
+  if(switched){const panel=document.getElementById('over');if(panel){panel.replaceChildren();panel._s=''}}
   if(document.body.dataset.page!==S.route.name)document.body.dataset.page=S.route.name; if (!S.find && was?.id === 'find') was.blur();   // a search that is closed keeps no word and no cursor
   for (const el of document.querySelectorAll('[data-is]')) { if (!el.isConnected) continue; const i = ISL[el.dataset.is]; if (!i) continue; const k = el.dataset.k, s = String(i.sig(k)); if (el._s !== s || (hard && !switched && !main.contains(el))) { if (!(whole && main.contains(el) && (switched||el._s === undefined) && !i.live)) morph(el, i.html(k)); el._s = s; } }
   // a control that was replaced hands the keyboard on to the one that took its place

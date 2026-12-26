@@ -16,6 +16,7 @@ dark-664-desktop.log,P9-8,desktop,"honeypot, failed sell and rug exclusions with
 dark-664-desktop.log,KEEP,desktop,no sideways overflow
 dark-664-desktop.log,KEEP,desktop,no internal or debug text
 dark-664-desktop.log,KEEP,desktop,7D and 30D preserve their volume ranking without a hero
+dark-664-desktop.log,P9-11,desktop,chart settings update the plus amount and LOL reward
 dark-664-desktop.log,P0-1,phone,"every opening coin passes the shelf rule or the narrow admin / own-chain exception, on every tab"
 dark-664-desktop.log,P0-1,phone,Home allows only eligible listings or established admin-only listings
 dark-664-desktop.log,P0-1,phone,an unread coin never takes the first tile
@@ -32,10 +33,9 @@ dark-664-desktop.log,P9-7,phone,opening images decode
 dark-664-desktop.log,P9-8,phone,"honeypot, failed sell and rug exclusions with injected fixtures"
 dark-664-desktop.log,KEEP,phone,no sideways overflow
 dark-664-desktop.log,KEEP,phone,no internal or debug text
-dark-664-desktop.log,P9-11,desktop,chart settings update the plus amount and LOL reward
 dark-664-desktop.log,P9-9,desktop,two additions grow one line and update its badge
-dark-664-desktop.log,KEEP,phone,7D and 30D preserve their volume ranking without a hero
 dark-664-desktop.log,P9-10,desktop,clicking the graph opens the corresponding coin
+dark-664-desktop.log,KEEP,phone,7D and 30D preserve their volume ranking without a hero
 dark-664-desktop.log,P9-11,phone,chart settings update the plus amount and LOL reward
 dark-664-desktop.log,P9-9,phone,two additions grow one line and update its badge
 dark-664-desktop.log,P9-10,phone,clicking the graph opens the corresponding coin
@@ -130,17 +130,17 @@ dark-664-desktop.log,A58,both,No reprofile or reorder on Add
 dark-664-desktop.log,A59,both,Restricted-region suppression for connected wallets
 dark-664-desktop.log,A60,both,"Trouble checkout hints, payment source and signature map"
 dark-664-desktop.log,A61,both,Perp Token 24H label and all six original series
-dark-664-desktop.log,A62,both,"Three accessible panels on all seven covered pages, narrow phone collapse"
+dark-664-desktop.log,A62,both,"Evidence-based panels on six spot details and iVOL, narrow phone collapse"
 dark-664-desktop.log,A63,both,"ENA and ONDO 7D/30D pulse, excluded addresses and partial coverage"
 dark-664-desktop.log,A64,both,Source-linked stories and dated events
-dark-664-desktop.log,A65,both,"33 matching X permalinks, attribution, summary and thin coverage"
+dark-664-desktop.log,A65,both,"29 eligible X permalinks, four issuer links excluded, attribution, summary and thin coverage"
 dark-664-desktop.log,A66,both,"Missing read and score states, no invented histories"
 dark-664-desktop.log,A67,both,"All 40 holder links resolve, including list-only wallets"
 dark-664-desktop.log,A68,both,Exact token page scroll and expansion restore after visiting a wallet
 dark-664-desktop.log,A69,both,"Wallet address search, mixed-case Ethereum and unknown address handling"
 dark-664-desktop.log,A70,both,"Six on-chain profiles, three demos, position filters and copy gating"
 dark-664-desktop.log,A71,both,Other tokens quick-add leaves default intact
-dark-664-desktop.log,A72,both,"Weighted fund portfolio, checkout and settled receipt"
+dark-664-desktop.log,A72,both,"Home-qualified 50/25/25 wallet basket, checkout and settled receipt"
 dark-664-desktop.log,A73,both,"Offline runtime, error and layout guards"
 dark-664-desktop.log,A74,both,Three guest quick amounts
 dark-664-desktop.log,A75,both,Manual hourly Popular changes
@@ -170,7 +170,7 @@ dark-664-desktop.log,A98,both,"Paired simulation vs old positions, report static
 dark-664-desktop.log,A99,both,Catalog top ten fallback and bands across 732
 dark-664-desktop.log,A100,both,Flow and holder map kept separate
 dark-664-desktop.log,A101,both,Wallet logos decode at supported sizes
-dark-664-desktop.log,A102,both,Resized offer discloses thin leg upfront
+dark-664-desktop.log,A102,both,Skip both thin holdings and verify the replacement pack
 dark-664-desktop.log,A103,both,Pack commit rechecks merged cart size
 dark-664-desktop.log,A104,both,Leaderboard and prize tiers
 dark-664-desktop.log,A105,both,Trader profiles deep link
@@ -195,7 +195,7 @@ dark-664-desktop.log,A123,both,Phone table scroll and amount label
 dark-664-desktop.log,A124,both,Guest Buy Box amounts
 dark-664-desktop.log,A125,both,"Six Perp Token pages free of issuer feeds, Buy visible"
 dark-664-desktop.log,A126,both,Clean watch summaries and dated events
-dark-664-desktop.log,A127,both,"All 433 sellable catalog entries, explicit missing set"
+dark-664-desktop.log,A127,both,"All 433 sellable catalog entries, source-backed count or share"
 dark-664-desktop.log,A128,both,Five-holder fold and ONDO origin
 dark-664-desktop.log,A129,both,Wallet top three and repeated tap
 dark-664-desktop.log,A130,both,32 pixel assets clear ten add controls
@@ -335,17 +335,17 @@ dark-844-desktop.log,A58,both,No reprofile or reorder on Add
 dark-844-desktop.log,A59,both,Restricted-region suppression for connected wallets
 dark-844-desktop.log,A60,both,"Trouble checkout hints, payment source and signature map"
 dark-844-desktop.log,A61,both,Perp Token 24H label and all six original series
-dark-844-desktop.log,A62,both,"Three accessible panels on all seven covered pages, narrow phone collapse"
+dark-844-desktop.log,A62,both,"Evidence-based panels on six spot details and iVOL, narrow phone collapse"
 dark-844-desktop.log,A63,both,"ENA and ONDO 7D/30D pulse, excluded addresses and partial coverage"
 dark-844-desktop.log,A64,both,Source-linked stories and dated events
-dark-844-desktop.log,A65,both,"33 matching X permalinks, attribution, summary and thin coverage"
+dark-844-desktop.log,A65,both,"29 eligible X permalinks, four issuer links excluded, attribution, summary and thin coverage"
 dark-844-desktop.log,A66,both,"Missing read and score states, no invented histories"
 dark-844-desktop.log,A67,both,"All 40 holder links resolve, including list-only wallets"
 dark-844-desktop.log,A68,both,Exact token page scroll and expansion restore after visiting a wallet
 dark-844-desktop.log,A69,both,"Wallet address search, mixed-case Ethereum and unknown address handling"
 dark-844-desktop.log,A70,both,"Six on-chain profiles, three demos, position filters and copy gating"
 dark-844-desktop.log,A71,both,Other tokens quick-add leaves default intact
-dark-844-desktop.log,A72,both,"Weighted fund portfolio, checkout and settled receipt"
+dark-844-desktop.log,A72,both,"Home-qualified 50/25/25 wallet basket, checkout and settled receipt"
 dark-844-desktop.log,A73,both,"Offline runtime, error and layout guards"
 dark-844-desktop.log,A74,both,Three guest quick amounts
 dark-844-desktop.log,A75,both,Manual hourly Popular changes
@@ -375,7 +375,7 @@ dark-844-desktop.log,A98,both,"Paired simulation vs old positions, report static
 dark-844-desktop.log,A99,both,Catalog top ten fallback and bands across 732
 dark-844-desktop.log,A100,both,Flow and holder map kept separate
 dark-844-desktop.log,A101,both,Wallet logos decode at supported sizes
-dark-844-desktop.log,A102,both,Resized offer discloses thin leg upfront
+dark-844-desktop.log,A102,both,Skip both thin holdings and verify the replacement pack
 dark-844-desktop.log,A103,both,Pack commit rechecks merged cart size
 dark-844-desktop.log,A104,both,Leaderboard and prize tiers
 dark-844-desktop.log,A105,both,Trader profiles deep link
@@ -400,7 +400,7 @@ dark-844-desktop.log,A123,both,Phone table scroll and amount label
 dark-844-desktop.log,A124,both,Guest Buy Box amounts
 dark-844-desktop.log,A125,both,"Six Perp Token pages free of issuer feeds, Buy visible"
 dark-844-desktop.log,A126,both,Clean watch summaries and dated events
-dark-844-desktop.log,A127,both,"All 433 sellable catalog entries, explicit missing set"
+dark-844-desktop.log,A127,both,"All 433 sellable catalog entries, source-backed count or share"
 dark-844-desktop.log,A128,both,Five-holder fold and ONDO origin
 dark-844-desktop.log,A129,both,Wallet top three and repeated tap
 dark-844-desktop.log,A130,both,32 pixel assets clear ten add controls
@@ -454,8 +454,8 @@ light-664-desktop.log,P0-3,desktop,STRK badge and detail delivery network are So
 light-664-desktop.log,P0-3,phone,every tile badge names the chain where Add delivers
 light-664-desktop.log,P0-3,phone,STRK badge and detail delivery network are Solana
 light-664-desktop.log,P0-2,desktop,"no page is empty or short when every coin is 4, 6 or 10 points lower"
-light-664-desktop.log,P1-2,desktop,"Cart entry, cart and checkout show the same total"
 light-664-desktop.log,P0-2,phone,"no page is empty or short when every coin is 4, 6 or 10 points lower"
+light-664-desktop.log,P1-2,desktop,"Cart entry, cart and checkout show the same total"
 light-664-desktop.log,P1-3,desktop,checkout chooses funded local balances and beats or equals every feasible single quote
 light-664-desktop.log,P1-4,desktop,a new wallet at checkout starts at the top; choosing a balance does not move the page
 light-664-desktop.log,P1-5,desktop,"sell-back, pools and default chain use the pools where the coin lands"
@@ -540,17 +540,17 @@ light-664-desktop.log,A58,both,No reprofile or reorder on Add
 light-664-desktop.log,A59,both,Restricted-region suppression for connected wallets
 light-664-desktop.log,A60,both,"Trouble checkout hints, payment source and signature map"
 light-664-desktop.log,A61,both,Perp Token 24H label and all six original series
-light-664-desktop.log,A62,both,"Three accessible panels on all seven covered pages, narrow phone collapse"
+light-664-desktop.log,A62,both,"Evidence-based panels on six spot details and iVOL, narrow phone collapse"
 light-664-desktop.log,A63,both,"ENA and ONDO 7D/30D pulse, excluded addresses and partial coverage"
 light-664-desktop.log,A64,both,Source-linked stories and dated events
-light-664-desktop.log,A65,both,"33 matching X permalinks, attribution, summary and thin coverage"
+light-664-desktop.log,A65,both,"29 eligible X permalinks, four issuer links excluded, attribution, summary and thin coverage"
 light-664-desktop.log,A66,both,"Missing read and score states, no invented histories"
 light-664-desktop.log,A67,both,"All 40 holder links resolve, including list-only wallets"
 light-664-desktop.log,A68,both,Exact token page scroll and expansion restore after visiting a wallet
 light-664-desktop.log,A69,both,"Wallet address search, mixed-case Ethereum and unknown address handling"
 light-664-desktop.log,A70,both,"Six on-chain profiles, three demos, position filters and copy gating"
 light-664-desktop.log,A71,both,Other tokens quick-add leaves default intact
-light-664-desktop.log,A72,both,"Weighted fund portfolio, checkout and settled receipt"
+light-664-desktop.log,A72,both,"Home-qualified 50/25/25 wallet basket, checkout and settled receipt"
 light-664-desktop.log,A73,both,"Offline runtime, error and layout guards"
 light-664-desktop.log,A74,both,Three guest quick amounts
 light-664-desktop.log,A75,both,Manual hourly Popular changes
@@ -580,7 +580,7 @@ light-664-desktop.log,A98,both,"Paired simulation vs old positions, report stati
 light-664-desktop.log,A99,both,Catalog top ten fallback and bands across 732
 light-664-desktop.log,A100,both,Flow and holder map kept separate
 light-664-desktop.log,A101,both,Wallet logos decode at supported sizes
-light-664-desktop.log,A102,both,Resized offer discloses thin leg upfront
+light-664-desktop.log,A102,both,Skip both thin holdings and verify the replacement pack
 light-664-desktop.log,A103,both,Pack commit rechecks merged cart size
 light-664-desktop.log,A104,both,Leaderboard and prize tiers
 light-664-desktop.log,A105,both,Trader profiles deep link
@@ -605,7 +605,7 @@ light-664-desktop.log,A123,both,Phone table scroll and amount label
 light-664-desktop.log,A124,both,Guest Buy Box amounts
 light-664-desktop.log,A125,both,"Six Perp Token pages free of issuer feeds, Buy visible"
 light-664-desktop.log,A126,both,Clean watch summaries and dated events
-light-664-desktop.log,A127,both,"All 433 sellable catalog entries, explicit missing set"
+light-664-desktop.log,A127,both,"All 433 sellable catalog entries, source-backed count or share"
 light-664-desktop.log,A128,both,Five-holder fold and ONDO origin
 light-664-desktop.log,A129,both,Wallet top three and repeated tap
 light-664-desktop.log,A130,both,32 pixel assets clear ten add controls
@@ -631,7 +631,6 @@ light-844-desktop.log,P9-8,desktop,"honeypot, failed sell and rug exclusions wit
 light-844-desktop.log,KEEP,desktop,no sideways overflow
 light-844-desktop.log,KEEP,desktop,no internal or debug text
 light-844-desktop.log,KEEP,desktop,7D and 30D preserve their volume ranking without a hero
-light-844-desktop.log,P9-11,desktop,chart settings update the plus amount and LOL reward
 light-844-desktop.log,P0-1,phone,"every opening coin passes the shelf rule or the narrow admin / own-chain exception, on every tab"
 light-844-desktop.log,P0-1,phone,Home allows only eligible listings or established admin-only listings
 light-844-desktop.log,P0-1,phone,an unread coin never takes the first tile
@@ -648,9 +647,10 @@ light-844-desktop.log,P9-7,phone,opening images decode
 light-844-desktop.log,P9-8,phone,"honeypot, failed sell and rug exclusions with injected fixtures"
 light-844-desktop.log,KEEP,phone,no sideways overflow
 light-844-desktop.log,KEEP,phone,no internal or debug text
+light-844-desktop.log,P9-11,desktop,chart settings update the plus amount and LOL reward
 light-844-desktop.log,P9-9,desktop,two additions grow one line and update its badge
-light-844-desktop.log,P9-10,desktop,clicking the graph opens the corresponding coin
 light-844-desktop.log,KEEP,phone,7D and 30D preserve their volume ranking without a hero
+light-844-desktop.log,P9-10,desktop,clicking the graph opens the corresponding coin
 light-844-desktop.log,P9-11,phone,chart settings update the plus amount and LOL reward
 light-844-desktop.log,P9-9,phone,two additions grow one line and update its badge
 light-844-desktop.log,P9-10,phone,clicking the graph opens the corresponding coin
@@ -745,17 +745,17 @@ light-844-desktop.log,A58,both,No reprofile or reorder on Add
 light-844-desktop.log,A59,both,Restricted-region suppression for connected wallets
 light-844-desktop.log,A60,both,"Trouble checkout hints, payment source and signature map"
 light-844-desktop.log,A61,both,Perp Token 24H label and all six original series
-light-844-desktop.log,A62,both,"Three accessible panels on all seven covered pages, narrow phone collapse"
+light-844-desktop.log,A62,both,"Evidence-based panels on six spot details and iVOL, narrow phone collapse"
 light-844-desktop.log,A63,both,"ENA and ONDO 7D/30D pulse, excluded addresses and partial coverage"
 light-844-desktop.log,A64,both,Source-linked stories and dated events
-light-844-desktop.log,A65,both,"33 matching X permalinks, attribution, summary and thin coverage"
+light-844-desktop.log,A65,both,"29 eligible X permalinks, four issuer links excluded, attribution, summary and thin coverage"
 light-844-desktop.log,A66,both,"Missing read and score states, no invented histories"
 light-844-desktop.log,A67,both,"All 40 holder links resolve, including list-only wallets"
 light-844-desktop.log,A68,both,Exact token page scroll and expansion restore after visiting a wallet
 light-844-desktop.log,A69,both,"Wallet address search, mixed-case Ethereum and unknown address handling"
 light-844-desktop.log,A70,both,"Six on-chain profiles, three demos, position filters and copy gating"
 light-844-desktop.log,A71,both,Other tokens quick-add leaves default intact
-light-844-desktop.log,A72,both,"Weighted fund portfolio, checkout and settled receipt"
+light-844-desktop.log,A72,both,"Home-qualified 50/25/25 wallet basket, checkout and settled receipt"
 light-844-desktop.log,A73,both,"Offline runtime, error and layout guards"
 light-844-desktop.log,A74,both,Three guest quick amounts
 light-844-desktop.log,A75,both,Manual hourly Popular changes
@@ -785,7 +785,7 @@ light-844-desktop.log,A98,both,"Paired simulation vs old positions, report stati
 light-844-desktop.log,A99,both,Catalog top ten fallback and bands across 732
 light-844-desktop.log,A100,both,Flow and holder map kept separate
 light-844-desktop.log,A101,both,Wallet logos decode at supported sizes
-light-844-desktop.log,A102,both,Resized offer discloses thin leg upfront
+light-844-desktop.log,A102,both,Skip both thin holdings and verify the replacement pack
 light-844-desktop.log,A103,both,Pack commit rechecks merged cart size
 light-844-desktop.log,A104,both,Leaderboard and prize tiers
 light-844-desktop.log,A105,both,Trader profiles deep link
@@ -810,7 +810,7 @@ light-844-desktop.log,A123,both,Phone table scroll and amount label
 light-844-desktop.log,A124,both,Guest Buy Box amounts
 light-844-desktop.log,A125,both,"Six Perp Token pages free of issuer feeds, Buy visible"
 light-844-desktop.log,A126,both,Clean watch summaries and dated events
-light-844-desktop.log,A127,both,"All 433 sellable catalog entries, explicit missing set"
+light-844-desktop.log,A127,both,"All 433 sellable catalog entries, source-backed count or share"
 light-844-desktop.log,A128,both,Five-holder fold and ONDO origin
 light-844-desktop.log,A129,both,Wallet top three and repeated tap
 light-844-desktop.log,A130,both,32 pixel assets clear ten add controls

@@ -1,0 +1,18 @@
+.map18 .a-small,.map18 .a-edge span,.a-position{overflow-wrap:anywhere}
+.map18 .a-small{line-height:1.6;margin:12px 0}
+.map18 .map-key{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin:10px auto}
+.map18 .map-key label{min-height:36px;display:flex;align-items:center;gap:6px}
+.map18 summary{cursor:pointer;font-weight:720;min-height:44px;padding:12px 0}
+.map18 svg.bubbles{display:block;width:100%;height:auto;margin:0 auto}
+.map18 g[role=button]{cursor:pointer}
+.map18 .hit{fill:none;stroke:transparent;stroke-width:13}
+.map18 .trace{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.8}
+.map18 .node circle{fill:var(--ccc1a36);stroke-width:2;stroke:var(--paper)}
+.map18 .node.known circle{fill:rgb(85 84 104)}
+.map18 .node.peer rect{fill:var(--ink)}
+.map18 g:is(:hover,:focus-visible) :is(circle,.trace,rect){stroke-width:3;stroke:var(--ink)}
+.map18 .node text{text-anchor:middle;fill:white;pointer-events:none;font-weight:700}
+.map18 .a-edge b{flex-shrink:0}
+.map18 .a-edge{gap:10px}
+.map18 .picked18 small{overflow-wrap:anywhere}
+

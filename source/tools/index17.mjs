@@ -1,0 +1,17 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {normal,accountKey,projectEvidence} from '../../prod-kit/holder-index17.js';
+const read=p=>JSON.parse(readFileSync(p));
+const input=n=>read('../inputs/17/'+n+'.json');
+const raw=input('fallback-433'),extra=input('additional'),sources=input('explorer');
+const sourcePacket=read('gen/intel16.json');
+const observed=input('bitquery');
+const marks=Object.fromEntries(Object.entries(read('gen/ptok-nav.json').tokens).map(([sym,t])=>[sym,Object.values(t.windows).map(v=>v.baselineNavPerShareUsd)]));
+const data=projectEvidence({raw,extra,sources,sourcePacket,observed});
+const list=input('whale-leaderboard').filter(w=>data.accounts[accountKey(w.chain,w.address)]);
+assert(list.length===173);
+const maps=Object.values(data.assets).filter(t=>t.rows.length);
+console.log('Observed',raw.length,'catalog,',maps.length,'maps,',maps.reduce((a,x)=>a+x.rows.length,0),'addresses,',Object.keys(data.accounts).length,'profiles,',list.length,'rankings,',Object.values(data.assets).filter(t=>t.story).length,'stories');
+assert(maps.length>=24&&Object.keys(data.accounts).length>=227);
+writeFileSync('gen/atlas17.json',JSON.stringify({...data,list}));
+writeFileSync('gen/navBaseline.json',JSON.stringify(marks));

@@ -1,0 +1,78 @@
+/* world.lol design v3: every color and size. Names that the store already has (packages/ui/src/tokens.ts) are kept and
+   only their values change. New names are listed at the end of tokens.json. Light is the default. Dark shows only when the
+   shopper's device is dark, or when the shopper picks it in the footer. There is no orange in either. */
+:root {
+  color-scheme: light;
+  --paper: rgb(251 250 246); --surface: rgb(255 255 255); --paper-2: rgb(243 240 234); --shelf: rgb(243 240 234); --shelf-2: rgb(234 228 215); --idle: rgb(218 216 212); --idle-ink: rgb(74 71 82);
+  --line: rgb(227 222 210); --edge: rgb(119 115 127); --slip: rgb(27 26 31);
+  --ink: rgb(27 26 31); --muted: rgb(88 85 97); --subtle: rgb(99 96 112);
+  --rail: rgb(229 32 63); --ball: rgb(229 32 63); --action: rgb(204 26 54); --action-press: rgb(168 20 44); --action-ink: rgb(255 255 255);
+  --chip: rgb(255 255 255);
+  --up: rgb(11 107 57); --up-wash: rgb(224 243 231); --down: rgb(163 21 90); --down-wash: rgb(251 228 239); --good: rgb(11 107 57); --bad: rgb(163 21 90);
+  --warn: rgb(150 24 49); --warn-wash: rgb(252 232 237); --warn-edge: rgb(188 49 77);
+  --highlight: rgb(243 240 234); --highlight-ink: rgb(27 26 31); --cream: rgb(243 240 234);
+  --flip: rgb(27 26 31); --flip-ink: rgb(255 255 255); --flip-soft: rgb(201 198 209); --seg: rgb(255 255 255); --seg-ink: rgb(27 26 31);
+  --scrim: rgba(27, 26, 31, .46); --pop-shadow-color: rgba(27, 26, 31, .16);
+  --stage: rgb(243 240 234); --stage-ink: rgb(60 58 68); --tile-backing: rgb(255 255 255);
+  /* new names */
+  --demo: rgb(43 39 53); --demo-ink: rgb(255 255 255); --demo-line: rgb(107 102 121);
+  --rail-plate: rgb(27 26 31); --rail-ink: rgb(255 255 255); --rail-soft: rgb(201 198 209);
+  --bill-paper: rgb(255 255 255); --bill-ink: rgb(27 26 31); --bill-muted: rgb(88 85 97); --bill-line: rgb(207 201 188); --bill-wash: rgb(247 244 238); --bill-warn: rgb(150 24 49); --bill-warn-wash: rgb(252 232 237); --bill-good: rgb(11 107 57); --lol-ring: rgba(27, 26, 31, 0);
+  --card-shadow: rgba(27, 26, 31, .07); --coin-in: rgba(27, 26, 31, .12); --night: rgb(19 17 24); --night-2: rgb(31 28 39); --night-ink: rgb(255 255 255); --night-soft: rgb(201 198 209); --up-night: rgb(99 212 145); --down-night: rgb(255 133 170);
+  --ring: rgb(27 26 31);
+  /* the same in light and dark: the fourteen paints of the coins, the white plates that lie on them, the tray, the candles, the wall */
+  --grape-1: rgb(124 58 237); --grape-2: rgb(74 29 158); --indigo-1: rgb(75 87 227); --indigo-2: rgb(38 44 147); --cobalt-1: rgb(27 92 255); --cobalt-2: rgb(10 46 158); --teal-1: rgb(10 127 120); --teal-2: rgb(5 70 66);
+  --leaf-1: rgb(28 129 65); --leaf-2: rgb(11 71 35); --plum-1: rgb(168 47 134); --plum-2: rgb(94 20 80); --graphite-1: rgb(85 81 95); --graphite-2: rgb(36 33 44); --sun-1: rgb(250 230 238); --sun-2: rgb(243 240 234);
+  --mint-1: rgb(198 248 227); --mint-2: rgb(116 230 193); --lime-1: rgb(196 245 229); --lime-2: rgb(131 219 206); --sky-1: rgb(205 235 255); --sky-2: rgb(130 203 255); --lilac-1: rgb(232 222 255); --lilac-2: rgb(191 168 255);
+  --blush-1: rgb(255 220 233); --blush-2: rgb(255 159 196); --sand-1: rgb(233 236 239); --sand-2: rgb(180 196 219);
+  --plate: rgb(255 255 255); --plate-ink: rgb(27 26 31); --plate-soft: rgb(88 85 97); --plate-up: rgb(11 107 57); --plate-down: rgb(163 21 90); --glass: rgba(255, 255, 255, .2); --glass-dark: rgba(0, 0, 0, .2); --lift-1: rgba(27, 26, 31, .15);
+  --tray: rgb(27 26 31); --tray-ink: rgb(255 255 255); --tray-soft: rgb(201 198 209); --tray-2: rgb(58 55 67); --tray-edge: rgba(255, 255, 255, .16); --tray-lift: rgba(0, 0, 0, .34); --lol-ring-night: rgb(110 104 120);
+  /* the line of a chart takes the color of the number beside it. On the seven dark paints it is light, on the seven light ones dark: 3.2 to 1 or better on all fourteen */
+  --line-up-dark: rgb(141 247 184); --line-down-dark: rgb(255 196 218); --line-up-light: rgb(11 107 57); --line-down-light: rgb(163 21 90);
+  --long: rgb(11 107 57); --short: rgb(163 21 90); --long-night: rgb(47 168 102); --short-night: rgb(216 58 134);
+  --candle-up: rgb(14 138 74); --candle-down: rgb(194 36 111); --flow-rest-ink: rgba(27, 26, 31, .24); --flow-rest-white: rgba(255, 255, 255, .34);
+  --wall-up-1: rgb(26 90 56); --wall-up-2: rgb(23 113 66); --wall-up-3: rgb(14 134 72); --wall-down-1: rgb(122 35 80); --wall-down-2: rgb(156 31 92); --wall-down-3: rgb(190 27 104); --wall-flat: rgb(74 70 85);
+  --font-display: "Bricolage Grotesque", "Arial Black", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-body: Figtree, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --t-13: .8125rem; --t-14: .875rem; --t-16: 1rem; --t-18: 1.125rem; --t-22: 1.375rem; --t-28: 1.75rem; --t-44: 2.75rem;
+  --r-1: 10px; --r-2: 16px; --r-3: 24px; --r-pill: 999px;
+  --tap: 44px; --page: 1312px; --pad: 16px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: rgb(19 17 24); --surface: rgb(31 28 39); --paper-2: rgb(26 24 33); --shelf: rgb(26 24 33); --shelf-2: rgb(43 39 53);
+  --line: rgb(53 48 63); --edge: rgb(145 139 160); --slip: rgb(145 139 160);
+  --ink: rgb(243 240 234); --muted: rgb(189 183 201); --subtle: rgb(173 167 186);
+  --rail: rgb(229 32 63); --ball: rgb(229 32 63); --action: rgb(204 26 54); --action-press: rgb(229 32 63); --action-ink: rgb(255 255 255);
+  --chip: rgb(31 28 39);
+  --up: rgb(99 212 145); --up-wash: rgb(20 50 34); --down: rgb(255 133 170); --down-wash: rgb(60 24 42); --good: rgb(99 212 145); --bad: rgb(255 133 170);
+  --warn: rgb(243 240 234); --warn-wash: rgb(55 27 39); --warn-edge: rgb(202 101 124);
+  --highlight: rgb(243 240 234); --highlight-ink: rgb(27 26 31); --cream: rgb(43 39 53); --idle: rgb(69 65 79); --idle-ink: rgb(216 212 226);
+  --flip: rgb(243 240 234); --flip-ink: rgb(19 17 24); --flip-soft: rgb(88 85 97); --seg: rgb(243 240 234); --seg-ink: rgb(19 17 24);
+  --scrim: rgba(0, 0, 0, .62); --pop-shadow-color: rgba(0, 0, 0, .5);
+  --stage: rgb(12 11 16); --stage-ink: rgb(189 183 201); --tile-backing: rgb(31 28 39);
+  --rail-plate: rgb(19 17 24); --rail-ink: rgb(255 255 255); --rail-soft: rgb(189 183 201);
+  --bill-paper: rgb(243 240 234); --bill-ink: rgb(27 26 31); --bill-muted: rgb(85 82 94); --bill-line: rgb(198 191 176); --bill-wash: rgb(232 227 216); --bill-warn: rgb(107 65 0); --bill-warn-wash: rgb(252 232 237); --bill-good: rgb(11 99 53); --lol-ring: rgb(110 104 120);
+  --card-shadow: rgba(0, 0, 0, .3); --coin-in: rgba(255, 255, 255, .22); --night: rgb(12 11 16); --night-2: rgb(26 24 33); --night-ink: rgb(255 255 255); --night-soft: rgb(201 198 209); --up-night: rgb(99 212 145); --down-night: rgb(255 133 170);
+  --ring: rgb(243 240 234);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: rgb(19 17 24); --surface: rgb(31 28 39); --paper-2: rgb(26 24 33); --shelf: rgb(26 24 33); --shelf-2: rgb(43 39 53);
+    --line: rgb(53 48 63); --edge: rgb(145 139 160); --slip: rgb(145 139 160);
+    --ink: rgb(243 240 234); --muted: rgb(189 183 201); --subtle: rgb(173 167 186);
+    --rail: rgb(229 32 63); --ball: rgb(229 32 63); --action: rgb(204 26 54); --action-press: rgb(229 32 63); --action-ink: rgb(255 255 255);
+    --chip: rgb(31 28 39);
+    --up: rgb(99 212 145); --up-wash: rgb(20 50 34); --down: rgb(255 133 170); --down-wash: rgb(60 24 42); --good: rgb(99 212 145); --bad: rgb(255 133 170);
+    --warn: rgb(243 240 234); --warn-wash: rgb(55 27 39); --warn-edge: rgb(202 101 124);
+    --highlight: rgb(243 240 234); --highlight-ink: rgb(27 26 31); --cream: rgb(43 39 53); --idle: rgb(69 65 79); --idle-ink: rgb(216 212 226);
+    --flip: rgb(243 240 234); --flip-ink: rgb(19 17 24); --flip-soft: rgb(88 85 97); --seg: rgb(243 240 234); --seg-ink: rgb(19 17 24);
+    --scrim: rgba(0, 0, 0, .62); --pop-shadow-color: rgba(0, 0, 0, .5);
+    --stage: rgb(12 11 16); --stage-ink: rgb(189 183 201); --tile-backing: rgb(31 28 39);
+    --rail-plate: rgb(19 17 24); --rail-ink: rgb(255 255 255); --rail-soft: rgb(189 183 201);
+    --bill-paper: rgb(243 240 234); --bill-ink: rgb(27 26 31); --bill-muted: rgb(85 82 94); --bill-line: rgb(198 191 176); --bill-wash: rgb(232 227 216); --bill-warn: rgb(107 65 0); --bill-warn-wash: rgb(252 232 237); --bill-good: rgb(11 99 53); --lol-ring: rgb(110 104 120);
+    --card-shadow: rgba(0, 0, 0, .3); --coin-in: rgba(255, 255, 255, .22); --night: rgb(12 11 16); --night-2: rgb(26 24 33); --night-ink: rgb(255 255 255); --night-soft: rgb(201 198 209); --up-night: rgb(99 212 145); --down-night: rgb(255 133 170);
+    --ring: rgb(243 240 234);
+  }
+}

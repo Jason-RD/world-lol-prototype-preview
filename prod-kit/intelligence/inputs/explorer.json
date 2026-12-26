@@ -1,0 +1,1790 @@
+{
+  "hyperliquid": {
+    "source": "GeckoTerminal",
+    "url": "https://www.geckoterminal.com/hyperevm/pools/0x91ab7159210b8a79dadb486a0ad1e03ff786e151",
+    "count": 109600,
+    "approx": true,
+    "cache": "3 weeks ago",
+    "address": "0x5555555555555555555555555555555555555555",
+    "chain": "hyperevm",
+    "observed": "2026-12-25"
+  },
+  "nillion": {
+    "source": "GeckoTerminal",
+    "url": "https://www.geckoterminal.com/eth/pools/0xcf7997d4716f8d29de2a19937576567b828a7d50ac77544ce9df6b977595f58a",
+    "count": 5100,
+    "approx": true,
+    "cache": "3 days ago",
+    "address": "0x7cf9a80db3b29ee8efe3710aadb7b95270572d47",
+    "chain": "ethereum",
+    "observed": "2026-12-25"
+  },
+  "peanut-the-squirrel": {
+    "source": "DEX Screener",
+    "url": "https://dexscreener.com/robinhood/0xa25b2ab5e74227445177479216626ccffc42019a",
+    "count": 594,
+    "approx": false,
+    "cache": "today",
+    "address": "0xa25b2ab5e74227445177479216626ccffc42019a",
+    "chain": "robinhood",
+    "observed": "2026-12-25"
+  },
+  "kinetiq": {
+    "source": "GeckoTerminal",
+    "url": "https://www.geckoterminal.com/base/pools/0x2acfe5952ea0e78c73ea7ca5d709c3c1c13ab661",
+    "count": 7100,
+    "approx": true,
+    "cache": "2 weeks ago",
+    "address": "0xb80194e3868511b8f43e1d5d6e255cd9e7c3e7dd",
+    "chain": "base",
+    "observed": "2026-12-25"
+  },
+  "mowcat": {
+    "source": "GeckoTerminal",
+    "url": "https://www.geckoterminal.com/robinhood/pools/0x5291cfd042d8a771a510534ee31090bc4f4dc72724871e8f321aecfd12332a9a",
+    "count": 13500,
+    "approx": true,
+    "cache": "yesterday",
+    "address": "0x0b7c6c138dc75622f4200d157b13fb93e6bd94fa",
+    "chain": "robinhood",
+    "observed": "2026-12-25"
+  },
+  "cash-cat": {
+    "source": "GeckoTerminal",
+    "url": "https://www.geckoterminal.com/robinhood/tokens/0x020bfc650a365f8bb26819deaabf3e21291018b4",
+    "count": 115900,
+    "approx": true,
+    "cache": "today",
+    "address": "0x020bfc650a365f8bb26819deaabf3e21291018b4",
+    "chain": "robinhood",
+    "observed": "2026-12-25"
+  },
+  "brevis": {
+    "source": "GeckoTerminal",
+    "url": "https://www.geckoterminal.com/bsc/pools/0xbe218a25f386dfc8df137e39c6702acb5591a05a0ae511341f233e021bd3865f",
+    "count": 4900,
+    "approx": true,
+    "cache": "today",
+    "address": "0x086f405146ce90135750bbec9a063a8b20a8bffb",
+    "chain": "bnb",
+    "observed": "2026-12-25"
+  },
+  "artificial-inu-3": {
+    "source": "GeckoTerminal",
+    "url": "https://www.geckoterminal.com/robinhood/tokens/0x2e8c31162b855a2ffa90f6f8634643ad6f111e18",
+    "count": 76600,
+    "approx": true,
+    "cache": "today",
+    "address": "0x2e8c31162b855a2ffa90f6f8634643ad6f111e18",
+    "chain": "robinhood",
+    "observed": "2026-12-25"
+  },
+  "extended-2": {
+    "source": "GeckoTerminal",
+    "url": "https://www.geckoterminal.com/eth/pools/0x2b3d10900603895d6b49ba3798a111fd54fa3373",
+    "count": 266,
+    "approx": false,
+    "cache": "today",
+    "address": "0x10dedcbc9601aec2a941edbb4d13fca7fc820f38",
+    "chain": "ethereum",
+    "observed": "2026-12-25"
+  },
+  "purr-2": {
+    "source": "GeckoTerminal",
+    "url": "https://www.geckoterminal.com/hyperevm/pools/0x07c249fa3902fd243ad0fa58047be8a3262b7104",
+    "count": 16900,
+    "approx": true,
+    "cache": "4 days ago",
+    "address": "0x9b498c3c8a0b8cd8ba1d9851d40d186f1872b44e",
+    "chain": "hyperevm",
+    "observed": "2026-12-25"
+  },
+  "felix-feusd": {
+    "source": "GeckoTerminal",
+    "url": "https://www.geckoterminal.com/hyperevm/pools/0x91f5a82f622b93f2abc5bdd6c3984a3719defa38",
+    "count": 59300,
+    "approx": true,
+    "cache": "3 weeks ago",
+    "address": "0x02c6a2fa58cc01a18b8d9e00ea48d65e4df26c70",
+    "chain": "hyperevm",
+    "observed": "2026-12-25"
+  },
+  "bitcoin": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/ethereum/token/0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "cache": "today",
+    "count": 213256,
+    "chain": "ethereum",
+    "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0x5ee5bf7ae06d1be5997a1a72006fe6c607ec6de8",
+        36233.04,
+        24.32,
+        ""
+      ],
+      [
+        2,
+        "0xa3a7b6f88361f48403514059f1f16c8e78d60eec",
+        8113.81,
+        5.45,
+        ""
+      ],
+      [
+        3,
+        "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+        6427.18,
+        4.31,
+        ""
+      ],
+      [
+        4,
+        "0xcbd12525cdd4cd76455859ea3da141c412e54f96",
+        4998,
+        3.36,
+        ""
+      ],
+      [
+        5,
+        "0x280027dd00ee0050d3f9d168efd6b40090009246",
+        4345.39,
+        2.92,
+        ""
+      ],
+      [
+        6,
+        "0xc3d688b66703497daa19211eedff47f25384cdc3",
+        3634.14,
+        2.44,
+        ""
+      ],
+      [
+        7,
+        "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
+        2874.15,
+        1.93,
+        ""
+      ],
+      [
+        8,
+        "0x68d3a973e7272eb388022a5c6518d9b2a2e66fbf",
+        1997.73,
+        1.34,
+        ""
+      ],
+      [
+        9,
+        "0x40ec5b33f54e0e8a33a975908c5ba1c14e5bbbdf",
+        1919.03,
+        1.29,
+        ""
+      ],
+      [
+        10,
+        "0xcca852bc40e560adc3b1cc58ca5b55638ce826c9",
+        1714.31,
+        1.15,
+        ""
+      ]
+    ]
+  },
+  "pepe": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/ethereum/token/0x6982508145454ce325ddbe47a25d4ec3d2311933",
+    "cache": "today",
+    "count": 587483,
+    "chain": "ethereum",
+    "address": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xf977814e90da44bfa03b6295a0616a897441acec",
+        50200000000000,
+        11.11,
+        ""
+      ],
+      [
+        2,
+        "0x1d48963dd8fada6ab5c2c7b92eba81ecc5030270",
+        27200000000000,
+        6.04,
+        ""
+      ],
+      [
+        3,
+        "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+        19700000000000,
+        4.37,
+        ""
+      ],
+      [
+        4,
+        "0x3f9a8345729ea842708e080e238c92731e5699b8",
+        13000000000000,
+        2.87,
+        ""
+      ],
+      [
+        5,
+        "0x611f7bf868a6212f871e89f7e44684045ddfb09d",
+        12400000000000,
+        2.75,
+        ""
+      ],
+      [
+        6,
+        "0xbf45fb5d20bc3d0954188773e803b4e30e87e0b8",
+        8630000000000.001,
+        1.91,
+        ""
+      ],
+      [
+        7,
+        "0xc93e48d89f2d6dbc1672908aa68ce7c24d0413b4",
+        8300000000000.001,
+        1.84,
+        ""
+      ],
+      [
+        8,
+        "0xa69babef1ca67a37ffaf7a485dfff3382056e78c",
+        8220000000000.001,
+        1.82,
+        ""
+      ],
+      [
+        9,
+        "0x176f3dab24a159341c0509bb36b833e7fdd0a132",
+        7270000000000,
+        1.61,
+        ""
+      ],
+      [
+        10,
+        "0xc671b05671a7cd3080c6ceae79d284bdde0ef271",
+        6970000000000,
+        1.54,
+        ""
+      ]
+    ]
+  },
+  "dai": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/ethereum/token/0x6b175474e89094c44da98b954eedeac495271d0f",
+    "cache": "4 days ago",
+    "count": 753954,
+    "chain": "ethereum",
+    "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xd03c7dfb28983067f5acd43d0b983a287014ed2d",
+        26700000000,
+        77.81,
+        ""
+      ],
+      [
+        2,
+        "0x7122db0ebe4eb9b434a9f2ffe6760bc03bfbd0e0",
+        955000000,
+        2.79,
+        ""
+      ],
+      [
+        3,
+        "0xf6e72db5454dd049d0788e411b06cfaf16853042",
+        795000000,
+        2.32,
+        ""
+      ],
+      [
+        4,
+        "0xf3d491a09460d1d842a36c901fe2683902a8f44a",
+        500000000,
+        1.46,
+        ""
+      ],
+      [
+        5,
+        "0x40ec5b33f54e0e8a33a975908c5ba1c14e5bbbdf",
+        448000000,
+        1.31,
+        ""
+      ],
+      [
+        6,
+        "0xbcb742aadb031de5de937108799e89a392f07df1",
+        329000000,
+        0.96,
+        ""
+      ],
+      [
+        7,
+        "0x250ba4e73a365cefdd170a2b1ff9fc03097d64f3",
+        155000000,
+        0.45,
+        ""
+      ],
+      [
+        8,
+        "0xcde51b16717139891d40a872215d96a5ef38eee0",
+        127000000,
+        0.37,
+        ""
+      ],
+      [
+        9,
+        "0x5803199f1085d52d1bb527f24dc1a2744e80a979",
+        121000000,
+        0.35,
+        ""
+      ],
+      [
+        10,
+        "0x280027dd00ee0050d3f9d168efd6b40090009246",
+        106000000,
+        0.31,
+        ""
+      ]
+    ]
+  },
+  "chainlink": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/ethereum/token/0x514910771af9ca656af840dff83e8264ecf986ca",
+    "cache": "4 days ago",
+    "count": 922701,
+    "chain": "ethereum",
+    "address": "0x514910771af9ca656af840dff83e8264ecf986ca",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xbc10f2e862ed4502144c7d632a3459f49dfcdb5e",
+        40900000,
+        4.02,
+        ""
+      ],
+      [
+        2,
+        "0x76287e0f7b107d1c9f8f01d5afac314ea8461a04",
+        30000000,
+        2.95,
+        ""
+      ],
+      [
+        3,
+        "0x7594eb0ca0a7f313befd59afe9e95c2201a443e4",
+        30000000,
+        2.95,
+        ""
+      ],
+      [
+        4,
+        "0x9bbb46637a1df7cadec2afca19c2920cddcc8db8",
+        30000000,
+        2.95,
+        ""
+      ],
+      [
+        5,
+        "0x5a8e77bc30948cc9a51ae4e042d96e145648bb4c",
+        30000000,
+        2.95,
+        ""
+      ],
+      [
+        6,
+        "0x8652fb672253607c0061677bdcafb77a324de081",
+        30000000,
+        2.95,
+        ""
+      ],
+      [
+        7,
+        "0xe0b66bfc7344a80152bfec954942e2926a6fca80",
+        29400000,
+        2.89,
+        ""
+      ],
+      [
+        8,
+        "0x0dffd343c2d3460a7ead2797a687304beb394ce0",
+        28800000,
+        2.83,
+        ""
+      ],
+      [
+        9,
+        "0xf977814e90da44bfa03b6295a0616a897441acec",
+        23800000,
+        2.35,
+        ""
+      ],
+      [
+        10,
+        "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+        23200000,
+        2.29,
+        ""
+      ]
+    ]
+  },
+  "o1-exchange": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/base/token/0x182fa643e5f29d5eca75e7b9cf9336a3fe4620b2",
+    "cache": "today",
+    "count": 14248,
+    "chain": "base",
+    "address": "0x182fa643e5f29d5eca75e7b9cf9336a3fe4620b2",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xc1b55958bce6dc82e73d5e7b24ef7fbe1b85ad85",
+        220000000,
+        22,
+        ""
+      ],
+      [
+        2,
+        "0xc8662486e8141a05c38f09f29a8ff47463224685",
+        220000000,
+        22,
+        ""
+      ],
+      [
+        3,
+        "0x15ca5921c29f7507d8f118d5341a7345e49374d7",
+        180000000,
+        18,
+        ""
+      ],
+      [
+        4,
+        "0x7022c09e1a7fb3823a3ec26585bc7a2b00df8fe5",
+        105000000,
+        10.5,
+        ""
+      ],
+      [
+        5,
+        "0x86b50b10561163bee543cb7abe4e4c1564697eb3",
+        100000000,
+        10,
+        ""
+      ],
+      [
+        6,
+        "0xe1ccd4e89cd4f838c7f79853a25197ec8b78dd76",
+        45400000,
+        4.54,
+        ""
+      ],
+      [
+        7,
+        "0x139a5bedaef0be8d9775238e9681f3ff0ebc8de2",
+        37200000,
+        3.72,
+        ""
+      ],
+      [
+        8,
+        "0xa0941841c32f587d376343464099399fbdb2e834",
+        24100000,
+        2.41,
+        ""
+      ],
+      [
+        9,
+        "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+        18200000,
+        1.82,
+        ""
+      ],
+      [
+        10,
+        "0x2a43a71ae4e450e16179f3797647a7652fe8b6c4",
+        10000000,
+        1,
+        ""
+      ]
+    ]
+  },
+  "injective-protocol": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/ethereum/token/0xe28b3b32b6c345a34ff64674606124dd5aceca30",
+    "cache": "6 days ago",
+    "count": 49171,
+    "chain": "ethereum",
+    "address": "0xe28b3b32b6c345a34ff64674606124dd5aceca30",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xf955c57f9ea9dc8781965feae0b6a2ace2bad6f3",
+        94900000,
+        94.32,
+        "Injective Peggy Bridge Proxy"
+      ],
+      [
+        2,
+        "0xad8ae4e49e764e95c786d4f9cb0110c2a15126f0",
+        600000.11,
+        0.6,
+        "Gemini: Cold Wallet"
+      ],
+      [
+        3,
+        "0x909d86efd1bc32c05ca4510876871ee32cdfec2b",
+        256476.15,
+        0.25,
+        ""
+      ],
+      [
+        4,
+        "0xad6eaa735d9df3d7696fd03984379dae02ed8862",
+        227786.51,
+        0.23,
+        "Cumberland Wallet"
+      ],
+      [
+        5,
+        "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
+        164278.35,
+        0.16,
+        "Bybit: Hot Wallet"
+      ],
+      [
+        6,
+        "0x6ddd27f6235da141217bc01250288e164b4c95e2",
+        136169.71,
+        0.14,
+        ""
+      ],
+      [
+        7,
+        "0x000000000004444c5dc75cb358380d2e3de08a90",
+        70309.51,
+        0.07,
+        "Uniswap"
+      ],
+      [
+        8,
+        "0x50e11ee6ecd5dc8f5cbd06951fca04c536e8fb24",
+        64190.79,
+        0.06,
+        "Bitvavo: Deposit"
+      ],
+      [
+        9,
+        "0x6beb326464a092250eb80e9ef0447d9b1711f895",
+        59705.53,
+        0.06,
+        ""
+      ],
+      [
+        10,
+        "0x95b1665a3f1cc03ada184bf83e334452fdecced7",
+        56335.91,
+        0.06,
+        ""
+      ]
+    ]
+  },
+  "aster-2": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/bsc/token/0x000ae314e2a2172a039b26378814c252734f556a",
+    "cache": "2 weeks ago",
+    "count": 256812,
+    "chain": "bnb",
+    "address": "0x000ae314e2a2172a039b26378814c252734f556a",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xe8c3e6559513eebac3e05fd75c19a17f4a51a892",
+        2850000000,
+        35.67,
+        ""
+      ],
+      [
+        2,
+        "0x128463a60784c4d3f46c23af3f65ed859ba87974",
+        1470000000,
+        18.31,
+        ""
+      ],
+      [
+        3,
+        "0xdfa61ef61a1af7302b21eaf251f656e5ff2a3463",
+        1240000000,
+        15.45,
+        ""
+      ],
+      [
+        4,
+        "0x798b293934bf2ab5e0ea979b36cc8c73339269f7",
+        560000000,
+        7,
+        ""
+      ],
+      [
+        5,
+        "0x59d851621827dc1dd9e74d13b36d6de1abc03b19",
+        357000000,
+        4.46,
+        ""
+      ],
+      [
+        6,
+        "0x0a55c740703a11f42803fb1a05ca1f7f89981ea4",
+        314000000,
+        3.92,
+        ""
+      ],
+      [
+        7,
+        "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+        258000000,
+        3.22,
+        "Binance: Hot Wallet"
+      ],
+      [
+        8,
+        "0x000000000000000000000000000000000000dead",
+        221000000,
+        2.76,
+        "Null 0x000 Dead"
+      ],
+      [
+        9,
+        "0xf17d957f71b4c7670928db6804cdf061fbdb3bfd",
+        198000000,
+        2.48,
+        ""
+      ],
+      [
+        10,
+        "0xf977814e90da44bfa03b6295a0616a897441acec",
+        86000000,
+        1.08,
+        "Binance: Hot Wallet"
+      ]
+    ]
+  },
+  "skyai": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/bsc/token/0x92aa03137385f18539301349dcfc9ebc923ffb10",
+    "cache": "2 weeks ago",
+    "count": 94463,
+    "chain": "bnb",
+    "address": "0x92aa03137385f18539301349dcfc9ebc923ffb10",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+        176000000,
+        17.64,
+        "Gate IO: Hot Wallet"
+      ],
+      [
+        2,
+        "0xaab80f45b97d9dc86d9bea56a3e98274ba81026e",
+        96500000,
+        9.65,
+        ""
+      ],
+      [
+        3,
+        "0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771",
+        56100000,
+        5.61,
+        "Bitget: Hot Wallet"
+      ],
+      [
+        4,
+        "0xbc42145d5a574ede9b8860fca2a49eb7b239efa5",
+        47900000,
+        4.79,
+        "Pancakeswap"
+      ],
+      [
+        5,
+        "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
+        43700000,
+        4.37,
+        "Binance: Deposit"
+      ],
+      [
+        6,
+        "0x832f31cb7acf36b55f582c0682a6617bc0e4f886",
+        33299999.999999996,
+        3.33,
+        ""
+      ],
+      [
+        7,
+        "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
+        31300000,
+        3.13,
+        "Bitget Wallet"
+      ],
+      [
+        8,
+        "0x445e0aa208e2d9fd5f964a56a26931461fc1c36e",
+        30000000,
+        3,
+        ""
+      ],
+      [
+        9,
+        "0x9e0df938e9f2ab00f440ac402c494525541dd5d2",
+        28200000,
+        2.81,
+        ""
+      ],
+      [
+        10,
+        "0x53f78a071d04224b8e254e243fffc6d9f2f3fa23",
+        18900000,
+        1.89,
+        "Kucoin: Hot Wallet"
+      ]
+    ]
+  },
+  "world-liberty-financial": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/ethereum/token/0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
+    "cache": "2 weeks ago",
+    "count": 98239,
+    "chain": "ethereum",
+    "address": "0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0x74b4f6a2e579d730aacb9dd23cfbbaeb95029583",
+        46100000000,
+        47.73,
+        ""
+      ],
+      [
+        2,
+        "0x5be9a4959308a0d0c7bc0870e319314d8d957dbb",
+        17600000000,
+        18.25,
+        ""
+      ],
+      [
+        3,
+        "0xfef30c262676de9af5e5e9ba999cf774000b14b4",
+        7170000000,
+        7.42,
+        ""
+      ],
+      [
+        4,
+        "0x0db3ec152c67e2436562c2b0c3eef7e7eab674db",
+        5540000000,
+        5.73,
+        ""
+      ],
+      [
+        5,
+        "0xcaf92481d3f0e3b32c90cde5aa1bf3d731753003",
+        1690000000,
+        1.75,
+        ""
+      ],
+      [
+        6,
+        "0xc785d05961b3c537cac11f1d496876a255f6d650",
+        1270000000,
+        1.31,
+        ""
+      ],
+      [
+        7,
+        "0xd250b4888433cc080f510f243b24aea2413e89ef",
+        1000000000,
+        1.04,
+        ""
+      ],
+      [
+        8,
+        "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+        979000000,
+        1.01,
+        "Binance: Hot Wallet"
+      ],
+      [
+        9,
+        "0x0249d14d15531065b927f4930562c3814e654b54",
+        800000000,
+        0.83,
+        ""
+      ],
+      [
+        10,
+        "0xcc261ab4be137eacf57c19ed97c186b4d88004ca",
+        750000000,
+        0.78,
+        ""
+      ]
+    ]
+  },
+  "lighter": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/ethereum/token/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+    "cache": "last week",
+    "count": 13296,
+    "chain": "ethereum",
+    "address": "0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xe554dcb002e4f3546d67e6deed84323eed989d62",
+        232000000,
+        23.18,
+        ""
+      ],
+      [
+        2,
+        "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
+        135000000,
+        13.47,
+        "Lighter"
+      ],
+      [
+        3,
+        "0xa9f5beb22c396ab05552fce0fe8b4335875e44e8",
+        58900000,
+        5.89,
+        ""
+      ],
+      [
+        4,
+        "0x47fa2aaa7acd628a1e72683cdb3c4d7fc9fab2d6",
+        51200000,
+        5.12,
+        ""
+      ],
+      [
+        5,
+        "0xe5fd7437d0ee86b4789a9f489ed0670b0966fa59",
+        42400000,
+        4.24,
+        ""
+      ],
+      [
+        6,
+        "0xb3058a7f08df0e252bfc012ec44314ee827019e4",
+        36100000,
+        3.61,
+        ""
+      ],
+      [
+        7,
+        "0x1aab61267a3b58af8102dc9f58e0abb18e24b04c",
+        23400000,
+        2.34,
+        ""
+      ],
+      [
+        8,
+        "0x72b23aebbd4abfc1cea755686710e74c93696fae",
+        18300000,
+        1.83,
+        ""
+      ],
+      [
+        9,
+        "0x000000000000000000000000000000000000dead",
+        18100000,
+        1.81,
+        "Burn Address"
+      ],
+      [
+        10,
+        "0xcb8e76416f4a2511a6d01e879c48c92b4acfaa17",
+        10200000,
+        1.02,
+        ""
+      ]
+    ]
+  },
+  "shiba-inu": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/ethereum/token/0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+    "cache": "last week",
+    "count": 1697716,
+    "chain": "ethereum",
+    "address": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xdead000000000000000042069420694206942069",
+        410000000000000,
+        40.75,
+        ""
+      ],
+      [
+        2,
+        "0x02e2201576fbbefb52812f2ee7f08eb4774b481e",
+        63900000000000,
+        6.35,
+        ""
+      ],
+      [
+        3,
+        "0x40b38765696e3d5d8d9d834d8aad4bb6e418e489",
+        39300000000000,
+        3.9,
+        "Robinhood: Cold Wallet"
+      ],
+      [
+        4,
+        "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+        34100000000000,
+        3.38,
+        "Binance: Hot Wallet"
+      ],
+      [
+        5,
+        "0xa023f08c70a23abc7edfc5b6b5e171d78dfc947e",
+        27000000000000,
+        2.68,
+        "Crypto COM Exchange: Hot Wallet"
+      ],
+      [
+        6,
+        "0x1d48963dd8fada6ab5c2c7b92eba81ecc5030270",
+        17700000000000,
+        1.76,
+        "Robinhood: Cold Wallet"
+      ],
+      [
+        7,
+        "0xa7060aece919e4b7d9928b8418a9d30731471fa9",
+        16700000000000,
+        1.66,
+        ""
+      ],
+      [
+        8,
+        "0x47ac0fb4f2d84898e4d9e7b4dab3c24507a6d503",
+        9240000000000,
+        0.92,
+        ""
+      ],
+      [
+        9,
+        "0x611f7bf868a6212f871e89f7e44684045ddfb09d",
+        7530000000000,
+        0.75,
+        "OKX: Cold Wallet"
+      ],
+      [
+        10,
+        "0xf977814e90da44bfa03b6295a0616a897441acec",
+        7460000000000,
+        0.74,
+        "Binance: Hot Wallet"
+      ]
+    ]
+  },
+  "pons": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/robinhood/token/0x39dbed3a2bd333467115de45665cc57f813c4571",
+    "cache": "today",
+    "count": 108555,
+    "chain": "robinhood",
+    "address": "0x39dbed3a2bd333467115de45665cc57f813c4571",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0x000000000000000000000000000000000000dead",
+        334000000,
+        33.39,
+        ""
+      ],
+      [
+        2,
+        "0xdade89b2b59f0c5828366945e291f3923e41288e",
+        65400000.00000001,
+        6.54,
+        ""
+      ],
+      [
+        3,
+        "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+        36400000,
+        3.64,
+        ""
+      ],
+      [
+        4,
+        "0xc0e17ad342afabd36b3971f8305ff147006962ae",
+        29600000,
+        2.96,
+        ""
+      ],
+      [
+        5,
+        "0x295c2684fe7d5d583a8aba9aac012442d3e0aa36",
+        24800000,
+        2.48,
+        ""
+      ],
+      [
+        6,
+        "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
+        19400000,
+        1.94,
+        ""
+      ],
+      [
+        7,
+        "0xf376dc73f048766a85f88d3b5c62393d66ac3a7b",
+        13200000,
+        1.32,
+        ""
+      ],
+      [
+        8,
+        "0x58e0d6ca88845dd8f5b73251883c4b76a94f0590",
+        12800000,
+        1.28,
+        ""
+      ],
+      [
+        9,
+        "0xa4856e07d14045014b2c3fece5460bd37b310f10",
+        12600000,
+        1.26,
+        ""
+      ],
+      [
+        10,
+        "0x0a6ebed0155edb4b21d92ad02897a626cd90119e",
+        11000000,
+        1.1,
+        ""
+      ]
+    ]
+  },
+  "open-usd": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/ethereum/token/0x9f6f3991d525015a6f8caf062c83b62fd3ac4436",
+    "cache": "today",
+    "count": 318,
+    "chain": "ethereum",
+    "address": "0x9f6f3991d525015a6f8caf062c83b62fd3ac4436",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xea93a5bed0ca25c5510b501c96a08cee61f325cb",
+        141000000,
+        51.63,
+        ""
+      ],
+      [
+        2,
+        "0x47d34077e949564536127c39d8b70494fe2d5c86",
+        40000000,
+        14.64,
+        ""
+      ],
+      [
+        3,
+        "0x93157e23f35e1f309cd41ac16d6d4d1cbbc81b2e",
+        18500000,
+        6.77,
+        ""
+      ],
+      [
+        4,
+        "0xacb35db5eb19569e9a087df89e6e48c8ca97271d",
+        16800000,
+        6.14,
+        ""
+      ],
+      [
+        5,
+        "0x4c2c0f0bb2631b02ac9299c59690914ee7a200b8",
+        9970000,
+        3.65,
+        ""
+      ],
+      [
+        6,
+        "0x5b7cdd6896a7dd319eb768cd8d2c28506bc896fc",
+        9820000,
+        3.59,
+        ""
+      ],
+      [
+        7,
+        "0xe1cfde69367044b943fa004826c69f544566578a",
+        4580000,
+        1.67,
+        ""
+      ],
+      [
+        8,
+        "0xf9ac5b12de7375923fb78ead512496d09f420838",
+        3940000,
+        1.44,
+        ""
+      ],
+      [
+        9,
+        "0x7d85cd7288a331ddc29c6cba1201a9eac02cc2e8",
+        2930000,
+        1.07,
+        ""
+      ],
+      [
+        10,
+        "0xde0d0b74975f3b51c88b3317960dad1cc01d9d42",
+        2000000,
+        0.73,
+        ""
+      ]
+    ]
+  },
+  "dogwifcoin": {
+    "source": "CoinCarp",
+    "url": "https://www.coincarp.com/currencies/dogwifhat/richlist/",
+    "cache": "last week",
+    "chain": "solana",
+    "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "7XX64f8UKE1nxNCSwncCUj3c2FJYdXHmDV5xd5DRdFky",
+        120437624,
+        12.06,
+        ""
+      ],
+      [
+        2,
+        "2gTsLQMRamwvJh3Fomf6wodFATFQwBpAT6DJ7W9AyxuF",
+        86776257,
+        8.69,
+        ""
+      ],
+      [
+        3,
+        "7dECGdaTQ1Kvv5pjgsyUcpsrc6zFh9RppMdRezER3bXy",
+        58047596,
+        5.81,
+        ""
+      ],
+      [
+        4,
+        "8uFejbWwdSSdUiZBGAPNZEANdwmGe8z2RyWg9sG12Xdm",
+        49000002,
+        4.91,
+        ""
+      ],
+      [
+        5,
+        "Fm7yBTcuUDBdzj2PbP6tr8uiFAJwS53kNQbwEERHP65A",
+        36736336,
+        3.68,
+        ""
+      ],
+      [
+        6,
+        "5jzV5D49iVmNh6XUNVik9bFqzuKU2oZUc2wA4anCMF4H",
+        29654958,
+        2.97,
+        ""
+      ],
+      [
+        7,
+        "EdhM4qGK29P2X1GsRYZtF8E5v9rkd52NRXEh1d8BzUc8",
+        27587486,
+        2.76,
+        ""
+      ],
+      [
+        8,
+        "DsxpGaCZ13aUfDDz2CSjuzCA8XJJYLuGsV65KXdyLWdW",
+        22851338,
+        2.29,
+        ""
+      ],
+      [
+        9,
+        "35BCLG7ijhzzk5ZDtZSyTE8tYzAzRzAhN1xvgMNmP7Yz",
+        16224904,
+        1.62,
+        ""
+      ],
+      [
+        10,
+        "8sQvSZHfLCysb9Jfx4iKMiPb69gz6vbmys4VzWsoEabr",
+        13223743,
+        1.32,
+        ""
+      ]
+    ]
+  },
+  "ripple-usd": {
+    "source": "CoinCarp",
+    "url": "https://www.coincarp.com/currencies/ripple-usd/richlist/",
+    "cache": "4 days ago",
+    "chain": "ethereum",
+    "address": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xFC8C624B6080a0a780583799f2A862DE936F6E22",
+        464409542,
+        20.05,
+        ""
+      ],
+      [
+        2,
+        "0x2d4d2A025b10C09BDbd794B4FCe4F7ea8C7d7bB4",
+        295975715,
+        12.78,
+        "Ethena: Coinbase Web3 Wallet 1"
+      ],
+      [
+        3,
+        "0x80a9B4aAb0AD3c73cCE1C9223236b722DB5d6628",
+        219400001,
+        9.47,
+        "Bybit: Deposit Address"
+      ],
+      [
+        4,
+        "0x8D6D3479c94BB95e737B72186192ff5e7fedf3a2",
+        210150001,
+        9.07,
+        ""
+      ],
+      [
+        5,
+        "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+        118592480,
+        5.12,
+        ""
+      ],
+      [
+        6,
+        "0x073F564419b625A45D8aEa3bb0dE4d5647113AD7",
+        117680583,
+        5.08,
+        "OKX 219"
+      ],
+      [
+        7,
+        "0xD178a90C41ff3DcffbfDEF7De0BAF76Cbfe6a121",
+        100000001,
+        4.32,
+        ""
+      ],
+      [
+        8,
+        "0x03ffB8cC16499D20Cf79261EBc7064F72984330E",
+        88267243,
+        3.81,
+        ""
+      ],
+      [
+        9,
+        "0xd4d2E6eBCa6C94dD28a0935AE468012FDda5d35A",
+        62547005,
+        2.7,
+        ""
+      ],
+      [
+        10,
+        "0x549d835356d92983AbB76E4cae639f7857963425",
+        55508953,
+        2.4,
+        ""
+      ]
+    ]
+  },
+  "uniswap": {
+    "source": "CoinCarp",
+    "url": "https://www.coincarp.com/currencies/uniswap/richlist/",
+    "cache": "today",
+    "chain": "ethereum",
+    "address": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+        262272107,
+        26.23,
+        "Uniswap V2: UNI Timelock"
+      ],
+      [
+        2,
+        "0x000000000000000000000000000000000000dEaD",
+        115977581,
+        11.6,
+        "Null: 0x00...dEaD"
+      ],
+      [
+        3,
+        "0x5a52E96BAcdaBb82fd05763E25335261B270Efcb",
+        34914819,
+        3.49,
+        "Binance: Hot Wallet"
+      ],
+      [
+        4,
+        "0x61CB39BecE033c5bdA281747db1c15CceD2096eB",
+        23047481,
+        2.3,
+        ""
+      ],
+      [
+        5,
+        "0xF977814e90dA44bFA03b6295A0616a897441aceC",
+        20000000,
+        2,
+        "Binance: Hot Wallet 20"
+      ],
+      [
+        6,
+        "0x611f7bF868a6212f871e89F7e44684045DdFB09d",
+        16500280,
+        1.65,
+        "OKX: Cold Wallet"
+      ],
+      [
+        7,
+        "0x5069A64BC6616dEC1584eE0500B7813A9B680F7E",
+        13314112,
+        1.33,
+        ""
+      ],
+      [
+        8,
+        "0x36CA0ABDF3852f00AEE7798C7DFb5eaD5D3FEc2A",
+        12611331,
+        1.26,
+        ""
+      ],
+      [
+        9,
+        "0x6D278351f4A973D1349Ef1e54ED37DAEd0799e19",
+        10286054,
+        1.03,
+        ""
+      ],
+      [
+        10,
+        "0xE49b875a4C4Be752489EeD3E67AAEBbE65397Deb",
+        9000000,
+        0.9,
+        ""
+      ]
+    ]
+  },
+  "polygon-ecosystem-token": {
+    "source": "CoinCarp",
+    "url": "https://www.coincarp.com/currencies/polygon-ecosystem-token/richlist/",
+    "cache": "2 days ago",
+    "chain": "ethereum",
+    "address": "0x455e53cbb86018ac2b8092fdcd39d8444affc3f6",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0x5e3Ef299fDDf15eAa0432E6e66473ace8c13D908",
+        3923878236,
+        36.43,
+        "Polygon (Matic): PoS Staking Contract"
+      ],
+      [
+        2,
+        "0x401F6c983eA34274ec46f84D70b31C151321188b",
+        3086764073,
+        28.66,
+        "Polygon (Matic): Plasma Bridge"
+      ],
+      [
+        3,
+        "0xF977814e90dA44bFA03b6295A0616a897441aceC",
+        425438465,
+        3.95,
+        "Binance: Hot Wallet 20"
+      ],
+      [
+        4,
+        "0x29e7DF7b6A1B2b07b731457f499E1696c60E2C4e",
+        359437284,
+        3.34,
+        "Polygon: POL Migrator"
+      ],
+      [
+        5,
+        "0x4c569c1e541A19132AC893748E0ad54C7c989FF4",
+        174924804,
+        1.62,
+        ""
+      ],
+      [
+        6,
+        "0x57F1aD8d95Ebd0aB51e7Ab131D2faB89a15De3B1",
+        144118355,
+        1.34,
+        ""
+      ],
+      [
+        7,
+        "0x0ba98B0067778eD0Da2093c1F1600D4D17cCBf01",
+        121650031,
+        1.13,
+        ""
+      ],
+      [
+        8,
+        "0x58a3cABaC2D8a807b73a44D26526B1ea7b7B6938",
+        113240008,
+        1.05,
+        ""
+      ],
+      [
+        9,
+        "0x8be2b97333eBCC6af2441e4018961FF39D63e883",
+        111703826,
+        1.04,
+        ""
+      ],
+      [
+        10,
+        "0x5a52E96BAcdaBb82fd05763E25335261B270Efcb",
+        104701192,
+        0.97,
+        "Binance: Hot Wallet"
+      ]
+    ]
+  },
+  "paypal-usd": {
+    "source": "CoinCarp",
+    "url": "https://www.coincarp.com/currencies/paypal-usd/richlist/",
+    "cache": "4 days ago",
+    "chain": "ethereum",
+    "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0xAFBb1a7E9ddEf38D9bC4A220E702B18DAcaa2a62",
+        573992504,
+        36.47,
+        ""
+      ],
+      [
+        2,
+        "0x2fb074FA59c9294c71246825C1c9A0c7782d41a4",
+        365480195,
+        23.22,
+        "Paxos 7"
+      ],
+      [
+        3,
+        "0xffBc24d96F9b08789b3b80562C0cE86F22D03C61",
+        78296285,
+        4.97,
+        ""
+      ],
+      [
+        4,
+        "0x779224df1c756b4EDD899854F32a53E8c2B2ce5d",
+        70079331,
+        4.45,
+        ""
+      ],
+      [
+        5,
+        "0xb576765fB15505433aF24FEe2c0325895C559FB2",
+        68548458,
+        4.36,
+        ""
+      ],
+      [
+        6,
+        "0x20416463d7042cEc1C4Cec0e66f53d96EF88DeB9",
+        60000000,
+        3.81,
+        ""
+      ],
+      [
+        7,
+        "0x000000000004444c5dc75cB358380D2e3dE08A90",
+        59226521,
+        3.76,
+        "Uniswap V4: Pool Manager"
+      ],
+      [
+        8,
+        "0x95839aF28d977739c6456b19c780Da3B77BA9831",
+        56089309,
+        3.56,
+        ""
+      ],
+      [
+        9,
+        "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+        42095286,
+        2.67,
+        "Morpho: Morpho Blue"
+      ],
+      [
+        10,
+        "0x8D0be82e1ea979898285BE2e97C8F3F82f2bB979",
+        41299999,
+        2.62,
+        ""
+      ]
+    ]
+  },
+  "official-trump": {
+    "source": "CoinCarp",
+    "url": "https://www.coincarp.com/currencies/official-trump/richlist/",
+    "cache": "today",
+    "chain": "solana",
+    "address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "HkykUVWTctptXZmRTWearMsH4SaQNmE4Ku3tMJe5v2mH",
+        800000023,
+        80,
+        ""
+      ],
+      [
+        2,
+        "7DaumTmUaK3xcpd8XJXAjUzDrCqPuj3S1Sc2cbootBUN",
+        25151426,
+        2.52,
+        ""
+      ],
+      [
+        3,
+        "HW8WWVKqu4yQ1QshDeVCEFFNbRnNxnEiBjubPypxRj8G",
+        16753538,
+        1.68,
+        ""
+      ],
+      [
+        4,
+        "T8ewYnoJbDygARjFZk13PGsjxQ7eqNcUWUPeiQQGHBQ",
+        15019350,
+        1.5,
+        ""
+      ],
+      [
+        5,
+        "BdnDGUhkJYJkHoPeiKfVTDRbGayGtptC5psCSJKxJo1c",
+        15000000,
+        1.5,
+        ""
+      ],
+      [
+        6,
+        "3xxr6QzsRcq63FTN145x1oFcjkdLRahTTxnt6q4r42Tj",
+        12540010,
+        1.25,
+        ""
+      ],
+      [
+        7,
+        "AK93dERw7MJsGFBUPfV1bkXzDviJZM1K6vg2yGDugk7L",
+        11017396,
+        1.1,
+        ""
+      ],
+      [
+        8,
+        "HsyggfZwiioG2DqUVdVjiL8JC8WTs71V1n1goSdsq1aN",
+        8950000,
+        0.9,
+        ""
+      ],
+      [
+        9,
+        "3zya4BbfRV8a4nKyAmxqufyGYEH5TF3dZFYZvE5kSj7N",
+        7375060,
+        0.74,
+        ""
+      ],
+      [
+        10,
+        "CVwBQD4C1ySuwnfbnq3pGcmgC3cb1RYt25U8XpsVEpyF",
+        6433615,
+        0.64,
+        ""
+      ]
+    ]
+  },
+  "quant-network": {
+    "source": "Bitquery",
+    "url": "https://explorer.bitquery.io/ethereum/token/0x4a220e6096b25eadb88358cb44068a3248254675",
+    "cache": "last week",
+    "count": 191786,
+    "chain": "ethereum",
+    "address": "0x4a220e6096b25eadb88358cb44068a3248254675",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        1,
+        "0x4a220e6096b25eadb88358cb44068a3248254675",
+        9550000,
+        39,
+        ""
+      ],
+      [
+        2,
+        "0x826678ad6b1aaa5e1f20e079333d9b66ab22d78b",
+        600000,
+        2.45,
+        ""
+      ],
+      [
+        3,
+        "0x48e9af81fb93d144ad4683fcf219974c8304a170",
+        599999,
+        2.45,
+        ""
+      ],
+      [
+        4,
+        "0x7513ae7e87290094b17b35e26cdb537170634c57",
+        454798.26,
+        1.86,
+        ""
+      ],
+      [
+        5,
+        "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+        336131.23,
+        1.37,
+        "Binance: Hot Wallet"
+      ],
+      [
+        6,
+        "0xf3516fb9d0c114a38033e1252851447dc669e930",
+        281277.94,
+        1.15,
+        ""
+      ],
+      [
+        7,
+        "0x33d13254497f486867608c9bec8fd97c2836ffdd",
+        280797.96,
+        1.15,
+        ""
+      ],
+      [
+        8,
+        "0xaf99cc3b1786736a7acab781fa771e7c9c43f4e1",
+        280401.21,
+        1.15,
+        ""
+      ],
+      [
+        9,
+        "0x9ed7f474cf149ba8b8c86ab3c2b8d533211494fe",
+        265089.15,
+        1.08,
+        ""
+      ],
+      [
+        10,
+        "0x94e11ec19e399df87e701b4ce095a06f63823e38",
+        255675.24,
+        1.04,
+        ""
+      ]
+    ]
+  },
+  "native-hype": {
+    "source": "HyperEVMScan",
+    "chain": "hyperevm",
+    "address": "native",
+    "url": "https://hyperevmscan.io/accounts",
+    "cache": "yesterday",
+    "observed": "2026-12-25",
+    "rows": [
+      [
+        5,
+        "0x7b1F8c55f0072F01250D2eB2b96fdA4A64657535",
+        1746518.04,
+        0.18423065
+      ],
+      [
+        6,
+        "0x83b22B4597967A216FFa028d146d2Fd993eaD0D7",
+        1387805.35,
+        0.14639201
+      ],
+      [
+        9,
+        "0x72b23AeBbD4aBfc1cEA755686710E74c93696Fae",
+        1034019.89,
+        0.10907311
+      ],
+      [
+        10,
+        "0x8056146f1218dB7315a0932f8c9d12c675faF654",
+        957447,
+        0.10099585
+      ],
+      [
+        11,
+        "0x5DB8407AFb7d4afE1F9C47e59BE79e7a7C29F18C",
+        875425.99,
+        0.09234391
+      ],
+      [
+        12,
+        "0xaDFffc33cdC9970349CBcEa3D73Ec343d6ed116D",
+        872711.26,
+        0.09205754
+      ],
+      [
+        14,
+        "0xB0D2054FDf9d8339bafd5F08175297cd7C39BCaE",
+        677631.68,
+        0.07147967
+      ],
+      [
+        15,
+        "0x48F7221F31fF3B6807cA2522972Fc847D0948189",
+        670383.68,
+        0.07071511
+      ],
+      [
+        16,
+        "0x4CBB06CE9fe8eC1a59C94972FE1b71C7853B1474",
+        666537.21,
+        0.07030937
+      ]
+    ]
+  }
+}

@@ -1,0 +1,996 @@
+[
+ {
+  "id": "ethereum",
+  "chain": "ethereum",
+  "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/ethereum/token/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "cache": "today",
+  "rows": [
+   [
+    1,
+    "0x280027dd00ee0050d3f9d168efd6b40090009246",
+    805287.07,
+    14.58
+   ],
+   [
+    2,
+    "0xcde51b16717139891d40a872215d96a5ef38eee0",
+    394019.05,
+    7.13
+   ],
+   [
+    3,
+    "0x4d5f47fa6a74757f35c14fd3a6ef8e3c9bc514e8",
+    326304.68,
+    5.91
+   ],
+   [
+    4,
+    "0xf04a5cc80b1e94c69b48f5ee68a08cd2f09a7c3e",
+    275439.81,
+    4.99
+   ],
+   [
+    5,
+    "0x2f0b23f53734252bda2277357e97e1517d6b042a",
+    232549.77,
+    4.21
+   ],
+   [
+    6,
+    "0x59cd1c87501baa753d0b5b5ab5d8416a45cd71db",
+    149590.1,
+    2.71
+   ],
+   [
+    7,
+    "0x3451b6b219478037a1ac572706627fc2bda1e812",
+    144175.38,
+    2.61
+   ],
+   [
+    8,
+    "0xf081470f5c6fbccf48cc4e5b82dd926409dcdd67",
+    138922.08,
+    2.52
+   ],
+   [
+    9,
+    "0xd4bc53434c5e12cb41381a556c3c47e1a86e80e3",
+    129878.98,
+    2.35
+   ],
+   [
+    10,
+    "0xc3d688b66703497daa19211eedff47f25384cdc3",
+    82431.64,
+    1.49
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "sky",
+  "chain": "ethereum",
+  "address": "0x56072c95faa701256059aa122697b133aded9279",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/ethereum/token/0x56072c95faa701256059aa122697b133aded9279",
+  "cache": "today",
+  "rows": [
+   [
+    1,
+    "0x929d9a1435662357f54adcf64dcee4d6b867a6f9",
+    10200000000,
+    41.08
+   ],
+   [
+    2,
+    "0xce01c90de7fd1bcfa39e237fe6d8d9f569e8a6a3",
+    7240000000,
+    29.18
+   ],
+   [
+    3,
+    "0xa1ea1ba18e88c381c724a75f23a130420c403f9a",
+    2000000000,
+    8.06
+   ],
+   [
+    4,
+    "0xbaf24c32652c35f14687ea1ea997e6348f731897",
+    379000000,
+    1.53
+   ],
+   [
+    5,
+    "0x000000000dfde7deaf24138722987c9a6991e2d4",
+    312000000,
+    1.26
+   ],
+   [
+    6,
+    "0x68d3a973e7272eb388022a5c6518d9b2a2e66fbf",
+    274000000,
+    1.1
+   ],
+   [
+    7,
+    "0xf977814e90da44bfa03b6295a0616a897441acec",
+    252000000,
+    1.01
+   ],
+   [
+    8,
+    "0xdbf5e9c5206d0db70a90108bf936da60221dc080",
+    240000000,
+    0.97
+   ],
+   [
+    9,
+    "0xb4cadc735c00f07e880144db8c3e9c4babc25bb8",
+    211000000,
+    0.85
+   ],
+   [
+    10,
+    "0x3fb15d3cfa5327a243a7ae18efccd91de66b74d5",
+    210000000,
+    0.85
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "dgrid-ai",
+  "chain": "bnb",
+  "address": "0x10d4183389e99233db3cc981c43443ebd28ebd5e",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/bsc/token/0x10d4183389e99233db3cc981c43443ebd28ebd5e",
+  "cache": "today",
+  "rows": [
+   [
+    1,
+    "0xf85cf6d6d1e71977861c394f45ce1800cc4a1dd9",
+    500000000,
+    50
+   ],
+   [
+    2,
+    "0xb8064d59f96dca9e5f6da293bc9a04235bb729d0",
+    150000000,
+    15
+   ],
+   [
+    3,
+    "0x3fc2aa472c855e2bed0e37f0450cab1581494f1a",
+    100000000,
+    10
+   ],
+   [
+    4,
+    "0x332f68f8d6af382570beeb802636c3fd99b6b0e6",
+    100000000,
+    10
+   ],
+   [
+    5,
+    "0xc02f4ccfaece017d3d78c27b5690f70f73fe208e",
+    45400000,
+    4.54
+   ],
+   [
+    6,
+    "0xa592a0e77d714cea7d729f020bd9a9107afe60bb",
+    38900000,
+    3.89
+   ],
+   [
+    7,
+    "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+    14500000,
+    1.45
+   ],
+   [
+    8,
+    "0xdc4e528bbbabb0982c9eb004ccd7724ad3414b69",
+    13400000,
+    1.34
+   ],
+   [
+    9,
+    "0xe109d636e692d42f48ed9742b67e52eef9a26506",
+    11000000,
+    1.1
+   ],
+   [
+    10,
+    "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
+    4110000.0000000005,
+    0.41
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "pieverse",
+  "chain": "bnb",
+  "address": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/bsc/token/0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+  "cache": "yesterday",
+  "rows": [
+   [
+    1,
+    "0xee5b5b923ffce93a870b3104b7ca09c3db80047a",
+    20400000,
+    22.47
+   ],
+   [
+    2,
+    "0xdfd10503d93148dea6c770c58cf83a263cc3f2d1",
+    15000000,
+    16.53
+   ],
+   [
+    3,
+    "0xa0b4b95ea5f8710ff5b0c59e096cae8186b10b49",
+    15000000,
+    16.53
+   ],
+   [
+    4,
+    "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+    11500000,
+    12.7
+   ],
+   [
+    5,
+    "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+    10700000,
+    11.77
+   ],
+   [
+    6,
+    "0x952efd5ead63975889721df2673c47d36ca1d2a6",
+    4190000.0000000005,
+    4.62
+   ],
+   [
+    7,
+    "0x89dfdc3990308c07fc095a7a6b5de78b977f95fd",
+    4000000,
+    4.41
+   ],
+   [
+    8,
+    "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
+    1210000,
+    1.33
+   ],
+   [
+    9,
+    "0xab2732e25abbdd2974d6c339cd0877578a79fbd5",
+    1160000,
+    1.28
+   ],
+   [
+    10,
+    "0x6c833706124371b5986bba96308f41d9d0a2282b",
+    980787.51,
+    1.08
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "pancakeswap-token",
+  "chain": "bnb",
+  "address": "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/bsc/token/0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+  "cache": "last week",
+  "rows": [
+   [
+    1,
+    "0x000000000000000000000000000000000000dead",
+    5700000000,
+    68.71
+   ],
+   [
+    2,
+    "0x2e7dffaa7f820f2475433eb28102c7d8a1c4ee80",
+    401000000,
+    4.84
+   ],
+   [
+    3,
+    "0xf977814e90da44bfa03b6295a0616a897441acec",
+    60000000,
+    0.72
+   ],
+   [
+    4,
+    "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+    56600000,
+    0.68
+   ],
+   [
+    5,
+    "0x1714baae9dd4738cdea07756427fa8d4f08d9479",
+    55600000,
+    0.67
+   ],
+   [
+    6,
+    "0x108bfe84ca8bce0741998cb0f60d313823cec143",
+    54400000,
+    0.66
+   ],
+   [
+    7,
+    "0xb6fd2724cc9c90dd31da35dbdf0300009dcef97d",
+    52300000,
+    0.63
+   ],
+   [
+    8,
+    "0xe7f9a439aa7292719ac817798ddd1c4d35934aaf",
+    47700000,
+    0.57
+   ],
+   [
+    9,
+    "0x42afc29b2dea792974d1e9420696870f1ca6d18b",
+    44600000,
+    0.54
+   ],
+   [
+    10,
+    "0x307c5bdefa1d3f1697e071d56eb20a7c56e19b6c",
+    42100000,
+    0.51
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "bitway",
+  "chain": "bnb",
+  "address": "0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/bsc/token/0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa",
+  "cache": "today",
+  "rows": [
+   [
+    1,
+    "0x76d77531258b4dddfa4087e97a6c89bc0f0f1e50",
+    7290000000,
+    72.92
+   ],
+   [
+    2,
+    "0xcd3e5e5ca176af4958ee33e346cc5ee93eca73d7",
+    1200000000,
+    12.02
+   ],
+   [
+    3,
+    "0x7d455713a6e14967fa145c7f5204122aebfd9256",
+    508000000,
+    5.08
+   ],
+   [
+    4,
+    "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+    248000000,
+    2.48
+   ],
+   [
+    5,
+    "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+    146000000,
+    1.46
+   ],
+   [
+    6,
+    "0xa4856e07d14045014b2c3fece5460bd37b310f10",
+    96000000,
+    0.96
+   ],
+   [
+    7,
+    "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
+    64400000.00000001,
+    0.64
+   ],
+   [
+    8,
+    "0x87dc0e03e7ac509cd4500b18a3d104be1c9b1383",
+    59100000,
+    0.59
+   ],
+   [
+    9,
+    "0xa486129b72bdc5ac27949c3bd5dfc06fb9f32f93",
+    30600000,
+    0.31
+   ],
+   [
+    10,
+    "0x452e2fb2b0025cd9a59b906c34d3f2ee606d8d6e",
+    30000000,
+    0.3
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "neosoul",
+  "chain": "bnb",
+  "address": "0xa991f61940095aea0724ef54077223b048c5cf7b",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/bsc/token/0xa991f61940095aea0724ef54077223b048c5cf7b",
+  "cache": "2 days ago",
+  "rows": [
+   [
+    1,
+    "0x8c419e7fd39c82748b4bfd919aa29d9e8201cb7d",
+    855000000,
+    85.5
+   ],
+   [
+    2,
+    "0x4c871ec8fde23774dae254130006468fb22a965d",
+    54200000,
+    5.42
+   ],
+   [
+    3,
+    "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
+    19400000,
+    1.94
+   ],
+   [
+    4,
+    "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+    19000000,
+    1.9
+   ],
+   [
+    5,
+    "0x68c5b489656c210869d1beb0e01e8722cba0c4b0",
+    15000000,
+    1.5
+   ],
+   [
+    6,
+    "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+    10200000,
+    1.02
+   ],
+   [
+    7,
+    "0x4cad1efbfd5f0848e0c3c14fab23f92b2fa81f17",
+    4400000,
+    0.44
+   ],
+   [
+    8,
+    "0x238a358808379702088667322f80ac48bad5e6c4",
+    3030000,
+    0.3
+   ],
+   [
+    9,
+    "0x0e9b505e04ef537b1703aa6abdc3a4dd5b15af81",
+    3000000,
+    0.3
+   ],
+   [
+    10,
+    "0x547ea10018e7dc16bcfec720de514e71787b5d89",
+    1930000,
+    0.19
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "openeden",
+  "chain": "bnb",
+  "address": "0x235b6fe22b4642ada16d311855c49ce7de260841",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/bsc/token/0x235b6fe22b4642ada16d311855c49ce7de260841",
+  "cache": "last week",
+  "rows": [
+   [
+    1,
+    "0x000000000000000000000000000000000000dead",
+    39500000,
+    49.44
+   ],
+   [
+    2,
+    "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+    15000000,
+    18.77
+   ],
+   [
+    3,
+    "0xf977814e90da44bfa03b6295a0616a897441acec",
+    7060000,
+    8.83
+   ],
+   [
+    4,
+    "0xe1ddb81e02c01bb2a33e056fa257603defd44e5b",
+    2660000,
+    3.33
+   ],
+   [
+    5,
+    "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
+    2380000,
+    2.98
+   ],
+   [
+    6,
+    "0x52854a35cf896a57b3a861ba7fbd2171f2445ef2",
+    2290000,
+    2.87
+   ],
+   [
+    7,
+    "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+    2250000,
+    2.81
+   ],
+   [
+    8,
+    "0x85faa6c1f2450b9caea300838981c2e6e120c35c",
+    2000000,
+    2.5
+   ],
+   [
+    9,
+    "0xac76d02b1d1ea4d37a7576504b800e113ff9a3bd",
+    1310000,
+    1.64
+   ],
+   [
+    10,
+    "0x91dca37856240e5e1906222ec79278b16420dc92",
+    1110000,
+    1.39
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "alaya-ai",
+  "chain": "bnb",
+  "address": "0x5dbde81fce337ff4bcaaee4ca3466c00aecae274",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/bsc/token/0x5dbde81fce337ff4bcaaee4ca3466c00aecae274",
+  "cache": "yesterday",
+  "rows": [
+   [
+    1,
+    "0x2b70bcadbc1130c9cc012d5a30861c7b693786ed",
+    370000000,
+    7.39
+   ],
+   [
+    2,
+    "0xc73ba14ad911995a9441c2c2463162f0432b1cf0",
+    357000000,
+    7.14
+   ],
+   [
+    3,
+    "0x402dc3f760227b71bd9618412578cf468fef988c",
+    354000000,
+    7.09
+   ],
+   [
+    4,
+    "0x02323fd53de91b153ac56f48a6b2d926337ab2c5",
+    311000000,
+    6.22
+   ],
+   [
+    5,
+    "0x36256a9429d82a20a1f1178744343cbbfd2b3de6",
+    306000000,
+    6.12
+   ],
+   [
+    6,
+    "0x06c04ac1e058a1660721a971c100cd3c8edd19dd",
+    306000000,
+    6.12
+   ],
+   [
+    7,
+    "0x1e187fed06685bb14e8508e27663e8cecf23c0fe",
+    214000000,
+    4.29
+   ],
+   [
+    8,
+    "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
+    200000000,
+    4
+   ],
+   [
+    9,
+    "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+    123000000,
+    2.45
+   ],
+   [
+    10,
+    "0x1e50ed72b11e697203e27729b20ff1aabe23e386",
+    82600000,
+    1.65
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "saturn",
+  "chain": "bnb",
+  "address": "0x9b0189b80c7041c98ce354531e039b8f0fa7258d",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/bsc/token/0x9b0189b80c7041c98ce354531e039b8f0fa7258d",
+  "cache": "4 days ago",
+  "rows": [
+   [
+    1,
+    "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
+    20000000,
+    48.02
+   ],
+   [
+    2,
+    "0xadad0cb5ca7ba166cb8e37699328ff950c36500e",
+    5990000,
+    14.36
+   ],
+   [
+    3,
+    "0x7c933ea07d16a985645630c73f642425faa5afc9",
+    4990000,
+    11.98
+   ],
+   [
+    4,
+    "0x238a358808379702088667322f80ac48bad5e6c4",
+    3490000,
+    8.37
+   ],
+   [
+    5,
+    "0x81eac50dbe01b279e10ffd69b1ca1552569f9eef",
+    456891.98,
+    1.1
+   ],
+   [
+    6,
+    "0xddb7c51482e99562a395b8c00af11d82bbf03124",
+    359182.03,
+    0.86
+   ],
+   [
+    7,
+    "0x99e03c4b3bc03bc8b315ac3464bf886c9307e7e8",
+    254776.44,
+    0.61
+   ],
+   [
+    8,
+    "0x4982085c9e2f89f2ecb8131eca71afad896e89cb",
+    236887.4,
+    0.57
+   ],
+   [
+    9,
+    "0xf02ceba3953a37606925f6eece0c9b04f2c8d7d9",
+    213000.79,
+    0.51
+   ],
+   [
+    10,
+    "0x4a39783d9d5e5ab9b23ab3c47afbc1f9105b1cb1",
+    151039.05,
+    0.36
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "opengradient",
+  "chain": "base",
+  "address": "0xfbc2051ae2265686a469421b2c5a2d5462fbf5eb",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/base/token/0xfbc2051ae2265686a469421b2c5a2d5462fbf5eb",
+  "cache": "today",
+  "rows": [
+   [
+    1,
+    "0xaad47ce76851a12bddbe38f05d7a3ff2d877a9ad",
+    396000000,
+    39.57
+   ],
+   [
+    2,
+    "0x2f6ba6f4bba4d84f1c499b83b66435d8e94230f6",
+    121000000,
+    12.14
+   ],
+   [
+    3,
+    "0x2398e722069ef5110ae80fd22bf7d2cd18f6a5af",
+    100000000,
+    10
+   ],
+   [
+    4,
+    "0xba4041ca429aeb4c680169abbef36b2165f2e408",
+    95500000,
+    9.55
+   ],
+   [
+    5,
+    "0xf977814e90da44bfa03b6295a0616a897441acec",
+    44700000,
+    4.47
+   ],
+   [
+    6,
+    "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+    44300000,
+    4.43
+   ],
+   [
+    7,
+    "0xacd4d6f4ea54045e4ca21e23ae423700d95aeaa2",
+    39400000,
+    3.94
+   ],
+   [
+    8,
+    "0xa9ab82a29cdcb18757006d783b9fd1c1da0c6e3c",
+    31000000,
+    3.1
+   ],
+   [
+    9,
+    "0x9a8819b0d1f45fece758c172bd45058776ca0647",
+    30000000,
+    3
+   ],
+   [
+    10,
+    "0x1b4cb8f26ea746ac2fbdfe160f33f130987fad37",
+    22900000,
+    2.29
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "river",
+  "chain": "bnb",
+  "address": "0xda7ad9dea9397cffddae2f8a052b82f1484252b3",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/bsc/token/0xda7ad9dea9397cffddae2f8a052b82f1484252b3",
+  "cache": "2 days ago",
+  "rows": [
+   [
+    1,
+    "0xfdc8aecf0dd49b12583253809a9f188af19c83da",
+    26500000,
+    58.37
+   ],
+   [
+    2,
+    "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
+    3420000,
+    7.55
+   ],
+   [
+    3,
+    "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
+    2380000,
+    5.24
+   ],
+   [
+    4,
+    "0xabbeb6e9b9c96a837c99fb9faa908fc7a1df2bc1",
+    1160000,
+    2.56
+   ],
+   [
+    5,
+    "0x55e396b8870262e84672d334f95a80bff6f30af1",
+    1110000,
+    2.45
+   ],
+   [
+    6,
+    "0x02ccaae121dd8b3a0424ba564cd563fba151d2ae",
+    847750,
+    1.87
+   ],
+   [
+    7,
+    "0x77059eb4e64efb9d2dfd80dc0668fafb75bfcf24",
+    500000,
+    1.1
+   ],
+   [
+    8,
+    "0xb86e45a00369d1d79435982f3000a3f876640ae7",
+    499611.88,
+    1.1
+   ],
+   [
+    9,
+    "0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771",
+    459079.47,
+    1.01
+   ],
+   [
+    10,
+    "0xe3d6871190d7143ea3e14c680f7b9fdd6bdc25a1",
+    428705.56,
+    0.95
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "apecoin",
+  "chain": "ethereum",
+  "address": "0x4d224452801aced8b2f0aebe155379bb5d594381",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/ethereum/token/0x4d224452801aced8b2f0aebe155379bb5d594381",
+  "cache": "today",
+  "rows": [
+   [
+    1,
+    "0x5954ab967bc958940b7eb73ee84797dc8a2afbb9",
+    158000000,
+    14.96
+   ],
+   [
+    2,
+    "0xf977814e90da44bfa03b6295a0616a897441acec",
+    76700000,
+    7.24
+   ],
+   [
+    3,
+    "0x5a52e96bacdabb82fd05763e25335261b270efcb",
+    58300000,
+    5.51
+   ],
+   [
+    4,
+    "0x76ec5a0d3632b2133d9f1980903305b62678fbd3",
+    36600000,
+    3.46
+   ],
+   [
+    5,
+    "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
+    34300000,
+    3.24
+   ],
+   [
+    6,
+    "0xc4f5a1ff9c50046349a3fe06fe2702c762c106c3",
+    27800000,
+    2.63
+   ],
+   [
+    7,
+    "0x7967ddf6065176dc8cbd07329e5ed614feed4d16",
+    25200000,
+    2.38
+   ],
+   [
+    8,
+    "0xb829e684df8e31b402a4d4aedf3bbc18a52e7589",
+    24600000,
+    2.33
+   ],
+   [
+    9,
+    "0x8fba0d5e265468f889ea355d50cc4021394f57ae",
+    17200000,
+    1.63
+   ],
+   [
+    10,
+    "0x611f7bf868a6212f871e89f7e44684045ddfb09d",
+    13300000,
+    1.26
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ },
+ {
+  "id": "meet48",
+  "chain": "bnb",
+  "address": "0x3b4de3c7855c03bb9f50ea252cd2c9fa1125ab07",
+  "source": "Bitquery",
+  "url": "https://explorer.bitquery.io/bsc/token/0x3b4de3c7855c03bb9f50ea252cd2c9fa1125ab07",
+  "cache": "2 days ago",
+  "rows": [
+   [
+    1,
+    "0x93e5fd8c2b99ee937022cbf6c9564cb2cc795755",
+    1300000000,
+    27.15
+   ],
+   [
+    2,
+    "0xb6e78db8187d316851b803a0f2f43d480bf4a656",
+    648000000,
+    13.5
+   ],
+   [
+    3,
+    "0x32a7ee7f5edec39d467016e004c216ce1c034f9f",
+    540000000,
+    11.25
+   ],
+   [
+    4,
+    "0x118f58f20898b0efa0c07b388c0cdaec3f796344",
+    242000000,
+    5.05
+   ],
+   [
+    5,
+    "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+    210000000,
+    4.38
+   ],
+   [
+    6,
+    "0x178c8e92d801b94d5183752452cc1a4682b744de",
+    180000000,
+    3.75
+   ],
+   [
+    7,
+    "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
+    175000000,
+    3.65
+   ],
+   [
+    8,
+    "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
+    154000000,
+    3.22
+   ],
+   [
+    9,
+    "0x0363f1da9739615f928605406dcf25004dcc1b04",
+    144000000,
+    3
+   ],
+   [
+    10,
+    "0x20b2e712bf877d99544737398890a75c9bc332bc",
+    108000000,
+    2.25
+   ]
+  ],
+  "retrieved": "2026-12-25"
+ }
+]

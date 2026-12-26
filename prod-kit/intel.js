@@ -12,7 +12,7 @@ export function pulse(h,period=7){
 }
 export function tokenIntel(t,period=7){
  if(!t)return '<p>Token details unavailable.</p>';
- const h=t.holders||{},list=(h.topHolders||[]).slice(0,20),story=t.story||{},feed=isPerp(t)?[]:t.xFeed||[];
+ const h=t.holders||{},list=(h.topHolders||[]).slice(0,20),story=t.story||{},feed=isPerp(t)?[]:(t.xFeed||[]).filter(x=>x?.text&&!lintD55(x.text,'copy').length&&!/[%％]/.test(x.text));
  const rows=list.map(x=>`<li><a href="#/wallet/${key(t.chain)}/${key(x.address)}?from=${key(t.symbol)}">${e(x.label||x.address)}</a> · ${pulse(x,period)} · ${usd(x.valueUsd)}</li>`).join('');
  const top=concentration(h.top10SharePct,t.top10);
  const show=top||list.length||t.holderCount>0;
@@ -26,11 +26,12 @@ export function walletModel(w,{resolve,held=()=>false,dust=1000,limits=()=>({}),
  const visible=w.portfolio.filter(p=>!p.spam&&!p.airdrop&&!w.hiddenSpamOrDustTokens?.includes(p.token)&&p.usd>=dust).sort((a,b)=>b.usd-a.usd);
  const seen=new Set(),picks=[];
  for(const p of visible){
+  if(!p.contract)continue;
   const c=resolve(p.chain,p.contract);
   if(!p.contract||!eligible(c,now)||c.ensemble||c.pegged||held(c)||seen.has(c.assetId||c.id))continue;
   picks.push(c);seen.add(c.assetId||c.id)
  }
- const top=visible.map(p=>{const c=resolve(p.chain,p.contract);return p.contract&&picks.some(a=>a.id===c?.id)?{coin:c,id:c.id,chain:p.chain,weight:p.usd,sym:c.sym,...limits(c,p.chain)}:null});
+ const top=visible.map(p=>{if(!p.contract)return null;const c=resolve(p.chain,p.contract);return p.contract&&picks.some(a=>a.id===c?.id)?{coin:c,id:c.id,chain:p.chain,weight:p.usd,sym:c.sym,...limits(c,p.chain)}:null});
  const offer=walletPack(top.filter(Boolean));
  return {visible,picks,pack:offer.lines,offer}
 }

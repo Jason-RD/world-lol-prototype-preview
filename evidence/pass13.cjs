@@ -19,17 +19,17 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   'Restricted-region suppression for connected wallets',
   'Trouble checkout hints, payment source and signature map',
   'Perp Token 24H label and all six original series',
-  'Three accessible panels on all seven covered pages, narrow phone collapse',
+  'Evidence-based panels on six spot details and iVOL, narrow phone collapse',
   'ENA and ONDO 7D/30D pulse, excluded addresses and partial coverage',
   'Source-linked stories and dated events',
-  '33 matching X permalinks, attribution, summary and thin coverage',
+  '29 eligible X permalinks, four issuer links excluded, attribution, summary and thin coverage',
   'Missing read and score states, no invented histories',
   'All 40 holder links resolve, including list-only wallets',
   'Exact token page scroll and expansion restore after visiting a wallet',
   'Wallet address search, mixed-case Ethereum and unknown address handling',
   'Six on-chain profiles, three demos, position filters and copy gating',
   'Other tokens quick-add leaves default intact',
-  'Weighted fund portfolio, checkout and settled receipt',
+  'Home-qualified 50/25/25 wallet basket, checkout and settled receipt',
   'Offline runtime, error and layout guards'
  ];
  const failures=names.map(()=>[]),browser=await launch();
@@ -157,8 +157,8 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   }
  });
  await test(66,async()=>{
-   for(const t of tokens){const a=obs[t.symbol];assert.equal(a.body.includes('Holder map not checked yet'),!!t.holders?.topHolders?.length);if(!t.holders?.topHolders?.length)assert(!a.holders.length)}
-   await go('coin/ethereum');await L('.ip-stack').waitFor();assert.equal(await p.locator('.ip-stack .ip-missing').count(),0);assert.equal(await p.locator('.ip-post,.ip-row').count(),0);
+   for(const t of tokens){const a=obs[t.symbol];assert(!a.body.includes('Holder map not checked yet'));if(t.holders?.topHolders?.length)assert(a.body.includes('Recorded transfers'));if(!t.holders?.topHolders?.length)assert(!a.holders.length)}
+   await go('coin/ethereum');await L('.ip-stack').waitFor();assert.equal(await p.locator('.ip-stack .ip-missing').count(),0);assert.equal(await p.locator('.ip-post,.ip-row').count(),0);assert.equal(await p.locator('.a-map .a-dot').count(),10);
    // A30 expects an actionable pack on both majors. For a buyer who already
    // holds the anchor, all three replacement legs must also pass alias checks.
    await E(()=>W.run('who','buyer'));

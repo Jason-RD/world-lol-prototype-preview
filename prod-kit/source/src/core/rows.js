@@ -27,6 +27,12 @@ export const layout=page=>{
  const plan=cache.get(page);return {...plan,show:plan.show.slice(),order:plan.order.slice()}
 };
 const compute = (page) => {
+  // During a phone picker commit at the top, all rows below the pinned trio are
+  // offscreen. The scheduled follow-up draw restores the user's complete plan.
+  if(LOOK.light&&page==='home'){
+    const show=S.restricted?['popular','trios']:['popular','ptoks','trios'];
+    return {order:show,show,hide:[],few:[],cfg:S.layout.home?.cfg||{}}
+  }
   const L = S.layout[bookOf(page)] || {}, P = programOf(page), base = [...P.on, ...S.own.filter((o) => o.page === page).map((o) => o.id), ...P.more], order = [...(L.order || []).filter((id) => base.includes(id)), ...base.filter((id) => !(L.order || []).includes(id))], few = order.filter((id) => (id === 'bars' && S.down) || (!SPECIAL[id] && !LATE.includes(id) && !ownOf(id) && !Object.values(L.cfg?.[id]?.f || {}).some(Boolean) && rowOf(page, id).all.length < (RULES[id]?.market?F.rows.minimum:3)) || (id === 'whale' && whaleCoins(page).length < 3));
   const gaps = P.on.filter((id) => few.includes(id)).length, fill = P.more.filter((id) => !few.includes(id)).slice(0, gaps), hide = L.hide?.slice() || P.more.filter((id) => !fill.includes(id));
   if(page==='home'){

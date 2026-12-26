@@ -97,7 +97,11 @@ Object.assign(ACT, {
   'sig.no': () => { const me = A, sent = me.ok.map((k) => me.q.sigs[k]).filter((s) => !['permit', 'allow'].includes(s.kind)); if (sent.length) { finish(me, new Set(sent.flatMap((s) => s.legs))); return; } A = null; S.over = null; S.live = t('live.declined|You declined. Nothing was sent.'); S.fresh = { note: t('live.declined|You declined. Nothing was sent.') }; setTimeout(() => { if (S.fresh?.note) { S.fresh = null; draw(); } }, 5000); },
 });
 /** everything is signed, or the part that was signed before the shopper declined */
-function finish(me, only) { A = null; S.over = null; const to = me.make(only); save(); if (to) visit(to); else draw(); }
+function finish(me, only) {
+  if (me.kind==='buy' && globalThis.WLVol?.exceeded()){
+    A=null;S.over=null;S.live='VOL capacity changed. Check your cart.';draw(true);return;
+  }
+  A = null; S.over = null; const to = me.make(only); save(); if (to) visit(to); else draw(); }
 // ---- money in and out of the demo wallet
 export function put(id, chain, n, cost = null) { if (!S.wallet || !(n > 0)) return; if (byId[id]?.fund) { S.perp = { ...(S.perp || {}), more: (S.perp?.more || 0) + n }; globalThis.PP?.settle(); return; } const m = S.wallet.money.find((x) => x.id === id && x.chain === chain); if (m) { if (m.cost != null && cost != null) m.cost = (m.cost * m.n + cost * n) / (m.n + n); m.n += n; } else S.wallet.money = [...S.wallet.money, { id, chain, n, cost }]; }
 export function take(id, chain, n) { const m = S.wallet?.money.find((x) => x.id === id && x.chain === chain); if (!m) return; m.n -= n; if (m.n * pxOf(id) < .005) S.wallet.money = S.wallet.money.filter((x) => x !== m); }

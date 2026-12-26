@@ -1,0 +1,56 @@
+[
+  {
+    "sym": "VOL",
+    "bottom": 699.125,
+    "top": 337.171875,
+    "header": 72,
+    "edge": 900,
+    "overflow": 0,
+    "clear": true
+  },
+  {
+    "sym": "iVOL",
+    "bottom": 699.125,
+    "top": 337.171875,
+    "header": 72,
+    "edge": 900,
+    "overflow": 0,
+    "clear": true
+  },
+  {
+    "sym": "BULL",
+    "bottom": 699.125,
+    "top": 337.171875,
+    "header": 72,
+    "edge": 900,
+    "overflow": 0,
+    "clear": true
+  },
+  {
+    "sym": "iBULL",
+    "bottom": 699.125,
+    "top": 337.171875,
+    "header": 72,
+    "edge": 900,
+    "overflow": 0,
+    "clear": true
+  },
+  {
+    "sym": "BEAR",
+    "bottom": 699.125,
+    "top": 337.171875,
+    "header": 72,
+    "edge": 900,
+    "overflow": 0,
+    "clear": true
+  },
+  {
+    "sym": "iBEAR",
+    "bottom": 699.125,
+    "top": 337.171875,
+    "header": 72,
+    "edge": 900,
+    "overflow": 0,
+    "clear": true
+  }
+]

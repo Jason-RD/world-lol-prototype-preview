@@ -1,13 +1,18 @@
 // The start: read what the browser remembers, listen once, draw.
 import * as api from './api.js';
-import { sprite } from './icons.js';
+// The page template already carries the complete icon sprite.
 import { keys as findKeys, openFind } from './search.js';
 import { pickFilter, LOOK } from './rows.js';
 import { AFTER, DEFAULTS, S, ACT, run, draw, save, restore, forget, goTo, setRoot } from './state.js';
 import { look } from './shell.js';
 import {attach} from './nav.js';
+if(document.body.dataset.book && /^\/perp(s|-tokens)(\/|$)/.test(location.pathname)){
+ const url=new URL(location.href),tab=url.searchParams.get('tab');
+ url.searchParams.delete('tab');
+ history.replaceState(null,'','/'+url.search+(location.hash||'#'+(location.pathname.match(/^\/perps\/?$/)&&!tab?'/perps/desk':location.pathname)+(tab?'?tab='+encodeURIComponent(tab):'')));
+}
 globalThis.W = api;attach(); if('scrollRestoration' in history)history.scrollRestoration='manual';
-const B = document.body.dataset; setRoot(B.root || ''); if (!document.querySelector('.w-sprite')) document.body.insertAdjacentHTML('afterbegin', sprite());
+const B = document.body.dataset; setRoot(B.root || '');
 ACT['addMany.ex'] = () => ACT.addMany([{ id: 'solana', usd: 50 }, { id: 'ethereum', usd: 50 }]);
 ACT['addMany.lol'] = () => ACT.addAnew([{ id: 'solana', usd: 100 }, { id: 'shiba-inu', usd: 100 }]);
 ACT['demo.reset'] = () => { ACT['co.clearGate']?.(); delete S.demoFailed;delete S.practiceSource;forget(); Object.assign(S, DEFAULTS(), { fresh: null, over: null, live: '' }); LOOK.open = {}; look(); };

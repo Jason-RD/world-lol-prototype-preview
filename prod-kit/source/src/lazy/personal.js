@@ -1,6 +1,7 @@
 import {homeLeg} from '../../../holder.js';
 // The catalog adapter and UI projections live outside the supplied pure engine.
-import {buildPersonalizedStorefront,hedgeSize} from '../../../personalization-engine.js';
+import './vol-policy.mjs';
+import {buildPersonalizedStorefront} from '../../../personalization-engine.js';
 import data from '../../../inputs/personalization/demo-wallet-personas.json';
 import {personalization_rules as rules,perp_tokens,packs as defaults} from '../../../ai-formula/storefront-formula.json';
 const W=globalThis.W,{S,esc,go,ico,t,usd,byId}=W;
@@ -59,7 +60,7 @@ function apply(reset=false){
    for(const k of S.look.up)if(k.startsWith('home:'))S.look.up.delete(k);
    S.look.up.add('home:popular');
    const id=S.who;
-   const resetRails=()=>{if(id===S.who)for(const t of document.querySelectorAll('.w-row--popular .w-row__track,[class*="w-row--pw_"] .w-row__track')){t.style.scrollSnapType='none';t.scrollTo({left:0,behavior:'instant'});requestAnimationFrame(()=>{if(t.isConnected){t.scrollTo({left:0,behavior:'instant'});t.style.scrollSnapType=''}})}};
+   const resetRails=()=>{if(id===S.who)for(const t of document.querySelectorAll('.w-row--popular .w-row__track,[class*="w-row--pw_"] .w-row__track')){if(t.scrollLeft)t.scrollTo({left:0,behavior:'instant'})}};
    requestAnimationFrame(resetRails);
    requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(id!==S.who||S.route.name!=='home')return;
@@ -77,7 +78,7 @@ function order(base){
  const ids=['popular','ptoks','trios','keep',...shelves.map(s=>s.id).filter(id=>!['popular','keep'].includes(id))];
  if(!ids.includes('trios'))ids.splice(4,0,'trios');
  if(!S.restricted&&!ids.includes('ptoks'))ids.splice(5,0,'ptoks');
- const all=[...new Set([...ids,...base.on,...base.more])],n=innerWidth<720?7+Number(!!S.recent?.length):Math.max(ids.length,base.on.length);
+ const all=[...new Set([...ids,...base.on,...base.more])],n=S.look.light||innerWidth<720?7+Number(!!S.recent?.length):Math.max(ids.length,base.on.length);
  const on=all.filter(x=>!x.startsWith('pw_')||byKey[x]&&(byKey[x].filter.lol||enough(byKey[x]))).filter(x=>x!=='keep'||S.recent?.length).filter(x=>x!=='ptoks'||!S.restricted).slice(0,n);
  if(!on.includes('keep'))on.push('keep');
  return {on,more:all.filter(i=>!on.includes(i))}
@@ -105,7 +106,7 @@ function buildBucket(r){
  return [...new Map(l.sort((a,b)=>score(b)-score(a)||b.pool-a.pool||a.id.localeCompare(b.id)).map(c=>[c.sym,c.id])).values()].map(id=>byId[id]).slice(0,12)
 }
 function strip(list,span){
- const opts=W.deck(list,span);return W.track(list.map((c,i)=>W.tile(c,{span,...opts[i]})).join(''))
+ const opts=W.deck(list,span);return W.track(list.map((c,i)=>W.tile(c,{span,...opts[i],tail:i>=3})).join(''))
 }
 function personalRow(pg,r){
  const h=W.head(pg,r.id,null);
@@ -185,10 +186,10 @@ function pitch(){
  if(!active()||S.restricted||!u.token||!u.show)return '';
  const c=W.ptoks.find(x=>x.sym===u.token);
  if(!c||owns(c))return '';
- const n=u.suggestedUsd;
- const add=u.token==='VOL'?hedgeSize(P.plan.profile.btcUsd,c.vaultSize,S.cart.find(x=>x.id===c.id)?.usd||0,W.maxOf(c)):0;
- const detail=add&&add!==n?'This amount fits the remaining order and vault limits.':u.why;
- return `<aside class="pw-idea"><a href="#/perps/tokens/${c.sym}">${u.mode==='btc_hedge'?'<b>Hedge your BTC for a day or two</b>':''}<strong>${esc(u.exposure)} · ${esc(c.sym)} ›</strong><span>${esc(detail)} ${esc(u.caveat||u.riskLine)}</span></a>${add>=10?`<button ${go('addUsd',c.id+':'+add)}>+ ${usd(add)}</button>`:''}</aside>`
+ const add=u.token==='VOL'?globalThis.WLVol.suggest(P.plan.profile.btcUsd):0;
+ if(u.token==='VOL'&&!add)return '';
+ const detail=add?usd(add)+' of VOL targets short exposure against part of your BTC. '+globalThis.WLVol.note():u.why;
+ return `<aside class="pw-idea"><a href="#/perp-tokens/${c.sym}">${u.mode==='btc_hedge'?'<b>Hedge your BTC for a day or two</b>':''}<strong>${esc(u.exposure)} · ${esc(c.sym)} ›</strong><span>${esc(detail)} ${esc(u.caveat||u.riskLine)}</span></a>${add>=10?`<button ${go('addUsd',c.id+':'+add)}>+ ${usd(add)}</button>`:''}</aside>`
 }
 function hints(q){
  if(!active()||!globalThis.SH)return '';

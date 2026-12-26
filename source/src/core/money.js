@@ -24,7 +24,7 @@ export function routeNote(c){
  const native={solana:'solana',ethereum:'ethereum',binancecoin:'bnb',hyperliquid:'hyperevm',starknet:'starknet',whitebit:'whitechain'}[c.id],to=listingOn(c);
  return native&&to&&native!==to?'Lands on '+CHAIN[to]:'';
 }
-export const maxOf = (c) => Math.max(0, Math.floor(roomOn(c, landOf(c)) ?? c.room ?? 0));
+export const maxOf = (c) => Math.max(0, Math.min(c.id==='pt-vol'?globalThis.WLVol?.limit()??7640:Infinity,Math.floor(roomOn(c, landOf(c)) ?? c.room ?? 0)));
 export const fit = (c, usd) => Math.max(leastOf(c), Math.min(usd, maxOf(c)));
 /** the next amount up or down for a stepper: null when there is none */
 export function step(c, usd, up) { const m = maxOf(c); if (up) { const n = AMOUNTS.find((a) => a > usd) ?? Math.min(m, usd + 250); return n > m ? (usd < m ? m : null) : n; } return [...AMOUNTS].reverse().find((a) => a < usd && a >= leastOf(c)) ?? null; }

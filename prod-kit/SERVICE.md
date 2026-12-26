@@ -1,3 +1,9 @@
+# Pass 18 session ownership
+
+**Store** owns the Demo shopper's wallet, cross-chain bill, LOL preview, order history and cart. **BTC trading desk** owns isolated paper collateral, orders, positions, funding, simulated fills and paper rewards. The desk's copy drawer edits a pending ticket and requires a distinct confirmation. The six token pages can route an item into the store cart. This passes item and amount, never a credit to spend twice. **Markets** retains the earlier local practice experiences described below. A reset in one does not reset the other.
+
+Keep /perps/ and the socket endpoint on the same trusted Demo origin. The HTTP start script is a local reference host. Use perps/contracts and perps/backend for service integration. Session isolation, trusted quote freshness, jurisdiction flags, signed transaction validation, balance reconciliation and operator approval must precede public routing. No credentials, signing keys or enabled custodial settlement ship here.
+
 # Trading and checkout service boundaries
 
 ## Decisions

@@ -151,5 +151,50 @@
     "key": "tab.you",
     "en": "Your coins",
     "variants": []
+  },
+  {
+    "key": "lens.all",
+    "en": "Everything",
+    "variants": []
+  },
+  {
+    "key": "lens.memes",
+    "en": "Memes",
+    "variants": []
+  },
+  {
+    "key": "lens.big",
+    "en": "Blue chips",
+    "variants": []
+  },
+  {
+    "key": "lens.defi",
+    "en": "DeFi",
+    "variants": []
+  },
+  {
+    "key": "lens.ai",
+    "en": "AI",
+    "variants": []
+  },
+  {
+    "key": "lens.real",
+    "en": "Gold and funds",
+    "variants": []
+  },
+  {
+    "key": "lens.trade",
+    "en": "Perps and whales",
+    "variants": []
+  },
+  {
+    "key": "lens.custom",
+    "en": "Customize",
+    "variants": []
+  },
+  {
+    "key": "all9",
+    "en": "All 9 Perp Tokens",
+    "variants": []
   }
 ]

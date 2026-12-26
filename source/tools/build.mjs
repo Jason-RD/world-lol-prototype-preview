@@ -50,8 +50,14 @@ G.rooms=readChunk('rooms');
 const api = await import('../src/core/api.js'), { sprite } = await import('../src/core/icons.js');
 // Transpose the catalog for compression. Restore rows losslessly before boot.
 const {rows,...schema}=G.coins;
-const columns=schema.col.map((k,i)=>rows.map(row=>row[i]));
-fs.writeFileSync(PUB+'/data/coins.js','(window.WD=window.WD||{}).coins='+JSON.stringify(schema)+';{const a='+JSON.stringify(columns)+';WD.coins.rows=a[0].map((_,i)=>a.map(c=>c[i]))}');
+// The valuation column is only used by detail, table, quick view and discovery.
+const fdv=schema.col.indexOf('fdv');
+if(fdv<0)throw Error('Missing diluted valuation field');
+fs.writeFileSync(PUB+'/data/valuation.js','{const values='+JSON.stringify(rows.map(r=>r[fdv]))+';W.coins.forEach((c,i)=>{c.fdv=WD.coins.rows[i]['+fdv+']=values[i]})}');
+// Avoid sending pool ages twice where the two observations are identical.
+const age=schema.col.indexOf('age'),seen=schema.col.indexOf('seen');
+const columns=schema.col.map((k,i)=>rows.map(row=>i===fdv?null:i===seen&&row[i]===row[age]?false:row[i]));
+fs.writeFileSync(PUB+'/data/coins.js','(window.WD=window.WD||{}).coins='+JSON.stringify(schema)+';{const a='+JSON.stringify(columns)+';a['+seen+']=a['+seen+'].map((v,i)=>v===false?a['+age+'][i]:v);WD.coins.rows=a[0].map((_,i)=>a.map(c=>c[i]))}');
  // Keep every default opener plus the busiest initial histories in the first response.
 // Repartition the original series, without resampling. Other coins use lines() on demand.
 const first=new Set(Object.keys(G.l0).slice(0,8));

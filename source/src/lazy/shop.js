@@ -1,3 +1,4 @@
+import navBase from '../../gen/navBaseline.json';
 import {hedgeSize} from '../../../prod-kit/personalization-engine.js';
 // Dec 25 snapshot. Load after the storefront, sharing checkout's quote and cart state.
 const W=globalThis.W,Q=globalThis.WP,{ACT,OVER,S,byId,ptoks,href,go,esc,ico,pic,usd,cents,open,close,draw,sheet,fresh,landOf}=W;
@@ -133,11 +134,11 @@ function popular(){
 const subtitle=(name,raw)=>({'A faster week':F.copy.week,'Heavy buying':'More buys than sells in the pools we track','High turnover':'A lot of trading for their size','Volume spikes':'Trading well above their usual day','Fresh launches':'Trading pools opened recently','Deep liquidity':'The deepest pools, so big orders move the price less'}[name]||(/[÷≥]|ratio|baseline|bps/i.test(raw)?'Based on activity in the pools we track.':raw));
 function row(page,id){
  if(id==='ptoks'&&S.restricted)return '';
- const head=W.head(page,id,null,id==='ptoks'?{all:['perps/tokens','all9|All 9 Perp Tokens']}:{});if(id==='trios')return head+'<div class="s-home">'+homePacks().map(box).join('')+'</div>';
+ const head=W.head(page,id,null,id==='ptoks'?{all:['perps/tokens','all9|All Perp Tokens']}:{});if(id==='trios')return head+'<div class="s-home">'+homePacks().map(box).join('')+'</div>';
  if(id==='ptoks')return head+P13.pitch()+rail();
  if(id==='popular'&&P13.active())return head+P13.recs(popular().list);
  const week=id==='week',list=week?W.coins.filter(c=>ok(c)&&c.line&1&&c.x7>1).sort((a,b)=>b.x7-a.x7||b.vol-a.vol||b.pool-a.pool||a.id.localeCompare(b.id)).slice(0,F.popular.length):popular().list.map(v=>byId[v.id]),span=week?'w':W.homeSpan(),opts=W.deck(list,span);
- return head+W.track(list.map((c,i)=>W.tile(c,{span,...opts[i]})).join(''))
+ return head+W.track(list.map((c,i)=>W.tile(c,{span,...opts[i],tail:i>=3})).join(''))
 }
 function aisle(k,list,span){
  let first;
@@ -185,22 +186,22 @@ function token(c,detail=false){
  if(S.restricted)return '';
  if(!c.sale)return `<div class="offline-pt">${pic(c,32)} <b>${c.sym}</b> View only</div>`;
  const basket=c.exposure.split(/long |short /)[1],s=S.ptSpan||'d';
- const gains=Object.entries(periods).map(([k,[name,,prop]])=>`<span class="nav-mark ${s===k?'selected':''}" data-period="${k}">${name}<b>${c[prop]>0?'+':''}${c[prop]}%</b></span>`).join('');
+ const gains=Object.entries(periods).map(([k,[name]],i)=>`<span class="nav-mark ${s===k?'selected':''}" data-period="${k}">${name}<b data-start="${navBase[c.sym]?.[i]}">${navBase[c.sym]?.[i]?'$'+Number(navBase[c.sym][i].toPrecision(3)):'—'}</b></span>`).join('');
  return `<article class="w-tile p-card s-token w-paint--${c.paint}" data-coin="${c.id}">
  ${detail?'':`<a class="w-tile__look" href="${href('perps/tokens/'+c.sym)}" aria-label="${c.name}"></a>`}
  <div class="s-id"><strong>${c.lev}× ${c.side===1?'long':'short'}</strong><span>${basket}</span></div>
  <div class="s-symbol">${pic(c,24)} ${c.sym}</div><div class="p-buy">${detail?'':plus(c)}</div>
  <div class="s-nav">NAV $${detail?c.px:c.px.toPrecision(5)} · ${periods[s][0]}</div>
  ${navPrice(c,s,detail)}
- <div class="nav-marks">${gains}</div>
- <div class="pt-size">Vault $${(c.vaultSize/1000).toFixed(1)}K · Dec 25</div></article>`
+ <div class="nav-marks" aria-label="Starting NAV for each period">${gains}</div>
+ <div class="pt-size">Start NAV above · Vault $${(c.vaultSize/1000).toFixed(1)}K · Dec 25</div></article>`
 }
 function rail(all=false){
  const l=P13.lead(ptoks.filter(c=>c.sale));if(all)l.push(...ptoks.filter(c=>c.sale&&!l.includes(c)));
  return `<div class="s-rail">${W.track(l.map(c=>token(c)).join(''))}</div>`
 }
 function feature(){
- return S.restricted?'':`<section class="s-feature"><header><h2>Perp Tokens</h2><a href="${href('perps/tokens')}">All 9 Perp Tokens ›</a></header>${rail(true)}</section>`
+ return S.restricted?'':`<section class="s-feature"><header><h2>Perp Tokens</h2><a href="${href('perps/tokens')}">All Perp Tokens ›</a></header>${rail(true)}</section>`
 }
 function ptPage(){
  if(S.restricted)return '<p class="w-none">'+flag+'</p>';
@@ -223,7 +224,7 @@ OVER.separate=({action,arg})=>sheet('Use a separate order',`<p>Turtle and Fox on
 ACT.separate=a=>{let [action,arg]=JSON.parse(a);close();return open('loss',{id:arg.split(':')[0],n:+arg.split(':')[1]||S.amt,action,arg,separate:true})};
 OVER.loss=({id,n,action})=>{
  const c=byId[id],d=c.side===1?'up':'down',other=d==='up'?'down':'up',b=basket(c);
- return sheet(c.name,`<div class="s-edit"><p>${b} ${d} 5% in a day: about +${c.lev*5}%. ${b} ${other} 5%: about −${c.lev*5}%.</p><p>Last 30 days: ${fmt(c.d30)}. Since Sep 30: ${fmt(c.since)}.</p><strong>Made for days, not weeks. It can go to zero.</strong>
+ return sheet(c.name,`<div class="s-edit"><p>${c.sym} targets ${c.lev}× ${c.side===1?'long':'short'} exposure to ${b}. Rebalancing can make the result differ from the target.</p><strong>Made for days, not weeks. It can go to zero.</strong>
  <div class="s-actions">${button('agreePT',id,(action==='pt.buy'?'Buy ':'Add ')+usd(n),'main')}${button('detailsPT',c.sym,'See details')}</div><small>Demo · No real funds</small></div>`)
 };
 ACT.detailsPT=s=>{close();W.visit('perps/tokens/'+s)};
@@ -234,7 +235,7 @@ ACT.agreePT=async id=>{
 };
 function hedge(){
  const v=Math.max(held(byId.bitcoin),P13.active()?P13.plan.profile.btcUsd:0);if(v<120||S.restricted)return '';
- const n=hedgeSize(v,pt('VOL').vaultSize,S.cart.find(x=>x.id==='pt-vol')?.usd||0,W.maxOf(pt('VOL')));
+ const n=globalThis.WLVol.suggest(v);
  if(!n||P13.owns(pt('VOL')))return '';
  return `<section class="s-hedge"><h3>Hedge your BTC for a day or two</h3><p>${usd(n)} of VOL targets short exposure against part of your BTC. It can drift and lose value even when BTC falls.</p>${button('addUsd','pt-vol:'+n,'Add '+usd(n)+' of VOL')}</section>`
 }

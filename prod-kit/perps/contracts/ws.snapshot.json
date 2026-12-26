@@ -1,0 +1,852 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "vol": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "snapshot",
+            "verified",
+            "unavailable"
+          ]
+        },
+        "sizeUsd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "observedAtMs": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "source",
+        "sizeUsd",
+        "observedAtMs"
+      ],
+      "additionalProperties": false
+    },
+    "type": {
+      "type": "string",
+      "const": "snapshot"
+    },
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "market": {
+      "type": "object",
+      "properties": {
+        "volume": {
+          "type": "number"
+        },
+        "mid": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "mark": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "at": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "Demo",
+            "Hyperliquid"
+          ]
+        },
+        "rate": {
+          "type": "number"
+        },
+        "bids": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "asks": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "required": [
+        "volume",
+        "mid",
+        "mark",
+        "at",
+        "source",
+        "rate",
+        "bids",
+        "asks"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "oi": {
+          "type": "number"
+        },
+        "net": {
+          "type": "number"
+        },
+        "cap": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "paused": {
+          "type": "string"
+        },
+        "nextHour": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "oi",
+        "net",
+        "cap",
+        "max",
+        "paused",
+        "nextHour"
+      ],
+      "additionalProperties": false
+    },
+    "account": {
+      "type": "object",
+      "properties": {
+        "alias": {
+          "type": "string"
+        },
+        "balance": {
+          "type": "number"
+        },
+        "cash": {
+          "type": "number"
+        },
+        "fees": {
+          "type": "number"
+        },
+        "lol": {
+          "type": "number"
+        },
+        "bonus": {
+          "type": "number"
+        },
+        "prizes": {
+          "type": "number"
+        },
+        "code": {
+          "type": "string"
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "dailyLimit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "btcUsd": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            "leverage": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "const": 1
+                },
+                {
+                  "type": "number",
+                  "const": 2
+                },
+                {
+                  "type": "number",
+                  "const": 5
+                },
+                {
+                  "type": "number",
+                  "const": 10
+                },
+                {
+                  "type": "number",
+                  "const": 20
+                }
+              ]
+            },
+            "sound": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "dailyLimit",
+            "btcUsd",
+            "leverage",
+            "sound"
+          ],
+          "additionalProperties": false
+        },
+        "position": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "UP",
+                    "DOWN"
+                  ]
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "isolated",
+                    "cross"
+                  ]
+                },
+                "leverage": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 1
+                    },
+                    {
+                      "type": "number",
+                      "const": 2
+                    },
+                    {
+                      "type": "number",
+                      "const": 5
+                    },
+                    {
+                      "type": "number",
+                      "const": 10
+                    },
+                    {
+                      "type": "number",
+                      "const": 20
+                    }
+                  ]
+                },
+                "entry": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "margin": {
+                  "type": "number"
+                },
+                "sats": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "opened": {
+                  "type": "number"
+                },
+                "stop": {
+                  "type": "number"
+                },
+                "take": {
+                  "type": "number"
+                },
+                "size": {
+                  "type": "number"
+                },
+                "pnl": {
+                  "type": "number"
+                },
+                "liq": {
+                  "type": "number"
+                },
+                "risk": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "maintenance": {
+                  "type": "number"
+                },
+                "equity": {
+                  "type": "number"
+                },
+                "hold": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "side",
+                "mode",
+                "leverage",
+                "entry",
+                "margin",
+                "sats",
+                "opened",
+                "stop",
+                "take",
+                "size",
+                "pnl",
+                "liq",
+                "risk",
+                "maintenance",
+                "equity",
+                "hold"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "clientOrderId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{8,80}$"
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "UP",
+                  "DOWN",
+                  "FLAT",
+                  "BUY"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "filled",
+                  "rejected",
+                  "cancelled",
+                  "noop"
+                ]
+              },
+              "at": {
+                "type": "number"
+              },
+              "limit": {
+                "type": "number"
+              },
+              "code": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "clientOrderId",
+              "action",
+              "status",
+              "at",
+              "limit",
+              "code",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "funding": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "hour": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              },
+              "rate": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "hour",
+              "amount",
+              "rate"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "shares": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "holdings": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "fills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "at": {
+                "type": "number"
+              },
+              "event": {
+                "type": "string"
+              },
+              "fee": {
+                "type": "number"
+              },
+              "price": {
+                "type": "number"
+              },
+              "lol": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "at",
+              "event",
+              "fee",
+              "price",
+              "lol",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "awards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "period": {
+                "type": "string"
+              },
+              "at": {
+                "type": "number"
+              },
+              "prize": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "period",
+              "at",
+              "prize"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "alias",
+        "balance",
+        "cash",
+        "fees",
+        "lol",
+        "bonus",
+        "prizes",
+        "code",
+        "settings",
+        "position",
+        "orders",
+        "funding",
+        "shares",
+        "holdings",
+        "fills",
+        "awards"
+      ],
+      "additionalProperties": false
+    },
+    "boards": {
+      "type": "object",
+      "properties": {
+        "daily": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "number"
+            },
+            "pool": {
+              "type": "number"
+            },
+            "tiers": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "rank": {
+                    "type": "number"
+                  },
+                  "delta": {
+                    "type": "number"
+                  },
+                  "mine": {
+                    "type": "boolean"
+                  },
+                  "trades": {
+                    "type": "number"
+                  },
+                  "eligible": {
+                    "type": "boolean"
+                  },
+                  "position": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "side": {
+                            "type": "string",
+                            "enum": [
+                              "UP",
+                              "DOWN"
+                            ]
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "isolated",
+                              "cross"
+                            ]
+                          },
+                          "leverage": {
+                            "type": "number"
+                          },
+                          "amount": {
+                            "type": "number"
+                          },
+                          "entry": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "side",
+                          "mode",
+                          "leverage",
+                          "amount",
+                          "entry"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "rank",
+                  "delta",
+                  "mine",
+                  "trades",
+                  "eligible",
+                  "position"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "start",
+            "pool",
+            "tiers",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "weekly": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "number"
+            },
+            "pool": {
+              "type": "number"
+            },
+            "tiers": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "rank": {
+                    "type": "number"
+                  },
+                  "delta": {
+                    "type": "number"
+                  },
+                  "mine": {
+                    "type": "boolean"
+                  },
+                  "trades": {
+                    "type": "number"
+                  },
+                  "eligible": {
+                    "type": "boolean"
+                  },
+                  "position": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "side": {
+                            "type": "string",
+                            "enum": [
+                              "UP",
+                              "DOWN"
+                            ]
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "isolated",
+                              "cross"
+                            ]
+                          },
+                          "leverage": {
+                            "type": "number"
+                          },
+                          "amount": {
+                            "type": "number"
+                          },
+                          "entry": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "side",
+                          "mode",
+                          "leverage",
+                          "amount",
+                          "entry"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "rank",
+                  "delta",
+                  "mine",
+                  "trades",
+                  "eligible",
+                  "position"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "start",
+            "pool",
+            "tiers",
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "season": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "number"
+            },
+            "pool": {
+              "type": "number"
+            },
+            "tiers": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "rank": {
+                    "type": "number"
+                  },
+                  "delta": {
+                    "type": "number"
+                  },
+                  "mine": {
+                    "type": "boolean"
+                  },
+                  "trades": {
+                    "type": "number"
+                  },
+                  "eligible": {
+                    "type": "boolean"
+                  },
+                  "position": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "side": {
+                            "type": "string",
+                            "enum": [
+                              "UP",
+                              "DOWN"
+                            ]
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "isolated",
+                              "cross"
+                            ]
+                          },
+                          "leverage": {
+                            "type": "number"
+                          },
+                          "amount": {
+                            "type": "number"
+                          },
+                          "entry": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "side",
+                          "mode",
+                          "leverage",
+                          "amount",
+                          "entry"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "rank",
+                  "delta",
+                  "mine",
+                  "trades",
+                  "eligible",
+                  "position"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "start",
+            "pool",
+            "tiers",
+            "rows"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "daily",
+        "weekly",
+        "season"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "vol",
+    "type",
+    "version",
+    "seq",
+    "market",
+    "status",
+    "account",
+    "boards"
+  ],
+  "additionalProperties": false
+}

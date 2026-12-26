@@ -1,0 +1,136 @@
+{
+  "saved": [
+    "pons"
+  ],
+  "failed": {},
+  "checkedAt": "2026-12-25T21:38:33.752Z",
+  "token": {
+    "id": "pons",
+    "name": "Pons",
+    "symbol": "PONS",
+    "chain": "robinhood",
+    "contract": "0x39dbed3a2bd333467115de45665cc57f813c4571",
+    "top50": false,
+    "backfill": true,
+    "wrapped": false,
+    "measured": "PONS",
+    "volumeRank": null,
+    "at": "2026-12-25T21:38:27.371Z",
+    "sources": [
+      {
+        "name": "GoPlus",
+        "url": "https://api.gopluslabs.io/api/v1/token_security/4663?contract_addresses=0x39dbed3a2bd333467115de45665cc57f813c4571",
+        "observedAt": "2026-12-25T21:38:27.371Z",
+        "field": "Balances, count and reported supply"
+      }
+    ],
+    "count": 109371,
+    "top10": 55.7460061581,
+    "supply": "1000000000",
+    "decimals": 18,
+    "rounded": false,
+    "rows": [
+      {
+        "rank": 1,
+        "address": "0x000000000000000000000000000000000000dead",
+        "balance": "334061491.077925088170102049",
+        "share": 33.4061491078,
+        "name": "Burn address #1",
+        "excluded": true,
+        "reason": "Burn address",
+        "checkedCode": false
+      },
+      {
+        "rank": 2,
+        "address": "0xdade89b2b59f0c5828366945e291f3923e41288e",
+        "balance": "66043888.64936563",
+        "share": 6.6043888649,
+        "name": "PONS holder #2",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 3,
+        "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+        "balance": "38850420.458516265374980651",
+        "share": 3.8850420459,
+        "name": "PONS holder #3",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 4,
+        "address": "0x295c2684fe7d5d583a8aba9aac012442d3e0aa36",
+        "balance": "25111958.514672954885817219",
+        "share": 2.5111958515,
+        "name": "PONS holder #4",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 5,
+        "address": "0x4e19698c366f7dcd1cfad4d7f621b4d275bb1a6c",
+        "balance": "24000098",
+        "share": 2.4000098,
+        "name": "PONS holder #5",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 6,
+        "address": "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
+        "balance": "20210611.630947807768304128",
+        "share": 2.0210611631,
+        "name": "Contract #6",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 7,
+        "address": "0x58e0d6ca88845dd8f5b73251883c4b76a94f0590",
+        "balance": "12797451.986798259043534239",
+        "share": 1.2797451987,
+        "name": "PONS holder #7",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 8,
+        "address": "0xa4856e07d14045014b2c3fece5460bd37b310f10",
+        "balance": "12614364.12083226",
+        "share": 1.2614364121,
+        "name": "PONS holder #8",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 9,
+        "address": "0x841ed663f2636863d40be4ee76243377dff13a34",
+        "balance": "11982626.281503143870302573",
+        "share": 1.1982626282,
+        "name": "PONS holder #9",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 10,
+        "address": "0xf376dc73f048766a85f88d3b5c62393d66ac3a7b",
+        "balance": "11787150.860433061725507894",
+        "share": 1.178715086,
+        "name": "PONS holder #10",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      }
+    ],
+    "edges": []
+  }
+}

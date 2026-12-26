@@ -1,0 +1,1284 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/tmp/test18/perps/node_modules/.bin/playwright",
+      "test",
+      "--config=merged.config.ts",
+      "--workers=1"
+    ],
+    "configFile": "/tmp/test18/perps/merged.config.ts",
+    "rootDir": "/tmp/test18/perps/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/test18/perps/merged-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/tmp/test18/perps/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "merged.spec.ts"
+        ],
+        "timeout": 32000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/test18/perps/merged-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/tmp/test18/perps/tests",
+        "snapshotDir": "/tmp/test18/perps/tests",
+        "testIgnore": [],
+        "testMatch": "merged.spec.ts",
+        "timeout": 32000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4318",
+          "launchOptions": {
+            "executablePath": "/tmp/chromium"
+          },
+          "reducedMotion": "reduce",
+          "actionTimeout": 6500
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "merged-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node ../start-demo.mjs",
+      "env": {
+        "HOST": "127.0.0.1",
+        "PORT": "4318",
+        "NODE_ENV": "test",
+        "FEED": "demo",
+        "PUBLIC_ORIGIN": "",
+        "VOL_METRICS_URL": "",
+        "DATABASE_URL": ""
+      },
+      "url": "http://127.0.0.1:4318/healthz",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "merged.spec.ts",
+      "file": "merged.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Static file build uses the same paper engine, including trades",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 32000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T22:40:46.587Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08e6016674dba4c679a0-5355a6fb35684a08695b",
+          "file": "merged.spec.ts",
+          "line": 256,
+          "column": 1
+        },
+        {
+          "title": "Cold search, token alias, theme persistence, Home, ETH and other markets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 32000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1236,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T22:40:47.817Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08e6016674dba4c679a0-e892284a2a299dc953e9",
+          "file": "merged.spec.ts",
+          "line": 266,
+          "column": 1
+        },
+        {
+          "title": "Restricted mode hides the engine, suppresses the shelf, preserves spot checkout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 32000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 420,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T22:40:49.056Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08e6016674dba4c679a0-923c792568256fa30d43",
+          "file": "merged.spec.ts",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "A smaller verified observation and unavailable observation control Home and BTC",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 32000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T22:40:49.478Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08e6016674dba4c679a0-61a040e307d98414a799",
+          "file": "merged.spec.ts",
+          "line": 299,
+          "column": 1
+        },
+        {
+          "title": "Cold tap opens the host desk and reload restores the order and theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 32000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1175,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T22:40:50.518Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08e6016674dba4c679a0-2ae18571c522b1887dfd",
+          "file": "merged.spec.ts",
+          "line": 318,
+          "column": 1
+        },
+        {
+          "title": "An expired capacity reading cannot be checked out and the spot basket survives",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 32000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 904,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T22:40:51.696Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08e6016674dba4c679a0-ad6aef7a15e6b6048308",
+          "file": "merged.spec.ts",
+          "line": 333,
+          "column": 1
+        },
+        {
+          "title": "Every runtime asset is reachable, while SQL, inputs and source stay private",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 32000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 905,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T22:40:52.603Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08e6016674dba4c679a0-79fb3dd2454ed1cb0891",
+          "file": "merged.spec.ts",
+          "line": 357,
+          "column": 1
+        },
+        {
+          "title": "All six supplied NAVs and vault sizes match the store and accept paper buys",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 32000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 73,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-25T22:40:53.511Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08e6016674dba4c679a0-3087d928e11b86252505",
+          "file": "merged.spec.ts",
+          "line": 385,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "390×664 light",
+          "file": "merged.spec.ts",
+          "line": 48,
+          "column": 10,
+          "specs": [
+            {
+              "title": "Cold guest bytes, shelf order, first add and shared cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2346,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:06.653Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-1fe91afc5453392485a9",
+              "file": "merged.spec.ts",
+              "line": 50,
+              "column": 7
+            },
+            {
+              "title": "Six full Buy Boxes clear the bottom bar with no gain or social panels",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1079,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:09.088Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-c626d8af6a0f4dbf71ba",
+              "file": "merged.spec.ts",
+              "line": 88,
+              "column": 7
+            },
+            {
+              "title": "Leaderboard, prize rules, copy drawer and draft survive host redraw",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 724,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:10.174Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-cf1aa1d8f1a013da1787",
+              "file": "merged.spec.ts",
+              "line": 133,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "390×664 dark",
+          "file": "merged.spec.ts",
+          "line": 48,
+          "column": 10,
+          "specs": [
+            {
+              "title": "Cold guest bytes, shelf order, first add and shared cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2041,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:10.904Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-7603231da8b9c64cb0bc",
+              "file": "merged.spec.ts",
+              "line": 50,
+              "column": 7
+            },
+            {
+              "title": "Six full Buy Boxes clear the bottom bar with no gain or social panels",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 572,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:12.968Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-699da3b1d4840ea55c85",
+              "file": "merged.spec.ts",
+              "line": 88,
+              "column": 7
+            },
+            {
+              "title": "Leaderboard, prize rules, copy drawer and draft survive host redraw",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 899,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:13.544Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-ab402f2b2617f64e0abb",
+              "file": "merged.spec.ts",
+              "line": 133,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "393×852 light",
+          "file": "merged.spec.ts",
+          "line": 48,
+          "column": 10,
+          "specs": [
+            {
+              "title": "Cold guest bytes, shelf order, first add and shared cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2047,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:14.448Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-3c94fd58a0a5fae4a4a6",
+              "file": "merged.spec.ts",
+              "line": 50,
+              "column": 7
+            },
+            {
+              "title": "Six full Buy Boxes clear the bottom bar with no gain or social panels",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 553,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:16.499Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-b5e8068fd665afd42d81",
+              "file": "merged.spec.ts",
+              "line": 88,
+              "column": 7
+            },
+            {
+              "title": "Leaderboard, prize rules, copy drawer and draft survive host redraw",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 641,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:17.058Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-a8b32f2c2ed7aabe501d",
+              "file": "merged.spec.ts",
+              "line": 133,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "393×852 dark",
+          "file": "merged.spec.ts",
+          "line": 48,
+          "column": 10,
+          "specs": [
+            {
+              "title": "Cold guest bytes, shelf order, first add and shared cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1954,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:17.702Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-7436e61fca4b7ad844e2",
+              "file": "merged.spec.ts",
+              "line": 50,
+              "column": 7
+            },
+            {
+              "title": "Six full Buy Boxes clear the bottom bar with no gain or social panels",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 638,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:19.661Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-0e02ba14286f381ba90e",
+              "file": "merged.spec.ts",
+              "line": 88,
+              "column": 7
+            },
+            {
+              "title": "Leaderboard, prize rules, copy drawer and draft survive host redraw",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 772,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:20.303Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-c924ba2b12ae63d4ad64",
+              "file": "merged.spec.ts",
+              "line": 133,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "1440×900 light",
+          "file": "merged.spec.ts",
+          "line": 48,
+          "column": 10,
+          "specs": [
+            {
+              "title": "Cold guest bytes, shelf order, first add and shared cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2035,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:21.084Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-6847f547b2bee02b952f",
+              "file": "merged.spec.ts",
+              "line": 50,
+              "column": 7
+            },
+            {
+              "title": "Six full Buy Boxes clear the bottom bar with no gain or social panels",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 624,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:23.122Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-a510ced460257e0c5669",
+              "file": "merged.spec.ts",
+              "line": 88,
+              "column": 7
+            },
+            {
+              "title": "Leaderboard, prize rules, copy drawer and draft survive host redraw",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 795,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:23.753Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-a61921d7f8d98498f996",
+              "file": "merged.spec.ts",
+              "line": 133,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "1440×900 dark",
+          "file": "merged.spec.ts",
+          "line": 48,
+          "column": 10,
+          "specs": [
+            {
+              "title": "Cold guest bytes, shelf order, first add and shared cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1936,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:24.552Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-7d57c4c34394fa91c8e5",
+              "file": "merged.spec.ts",
+              "line": 50,
+              "column": 7
+            },
+            {
+              "title": "Six full Buy Boxes clear the bottom bar with no gain or social panels",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 634,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:26.505Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-a73381b7c0ba1c31d57b",
+              "file": "merged.spec.ts",
+              "line": 88,
+              "column": 7
+            },
+            {
+              "title": "Leaderboard, prize rules, copy drawer and draft survive host redraw",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 735,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:27.142Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-bf62a0be9cd9b63f62a6",
+              "file": "merged.spec.ts",
+              "line": 133,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "Journey 390",
+          "file": "merged.spec.ts",
+          "line": 169,
+          "column": 8,
+          "specs": [
+            {
+              "title": "Long, risk, rebate, reload, flip, close, funding and fills",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4163,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:27.880Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-0126e9daee205f8a9c7e",
+              "file": "merged.spec.ts",
+              "line": 171,
+              "column": 5
+            },
+            {
+              "title": "Search basket, review, simulate all signatures, confirm order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4386,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:32.050Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-2fdc165924907eb0514d",
+              "file": "merged.spec.ts",
+              "line": 201,
+              "column": 5
+            },
+            {
+              "title": "Token cart consent, capacity deduction and separate Demo buy",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 562,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:36.440Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-4ed244cdb6d73b9ad234",
+              "file": "merged.spec.ts",
+              "line": 235,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Journey 1440",
+          "file": "merged.spec.ts",
+          "line": 169,
+          "column": 8,
+          "specs": [
+            {
+              "title": "Long, risk, rebate, reload, flip, close, funding and fills",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4201,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:37.006Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-d9256e953f7f68c85a1a",
+              "file": "merged.spec.ts",
+              "line": 171,
+              "column": 5
+            },
+            {
+              "title": "Search basket, review, simulate all signatures, confirm order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:41.210Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-72b6da034a3436a2b943",
+              "file": "merged.spec.ts",
+              "line": 201,
+              "column": 5
+            },
+            {
+              "title": "Token cart consent, capacity deduction and separate Demo buy",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 32000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 794,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T22:40:45.789Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e6016674dba4c679a0-9afdc2d96d4ceb2da502",
+              "file": "merged.spec.ts",
+              "line": 235,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-25T22:40:05.732Z",
+    "duration": 47901.113000000005,
+    "expected": 32,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

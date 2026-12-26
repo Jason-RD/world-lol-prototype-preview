@@ -1,0 +1,6 @@
+*
+!backend
+backend/*
+!backend/demo.mjs
+!public
+!public/**

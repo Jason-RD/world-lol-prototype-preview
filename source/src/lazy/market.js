@@ -3,7 +3,11 @@ import {rankRow,FORMULA,CHAIN_CATS,listingOn,routeNote,sameListingGroup,breakout
 import moves from '../../gen/moves.json';
 import ext from '../../gen/extended.json';
 import {DEX} from '../shared/dex.js';
-coins.forEach((c,i)=>{c.intra=moves[c.id];ext.keys.forEach((key,j)=>{if(!['x1','x7','v1','v7','v30'].includes(key))c[key]=ext.rows[i][j]});if(Number.isFinite(c.h1)){c.intra??=[null,null,null,null];c.intra[1]??=c.h1}c.tx=c.buys!=null&&c.sells!=null?c.buys+c.sells:null;let z=whaleOf(c);c.lean=z?.sum?z.long/z.sum:null;c.delta=c.d1!=null&&c.d7!=null?c.d1-c.d7/7:null;c.floatRatio=c.fdv>0&&c.mcap!=null?c.mcap/c.fdv:null});
+coins.forEach((c,i)=>{c.intra=moves[c.id];c.m5=c.intra?.[0];c.h6=c.intra?.[2];
+ // Only six-hour series with four observations per hour and matching endpoints.
+ const tape=c.intra?.[3],same=(a,b)=>Number.isFinite(b)&&Math.abs(a-b)<.005;
+ if(tape?.length===25&&tape.every(n=>Number.isFinite(n)&&n>0)&&same(100*(tape[24]/tape[20]-1),c.intra[1])&&same(100*(tape[24]/tape[0]-1),c.h6))c.m15=100*(tape[24]/tape[23]-1);
+ ext.keys.forEach((key,j)=>{if(!['x1','x7','v1','v7','v30'].includes(key))c[key]=ext.rows[i][j]});if(Number.isFinite(c.h1)){c.intra??=[null,null,null,null];c.intra[1]??=c.h1}c.tx=c.buys!=null&&c.sells!=null?c.buys+c.sells:null;let z=whaleOf(c);c.lean=z?.sum?z.long/z.sum:null;c.delta=c.d1!=null&&c.d7!=null?c.d1-c.d7/7:null;c.floatRatio=c.fdv>0&&c.mcap!=null?c.mcap/c.fdv:null});
 const num=x=>Number.isFinite(x),fmt=x=>num(x)?big(x):'—',count=x=>num(x)?big(x,''):'—',pct=x=>num(x)?(x>=0?'+':'')+x.toLocaleString('en-US',{maximumFractionDigits:2})+'%':'—',ratio=x=>num(x)?x.toFixed(2)+'×':'—';
 const dollar=['vol','mcap','fdv','v1','v7','v30','pool','fees30','tvl','rev30','dex','usd_m5','usd_h1','usd_h6','usd_h24','whale_usd','network_tvl'];
 const pp=['flow','lean','floatRatio'];

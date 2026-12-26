@@ -1,0 +1,57 @@
+390-light ok F1 N15 P6 · Perp Tokens, chart and Buy above visible fold
+390-light ok F6 N16 N17 · catalog and panel coverage, five visible holders
+390-light ok N7 N8 · ONDO origin, 40 links, contextual holdings, sparse wallets
+390-light FAIL F2 F3 N9 P1 P2 · copy pack, touch targets, idempotence false == true
+390-light ok F1 N13 N16 N17 P1 P8 · story, dated social, no quote conflicts
+390-light ok K1 P5 P7 · guest amounts and search
+390-light ok F4 F5 N11 N12 N14 P4 P8 K2 K3 K4 · all profiles and actual picker
+390-light ok F4 · connect, scrolled rail, disconnect and restricted search
+390-light ok N10 P3 · table border and vertical gesture
+390-light ok K1 · checkout loading and pressed contrast, transaction map
+390-light ok Categories · coverage, data eligibility and windows
+390-light ok Category modes · drag, persist, reset, table sort and compact
+390-light ok Keep shopping · real navigation, persistence and clear
+390-light ok No browser errors or remote calls
+1440-light ok F1 N15 P6 · Perp Tokens, chart and Buy above visible fold
+1440-light ok F6 N16 N17 · catalog and panel coverage, five visible holders
+1440-light ok N7 N8 · ONDO origin, 40 links, contextual holdings, sparse wallets
+1440-light ok F2 F3 N9 P1 P2 · copy pack, touch targets, idempotence
+1440-light ok F1 N13 N16 N17 P1 P8 · story, dated social, no quote conflicts
+1440-light ok K1 P5 P7 · guest amounts and search
+1440-light ok F4 F5 N11 N12 N14 P4 P8 K2 K3 K4 · all profiles and actual picker
+1440-light ok F4 · connect, scrolled rail, disconnect and restricted search
+1440-light ok N10 P3 · table border and vertical gesture
+1440-light ok K1 · checkout loading and pressed contrast, transaction map
+1440-light ok Categories · coverage, data eligibility and windows
+1440-light ok Category modes · drag, persist, reset, table sort and compact
+1440-light ok Keep shopping · real navigation, persistence and clear
+1440-light ok No browser errors or remote calls
+390-dark ok F1 N15 P6 · Perp Tokens, chart and Buy above visible fold
+390-dark ok F6 N16 N17 · catalog and panel coverage, five visible holders
+390-dark ok N7 N8 · ONDO origin, 40 links, contextual holdings, sparse wallets
+390-dark ok F2 F3 N9 P1 P2 · copy pack, touch targets, idempotence
+390-dark ok F1 N13 N16 N17 P1 P8 · story, dated social, no quote conflicts
+390-dark ok K1 P5 P7 · guest amounts and search
+390-dark FAIL F4 F5 N11 N12 N14 P4 P8 K2 K3 K4 · all profiles and actual picker {"p95":179.1000000089407,"max":179.1000000089407}
+390-dark ok F4 · connect, scrolled rail, disconnect and restricted search
+390-dark ok N10 P3 · table border and vertical gesture
+390-dark ok K1 · checkout loading and pressed contrast, transaction map
+390-dark ok Categories · coverage, data eligibility and windows
+390-dark ok Category modes · drag, persist, reset, table sort and compact
+390-dark ok Keep shopping · real navigation, persistence and clear
+390-dark ok No browser errors or remote calls
+1440-dark ok F1 N15 P6 · Perp Tokens, chart and Buy above visible fold
+1440-dark ok F6 N16 N17 · catalog and panel coverage, five visible holders
+1440-dark ok N7 N8 · ONDO origin, 40 links, contextual holdings, sparse wallets
+1440-dark FAIL F2 F3 N9 P1 P2 · copy pack, touch targets, idempotence false == true
+1440-dark ok F1 N13 N16 N17 P1 P8 · story, dated social, no quote conflicts
+1440-dark ok K1 P5 P7 · guest amounts and search
+1440-dark ok F4 F5 N11 N12 N14 P4 P8 K2 K3 K4 · all profiles and actual picker
+1440-dark ok F4 · connect, scrolled rail, disconnect and restricted search
+1440-dark ok N10 P3 · table border and vertical gesture
+1440-dark ok K1 · checkout loading and pressed contrast, transaction map
+1440-dark ok Categories · coverage, data eligibility and windows
+1440-dark ok Category modes · drag, persist, reset, table sort and compact
+1440-dark ok Keep shopping · real navigation, persistence and clear
+1440-dark ok No browser errors or remote calls
+exit 1

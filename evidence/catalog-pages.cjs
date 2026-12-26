@@ -15,7 +15,7 @@ const root=path.resolve(__dirname,'..'),{chromium}=require(require.resolve('play
   await p.waitForFunction(id=>document.querySelector('.ip-stack')?.dataset.intel===id,id,{timeout:8000});
   const obs=await p.evaluate(id=>{
    const c=W.byId[id],d=document.querySelector('.ip-stack'),g=s=>d.querySelector(s);
-   return [id,c.sym,c.holders,c.top10,+!!g('[data-ip=people]'),d.querySelectorAll('.ip-body:empty').length,+!!g('[data-ip=book]'),+!!g('[data-ip=x]')]
+   return [id,c.sym,c.holders||HolderAtlas.assets[id]?.count,c.top10,+!!g('[data-ip=people]'),d.querySelectorAll('.ip-body:empty').length,+!!g('[data-ip=book]'),+!!g('[data-ip=x]')]
   },id);
   assert.equal(obs[4],Number(!!obs[2]||obs[3]!=null),id);assert(!obs[5]);log.push(obs.join(','))
  }

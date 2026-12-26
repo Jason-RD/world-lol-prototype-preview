@@ -69,3 +69,17 @@
 .w-pho__ok:empty { display: none; }
 @container wl (max-width: 345px) { .w-mkgrid .w-mk__px > b { font-size: 1.125rem; } }
 @container wl (max-width: 343px) { .w-prow .w-coin--40 { --cs: 32px; } .w-prow__m { gap: 8px; } } @container wl (max-width: 359px) { .w-phc__do a > .w-i { display: none; } .w-phc__do small { white-space: nowrap; } }
+
+.wl .desk-context{display:flex;align-items:center;gap:16px;max-width:1180px;margin:8px auto 12px;padding:8px 14px;font-size:13px;line-height:1.4;background:var(--paper-2);border-radius:16px}
+.wl .desk-context a{white-space:nowrap;text-decoration:underline;font-weight:700}
+.wl .desk-enter{color:white;background:var(--action);padding:10px 12px;border-radius:30px;font-weight:750}
+.wl wl-perps{display:block;min-width:0;width:100%}
+@container wl (max-width: 700px){.wl .desk-context{font-size:12px;gap:10px}.wl .hub15{flex-wrap:wrap}}
+/* The ticket has its own market tabs. Keep Home and Cart reachable in the phone dock. */
+@media(max-width:719px) {
+ body[data-page=desk] .w-aisles,body[data-page=desk] .w-head__search{display:none}
+ body[data-page=desk] .desk-context{margin:0;padding:6px 3px;font-size:12px;line-height:1.35;justify-content:space-between}
+ body[data-page=desk] .desk-context b{display:none}
+ body[data-page=desk] .desk-context p{margin:0}
+ body[data-page=desk] .desk-context .desktop-policy{display:none}
+}

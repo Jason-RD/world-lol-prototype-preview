@@ -1,0 +1,468 @@
+{
+  "saved": [
+    "hyperliquid"
+  ],
+  "failed": {},
+  "checkedAt": "2026-12-25T21:38:53.950Z",
+  "token": {
+    "id": "hyperliquid",
+    "name": "Hyperliquid",
+    "symbol": "HYPE",
+    "chain": "hyperevm",
+    "contract": "0x5555555555555555555555555555555555555555",
+    "top50": true,
+    "backfill": true,
+    "wrapped": true,
+    "measured": "WHYPE",
+    "volumeRank": 8,
+    "at": "2026-12-25T21:38:37.581Z",
+    "sources": [
+      {
+        "name": "HypurrScan",
+        "url": "https://trace.hypurrscan.io/api/v1/indexed/token-holders",
+        "observedAt": "2026-12-25T21:38:37.581Z",
+        "field": "Balances and count",
+        "request": {
+          "token_address": "0x5555555555555555555555555555555555555555",
+          "limit": 30
+        }
+      },
+      {
+        "name": "HypurrScan",
+        "url": "https://trace.hypurrscan.io/api/v1/token",
+        "observedAt": "2026-12-25T21:38:37.919Z",
+        "field": "Supply and decimals",
+        "request": {
+          "address": "0x5555555555555555555555555555555555555555"
+        }
+      }
+    ],
+    "count": 78557,
+    "top10": 74.4002046628,
+    "supply": "2880413.329999687898842466",
+    "decimals": 18,
+    "rounded": false,
+    "rows": [
+      {
+        "rank": 1,
+        "address": "0x452a2613f9200db250ec30d15643f4535934ea77",
+        "balance": "857265.89216295",
+        "share": 29.7619054611,
+        "name": "Contract #1",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 2,
+        "address": "0x68e37de8d93d3496ae143f2e900490f6280c57cd",
+        "balance": "415795.656847695534215162",
+        "share": 14.4352774832,
+        "name": "Contract #2",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 3,
+        "address": "0x0d745eaa9e70bb8b6e2a0317f85f1d536616bd34",
+        "balance": "327930.315712284740423406",
+        "share": 11.384835374,
+        "name": "Contract #3",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 4,
+        "address": "0x39ebba742b6917d49d4a9ac7cf5c70f84d34cc9e",
+        "balance": "173708.804213175705909739",
+        "share": 6.0306901931,
+        "name": "Contract #4",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 5,
+        "address": "0x6c9a33e3b592c0d65b3ba59355d5be0d38259285",
+        "balance": "105645.813279706151320007",
+        "share": 3.6677310225,
+        "name": "Contract #5",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 6,
+        "address": "0x24a44f1dc25540c62c1196ffc297dfc951c91ab4",
+        "balance": "89250.000000000000000001",
+        "share": 3.0985136428,
+        "name": "Contract #6",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 7,
+        "address": "0xbe512f5881b85c48d9c17bc5bb2be047d156d696",
+        "balance": "55081.259101958644256574",
+        "share": 1.912269275,
+        "name": "Contract #7",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 8,
+        "address": "0x422e586c906eb241f784b4f5a633c2c7e59a2f54",
+        "balance": "51275.221921303532599966",
+        "share": 1.7801341699,
+        "name": "Contract #8",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 9,
+        "address": "0x6d7823cd5c3d9dcd63e6a8021b475e0c7c94b291",
+        "balance": "41440.657594827307482086",
+        "share": 1.4387052429,
+        "name": "WHYPE holder #9",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 10,
+        "address": "0x0000a26b00c1f0df003000390027140000faa719",
+        "balance": "25639.791819763765016017",
+        "share": 0.8901427984,
+        "name": "Contract #10",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 11,
+        "address": "0x01b2e49f1f3fbf81db90fc9718672900c12dd249",
+        "balance": "24347.266390520946625731",
+        "share": 0.8452698832,
+        "name": "WHYPE holder #11",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 12,
+        "address": "0xafbe3a3c9970a38d6ec6eb3da77bf76baaff5d93",
+        "balance": "22264.290691520348324661",
+        "share": 0.7729547166,
+        "name": "Contract #12",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 13,
+        "address": "0xcd238eafadb112515910f8d09d94a90ac8c180fe",
+        "balance": "20862.502255320538284598",
+        "share": 0.7242884914,
+        "name": "Contract #13",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 14,
+        "address": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+        "balance": "20219.213278083690467045",
+        "share": 0.7019552738,
+        "name": "Contract #14",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 15,
+        "address": "0x2b7e48511ea616101834f09945c11f7d78d9136d",
+        "balance": "19268.364073",
+        "share": 0.6689444141,
+        "name": "Contract #15",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 16,
+        "address": "0x96c6cbb6251ee1c257b2162ca0f39aa5fa44b1fb",
+        "balance": "17564.495266643779031215",
+        "share": 0.6097907923,
+        "name": "Contract #16",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 17,
+        "address": "0x50f73ffd485bf04f6c6d5d5218b80f64a23b97ee",
+        "balance": "17179.827123562543344075",
+        "share": 0.5964361762,
+        "name": "Contract #17",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 18,
+        "address": "0x0d6ecb912b6ee160e95bc198b618acc1bcb92525",
+        "balance": "15635.166883399225331048",
+        "share": 0.5428098364,
+        "name": "Contract #18",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 19,
+        "address": "0xcbd6b0dee49eea88a3343ff4e5a2423586b4c1d6",
+        "balance": "15425",
+        "share": 0.5355134223,
+        "name": "WHYPE holder #19",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 20,
+        "address": "0x5d7166ee0c633021cb502fa5302866316d86f701",
+        "balance": "11174.319574683756227878",
+        "share": 0.3879415311,
+        "name": "WHYPE holder #20",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 21,
+        "address": "0x7c97cd7b57b736c6ad74fae97c0e21e856251dcf",
+        "balance": "10407.493122427037717988",
+        "share": 0.3613194334,
+        "name": "Contract #21",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 22,
+        "address": "0xec76ace4ab58498d3442f24d652010e5e19b6a9c",
+        "balance": "10123.12768202980308648",
+        "share": 0.3514470502,
+        "name": "Contract #22",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 23,
+        "address": "0x99ab7912d4bcf31d0622d5ce4006b5ed727a118b",
+        "balance": "9922.29",
+        "share": 0.3444745203,
+        "name": "WHYPE holder #23",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 24,
+        "address": "0x09cc15dda77789d42c0133c909e88fb6e3af793a",
+        "balance": "9574.992505721234032424",
+        "share": 0.3324173099,
+        "name": "WHYPE holder #24",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 25,
+        "address": "0x576c9c501473e01ae23748de28415a74425efd6b",
+        "balance": "8668.031604723892453366",
+        "share": 0.3009301309,
+        "name": "Contract #25",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 26,
+        "address": "0x0f7795a283a92dd41e9fa1675ef8b527305270ab",
+        "balance": "8625",
+        "share": 0.2994361924,
+        "name": "WHYPE holder #26",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 27,
+        "address": "0x71b7da3a4f9a5964f34d997faa72eb7ac037e02f",
+        "balance": "8512.05834659454348511",
+        "share": 0.2955151699,
+        "name": "Contract #27",
+        "excluded": true,
+        "reason": "Contract",
+        "checkedCode": true
+      },
+      {
+        "rank": 28,
+        "address": "0xfe840f790ee777f97f06398bf09a8ec2d18de499",
+        "balance": "7500",
+        "share": 0.2603792977,
+        "name": "WHYPE holder #28",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 29,
+        "address": "0x80fb5880f38185661962e475ac1557817dc9faea",
+        "balance": "7300",
+        "share": 0.2534358498,
+        "name": "WHYPE holder #29",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      },
+      {
+        "rank": 30,
+        "address": "0xccbf5d0a96ca77da1d21438eb9c06e485e6723c2",
+        "balance": "7154.999589749759959849",
+        "share": 0.2484018358,
+        "name": "WHYPE holder #30",
+        "excluded": false,
+        "reason": null,
+        "checkedCode": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "0x422e586c906eb241f784b4f5a633c2c7e59a2f54",
+        "to": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+        "kind": "direct",
+        "proof": {
+          "hash": "0x0c03ded63d5f90f64611ea1b751dcc91dd9d0944ee26dc31058e7d2a3c286892",
+          "url": "https://hyperevmscan.io/tx/0x0c03ded63d5f90f64611ea1b751dcc91dd9d0944ee26dc31058e7d2a3c286892",
+          "source": "https://hyperliquid.drpc.org",
+          "block": 54877029,
+          "logIndex": 3,
+          "raw": "108663992954903889360",
+          "amount": "108.66399295490388936"
+        }
+      },
+      {
+        "from": "0x6c9a33e3b592c0d65b3ba59355d5be0d38259285",
+        "to": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+        "kind": "direct",
+        "proof": {
+          "hash": "0xd65bc05162edcbab1f2271e79f19626d018470f6eee8b491c299862491a496c7",
+          "url": "https://hyperevmscan.io/tx/0xd65bc05162edcbab1f2271e79f19626d018470f6eee8b491c299862491a496c7",
+          "source": "https://hyperliquid.drpc.org",
+          "block": 54877029,
+          "logIndex": 0,
+          "raw": "273273118781331834594",
+          "amount": "273.273118781331834594"
+        }
+      },
+      {
+        "from": "0x040cbfb429e948581888c9d502f01a3dc841fbbd",
+        "to": "0x68e37de8d93d3496ae143f2e900490f6280c57cd",
+        "kind": "external",
+        "proof": {
+          "hash": "0xd0f9be7194fec1b6f36ad29796faca4b11970b0272243907ca764a3a7da0f337",
+          "url": "https://hyperevmscan.io/tx/0xd0f9be7194fec1b6f36ad29796faca4b11970b0272243907ca764a3a7da0f337",
+          "source": "https://trace.hypurrscan.io/api/v1/indexed/erc20-transfers",
+          "block": 54876508,
+          "logIndex": 25,
+          "time": "2026-12-25T21:29:36Z",
+          "raw": "1437969586943236505600",
+          "amount": "1437.9695869432365056"
+        }
+      },
+      {
+        "from": "0x68e37de8d93d3496ae143f2e900490f6280c57cd",
+        "to": "0x040cbfb429e948581888c9d502f01a3dc841fbbd",
+        "kind": "external",
+        "proof": {
+          "hash": "0xd0f9be7194fec1b6f36ad29796faca4b11970b0272243907ca764a3a7da0f337",
+          "url": "https://hyperevmscan.io/tx/0xd0f9be7194fec1b6f36ad29796faca4b11970b0272243907ca764a3a7da0f337",
+          "source": "https://trace.hypurrscan.io/api/v1/indexed/erc20-transfers",
+          "block": 54876508,
+          "logIndex": 2,
+          "time": "2026-12-25T21:29:36Z",
+          "raw": "1437969586943236505600",
+          "amount": "1437.9695869432365056"
+        }
+      },
+      {
+        "from": "0x68e37de8d93d3496ae143f2e900490f6280c57cd",
+        "to": "0xb1aec66f1ff425d5b37670abc67344439b6c25e4",
+        "kind": "external",
+        "proof": {
+          "hash": "0x71588a914cf8adab7f8d2204fc0d70d114f460088e632ab4f6d0f069a1931d4f",
+          "url": "https://hyperevmscan.io/tx/0x71588a914cf8adab7f8d2204fc0d70d114f460088e632ab4f6d0f069a1931d4f",
+          "source": "https://trace.hypurrscan.io/api/v1/indexed/erc20-transfers",
+          "block": 54875885,
+          "logIndex": 1,
+          "time": "2026-12-25T21:19:23Z",
+          "raw": "411637700225489113710592",
+          "amount": "411637.700225489113710592"
+        }
+      },
+      {
+        "from": "0x8f9d40a2b758d0beffa5e57270b847ec75317326",
+        "to": "0x452a2613f9200db250ec30d15643f4535934ea77",
+        "kind": "external",
+        "proof": {
+          "hash": "0x4834411bb7f533a8fc1fc54eddd21b428652caf4b5bb1c5862006f0992e4f94c",
+          "url": "https://hyperevmscan.io/tx/0x4834411bb7f533a8fc1fc54eddd21b428652caf4b5bb1c5862006f0992e4f94c",
+          "source": "https://trace.hypurrscan.io/api/v1/indexed/erc20-transfers",
+          "block": 54869380,
+          "logIndex": 0,
+          "time": "2026-12-25T19:32:45Z",
+          "raw": "53079719000000000000",
+          "amount": "53.079719"
+        }
+      },
+      {
+        "from": "0xb1aec66f1ff425d5b37670abc67344439b6c25e4",
+        "to": "0x68e37de8d93d3496ae143f2e900490f6280c57cd",
+        "kind": "external",
+        "proof": {
+          "hash": "0x71588a914cf8adab7f8d2204fc0d70d114f460088e632ab4f6d0f069a1931d4f",
+          "url": "https://hyperevmscan.io/tx/0x71588a914cf8adab7f8d2204fc0d70d114f460088e632ab4f6d0f069a1931d4f",
+          "source": "https://trace.hypurrscan.io/api/v1/indexed/erc20-transfers",
+          "block": 54875885,
+          "logIndex": 18,
+          "time": "2026-12-25T21:19:23Z",
+          "raw": "411637700225489113710592",
+          "amount": "411637.700225489113710592"
+        }
+      },
+      {
+        "from": "0xb6b0b55a20f6950f7cb59fe5a9b7627760249901",
+        "to": "0x452a2613f9200db250ec30d15643f4535934ea77",
+        "kind": "external",
+        "proof": {
+          "hash": "0x5a05605f8a481da3daf4dc32b7a023ea84a528b77f6095dfd4ef8c553715319b",
+          "url": "https://hyperevmscan.io/tx/0x5a05605f8a481da3daf4dc32b7a023ea84a528b77f6095dfd4ef8c553715319b",
+          "source": "https://trace.hypurrscan.io/api/v1/indexed/erc20-transfers",
+          "block": 54871941,
+          "logIndex": 0,
+          "time": "2026-12-25T20:14:44Z",
+          "raw": "54747809560000000000",
+          "amount": "54.74780956"
+        }
+      }
+    ]
+  }
+}

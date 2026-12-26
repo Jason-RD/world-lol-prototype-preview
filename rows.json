@@ -1,8 +1,195 @@
 [
   {
+    "id": "spike",
+    "title": "Volume spikes",
+    "why": "Rank eligible observations by pace (high).",
+    "filter": "pace high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "sustain",
+    "title": "Sustained volume growth",
+    "why": "Rank eligible observations by v7 (high).",
+    "filter": "v7 high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "rebound",
+    "title": "Positive day after a down week",
+    "why": "Rank eligible observations by d1 (high).",
+    "filter": "d1 high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "steady",
+    "title": "Up over 7 and 30 days",
+    "why": "Rank eligible observations by d30 (high).",
+    "filter": "d30 high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "float",
+    "title": "Circulating vs diluted value",
+    "why": "Rank eligible observations by float (high).",
+    "filter": "float high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "txbuy",
+    "title": "Most buys",
+    "why": "Rank eligible observations by buys (high).",
+    "filter": "buys high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "txsell",
+    "title": "Most sells",
+    "why": "Rank eligible observations by sells (high).",
+    "filter": "sells high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "onchain",
+    "title": "On-chain volume",
+    "why": "Rank eligible observations by dex (high).",
+    "filter": "dex high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "lowswing",
+    "title": "Smallest day moves",
+    "why": "Rank eligible observations by dayAbs (low).",
+    "filter": "dayAbs low",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "tight",
+    "title": "Smallest week moves",
+    "why": "Rank eligible observations by weekAbs (low).",
+    "filter": "weekAbs low",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "broad",
+    "title": "Positive day and week",
+    "why": "Rank eligible observations by d7 (high).",
+    "filter": "d7 high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "slow",
+    "title": "Lower turnover",
+    "why": "Rank eligible observations by turnover (low).",
+    "filter": "turnover low",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "monthly",
+    "title": "Monthly pool volume",
+    "why": "Rank eligible observations by v30 (high).",
+    "filter": "v30 high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "weekly",
+    "title": "Weekly pool volume",
+    "why": "Rank eligible observations by v7 (high).",
+    "filter": "v7 high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "concentration",
+    "title": "Lower top-10 share",
+    "why": "Rank eligible observations by top10 (low).",
+    "filter": "top10 low",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "revenue",
+    "title": "Protocol revenue",
+    "why": "Rank eligible observations by rev30 (high).",
+    "filter": "rev30 high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
+    "id": "tvl",
+    "title": "Value locked",
+    "why": "Rank eligible observations by tvl (high).",
+    "filter": "tvl high",
+    "sortBy": "weighted",
+    "minCoins": 3,
+    "maxCoins": 10,
+    "whenEmpty": "Hide below three",
+    "lane": "L6"
+  },
+  {
     "id": "flow",
     "title": "Volume leaders",
-    "why": "Rank eligible volume high observations for the selected window.",
+    "why": "Rank eligible observations by volume (high).",
     "filter": "volume high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -13,7 +200,7 @@
   {
     "id": "up",
     "title": "Biggest rises",
-    "why": "Rank eligible change high observations for the selected window.",
+    "why": "Rank eligible observations by change (high).",
     "filter": "change high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -24,7 +211,7 @@
   {
     "id": "down",
     "title": "Biggest dips",
-    "why": "Rank eligible change low observations for the selected window.",
+    "why": "Rank eligible observations by change (low).",
     "filter": "change low",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -35,7 +222,7 @@
   {
     "id": "range",
     "title": "Big moves either way",
-    "why": "Rank eligible abs high observations for the selected window.",
+    "why": "Rank eligible observations by abs (high).",
     "filter": "abs high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -46,7 +233,7 @@
   {
     "id": "pool",
     "title": "Deeper pools",
-    "why": "Rank eligible pool high observations for the selected window.",
+    "why": "Rank eligible observations by pool (high).",
     "filter": "pool high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -57,7 +244,7 @@
   {
     "id": "speed",
     "title": "Trading pace",
-    "why": "Rank eligible pace high observations for the selected window.",
+    "why": "Rank eligible observations by pace (high).",
     "filter": "pace high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -68,7 +255,7 @@
   {
     "id": "turn",
     "title": "Volume vs market cap",
-    "why": "Rank eligible turnover high observations for the selected window.",
+    "why": "Rank eligible observations by turnover (high).",
     "filter": "turnover high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -79,7 +266,7 @@
   {
     "id": "buy",
     "title": "Higher buy share",
-    "why": "Rank eligible flow high observations for the selected window.",
+    "why": "Rank eligible observations by flow (high).",
     "filter": "flow high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -90,7 +277,7 @@
   {
     "id": "sell",
     "title": "Higher sell share",
-    "why": "Rank eligible flow low observations for the selected window.",
+    "why": "Rank eligible observations by flow (low).",
     "filter": "flow low",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -101,7 +288,7 @@
   {
     "id": "busy",
     "title": "Busiest pools",
-    "why": "Rank eligible trades high observations for the selected window.",
+    "why": "Rank eligible observations by trades (high).",
     "filter": "trades high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -112,7 +299,7 @@
   {
     "id": "big",
     "title": "Larger trades",
-    "why": "Rank eligible ticket high observations for the selected window.",
+    "why": "Rank eligible observations by ticket (high).",
     "filter": "ticket high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -123,7 +310,7 @@
   {
     "id": "small",
     "title": "Smaller trades",
-    "why": "Rank eligible ticket low observations for the selected window.",
+    "why": "Rank eligible observations by ticket (low).",
     "filter": "ticket low",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -134,7 +321,7 @@
   {
     "id": "depth",
     "title": "Pool depth vs volume",
-    "why": "Rank eligible depth high observations for the selected window.",
+    "why": "Rank eligible observations by depth (high).",
     "filter": "depth high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -145,7 +332,7 @@
   {
     "id": "venues",
     "title": "Across more venues",
-    "why": "Rank eligible venues high observations for the selected window.",
+    "why": "Rank eligible observations by venues (high).",
     "filter": "venues high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -156,7 +343,7 @@
   {
     "id": "holders",
     "title": "Broader ownership",
-    "why": "Rank eligible holders high observations for the selected window.",
+    "why": "Rank eligible observations by holders (high).",
     "filter": "holders high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -167,7 +354,7 @@
   {
     "id": "young",
     "title": "Younger pools",
-    "why": "Rank eligible age low observations for the selected window.",
+    "why": "Rank eligible observations by age (low).",
     "filter": "age low",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -178,7 +365,7 @@
   {
     "id": "age",
     "title": "Longer pool history",
-    "why": "Rank eligible age high observations for the selected window.",
+    "why": "Rank eligible observations by age (high).",
     "filter": "age high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -189,7 +376,7 @@
   {
     "id": "size",
     "title": "Larger market caps",
-    "why": "Rank eligible mcap high observations for the selected window.",
+    "why": "Rank eligible observations by mcap (high).",
     "filter": "mcap high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -200,7 +387,7 @@
   {
     "id": "smallcap",
     "title": "Smaller market caps",
-    "why": "Rank eligible mcap low observations for the selected window.",
+    "why": "Rank eligible observations by mcap (low).",
     "filter": "mcap low",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -211,7 +398,7 @@
   {
     "id": "base",
     "title": "Quieter prices",
-    "why": "Rank eligible abs low observations for the selected window.",
+    "why": "Rank eligible observations by abs (low).",
     "filter": "abs low",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -222,7 +409,7 @@
   {
     "id": "yesterday",
     "title": "One-day moves",
-    "why": "Rank eligible d1 high observations for the selected window.",
+    "why": "Rank eligible observations by d1 (high).",
     "filter": "d1 high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -233,7 +420,7 @@
   {
     "id": "week",
     "title": "Seven-day moves",
-    "why": "Rank eligible d7 high observations for the selected window.",
+    "why": "Rank eligible observations by d7 (high).",
     "filter": "d7 high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -244,7 +431,7 @@
   {
     "id": "month",
     "title": "Thirty-day moves",
-    "why": "Rank eligible d30 high observations for the selected window.",
+    "why": "Rank eligible observations by d30 (high).",
     "filter": "d30 high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -255,7 +442,7 @@
   {
     "id": "swing",
     "title": "Day vs week gap",
-    "why": "Rank eligible gap high observations for the selected window.",
+    "why": "Rank eligible observations by gap (high).",
     "filter": "gap high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -266,7 +453,7 @@
   {
     "id": "weight",
     "title": "Pool vs market cap",
-    "why": "Rank eligible backing high observations for the selected window.",
+    "why": "Rank eligible observations by backing (high).",
     "filter": "backing high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -277,7 +464,7 @@
   {
     "id": "accel",
     "title": "Week vs month gap",
-    "why": "Rank eligible trend high observations for the selected window.",
+    "why": "Rank eligible observations by trend (high).",
     "filter": "trend high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -288,7 +475,7 @@
   {
     "id": "fdv",
     "title": "Largest diluted values",
-    "why": "Rank eligible fdv high observations for the selected window.",
+    "why": "Rank eligible observations by fdv (high).",
     "filter": "fdv high",
     "sortBy": "weighted",
     "minCoins": 3,
@@ -299,7 +486,7 @@
   {
     "id": "multi",
     "title": "Available on more chains",
-    "why": "Rank eligible chains high observations for the selected window.",
+    "why": "Rank eligible observations by chains (high).",
     "filter": "chains high",
     "sortBy": "weighted",
     "minCoins": 3,

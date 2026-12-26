@@ -1,41 +1,373 @@
 {
- "version":"1.1",
- "extends":"storefront-formula.json",
- "windows":{"1h":["h1","usd_h1","pace_h1",1],"24h":["d1","dex","x1",24],"7d":["d7","v7","x7",168],"30d":["d30","v30",null,720]},
- "score":{"signal":0.53,"volume":0.24,"momentum":0.17,"affinity":0.06},
- "cap":10, "minimum":3, "breadth":0.45, "paceCap":4,
- "filters":[
- ["flow","Volume leaders","volume","high"],
- ["up","Biggest rises","change","high"],
- ["down","Biggest dips","change","low"],
- ["range","Big moves either way","abs","high"],
- ["pool","Deeper pools","pool","high"],
- ["speed","Trading pace","pace","high"],
- ["turn","Volume vs market cap","turnover","high"],
- ["buy","Higher buy share","flow","high"],
- ["sell","Higher sell share","flow","low"],
- ["busy","Busiest pools","trades","high"],
- ["big","Larger trades","ticket","high"],
- ["small","Smaller trades","ticket","low"],
- ["depth","Pool depth vs volume","depth","high"],
- ["venues","Across more venues","venues","high"],
- ["holders","Broader ownership","holders","high"],
- ["young","Younger pools","age","low"],
- ["age","Longer pool history","age","high"],
- ["size","Larger market caps","mcap","high"],
- ["smallcap","Smaller market caps","mcap","low"],
- ["base","Quieter prices","abs","low"],
- ["yesterday","One-day moves","d1","high"],
- ["week","Seven-day moves","d7","high"],
- ["month","Thirty-day moves","d30","high"],
- ["swing","Day vs week gap","gap","high"],
- ["weight","Pool vs market cap","backing","high"],
- ["accel","Week vs month gap","trend","high"],
- ["fdv","Largest diluted values","fdv","high"],
- ["multi","Available on more chains","chains","high"]
- ],
- "navMetrics":[["change","NAV move"],["range","High to low range"],["draw","Largest drop from a peak"],["bounce","Off the low"],["activity","Average hourly swing"]],
- "navOffsets":[0,1,2,3],
- "navWeights":{"signal":0.64,"momentum":0.20,"size":0.1,"affinity":0.06},
- "policy":{"spot":"Window volume then labeled 24H fallback. Filter inside aisle before scoring. No forced inclusions.","perps":"No volume field. Rank observed NAV and dated vault size. Never estimate volume."}
+  "version": "lane4.1",
+  "extends": "storefront-formula.json",
+  "windows": {
+    "1h": [
+      "h1",
+      "usd_h1",
+      "pace_h1",
+      1
+    ],
+    "24h": [
+      "d1",
+      "dex",
+      "x1",
+      24
+    ],
+    "7d": [
+      "d7",
+      "v7",
+      "x7",
+      168
+    ],
+    "30d": [
+      "d30",
+      "v30",
+      null,
+      720
+    ],
+    "5m": [
+      "m5",
+      "usd_m5",
+      "pace_m5",
+      0.08333333333333333
+    ],
+    "15m": [
+      "m15",
+      "usd_m15",
+      "pace_m15",
+      0.25
+    ],
+    "6h": [
+      "h6",
+      "usd_h6",
+      "pace_h6",
+      6
+    ]
+  },
+  "score": {
+    "signal": 0.53,
+    "volume": 0.24,
+    "momentum": 0.17,
+    "affinity": 0.06
+  },
+  "cap": 10,
+  "minimum": 3,
+  "breadth": 0.45,
+  "paceCap": 4,
+  "filters": [
+    [
+      "spike",
+      "Volume spikes",
+      "pace",
+      "high"
+    ],
+    [
+      "sustain",
+      "Sustained volume growth",
+      "v7",
+      "high"
+    ],
+    [
+      "rebound",
+      "Positive day after a down week",
+      "d1",
+      "high"
+    ],
+    [
+      "steady",
+      "Up over 7 and 30 days",
+      "d30",
+      "high"
+    ],
+    [
+      "float",
+      "Circulating vs diluted value",
+      "float",
+      "high"
+    ],
+    [
+      "txbuy",
+      "Most buys",
+      "buys",
+      "high"
+    ],
+    [
+      "txsell",
+      "Most sells",
+      "sells",
+      "high"
+    ],
+    [
+      "onchain",
+      "On-chain volume",
+      "dex",
+      "high"
+    ],
+    [
+      "lowswing",
+      "Smallest day moves",
+      "dayAbs",
+      "low"
+    ],
+    [
+      "tight",
+      "Smallest week moves",
+      "weekAbs",
+      "low"
+    ],
+    [
+      "broad",
+      "Positive day and week",
+      "d7",
+      "high"
+    ],
+    [
+      "slow",
+      "Lower turnover",
+      "turnover",
+      "low"
+    ],
+    [
+      "monthly",
+      "Monthly pool volume",
+      "v30",
+      "high"
+    ],
+    [
+      "weekly",
+      "Weekly pool volume",
+      "v7",
+      "high"
+    ],
+    [
+      "concentration",
+      "Lower top-10 share",
+      "top10",
+      "low"
+    ],
+    [
+      "revenue",
+      "Protocol revenue",
+      "rev30",
+      "high"
+    ],
+    [
+      "tvl",
+      "Value locked",
+      "tvl",
+      "high"
+    ],
+    [
+      "flow",
+      "Volume leaders",
+      "volume",
+      "high"
+    ],
+    [
+      "up",
+      "Biggest rises",
+      "change",
+      "high"
+    ],
+    [
+      "down",
+      "Biggest dips",
+      "change",
+      "low"
+    ],
+    [
+      "range",
+      "Big moves either way",
+      "abs",
+      "high"
+    ],
+    [
+      "pool",
+      "Deeper pools",
+      "pool",
+      "high"
+    ],
+    [
+      "speed",
+      "Trading pace",
+      "pace",
+      "high"
+    ],
+    [
+      "turn",
+      "Volume vs market cap",
+      "turnover",
+      "high"
+    ],
+    [
+      "buy",
+      "Higher buy share",
+      "flow",
+      "high"
+    ],
+    [
+      "sell",
+      "Higher sell share",
+      "flow",
+      "low"
+    ],
+    [
+      "busy",
+      "Busiest pools",
+      "trades",
+      "high"
+    ],
+    [
+      "big",
+      "Larger trades",
+      "ticket",
+      "high"
+    ],
+    [
+      "small",
+      "Smaller trades",
+      "ticket",
+      "low"
+    ],
+    [
+      "depth",
+      "Pool depth vs volume",
+      "depth",
+      "high"
+    ],
+    [
+      "venues",
+      "Across more venues",
+      "venues",
+      "high"
+    ],
+    [
+      "holders",
+      "Broader ownership",
+      "holders",
+      "high"
+    ],
+    [
+      "young",
+      "Younger pools",
+      "age",
+      "low"
+    ],
+    [
+      "age",
+      "Longer pool history",
+      "age",
+      "high"
+    ],
+    [
+      "size",
+      "Larger market caps",
+      "mcap",
+      "high"
+    ],
+    [
+      "smallcap",
+      "Smaller market caps",
+      "mcap",
+      "low"
+    ],
+    [
+      "base",
+      "Quieter prices",
+      "abs",
+      "low"
+    ],
+    [
+      "yesterday",
+      "One-day moves",
+      "d1",
+      "high"
+    ],
+    [
+      "week",
+      "Seven-day moves",
+      "d7",
+      "high"
+    ],
+    [
+      "month",
+      "Thirty-day moves",
+      "d30",
+      "high"
+    ],
+    [
+      "swing",
+      "Day vs week gap",
+      "gap",
+      "high"
+    ],
+    [
+      "weight",
+      "Pool vs market cap",
+      "backing",
+      "high"
+    ],
+    [
+      "accel",
+      "Week vs month gap",
+      "trend",
+      "high"
+    ],
+    [
+      "fdv",
+      "Largest diluted values",
+      "fdv",
+      "high"
+    ],
+    [
+      "multi",
+      "Available on more chains",
+      "chains",
+      "high"
+    ]
+  ],
+  "navMetrics": [
+    [
+      "change",
+      "NAV move"
+    ],
+    [
+      "range",
+      "High to low range"
+    ],
+    [
+      "draw",
+      "Largest drop from a peak"
+    ],
+    [
+      "bounce",
+      "Off the low"
+    ],
+    [
+      "activity",
+      "Average hourly swing"
+    ]
+  ],
+  "navOffsets": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "navWeights": {
+    "signal": 0.64,
+    "momentum": 0.2,
+    "size": 0.1,
+    "affinity": 0.06
+  },
+  "policy": {
+    "spot": "The selected period uses observed values only. Independent metrics retain their own period. Hourly spikes require both thresholds.",
+    "perps": "No volume field. Rank observed NAV and dated vault size. Never estimate volume."
+  },
+  "thresholds": {
+    "pace": 1.5,
+    "hourUsd": 10000,
+    "minTrades": 100
+  }
 }

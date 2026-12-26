@@ -5,6 +5,8 @@ export function lintD55(input,kind='copy'){
  const reasons=[];
  if(/\b(?:apy|apr|yields?|profits?|profitable|guaranteed|risk.free|passive income|price target|target price|absorb.price|annualized return)\b|\b(?:earn|make|gain)\s+(?:\$|\d+(?:\.\d+)?\s*%)|\bLOL\s*(?:price|(?:is )?worth|at|=|to|will hit)\s*[:$\d]/i.test(s))reasons.push('D55 marketing');
  if(['summary','story'].includes(kind)&&/[$€£]|\b(?:price|prices|USD\s*\d|\d+ dollars?)\b/i.test(s))reasons.push('Quote outside chart');
+ if(kind==='story'&&/[%％]|\b(?:percent|upside|gains?|returns?|doubled|tripled)\b/i.test(s))reasons.push('Story performance');
+ if(/(?:[+＋]\s*\d+(?:[.,]\d+)?\s*%\s*(?:in|over|this|today|last)\b|\b(?:up|rose|gained|jumped|climbed|returns?)\s+(?:by\s*)?\+?\d+(?:[.,]\d+)?\s*%)/i.test(s))reasons.push('Promotional performance');
  if(kind==='summary'&&/[%％]|\b(?:percent|gains?|upside|returns?|doubled|tripled)\b|\d(?:\.\d+)?[x×]\b/i.test(s))reasons.push('Summary performance');
  if(kind==='bill'&&/LOL.{0,12}\$/.test(s)&&!/sample price/i.test(s))reasons.push('Unlabelled LOL amount');
  return reasons

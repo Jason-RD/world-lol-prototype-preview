@@ -70,7 +70,8 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
    await go('perps/tokens/'+sym);
    const d=await E(sym=>{const a=document.querySelector('.s-single .s-token');return [a.innerText,a.querySelector('.nav-tape')?.getAttribute('aria-label'),W.ptoks.find(c=>c.sym===sym).px,WD.ptok.t[sym].h]},sym);
    assert(d[1].startsWith(sym+' '));assert(d[0].includes('$'+(x.current.vaultSizeUsd/1000).toFixed(1)+'K · Dec 25'));assert.equal(d[2],x.current.navPerShareUsd);
-   for(const w of Object.values(x.windows))assert(d[0].includes(w.changePct+'%'));
+   const periods=await E(()=>[...document.querySelectorAll('.s-single .nav-mark b')].map(e=>+e.dataset.start));
+   assert.deepEqual(periods,Object.values(x.windows).map(w=>w.baselineNavPerShareUsd));assert(!d[0].includes('%'));
    assert.deepEqual(d[3],x.hourly.filter(v=>v.observed).map(v=>[v.hourStartSec*1000,v.close]));
    if(sym==='iVOL')await shot('63-ivol');
   }

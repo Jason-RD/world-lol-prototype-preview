@@ -1,6 +1,37 @@
+# Cross Communicator · Pass 18
+
+Start with Node 24.12+ and `node start-demo.mjs` in **this directory**. It serves the compiled Demo storefront and practice desk. No browser keys or real wallet needed. Keep feed mode on Demo. The application, test sources and build inputs are bundled. Install dependencies in a disposable copy.
+
+| Step | Location | Commands |
+|---|---|---|
+| Store, profiles, D55 | here | `npm ci`, `npm test`, `npm run test:host`, `npm run lint` |
+| Rebuild the paper service | perps | `npm ci`, `npm test`. Apply no migration to a real database during a Demo. |
+| Check evidence | holder-maps | `npm ci`, `npm test`. The independent viewer has its own filtering defaults. The store enforces stricter eligibility before a basket is shown and again before adding. |
+| Rebuild store and guest entry | here | `node refresh-desk.mjs`, `npm run verify:holders`, `npm run build:store`, `npm run build:guest` |
+| Exercise served integration | perps | `npm run merged -- --workers=1` against the adjacent start-demo.mjs |
+| Rebuild existing intelligence package | intelligence | `npm ci`, `npm run check`, `npm run unit`, `npm run e2e` |
+
+Use a matching Playwright Chromium installation. For a custom binary set CHROMIUM_PATH and CHROME_BIN. The desk bundles must be refreshed after changes to the perps package. Rebuild the guest entry after changes to the storefront. The checked-in guest document corresponds to this package's default empty session. Never cache a personalized HTML response publicly.
+
+The integration guide and the following Pass 17 reference cover the other host adapters. Use the Pass 18 gate above for the newly integrated code. Do not carry an earlier test result into a deployment.
+
+# Cross Communicator · Pass 17
+
+Use Node 24.12 or newer. Packages are separate so a storefront build does not import backend credentials, server dependencies or database clients. Run installation and tests on a copy after verifying hashes. No installed dependencies are bundled.
+
+| Directory | Commands | Result |
+|---|---|---|
+| This directory | npm ci, npm test, npm run test:host, npm run lint, npm run typecheck, npm run build, npm run smoke | Core modules, provider fixtures, React, Next, D55 and checkout. npm start serves the Next build. |
+| perps/ | npm ci, npm test, npm start | TypeScript service, front end and paper exchange. Use contracts/openapi.json and contracts/ws.snapshot.json. SQL migration is separate and never runs in the shopper prototype. |
+| intelligence/ | npm ci, npm run check, npm run unit, npm run e2e | Typed worker and local reference application. npm start launches the worker. Preserve the dated fixtures before generating new observations. |
+
+For browser tests install the pinned Playwright Chromium in each package or set CHROME_BIN for the host and CHROMIUM_PATH for the two services. Run node d55.mjs --summary file.txt or --copy or --story to gate newline-separated material. JSON arrays of {kind, text, ref} are also supported. Local share observations and market measurements are separate from editorial copy.
+
+The canonical shopper application is store/index.html. Its source lives in source/src. Rebuild via npm run build:store. The perps and intelligence directories also retain independently deployable reference front ends and test harnesses. Do not deploy them over the master storefront. Use holder-index17.js with inputs/17 for the extended map dataset and link back to the original source. See the engineering delta in the outer package for ownership and release gates.
+
 # Integration kit · ES modules
 
-**Cross Communicator · Pass 16.** Copy this entire folder. Open [store/index.html](store/index.html) immediately for the working phone and desktop demo. Open [paper markets](store/index.html#/perps), [leaderboard](store/index.html#/perps?tab=leaders), [token intelligence](store/index.html#/coin/bitcoin) or [LOL](store/index.html#/lol). No network, keys, deposit or paid service is required.
+**Cross Communicator · Pass 17.** Copy this entire folder. Open [store/index.html](store/index.html) immediately for the working phone and desktop demo. Open [paper markets](store/index.html#/perps), [leaderboard](store/index.html#/perps?tab=leaders), [token intelligence](store/index.html#/coin/bitcoin) or [LOL](store/index.html#/lol). No network, keys, deposit or paid service is required.
 
 **Source**. The source/src directory contains the application’s real event handlers, screens and state machines. It includes code for all demo paths, with the same shared module imports as the candidate, rebased to this kit. Source, CSS, data, presets and offline runtime are included. The main JS entry lives under source/src/core. The terminal uses lazy/perp.js with lazy/paper.js and the hub uses lazy/perps.js. Source and store remain siblings so the bundler can regenerate the app. Keep the supplied data and logo files in store. From this directory run `node --test`. To rebuild the compiled assets, in source use `npm install` and `npm run build`. The build needs esbuild, while runtime ES modules have zero third-party dependencies. Use a real bundler or a static server for individual modules. Use the included classic-script build for folder-open mode.
 

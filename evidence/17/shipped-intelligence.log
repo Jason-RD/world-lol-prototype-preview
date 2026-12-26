@@ -1,0 +1,58 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 6 packages in 486ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> world-lol-lane3@1.0.0 check
+> tsc --noEmit && node tests/copy-guard.ts
+
+D55 passed for 142 passages and 1 guarded AST output.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> world-lol-lane3@1.0.0 unit
+> node --test tests/*.test.ts
+
+✔ Top 50 match the store order and carry independently written stories (2.358061ms)
+✔ 433 nonempty pulses with contract scope and attributable supplements (0.828822ms)
+✔ No empty fallback or invalid percentages (0.214293ms)
+✔ Sample sizes and issuer in plain English (1.131739ms)
+✔ Strict window threshold, missing history, invalid negative balance and exclusion (0.202556ms)
+✔ Rankings contain sourced positions on every chain and exclude services (12.236429ms)
+✔ Every published holder and leaderboard route resolves, even for single holdings (32.278896ms)
+✔ Pack skips small pools, respects exact chain, registry and policy, then promotes (2.71558ms)
+✔ Single-pool, chain capacity and $100,000 inclusive threshold (0.393764ms)
+✔ Whole-dollar budgets never overrun the cart and recheck room after allocation (4.387226ms)
+✔ Quote includes fee, network and signatures, rejects stale and inconsistent amounts (2.644714ms)
+✔ D55 rejects numbers, recommendations, Unicode variants and gain promises (2.83443ms)
+✔ Recent-search adapter requires a trusted voice, deduplicates and filters spam (11.931959ms)
+✔ Ambiguous tickers require project plus cashtag (2.842873ms)
+✔ Provider map normalizes share units, preserves cluster membership and fails closed (1.975744ms)
+✔ Historical snapshots use real comparison balances only (0.481096ms)
+✔ Scheduler runs top fifty every 300 seconds, breaking every 60, tail on demand (3.124749ms)
+✔ Single flight and retry backoff (0.178539ms)
+✔ Provider failure preserves last data and atomic cache survives restart (1.744034ms)
+✔ Host quote is authoritative. Static file allowlist protects source data. (41.143273ms)
+✔ Fallback supports both Pass 15 compact and hydrated shapes (5.136937ms)
+✔ Displayed share matches ranked addresses, labels exclude treasury and burn records (1.443831ms)
+✔ A view of a tail asset does not displace a scheduled Top 50 refresh (1.431973ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 352.847719
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> world-lol-lane3@1.0.0 e2e
+> node tests/acceptance.ts
+
+390x664-light passed
+390x664-dark passed
+1440x900-light passed
+1440x900-dark passed
+393x852-light passed
+393x852-dark passed
+61 browser checks passed · 433 routes
+exit 0

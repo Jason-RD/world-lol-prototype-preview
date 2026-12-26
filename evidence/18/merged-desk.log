@@ -1,0 +1,47 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @world-lol/lane2-perps@1.0.0 merged
+> playwright test --config=merged.config.ts --workers=1
+
+[WebServer] (node:193) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 32 tests using 1 worker
+
+(node:201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/merged.spec.ts:50:7 › 390×664 light › Cold guest bytes, shelf order, first add and shared cart (2.3s)
+  ✓   2 tests/merged.spec.ts:88:7 › 390×664 light › Six full Buy Boxes clear the bottom bar with no gain or social panels (1.1s)
+  ✓   3 tests/merged.spec.ts:133:7 › 390×664 light › Leaderboard, prize rules, copy drawer and draft survive host redraw (724ms)
+  ✓   4 tests/merged.spec.ts:50:7 › 390×664 dark › Cold guest bytes, shelf order, first add and shared cart (2.0s)
+  ✓   5 tests/merged.spec.ts:88:7 › 390×664 dark › Six full Buy Boxes clear the bottom bar with no gain or social panels (572ms)
+  ✓   6 tests/merged.spec.ts:133:7 › 390×664 dark › Leaderboard, prize rules, copy drawer and draft survive host redraw (899ms)
+  ✓   7 tests/merged.spec.ts:50:7 › 393×852 light › Cold guest bytes, shelf order, first add and shared cart (2.0s)
+  ✓   8 tests/merged.spec.ts:88:7 › 393×852 light › Six full Buy Boxes clear the bottom bar with no gain or social panels (553ms)
+  ✓   9 tests/merged.spec.ts:133:7 › 393×852 light › Leaderboard, prize rules, copy drawer and draft survive host redraw (641ms)
+  ✓  10 tests/merged.spec.ts:50:7 › 393×852 dark › Cold guest bytes, shelf order, first add and shared cart (2.0s)
+  ✓  11 tests/merged.spec.ts:88:7 › 393×852 dark › Six full Buy Boxes clear the bottom bar with no gain or social panels (638ms)
+  ✓  12 tests/merged.spec.ts:133:7 › 393×852 dark › Leaderboard, prize rules, copy drawer and draft survive host redraw (772ms)
+  ✓  13 tests/merged.spec.ts:50:7 › 1440×900 light › Cold guest bytes, shelf order, first add and shared cart (2.0s)
+  ✓  14 tests/merged.spec.ts:88:7 › 1440×900 light › Six full Buy Boxes clear the bottom bar with no gain or social panels (624ms)
+  ✓  15 tests/merged.spec.ts:133:7 › 1440×900 light › Leaderboard, prize rules, copy drawer and draft survive host redraw (795ms)
+  ✓  16 tests/merged.spec.ts:50:7 › 1440×900 dark › Cold guest bytes, shelf order, first add and shared cart (1.9s)
+  ✓  17 tests/merged.spec.ts:88:7 › 1440×900 dark › Six full Buy Boxes clear the bottom bar with no gain or social panels (634ms)
+  ✓  18 tests/merged.spec.ts:133:7 › 1440×900 dark › Leaderboard, prize rules, copy drawer and draft survive host redraw (735ms)
+  ✓  19 tests/merged.spec.ts:171:5 › Journey 390 › Long, risk, rebate, reload, flip, close, funding and fills (4.2s)
+  ✓  20 tests/merged.spec.ts:201:5 › Journey 390 › Search basket, review, simulate all signatures, confirm order (4.4s)
+  ✓  21 tests/merged.spec.ts:235:5 › Journey 390 › Token cart consent, capacity deduction and separate Demo buy (562ms)
+  ✓  22 tests/merged.spec.ts:171:5 › Journey 1440 › Long, risk, rebate, reload, flip, close, funding and fills (4.2s)
+  ✓  23 tests/merged.spec.ts:201:5 › Journey 1440 › Search basket, review, simulate all signatures, confirm order (4.6s)
+  ✓  24 tests/merged.spec.ts:235:5 › Journey 1440 › Token cart consent, capacity deduction and separate Demo buy (794ms)
+  ✓  25 tests/merged.spec.ts:256:1 › Static file build uses the same paper engine, including trades (1.2s)
+  ✓  26 tests/merged.spec.ts:266:1 › Cold search, token alias, theme persistence, Home, ETH and other markets (1.2s)
+  ✓  27 tests/merged.spec.ts:284:1 › Restricted mode hides the engine, suppresses the shelf, preserves spot checkout (420ms)
+  ✓  28 tests/merged.spec.ts:299:1 › A smaller verified observation and unavailable observation control Home and BTC (1.0s)
+  ✓  29 tests/merged.spec.ts:318:1 › Cold tap opens the host desk and reload restores the order and theme (1.2s)
+  ✓  30 tests/merged.spec.ts:333:1 › An expired capacity reading cannot be checked out and the spot basket survives (904ms)
+  ✓  31 tests/merged.spec.ts:357:1 › Every runtime asset is reachable, while SQL, inputs and source stay private (905ms)
+  ✓  32 tests/merged.spec.ts:385:1 › All six supplied NAVs and vault sizes match the store and accept paper buys (73ms)
+
+  32 passed (47.9s)
+exit 0

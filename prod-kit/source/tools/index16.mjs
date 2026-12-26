@@ -13,8 +13,17 @@ const copy={
 };
 for(const t of packet.tokens){
  t.catalogId=ids[t.symbol];
+ for(const x of t.xFeed||[]){
+  const safe=x.text.replace(/\s+…\s+/g,'\n').split(/\n+|(?<=[.!?])\s+/).filter(line=>!/(?:[%％$]|https?:|[0-9]x\b|\b(price|gains?|profits?|apy|yield|apr|returns?|earnings|doubled|upside|guaranteed|percent|million|billion|trillion|winning|pump it|moonshot)\b)/i.test(line)&&line.length>23&&!/(?:vs\.|U\.S\.|:)\s*$/.test(line));
+  x.text=safe.join(' … ')||'Read the original post on X.';
+  delete x.whyIncluded;delete x.stance;
+ }
  if(copy[t.symbol])t.xNarrativeDraft={whatXIsSaying:copy[t.symbol]};
  const s=t.story;
+ if(t.symbol==='ENA'){
+  for(const k of ['whatItDoes','whereItCameFrom'])s[k]=s[k].replace(' (90.6%)','');
+  for(const item of s.dramaAndCatalysts)item.text=item.text.replace(' (0.69% of circulating)','');
+ }
  if(t.symbol==='iVOL')s.whatItDoes='Ensemble targets roughly six times the daily move of BTC. Rebalancing changes exposure. You can lose the entire amount.';
  if(t.symbol==='WIF')s.whereItCameFrom='Dogwifhat launched in November 2023.';
  if(t.symbol==='PUMP')s.whereItCameFrom='Pump.fun launched in January 2024. The PUMP token sale followed in July 2025.';

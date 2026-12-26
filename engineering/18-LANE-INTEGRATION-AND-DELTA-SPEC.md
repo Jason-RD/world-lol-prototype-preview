@@ -1,3 +1,37 @@
+# Round 4 · Pass 18 handoff
+
+This section takes precedence for the Lane 5 and 6 merge. Paths below start inside prod-kit. The original lane table follows.
+
+| Owner | Integration | Gate |
+|---|---|---|
+| L1, L11 | source/src/core/rows.js, tile.js, state.js and source/src/lazy/personal.js. At the top of phone Home, commit the pinned shelves first, then calculate the rest of the chosen plan. Preserve keyboard focus, first-card offset and the personalized header. | Replay the switch trace in both themes on two phone heights. Capture interaction, next callback and hydrated layout separately. |
+| L1, L4 | source/tools/home.mjs, intent.js and start-demo.mjs serve a minimal guest response, with the full interactive build on intent. | Invalidate guest HTML and boot JS atomically. Test both folder and HTTP entry points. Snapshot slugs and cached user state need the complete app. |
+| L5, L9, L15 | holder-maps/evidence/observations.json → holder-maps/src/build.mjs → holder-maps/public/snapshot.json. Keep the outer release copy in ../inputs/18/snapshot.json equal when updating. Verify with node verify-holder-inputs.mjs. | Use the chain and contract, observed time, original units and source. Keep directional events with their transaction evidence. Never infer ownership from proximity. |
+| L1, L7, L9 | source/src/shared/atlas18.js and source/src/lazy/intel.js connect rank, holder detail, six-chain board and copy action. | Enforce holder.js and current basket checks even for an eligible provider sample. Stablecoins and thin pools cannot fill a missing leg. |
+| L1, L3, L16 | source/src/lazy/desk.js and perps/backend/storefront.ts mount the Demo service. contracts under perps specify HTTP and socket messages. | The store handles its own signature map. Keep the order box separate from the Ensemble product. Gate live margin, contest, copy and reward functions. |
+| L2, L4, L18 | SERVICE.md, d55.mjs, perps/tests/merged.spec.ts | Check separate balances, consent and paper labels. Run D55 on refreshed copy and the consent sheet. Log the deployed build hash independently. |
+
+Use the updated README in prod-kit for the order of builds, including guest entry generation. No new network lookup is required to open a sampled wallet. The public evidence archive can be refreshed separately from a customer session.
+
+# Round 4 · Pass 17 integration
+
+This section supersedes conflicting earlier implementation notes below. Paths in this table start in prod-kit/. The root store and kit store are byte-identical. Run each npm package from its own directory.
+
+| Owner | Code / contract | Required boundary |
+|---|---|---|
+| L1, L6, L11 | source/src/lazy/discovery.js, compiler.js, formula-engine.js, category-policy.js, storefront-formula-v1.1.json | 45 spot rules plus 20 NAV rows. Do not pad weak categories. Preserve the four opening slots and gate targeted pitches on wallet evidence. |
+| L1, L9 | source/src/shared/atlas17.js, source/src/lazy/intel.js, holder.js, copy17.js | Recheck an eligible pack against current route room and cart. An unsigned copied practice ticket must require an explicit trade. |
+| L5, L9, L15 | intelligence/prod-kit/token-intel/, holder-index17.js, source/tools/index17.mjs | Raw chain, contract, source URL, count and precision are mandatory for external mutations. Key addresses by chain, folding EVM case only. Never turn a transfer pair into an identity claim. |
+| L1, L10, L15 | d55.mjs, policy.js, category-policy.js, indexer.js | Screen stories, summaries, social text and localizations before publication. Hide unsupported content. Never feed Perp Token pages into spot social widgets. |
+| L2, L3, L4 | components/, app/api/, server/providers.ts, server/quote-service.ts, checkout.js, routes.js | Next.js handles category and indicative quote requests. Allow-list tokens server-side. No route may become payable from a vendor price response. Validate received amounts, deadlines, approvals and prompts against approved unsigned transactions before any production handoff. |
+| L13, L3 | perps/backend/, perps/sql/, perps/contracts/openapi.json, perps/contracts/ws.snapshot.json, perps/frontend/ | Independent paper service. Keep practice cash and order IDs outside spot balances. Never expose an unapproved fee rate, trading connection, prize payout or copy automation. |
+| L16 | order-box.js, routes.js | Persist revisions, idempotency, quote expiry and cancellation. Do not enable Fox for customers pending review. |
+| L0, L4, L7 | ../evidence/, ../check.py | Repeat the browser matrix with current data and real staging routes. Run on physical touch devices as well. Acceptance of this offline package does not switch on live buying. |
+
+## Rebuild the holder input
+
+The dated input in inputs/17 is the portable merge dataset. Keep any future refresh of the TS worker separate until a new export passes the same joins. The service sample retains its original 23 maps. The merged app adds fourteen distinct public holder tables at the projection stage. Run npm run build:store to create the new index. Only two assets in this snapshot have transfer links. A rise in the number of addresses is not a change in beneficial ownership.
+
 # Pass 16 · Integration and delta spec
 
 **Build boundary** · This package extends the checksum-verified offline Pass 15 candidate. The project owner reported Pass 13 on preview. No preview or production service was deployed, queried or changed here. A contract is evidence of a documented interface. Its deployment, feature flags, credentials, custody controls and source rights require separate verification.

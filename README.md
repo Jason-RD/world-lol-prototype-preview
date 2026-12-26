@@ -1,30 +1,23 @@
-# world.lol · Round 4 · Pass 16 candidate
+# world.lol · Round 4 · Pass 18 candidate
 
-**Demo only.** Extract the entire archive. Open [phone](pages/home/phone.html) or [desktop](pages/home/desktop.html) in a modern browser. Local files work without a server. Use a 390 px viewport to inspect the phone layout. Use the device theme or the footer theme control.
+Extract the entire folder. Open [Phone](pages/home/phone.html) or [Desktop](pages/home/desktop.html) with the assets alongside them. For the HTTP demo run `node start-demo.mjs` from the package root using Node 24.12+ and follow the local address printed in the terminal. Keep the default Demo feed. No credentials are needed. No real funds move.
 
-## Five short walks
+## Five paths to try
 
-1. On Home, swipe the Popular rail to the end. In Demo choose a different wallet. Check the first three tickers against the confirmation above Market, then open **Why?**. The wallet tag and the personalized line change without adding badges to coin cards.
-2. Search ONDO. Open **Top-Holder Pulse** and follow Binance. ONDO leads that address page. Back takes you to the originating coin. [Open the multi-token wallet](pages/home/phone.html#/wallet/ethereum/0xb829e684df8e31b402a4d4aedf3bbc18a52e7589) on a fresh guest cart. The copy action should add LIT, ENA and SHIB once. Tap again to verify the total stays put.
-3. Type **hedge**. Open VOL and inspect its dated NAV. Switch Home to the BTC holder and the long-term whale. Their example amounts are $6,235 and $7,640. The second uses a conservative ceiling on the recorded size. Historical NAV changes remain on the chart.
-4. Open [Perps](pages/home/desktop.html#/perps). Use Markets for the configurable ticket, Quick BTC for the separate paper balance, and Leaderboard for a sample weekly distribution and session activity. Try Long, Short, then Close. The preview shows LOL units with no credit to a wallet.
-5. Use the funded wallet, type **sol 100, eth, wif 25**, add the basket, inspect the transaction map and finish the simulated review. The fee estimate is 56.25 LOL. This demo never signs a transaction.
+1. Tap **Demo**, select a wallet, and read the picks above Market. Swipe Popular sideways. Change wallets and check the first three cards. Perp Tokens is third and packs fourth when these products are allowed.
+2. Open [ONDO](pages/home/phone.html#/coin/ondo-finance). On the phone expand **Top-Holder Pulse**, then **Holder map**. Select a rank to open its balance, use Back and select a transfer arrow for the explorer record. The written lists below the graph offer the same targets. An explorer link needs an internet connection.
+3. Start on [HYPE](pages/home/desktop.html#/coin/hyperliquid). WHYPE on HyperEVM and native HYPE have separate observations. The [six-chain board](pages/home/desktop.html#/wallet/leaderboard/all) sorts sampled shares and links to their sources. Every number describes a particular snapshot.
+4. Open [Perps](pages/home/phone.html#/perps) → **BTC trading desk** → **Leaderboard**. Select a trader with a position. Copying fills in a ticket. Only the separate practice order action executes it. The ticket, positions, history, trader ranking and six Ensemble instruments share the desk session. [Perp Tokens](pages/home/phone.html#/perp-tokens/VOL/) offers a direct Demo purchase and a separate store cart action.
+5. For a store order pick the funded buyer and search `sol 100, eth, wif 25`. Add the list, review the route, then simulate the signatures. The practice order estimates 56.25 LOL. The store wallet pays for the cart. No desk cash is transferred.
 
-## Handoff
+## What the balances mean
 
-- [Audit decisions](CHANGES.md) · [evidence and counts](Pass16-TEST-REPORT.md) · [release gates](Pass16-OPEN-ITEMS.md)
-- [Light and dark gallery](screenshots/index.html) · [all 433 detail routes](evidence/checks/catalog-pages.csv)
-- [Cross Communicator kit](prod-kit/README.md) · [integration map](engineering/18-LANE-INTEGRATION-AND-DELTA-SPEC.md) · [paper API](prod-kit/SERVICE.md)
-- The root data dictionaries describe the handback. The executable build takes its settings from ai-formula and the application modules. The legacy 119-state inventory records design dispositions. Its inherited descriptions describe the original requested states. Only the evidence logs establish browser coverage.
-- inputs/ contains source materials for reproducibility, including superseded copy and the independent critique. Do not publish that directory. Deploy only a reviewed build of the store. Historical reports and scripts in evidence/previous are retained for traceability.
+The BTC desk keeps an independent practice account for positions, funding, liquidation and fills. The store wallet is the selected shopper’s spot and multi-chain checkout balance. Switching demo personas keeps the desk account. The legacy Markets simulator has its own quotes and reset controls. Combining the amounts would count practice collateral twice. Do not fund any of these surfaces. Buying and actual wallet connection remain closed.
 
-## Verify an extraction
+## Review and engineering
 
-~~~sh
-sha256sum --check --quiet SHA256SUMS.txt
-python3 check.py
-python3 evidence/verify-delivery.py
-(cd prod-kit && node --test && node d55.mjs)
-~~~
-
-Check the downloaded files before running browser tests. New captures and run logs change packaged hashes. The independent manifest check is a handback format check. It cannot authorize live trading.
+- [Test report](Pass18-TEST-REPORT.md) · [Open items](Pass18-OPEN-ITEMS.md) · [Changes](CHANGES.md)
+- [Pass 18 browser captures](evidence/18/shots/) · [Served Home byte and control measurements](evidence/lane6/)
+- [Cross Communicator kit](prod-kit/README.md) · [Lane handoff](engineering/18-LANE-INTEGRATION-AND-DELTA-SPEC.md)
+- The inherited screenshots, design dictionaries, older suites and their evidence support historical review. Pass 18 release evidence lives in `evidence/18`, `evidence/lane6`, `evidence/checks/initial-bytes.json` and `evidence/checks/timing`. Older reports do not certify this build.
+- Verify shipment integrity before installing packages. Run `sha256sum --check --quiet SHA256SUMS.txt`, `python3 check.py` and `python3 evidence/verify-delivery.py` in the extracted root. The structural verdict covers the local design package. Publication and live trading require separate approval.

@@ -35,7 +35,7 @@ export function pulse(k){
  const after=links();
  if(S.display)return controls+(globalThis.WMarket?globalThis.WMarket.board(k,scope(k)):'')+after;
  if(!list.length)return controls+'<p>No matches for this selection.</p>'+after;
- const opts=deck(list.slice(0,5),span);return controls+`<section class="${span==='m5'?'p-activity':'p-picks'}" aria-label="${span==='m5'?'5m activity · two recorded prices':esc(order)}" data-count="${Math.min(5,list.length)}" data-k="lead-${page}-${idx}-${head.id}">${list.slice(0,5).map((c,i)=>tile(c,{...opts[i],opening:page,span})).join('')}</section>`+after+(k!=='home'&&globalThis.SH?globalThis.SH.aisle(k,list,span):'');
+ const opts=deck(list.slice(0,5),span);return controls+`<section class="${span==='m5'?'p-activity':'p-picks'}" aria-label="${span==='m5'?'5m activity · two recorded prices':esc(order)}" data-count="${Math.min(5,list.length)}" data-k="lead-${page}-${idx}-${head.id}">${list.slice(0,5).map((c,i)=>tile(c,{...opts[i],opening:page,span,tail:i>=3})).join('')}</section>`+after+(k!=='home'&&globalThis.SH?globalThis.SH.aisle(k,list,span):'');
 }
 export const front=k=>isle('pulse',k,pulse(k));
 ISL.pulse={sig:k=>JSON.stringify([k,S.display&&S.look.light,S.amt,S.declines,S.times,S.display,S.lens,S.who,S.wallet?.accounts,S.cart,S.land,S.recent.length,S.market,!!globalThis.SH,S.restricted,globalThis.WD.l1?1:0,globalThis.WD.m?1:0,!!globalThis.WMarket]),html:pulse};
