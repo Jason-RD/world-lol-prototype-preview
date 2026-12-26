@@ -14,12 +14,12 @@
     ethereum: { id: 'ethereum', sym: 'ETH', name: 'Ethereum', chain: 'Ethereum', dex: 'Uniswap', price: 1499.62, move24h: 2.12, logo: 'ethereum.webp', isPerp: false, isMeme: false, feeRate: 0.0025, sector: 'blue_chip', vol24h: '$11.6B', pool: '$245.3M', mcap: '$183.45B', rank: 2, sellStatus: 'Demo · swap-sim verified' },
     bitcoin: { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin', chain: 'Ethereum', dex: 'Uniswap', price: 46764.00, move24h: 3.29, logo: 'bitcoin.webp', isPerp: false, isMeme: false, feeRate: 0.0025, sector: 'blue_chip', vol24h: '$34.3B', pool: '$207.7M', mcap: '$941.09B', rank: 1, sellStatus: 'Demo · swap-sim verified' },
     solana: { id: 'solana', sym: 'SOL', name: 'Solana', chain: 'Solana', dex: 'Jupiter', price: 58.57, move24h: 2.32, logo: 'solana.webp', isPerp: false, isMeme: false, feeRate: 0.0025, sector: 'blue_chip', vol24h: '$5.82B', pool: '$48.0M', mcap: '$34.94B', rank: 3, sellStatus: 'Demo · swap-sim verified' },
-    'pt-ivol': { id: 'pt-ivol', sym: 'iVOL', name: '6× long BTC · iVOL', leverageLabel: '6× long BTC', chain: 'HyperEVM', dex: 'Ensemble Vault', price: 0.0225, move24h: 3.8, sinceSep30Pct: -99.2, sinceSep30Start: 2.90, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, sector: 'perp_token', vaultUsd: 38800, freeCashUsd: 11200, capUsd: 3880, vol24h: '$420K', pool: '$38.8K vault', mcap: '$38.8K vault', rank: 101, sellStatus: 'Demo · Ensemble ERC-4626' },
-    'pt-vol': { id: 'pt-vol', sym: 'VOL', name: '6× short BTC · VOL', leverageLabel: '6× short BTC', chain: 'HyperEVM', dex: 'Ensemble Vault', price: 8.14, move24h: -7.2, navStart24h: 8.77, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, sector: 'perp_token', vaultUsd: 24500, freeCashUsd: 8900, capUsd: 2450, vol24h: '$310K', pool: '$24.5K vault', mcap: '$24.5K vault', rank: 102, sellStatus: 'Demo · Ensemble ERC-4626' },
-    'pt-bear': { id: 'pt-bear', sym: 'BEAR', name: '2× short BTC+ETH+SOL · BEAR', leverageLabel: '2× short BTC+ETH+SOL', chain: 'HyperEVM', dex: 'Ensemble Vault', price: 6.8468, move24h: -4.1, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, sector: 'perp_token', vaultUsd: 31200, freeCashUsd: 10400, capUsd: 3120, vol24h: '$240K', pool: '$31.2K vault', mcap: '$31.2K vault', rank: 103, sellStatus: 'Demo · Ensemble ERC-4626' },
-    'pt-bull': { id: 'pt-bull', sym: 'BULL', name: '2× long BTC+ETH+SOL · BULL', leverageLabel: '2× long BTC+ETH+SOL', chain: 'HyperEVM', dex: 'Ensemble Vault', price: 11.42, move24h: 5.4, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, sector: 'perp_token', vaultUsd: 42000, freeCashUsd: 14500, capUsd: 4200, vol24h: '$380K', pool: '$42.0K vault', mcap: '$42.0K vault', rank: 104, sellStatus: 'Demo · Ensemble ERC-4626' },
-    'pt-ibear': { id: 'pt-ibear', sym: 'iBEAR', name: '3× short BTC+ETH+SOL · iBEAR', leverageLabel: '3× short BTC+ETH+SOL', chain: 'HyperEVM', dex: 'Ensemble Vault', price: 4.18, move24h: -6.3, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, sector: 'perp_token', vaultUsd: 19600, freeCashUsd: 6800, capUsd: 1960, vol24h: '$190K', pool: '$19.6K vault', mcap: '$19.6K vault', rank: 105, sellStatus: 'Demo · Ensemble ERC-4626' },
-    'pt-ibull': { id: 'pt-ibull', sym: 'iBULL', name: '3× long BTC+ETH+SOL · iBULL', leverageLabel: '3× long BTC+ETH+SOL', chain: 'HyperEVM', dex: 'Ensemble Vault', price: 9.85, move24h: 7.9, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, sector: 'perp_token', vaultUsd: 26400, freeCashUsd: 9200, capUsd: 2640, vol24h: '$275K', pool: '$26.4K vault', mcap: '$26.4K vault', rank: 106, sellStatus: 'Demo · Ensemble ERC-4626' },
+    'pt-ivol': { id: 'pt-ivol', sym: 'iVOL', name: '6× long BTC · iVOL', leverageLabel: '6× long BTC', chain: 'HyperEVM', chains: ['HyperEVM'], dex: 'Ensemble Vault', price: 0.0225, move24h: 3.8, sinceSep30Pct: -99.2, sinceSep30Start: 2.90, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, redeemFeeRate: 0.003, depositFeeRate: 0.001, sector: 'perp_token', vaultUsd: 28900, freeCashUsd: 11200, capUsd: 2890, vol24h: '$420K', pool: '$28.9K vault', mcap: '$28.9K vault', rank: 101, sale: 1, hp: 0, sellTested: true, dest: 'ivol', sellStatus: 'Demo · Ensemble ERC-4626' },
+    'pt-vol': { id: 'pt-vol', sym: 'VOL', name: '6× short BTC · VOL', leverageLabel: '6× short BTC', chain: 'HyperEVM', chains: ['HyperEVM'], dex: 'Ensemble Vault', price: 8.14, move24h: -7.2, navStart24h: 8.77, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, redeemFeeRate: 0.003, depositFeeRate: 0.001, sector: 'perp_token', vaultUsd: 76400, freeCashUsd: 24500, capUsd: 7640, vol24h: '$310K', pool: '$76.4K vault', mcap: '$76.4K vault', rank: 102, sale: 1, hp: 0, sellTested: true, dest: 'vol', sellStatus: 'Demo · Ensemble ERC-4626' },
+    'pt-bull': { id: 'pt-bull', sym: 'BULL', name: '3× long BTC+HYPE · BULL', leverageLabel: '3× long BTC+HYPE', chain: 'HyperEVM', chains: ['HyperEVM'], dex: 'Ensemble Vault', price: 11.42, move24h: 5.4, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, redeemFeeRate: 0.003, depositFeeRate: 0.001, sector: 'perp_token', vaultUsd: 38800, freeCashUsd: 14500, capUsd: 3880, vol24h: '$380K', pool: '$38.8K vault', mcap: '$38.8K vault', rank: 103, sale: 1, hp: 0, sellTested: true, dest: 'perp-tokens', sellStatus: 'Demo · Ensemble ERC-4626' },
+    'pt-bear': { id: 'pt-bear', sym: 'BEAR', name: '2× short BTC+ETH+SOL · BEAR', leverageLabel: '2× short BTC+ETH+SOL', chain: 'HyperEVM', chains: ['HyperEVM'], dex: 'Ensemble Vault', price: 6.8468, move24h: -4.1, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, redeemFeeRate: 0.003, depositFeeRate: 0.001, sector: 'perp_token', vaultUsd: 31200, freeCashUsd: 10400, capUsd: 3120, vol24h: '$240K', pool: '$31.2K vault', mcap: '$31.2K vault', rank: 104, sale: 1, hp: 0, sellTested: true, dest: 'bear', sellStatus: 'Demo · Ensemble ERC-4626' },
+    'pt-ibear': { id: 'pt-ibear', sym: 'iBEAR', name: '2× long BTC+ETH+SOL · iBEAR', leverageLabel: '2× long BTC+ETH+SOL', chain: 'HyperEVM', chains: ['HyperEVM'], dex: 'Ensemble Vault', price: 4.18, move24h: 6.3, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, redeemFeeRate: 0.003, depositFeeRate: 0.001, sector: 'perp_token', vaultUsd: 19600, freeCashUsd: 6800, capUsd: 1960, vol24h: '$190K', pool: '$19.6K vault', mcap: '$19.6K vault', rank: 105, sale: 1, hp: 0, sellTested: true, dest: 'perp-tokens', sellStatus: 'Demo · Ensemble ERC-4626' },
+    'pt-ibull': { id: 'pt-ibull', sym: 'iBULL', name: '3× short BTC+HYPE · iBULL', leverageLabel: '3× short BTC+HYPE', chain: 'HyperEVM', chains: ['HyperEVM'], dex: 'Ensemble Vault', price: 9.85, move24h: -7.9, logo: 'bitcoin.webp', isPerp: true, isMeme: false, feeRate: 0.0025, redeemFeeRate: 0.003, depositFeeRate: 0.001, sector: 'perp_token', vaultUsd: 26400, freeCashUsd: 9200, capUsd: 2640, vol24h: '$275K', pool: '$26.4K vault', mcap: '$26.4K vault', rank: 106, sale: 1, hp: 0, sellTested: true, dest: 'perp-tokens', sellStatus: 'Demo · Ensemble ERC-4626' },
   }, CATALOG.coins || {});
 
   function resolveCoin(idOrSym) {
@@ -73,18 +73,18 @@
         { id: 'solana', usd: 40000 },
         { id: 'chainlink', usd: 25000 },
       ],
-      unowned: ['aave', 'venice-token', 'ethena', 'pt-vol'],
+      unowned: ['aave', 'uniswap', 'ethena', 'pt-vol'],
       pack: {
         title: 'Whale DeFi 3-Pack',
-        subtitle: 'Add AAVE, VVV, and ENA across chains in one cart.',
-        coins: ['aave', 'venice-token', 'ethena'],
+        subtitle: 'Add AAVE, UNI, and ENA across your wallet chains in one cart.',
+        coins: ['aave', 'uniswap', 'ethena'],
         usdEach: 100,
       },
       perpPitch: {
         coinId: 'pt-vol',
         page: 'vol',
         title: 'Partial spot hedge with VOL (6× short BTC)',
-        body: '6× short BTC Perp Token · 10% vault cap ($2,450 max = $14,700 notional BTC hedge). 0.25% shop fee · 2× LOL on buys, 1× on sells.',
+        body: '6× short BTC Perp Token · 10% vault cap ($7,640 max on $76.4K vault). 0.25% shop fee · 2× LOL on buys, 1× on sells.',
       },
     },
     sol_degen: {
@@ -107,11 +107,11 @@
         { id: 'jupiter-exchange-solana', usd: 1650 },
         { id: 'useless-3', usd: 1000 },
       ],
-      unowned: ['skyai', 'virtual-protocol', 'collector-crypt', 'dogwifcoin'],
+      unowned: ['virtual-protocol', 'dogwifcoin', 'raydium', 'bonk'],
       pack: {
         title: 'Solana & Base Momentum 3-Pack',
-        subtitle: '3 popping coins you do not own yet — one checkout, zero manual bridging.',
-        coins: ['skyai', 'virtual-protocol', 'collector-crypt'],
+        subtitle: '3 popping Solana & Base coins above the $5M liquidity floor — one checkout.',
+        coins: ['virtual-protocol', 'dogwifcoin', 'raydium'],
         usdEach: 25,
       },
       perpPitch: {
@@ -140,17 +140,17 @@
         { id: 'chainlink', usd: 8900 },
         { id: 'aave', usd: 7000 },
       ],
-      unowned: ['ondo-finance', 'ethena', 'solana', 'jupiter-exchange-solana'],
+      unowned: ['ondo-finance', 'ethena', 'uniswap', 'virtual-protocol'],
       pack: {
         title: 'DeFi & RWA Expansion 3-Pack',
-        subtitle: 'Add ONDO, ENA, and SOL alongside your BTC/ETH core in one cart.',
-        coins: ['ondo-finance', 'ethena', 'solana'],
+        subtitle: 'Add ONDO, ENA, and UNI on Ethereum & Base alongside your BTC/ETH core.',
+        coins: ['ondo-finance', 'ethena', 'uniswap'],
         usdEach: 50,
       },
       perpPitch: {
         coinId: 'pt-vol',
         title: 'Hedge BTC drawdowns with VOL (6× short BTC)',
-        body: 'VOL is a 6× short BTC Perp Token (10% vault cap $2,450 = $14,700 notional offset). 0.25% shop fee · 2× LOL on buys, 1× on sells.',
+        body: 'VOL is a 6× short BTC Perp Token (10% vault cap $7,640 on $76.4K vault). 0.25% shop fee · 2× LOL on buys, 1× on sells.',
         page: 'vol',
       },
     },
@@ -168,23 +168,23 @@
       tagline: 'Active trader rotating between Ensemble Perp Tokens (29% of stack), Hyperliquid perps, and momentum.',
       rowOrder: ['home:ptoks', 'home:whale', 'home:popular', 'home:bubbles', 'home:trios', 'home:blue', 'home:memes'],
       holdings: [
-        { id: 'pt-ivol', usd: 2400 },
-        { id: 'pt-vol', usd: 6800 },
-        { id: 'solana', usd: 8050 },
+        { id: 'pt-ivol', usd: 1890 },
+        { id: 'pt-vol', usd: 4800 },
+        { id: 'solana', usd: 10560 },
         { id: 'ethereum', usd: 7500 },
         { id: 'ethena', usd: 6500 },
       ],
-      unowned: ['pt-ibear', 'pt-bull', 'virtual-protocol', 'pump-fun'],
+      unowned: ['pt-ibear', 'pt-bull', 'pump-fun', 'hyperliquid'],
       pack: {
         title: 'Active Trader 3-Pack',
-        subtitle: 'Pair VIRTUAL, PUMP, and HYPE momentum in one cross-chain order.',
-        coins: ['virtual-protocol', 'pump-fun', 'hyperliquid'],
+        subtitle: 'Pair PUMP, HYPE, and SOL momentum across Solana & HyperEVM in one order.',
+        coins: ['pump-fun', 'hyperliquid', 'solana'],
         usdEach: 50,
       },
       perpPitch: {
         coinId: 'pt-ivol',
         title: 'Top up iVOL or rotate into iBEAR / BULL',
-        body: 'You hold $2,400 in iVOL (10% vault cap $3,880 — $1,480 room left). 0.25% shop fee · 2× LOL on buys, 1× on sells.',
+        body: 'You hold $1,890 in iVOL (10% vault cap $2,890 — $1,000 room left). 0.25% shop fee · 2× LOL on buys, 1× on sells.',
         page: 'ivol',
       },
     },
@@ -204,11 +204,11 @@
       holdings: [
         { id: 'usd-coin', usd: 18500 },
       ],
-      unowned: ['bitcoin', 'ethereum', 'solana', 'ondo-finance'],
+      unowned: ['bitcoin', 'ethereum', 'chainlink', 'ondo-finance'],
       pack: {
         title: 'Deploy Cash Blue-Chip 3-Pack',
-        subtitle: 'Deploy $150 across BTC, ETH, and SOL in one checkout.',
-        coins: ['bitcoin', 'ethereum', 'solana'],
+        subtitle: 'Deploy $150 across BTC, ETH, and LINK on Ethereum & Base in one checkout.',
+        coins: ['bitcoin', 'ethereum', 'chainlink'],
         usdEach: 50,
       },
       perpPitch: {
@@ -246,8 +246,8 @@
       },
       perpPitch: {
         coinId: 'pt-bull',
-        title: 'Try BULL (2× long BTC+ETH+SOL)',
-        body: 'Multi-asset 2× long Perp Token on HyperEVM. 0.25% shop fee · 2× LOL on buys, 1× on sells.',
+        title: 'Try BULL (3× long BTC+HYPE)',
+        body: 'Multi-asset 3× long BTC+HYPE Perp Token on HyperEVM. 0.25% shop fee · 2× LOL on buys, 1× on sells.',
         page: 'perp-tokens',
       },
     },
@@ -267,11 +267,11 @@
       holdings: [
         { id: 'usd-coin', usd: 250 },
       ],
-      unowned: ['bitcoin', 'ethereum', 'solana', 'ondo-finance'],
+      unowned: ['uniswap', 'chainlink', 'aave', 'ethena'],
       pack: {
-        title: 'Starter Majors 3-Pack',
-        subtitle: 'Split $75 evenly across BTC, ETH, and SOL in a single tap — we route every chain.',
-        coins: ['bitcoin', 'ethereum', 'solana'],
+        title: 'Starter Base DeFi 3-Pack',
+        subtitle: 'Split $75 evenly across UNI, LINK, and AAVE on Base in a single tap.',
+        coins: ['uniswap', 'chainlink', 'aave'],
         usdEach: 25,
       },
       perpPitch: null,
@@ -284,13 +284,13 @@
       id: 'w-smart-1',
       label: 'Smart Money #1 · Early Accumulator',
       shortLabel: 'Smart #1',
-      addr: '0x71C9a4E8f02B3D61c9E412A8b7F30d19E5a48B21',
+      addr: '0xDEMO71C9a4E8f02B3D61c9E412A8b7F30d195a48',
       cluster: 'smart',
       clusterName: 'Smart Money Cluster',
       color: '#19c37d',
-      chains: ['Ethereum', 'Arbitrum', 'Base'],
+      chains: ['Ethereum', 'HyperEVM'],
       supplyShare: 2.8,
-      totalUsd: 18420000,
+      totalUsd: 17222400,
       net7d: '+$4.12M',
       pnl30d: '+$1,420,800 (Demo est.)',
       winRate: '74% across 38 swaps',
@@ -313,7 +313,7 @@
       id: 'w-smart-2',
       label: 'Smart Money #2 · Cross-Chain Desk',
       shortLabel: 'Smart #2',
-      addr: '0x94D2b1C7e3A50F8812d4C6B9e1A03F7c228E9104',
+      addr: '0xDEMO94D2b1C7e3A50F8812d4C6B9e1A03F7c228E',
       cluster: 'smart',
       clusterName: 'Smart Money Cluster',
       color: '#19c37d',
@@ -340,7 +340,7 @@
       id: 'w-smart-3',
       label: 'Smart Money #3 · Rebalance Relay',
       shortLabel: 'Smart #3',
-      addr: '0x52F8e3A1c90D4B72a1E638C5d40B9f21A7c60D88',
+      addr: '0xDEMO52F8e3A1c90D4B72a1E638C5d40B9f21A7c6',
       cluster: 'smart',
       clusterName: 'Smart Money Cluster',
       color: '#19c37d',
@@ -365,7 +365,7 @@
       id: 'w-whale-1',
       label: 'Whale Wallet · Long-Term Fund',
       shortLabel: 'Whale #1',
-      addr: '0x1A4c88F2b70E9d3315C4a6E2b8F01D77c94E22A0',
+      addr: '0xDEMO1A4c88F2b70E9d3315C4a6E2b8F01D77c94E',
       cluster: 'whale',
       clusterName: 'Whale / Fund',
       color: '#7c5cff',
@@ -391,7 +391,7 @@
       id: 'w-whale-2',
       label: 'Whale #2 · Treasury Cold Wallet',
       shortLabel: 'Whale #2',
-      addr: '0x4E91d0A6c82B3f5590E1a7C4d2B80F11a63C55E9',
+      addr: '0xDEMO4E91d0A6c82B3f5590E1a7C4d2B80F11a63C',
       cluster: 'whale',
       clusterName: 'Whale / Fund',
       color: '#7c5cff',
@@ -464,7 +464,7 @@
       id: 'w-fresh-1',
       label: 'Fresh Inflow #1 · New Buyer Cluster',
       shortLabel: 'Fresh #1',
-      addr: '0x6B2e90F4a1C38d772E5a19B0c44D8e21F3b90A12',
+      addr: '0xDEMO6B2e90F4a1C38d772E5a19B0c44D8e21F3b9',
       cluster: 'fresh',
       clusterName: 'Fresh Inflow Cluster',
       color: '#f59e0b',
@@ -489,7 +489,7 @@
       id: 'w-fresh-2',
       label: 'Fresh Inflow #2 · Momentum Buyer',
       shortLabel: 'Fresh #2',
-      addr: '0xA7C310E8b49D2f610C8e52A9d31B7c44E8a20F65',
+      addr: '0xDEMOA7C310E8b49D2f610C8e52A9d31B7c44E8a2',
       cluster: 'fresh',
       clusterName: 'Fresh Inflow Cluster',
       color: '#f59e0b',
@@ -564,7 +564,7 @@
     };
   });
 
-  // --- Shared State helpers ---
+  // --- Shared State helpers (Pass 35: Full Ledger Persistence + Unified Cart) ---
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -575,16 +575,20 @@
         const cart = Array.isArray(cartsByPersona[personaId])
           ? cartsByPersona[personaId]
           : (Array.isArray(parsed.cart) && !Object.keys(cartsByPersona).length ? parsed.cart : []);
-        return { personaId, cart, cartsByPersona: { ...cartsByPersona, [personaId]: cart } };
+        const balances = parsed.balances && typeof parsed.balances === 'object' ? parsed.balances : {};
+        const holdingsByPersona = parsed.holdingsByPersona && typeof parsed.holdingsByPersona === 'object' ? parsed.holdingsByPersona : {};
+        const orders = Array.isArray(parsed.orders) ? parsed.orders : [];
+        const lolEarned = typeof parsed.lolEarned === 'number' ? parsed.lolEarned : 0;
+        return { personaId, cart, cartsByPersona: { ...cartsByPersona, [personaId]: cart }, balances, holdingsByPersona, orders, lolEarned };
       }
     } catch (_) {}
-    return { personaId: 'guest', cart: [], cartsByPersona: { guest: [] } };
+    return { personaId: 'guest', cart: [], cartsByPersona: { guest: [] }, balances: {}, holdingsByPersona: {}, orders: [], lolEarned: 0 };
   }
 
   function mirrorToShopStore(state) {
     try {
       const raw = JSON.parse(localStorage.getItem('world-lol-demo-r4') || '{}') || {};
-      raw.cart = (state.cart || []).filter((i) => (i.side || 'buy') === 'buy').map((i) => ({ id: i.id, usd: i.usd }));
+      raw.cart = (state.cart || []).map((i) => ({ id: i.id, usd: i.usd, side: i.side || 'buy' }));
       localStorage.setItem('world-lol-demo-r4', JSON.stringify(raw));
     } catch (_) {}
   }
@@ -597,6 +601,7 @@
         cart: state.cart || [],
         cartsByPersona,
         balances: state.balances || {},
+        holdingsByPersona: state.holdingsByPersona || {},
         orders: state.orders || [],
         lolEarned: state.lolEarned || 0,
       };
@@ -605,8 +610,12 @@
     } catch (_) {}
   }
 
-  function roundCents(n) {
-    return Math.round((Number(n) || 0) * 100) / 100;
+  function roundCents(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+
+  function isCoinTradable(coin) {
+    if (!coin) return false;
+    if (coin.sale === 0 || coin.hp === 1 || coin.sellTested === false) return false;
+    return true;
   }
 
   function getPersonaCash(state, personaId) {
@@ -616,10 +625,20 @@
     return typeof p.cashUsd === 'number' ? p.cashUsd : p.totalUsd;
   }
 
-  function getPersonaHoldingUsd(personaId, coinId) {
-    const p = PERSONAS[personaId] || PERSONAS.guest;
-    const h = (p.holdings || []).find((x) => x.id === coinId);
-    return h ? h.usd : 0;
+  function getPersonaHoldings(state, personaId) {
+    const pid = personaId || (state && state.personaId) || 'guest';
+    const p = PERSONAS[pid] || PERSONAS.guest;
+    if (state && state.holdingsByPersona && Array.isArray(state.holdingsByPersona[pid])) {
+      return state.holdingsByPersona[pid];
+    }
+    return (p.holdings || []).map((h) => ({ id: h.id, usd: h.usd }));
+  }
+
+  function getPersonaHoldingUsd(personaId, coinId, stateOpt) {
+    const st = stateOpt || loadState();
+    const list = getPersonaHoldings(st, personaId);
+    const h = list.find((x) => x.id === coinId);
+    return h ? roundCents(h.usd) : 0;
   }
 
   function calcItemEconomics(item) {
@@ -630,69 +649,70 @@
     const side = item.side === 'sell' ? 'sell' : 'buy';
     if (isPerp) {
       const rawFeeUsd = usd * 0.0025;
+      const depositFeeUsd = side === 'buy' ? usd * 0.001 : 0;
+      const redeemFeeUsd = side === 'sell' ? usd * 0.003 : 0;
       const netBridge = 0.38;
       const reserve = side === 'buy' ? 0.50 : 0;
+      const extraRouteUsd = roundCents(netBridge + reserve);
       const lol = roundCents((usd / 100) * (side === 'sell' ? 25 : 50));
-      return { feeRate: 0.0025, rawFeeUsd, feeUsd: roundCents(rawFeeUsd), extraRouteUsd: roundCents(netBridge + reserve), lol };
+      const sellNetBeforeRoute = side === 'sell' ? roundCents(Math.max(0, usd - rawFeeUsd - redeemFeeUsd)) : 0;
+      const sellArrives = side === 'sell' ? roundCents(Math.max(0, usd - rawFeeUsd - redeemFeeUsd - netBridge)) : 0;
+      return { feeRate: 0.0025, rawFeeUsd, feeUsd: roundCents(rawFeeUsd), depositFeeUsd, redeemFeeUsd, redeemFeeRounded: roundCents(redeemFeeUsd), extraRouteUsd, sellNetBeforeRoute, sellArrives, lol };
     }
     if (isMeme) {
       const rawFeeUsd = usd * 0.01;
       const lol = roundCents((usd / 100) * 100);
-      return { feeRate: 0.01, rawFeeUsd, feeUsd: roundCents(rawFeeUsd), extraRouteUsd: 0, lol };
+      return { feeRate: 0.01, rawFeeUsd, feeUsd: roundCents(rawFeeUsd), depositFeeUsd: 0, redeemFeeUsd: 0, redeemFeeRounded: 0, extraRouteUsd: 0, sellNetBeforeRoute: roundCents(Math.max(0, usd - rawFeeUsd)), sellArrives: roundCents(Math.max(0, usd - rawFeeUsd)), lol };
     }
     const rawFeeUsd = usd * 0.0025;
     const lol = roundCents((usd / 100) * 25);
-    return { feeRate: 0.0025, rawFeeUsd, feeUsd: roundCents(rawFeeUsd), extraRouteUsd: 0, lol };
+    return { feeRate: 0.0025, rawFeeUsd, feeUsd: roundCents(rawFeeUsd), depositFeeUsd: 0, redeemFeeUsd: 0, redeemFeeRounded: 0, extraRouteUsd: 0, sellNetBeforeRoute: roundCents(Math.max(0, usd - rawFeeUsd)), sellArrives: roundCents(Math.max(0, usd - rawFeeUsd)), lol };
   }
 
-  function calcLolForItem(item) {
-    return calcItemEconomics(item).lol;
-  }
+  function calcLolForItem(item) { return calcItemEconomics(item).lol; }
 
-  function enforceVaultCap(coin, nextUsd, personaId) {
-    if (!coin || !coin.isPerp || !coin.vaultUsd) return { usd: roundCents(nextUsd), capped: false, maxUsd: Infinity };
-    const tenPctCap = Math.floor(coin.vaultUsd * 0.10 * 100) / 100;
+  function enforceVaultCap(coin, nextUsd, personaId, stateOpt) {
+    if (!coin || !coin.isPerp || !coin.vaultUsd) return { usd: roundCents(nextUsd), capped: false, maxUsd: Infinity, totalVaultMax: Infinity, alreadyHeld: 0 };
+    const capPct = (window.WL_FORMULA_V21 && window.WL_FORMULA_V21.ensembleCapPct) || 0.10;
+    const tenPctCap = Math.floor(coin.vaultUsd * capPct * 100) / 100;
     const freeCashCap = typeof coin.freeCashUsd === 'number' ? coin.freeCashUsd : tenPctCap;
     const totalVaultMax = Math.min(tenPctCap, freeCashCap);
-    const alreadyHeld = personaId ? getPersonaHoldingUsd(personaId, coin.id) : 0;
+    const alreadyHeld = personaId ? getPersonaHoldingUsd(personaId, coin.id, stateOpt) : 0;
     const remainingMax = Math.max(0, roundCents(totalVaultMax - alreadyHeld));
     if (nextUsd > remainingMax) return { usd: remainingMax, capped: true, maxUsd: remainingMax, totalVaultMax, alreadyHeld };
     return { usd: roundCents(nextUsd), capped: false, maxUsd: remainingMax, totalVaultMax, alreadyHeld };
   }
 
-  function confirmPerpTokenRisk(coin, onConfirm) {
+  function confirmPerpTokenRisk(coinOrList, onConfirm) {
+    const list = Array.isArray(coinOrList) ? coinOrList : [coinOrList];
+    const titleSyms = list.map((c) => c.sym + ' (' + (c.leverageLabel || 'Perp Token') + ')').join(', ');
+    const btnSyms = list.map((c) => c.sym).join(' + ');
     const existing = document.querySelector('.p34-risk-backdrop');
     if (existing) existing.remove();
     const back = document.createElement('div');
     back.className = 'p34-risk-backdrop';
     back.innerHTML =
       '<div class="p34-risk-modal" role="dialog" aria-modal="true" aria-labelledby="p34-risk-title">' +
-        '<h3 id="p34-risk-title">Before you add ' + esc(coin.sym) + ' (' + esc(coin.leverageLabel || 'Perp Token') + ')</h3>' +
+        '<h3 id="p34-risk-title">Before you add ' + esc(titleSyms) + '</h3>' +
         '<div class="p34-risk-modal__warn">Made for days, not weeks. It can go to zero.</div>' +
         '<p>Ensemble Perp Tokens reset leverage on-chain and can lose value fast in choppy markets. 0.25% shop fee each way · 2× LOL on buys, 1× on sells.</p>' +
         '<div class="p34-risk-modal__actions">' +
           '<button type="button" class="p29-btn" data-p34-risk-cancel>Cancel</button>' +
-          '<button type="button" class="p29-btn p29-btn--primary" data-p34-risk-ok>I understand · Add ' + esc(coin.sym) + '</button>' +
+          '<button type="button" class="p29-btn p29-btn--primary" data-p34-risk-ok>I understand · Add ' + esc(btnSyms) + '</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(back);
     back.querySelector('[data-p34-risk-cancel]').addEventListener('click', () => back.remove());
-    back.querySelector('[data-p34-risk-ok]').addEventListener('click', () => {
-      back.remove();
-      onConfirm();
-    });
+    back.querySelector('[data-p34-risk-ok]').addEventListener('click', () => { back.remove(); onConfirm(); });
   }
 
-  function commitAddToCart(coin, usd, side) {
+  function commitAddToCart(coin, usd, side, onDone) {
+    if (!isCoinTradable(coin)) { showToast(coin.sym + ' is blocked — failed or missing live sell-test (sale=0)'); return false; }
     const state = loadState();
     const p = PERSONAS[state.personaId] || PERSONAS.guest;
-
     if (side === 'sell') {
-      const heldUsd = getPersonaHoldingUsd(p.id, coin.id);
-      if (heldUsd <= 0) {
-        showToast('You do not hold ' + coin.sym + ' in this Demo wallet to sell');
-        return false;
-      }
+      const heldUsd = getPersonaHoldingUsd(p.id, coin.id, state);
+      if (heldUsd <= 0) { showToast('You do not hold ' + coin.sym + ' in this Demo wallet to sell'); return false; }
       const existingSell = state.cart.find((c) => c.id === coin.id && c.side === 'sell');
       const nextSell = Math.min(heldUsd, roundCents((existingSell ? existingSell.usd : 0) + usd));
       if (existingSell) existingSell.usd = nextSell;
@@ -700,89 +720,108 @@
       saveState(state);
       syncAll();
       const econ = calcItemEconomics({ id: coin.id, usd: nextSell, isPerp: !!coin.isPerp, sector: coin.sector, side: 'sell' });
-      showToast('Queued Sell ' + coin.sym + ' ($' + nextSell.toLocaleString() + ') · +' + econ.lol.toFixed(2).replace(/\.00$/, '') + ' LOL');
+      showToast('Queued Sell ' + coin.sym + ' ($' + nextSell.toLocaleString() + ' → $' + econ.sellArrives.toFixed(2) + ' net) · +' + econ.lol.toFixed(2).replace(/\.00$/, '') + ' LOL');
+      if (typeof onDone === 'function') onDone(true);
       return true;
     }
-
     const existing = state.cart.find((c) => c.id === coin.id && (c.side || 'buy') === 'buy');
     const targetUsd = roundCents((existing ? existing.usd : 0) + usd);
-    const capRes = enforceVaultCap(coin, targetUsd, p.id);
-    if (coin.isPerp && capRes.usd <= 0) {
-      showToast(coin.sym + ' is already at the 10% vault cap ($' + capRes.totalVaultMax.toLocaleString() + ')');
-      return false;
-    }
-    if (existing) {
-      existing.usd = capRes.usd;
-    } else {
-      state.cart.push({
-        id: coin.id,
-        sym: coin.sym,
-        name: coin.name,
-        chain: coin.chain,
-        logo: coin.logo,
-        isPerp: !!coin.isPerp,
-        sector: coin.sector || 'defi',
-        side: 'buy',
-        usd: capRes.usd,
-      });
-    }
+    const capRes = enforceVaultCap(coin, targetUsd, p.id, state);
+    if (coin.isPerp && capRes.usd <= 0) { showToast(coin.sym + ' is already at the 10% vault cap ($' + capRes.totalVaultMax.toLocaleString() + ')'); return false; }
+    if (existing) existing.usd = capRes.usd;
+    else state.cart.push({ id: coin.id, sym: coin.sym, name: coin.name, chain: coin.chain, logo: coin.logo, isPerp: !!coin.isPerp, sector: coin.sector || 'defi', side: 'buy', usd: capRes.usd });
     saveState(state);
     syncAll();
     const econ = calcItemEconomics({ id: coin.id, usd: capRes.usd, isPerp: !!coin.isPerp, sector: coin.sector, side: 'buy' });
     const capNote = capRes.capped ? ' (capped at $' + capRes.maxUsd.toLocaleString() + ' max)' : '';
     showToast('Added ' + coin.sym + ' ($' + capRes.usd.toLocaleString() + ')' + capNote + ' · +' + econ.lol.toFixed(2).replace(/\.00$/, '') + ' LOL');
+    if (typeof onDone === 'function') onDone(true);
     return true;
   }
 
-  function addToCart(coinId, usd = 25, side = 'buy', skipRiskCheck = false) {
+  function addToCart(coinId, usd = 25, side = 'buy', skipRiskCheck = false, onDone = null) {
     const coin = resolveCoin(coinId);
-    if (!coin) {
-      showToast('Coin not found in catalog: ' + coinId);
-      return;
-    }
+    if (!coin) { showToast('Coin not found in catalog: ' + coinId); return; }
+    if (!isCoinTradable(coin)) { showToast(coin.sym + ' is blocked — failed or missing live sell-test (sale=0)'); return; }
     const cleanUsd = Math.max(1, roundCents(usd));
     if (coin.isPerp && side === 'buy' && !skipRiskCheck) {
-      confirmPerpTokenRisk(coin, () => commitAddToCart(coin, cleanUsd, 'buy'));
+      confirmPerpTokenRisk(coin, () => commitAddToCart(coin, cleanUsd, 'buy', onDone));
       return;
     }
-    commitAddToCart(coin, cleanUsd, side);
+    commitAddToCart(coin, cleanUsd, side, onDone);
   }
 
   function addPackToCart(coinIds, usdEach) {
     const state = loadState();
     const p = PERSONAS[state.personaId] || PERSONAS.guest;
-    let totalAdded = 0;
-    let count = 0;
+    const each = Math.max(1, roundCents(usdEach || 25));
+    const validLegs = [];
+    const skipped = [];
     coinIds.forEach((cid) => {
       const coin = resolveCoin(cid);
-      if (!coin) return;
+      if (!coin || !isCoinTradable(coin)) { skipped.push((coin ? coin.sym : cid) + ' (blocked)'); return; }
       const existing = state.cart.find((c) => c.id === coin.id && (c.side || 'buy') === 'buy');
-      const capRes = enforceVaultCap(coin, (existing ? existing.usd : 0) + usdEach, p.id);
-      if (existing) existing.usd = capRes.usd;
-      else state.cart.push({ id: coin.id, sym: coin.sym, name: coin.name, chain: coin.chain, logo: coin.logo, isPerp: !!coin.isPerp, sector: coin.sector || 'defi', side: 'buy', usd: capRes.usd });
-      totalAdded += usdEach;
-      count++;
+      const existingUsd = existing ? existing.usd : 0;
+      const capRes = enforceVaultCap(coin, existingUsd + each, p.id, state);
+      const addableUsd = roundCents(capRes.usd - existingUsd);
+      if (addableUsd <= 0) { skipped.push(coin.sym + ' (vault cap reached)'); return; }
+      validLegs.push({ coin, nextUsd: capRes.usd, addedUsd: addableUsd });
     });
-    saveState(state);
-    syncAll();
-    showToast('Added ' + count + '-coin pack ($' + totalAdded + ') to Demo cart');
+    if (!validLegs.length) { showToast('Pack unavailable: ' + (skipped.join(', ') || 'no eligible legs')); return; }
+    const totalAdded = roundCents(validLegs.reduce((s, l) => s + l.addedUsd, 0));
+    const availCash = getPersonaCash(state, p.id);
+    if (p.id !== 'guest' && totalAdded > availCash) {
+      showToast('Pack requires $' + totalAdded.toFixed(2) + ', exceeding $' + availCash.toFixed(2) + ' available Demo balance');
+      return;
+    }
+    const commitPack = () => {
+      const st = loadState();
+      validLegs.forEach((leg) => {
+        const existing = st.cart.find((c) => c.id === leg.coin.id && (c.side || 'buy') === 'buy');
+        if (existing) existing.usd = leg.nextUsd;
+        else st.cart.push({ id: leg.coin.id, sym: leg.coin.sym, name: leg.coin.name, chain: leg.coin.chain, logo: leg.coin.logo, isPerp: !!leg.coin.isPerp, sector: leg.coin.sector || 'defi', side: 'buy', usd: leg.nextUsd });
+      });
+      saveState(st);
+      syncAll();
+      const skipNote = skipped.length ? ' (skipped: ' + skipped.join(', ') + ')' : '';
+      showToast('Added ' + validLegs.length + '-coin pack ($' + totalAdded.toFixed(2).replace(/\.00$/, '') + ')' + skipNote);
+    };
+    const perpLegs = validLegs.filter((l) => l.coin.isPerp).map((l) => l.coin);
+    if (perpLegs.length) confirmPerpTokenRisk(perpLegs, commitPack);
+    else commitPack();
   }
 
   function setPersona(personaId) {
     const state = loadState();
+    const prevId = state.personaId;
     const nextId = PERSONAS[personaId] ? personaId : 'guest';
-    const cartsByPersona = { ...(state.cartsByPersona || {}), [state.personaId]: state.cart || [] };
+    const cartsByPersona = { ...(state.cartsByPersona || {}), [prevId]: state.cart || [] };
+    let nextCart = Array.isArray(cartsByPersona[nextId]) ? [...cartsByPersona[nextId]] : [];
+    let migrated = 0;
+    if (prevId === 'guest' && nextId !== 'guest' && (state.cart || []).length > 0) {
+      for (const item of state.cart) {
+        const coin = resolveCoin(item.id);
+        if (!coin || !isCoinTradable(coin)) continue;
+        const side = item.side === 'sell' ? 'sell' : 'buy';
+        if (side === 'sell' && getPersonaHoldingUsd(nextId, coin.id, state) <= 0) continue;
+        const existing = nextCart.find((c) => c.id === coin.id && (c.side || 'buy') === side);
+        const capRes = side === 'buy' ? enforceVaultCap(coin, (existing ? existing.usd : 0) + item.usd, nextId, state) : { usd: (existing ? existing.usd : 0) + item.usd };
+        if (capRes.usd <= 0) continue;
+        if (existing) existing.usd = capRes.usd;
+        else nextCart.push({ ...item, usd: capRes.usd, side });
+        migrated++;
+      }
+      cartsByPersona.guest = [];
+    }
     state.personaId = nextId;
+    cartsByPersona[nextId] = nextCart;
     state.cartsByPersona = cartsByPersona;
-    state.cart = Array.isArray(cartsByPersona[nextId]) ? cartsByPersona[nextId] : [];
+    state.cart = nextCart;
     saveState(state);
     syncAll();
     const p = PERSONAS[nextId];
-    if (nextId === 'guest') {
-      showToast('Disconnected Demo wallet · Guest view');
-    } else {
-      showToast(p.shortName + ' · Home updated');
-    }
+    if (nextId === 'guest') showToast('Disconnected Demo wallet · Guest view');
+    else showToast(p.shortName + ' · Home updated' + (migrated ? ' (' + migrated + ' guest cart item' + (migrated === 1 ? '' : 's') + ' kept)' : ''));
   }
 
   let toastEl = null;
@@ -944,37 +983,48 @@
   // --- Sync Header Wallet & Cart Badge across ALL pages ---
   function syncHeader(state) {
     const p = PERSONAS[state.personaId] || PERSONAS.guest;
-    const walBtn = document.querySelector('.w-walletbtn');
-    if (walBtn) {
-      walBtn.classList.toggle('p29-connected', p.id !== 'guest');
-      const span = walBtn.querySelector('span');
-      if (span) {
-        span.innerHTML = p.id !== 'guest'
-          ? '<span class="p29-dot" aria-hidden="true"></span>' + esc(p.shortName)
-          : 'Connect wallet';
-      }
-      walBtn.setAttribute('aria-label', p.id !== 'guest' ? 'Connected: ' + p.name + ' (switch persona)' : 'Connect Demo wallet');
-    }
+    const phone = isPhone();
+    const cash = getPersonaCash(state, p.id);
+    const shortPersona = p.id === 'guest' ? 'Connect wallet' : (p.shortName.split('·')[0].trim() + ' · ' + compactUsd(cash));
+    let hasRightPersonaPill = false;
 
-    document.querySelectorAll('.wallet-choice').forEach((demoBtn) => {
-      demoBtn.removeAttribute('data-string');
-      demoBtn.setAttribute('title', p.id !== 'guest' ? 'Switch Demo shopper persona (now ' + p.name + ')' : 'Switch Demo shopper persona');
-      const label = p.id === 'guest' ? 'Demo ' : 'Demo · ' + esc(p.shortName.split('·')[0].trim()) + ' ';
+    document.querySelectorAll('.w-walletbtn, [data-p29-wallet-btn]').forEach((wbtn) => {
+      hasRightPersonaPill = true;
+      wbtn.setAttribute('data-act', 'wal.open');
+      wbtn.setAttribute('data-p29-open-personas', '1');
+      const b = wbtn.querySelector('b');
+      if (b) b.textContent = shortPersona;
+      else wbtn.textContent = shortPersona;
+    });
+
+    document.querySelectorAll('.p34-perps-header__pill--solid').forEach((btn) => {
+      hasRightPersonaPill = true;
+      btn.textContent = shortPersona;
+    });
+
+    document.querySelectorAll('.wallet-choice, [data-act="demo.people"]').forEach((demoBtn) => {
+      const showNameOnLeft = phone && !hasRightPersonaPill && p.id !== 'guest';
+      const label = showNameOnLeft ? 'Demo · ' + esc(p.shortName.split('·')[0].trim()) + ' ' : 'Demo ';
       demoBtn.innerHTML = label + '<svg class="w-i" aria-hidden="true" focusable="false"><use href="#i-dn"></use></svg>';
     });
 
-    document.querySelectorAll('.w-head button, .w-head span, .w-bal, [data-field*="bal"]').forEach((el) => {
-      if (el.children.length === 0 && /\$(5,868|8,868|5,867)/.test(el.textContent || '')) {
-        el.textContent = p.id === 'guest' ? 'Demo' : '$' + getPersonaCash(state, p.id).toLocaleString();
-      }
+    document.querySelectorAll('header *, .w-head *, .w-bal, [data-field*="bal"], [data-field*="walletbtn"]').forEach((el) => {
+      if (el.children.length === 0 && /\$(5,868|8,868|5,867)/.test(el.textContent || '')) el.textContent = shortPersona;
+    });
+
+    document.querySelectorAll('.w-tabs a:last-child, .p34-phone-nav a:last-child').forEach((a) => {
+      const sp = a.querySelector('span');
+      if (sp && sp.textContent.trim() === 'LOL') sp.textContent = 'Your coins';
+      else if (!sp && a.textContent.trim() === 'LOL') a.textContent = 'Your coins';
     });
 
     const count = state.cart.length;
     const total = roundCents(state.cart.reduce((s, i) => s + i.usd, 0));
     document.querySelectorAll('.w-cartbtn, [data-p29-cart-link], .w-tabs a[href*="cart"], .p34-phone-nav a[href*="cart"]').forEach((cartLink) => {
+      cartLink.querySelectorAll('.cart-count, .p34-perps-header__badge').forEach((oldB) => oldB.remove());
       cartLink.querySelectorAll('b, small, em, span').forEach((ch) => {
         if (/\$101\.28|\$\d+\.\d{2}/.test(ch.textContent || '') && !ch.classList.contains('p29-cart-badge')) {
-          if (ch.tagName === 'SPAN' && /cart/i.test(ch.textContent)) ch.textContent = 'Cart';
+          if (ch.tagName === 'SPAN') ch.textContent = 'Cart';
           else ch.remove();
         }
       });
@@ -1281,8 +1331,25 @@
     if (pageId !== 'coin') return;
     const qs = new URLSearchParams(location.search);
     const at = document.documentElement.dataset.at || '';
-    const slug = qs.get('coin') || (at.startsWith('coin/') ? at.slice(5) : 'ethereum');
-    const coin = resolveCoin(slug) || COINS.ethereum;
+    const rawSlug = qs.get('coin');
+    const slug = rawSlug || (at.startsWith('coin/') ? at.slice(5) : 'ethereum');
+    const resolved = resolveCoin(slug);
+    if (rawSlug && !resolved) {
+      document.title = 'world.lol · Token not found';
+      const h1 = document.querySelector('h1');
+      if (h1) h1.textContent = 'Token not found (' + rawSlug + ')';
+      const mainEl = document.querySelector('main');
+      if (mainEl && !document.getElementById('p35-unknown-coin')) {
+        const ban = document.createElement('div');
+        ban.id = 'p35-unknown-coin';
+        ban.className = 'p35-blocked-banner';
+        ban.innerHTML = 'Unknown token ID <code>' + esc(rawSlug) + '</code>. Trading is disabled — <a href="../home/' + viewFile() + '" style="color:#991b1b;text-decoration:underline;">return to Home storefront</a>.';
+        mainEl.insertBefore(ban, mainEl.firstChild);
+      }
+      document.querySelectorAll('button[data-act="coin.add"], button[data-act="direct"]').forEach((b) => { b.disabled = true; b.style.opacity = '0.45'; });
+      return;
+    }
+    const coin = resolved || COINS.ethereum;
     fixBlueChipBuyBadge(coin.id);
 
     document.title = 'world.lol · ' + coin.name + ' (' + coin.sym + ')';
@@ -1323,11 +1390,51 @@
           if (next !== txt) node.nodeValue = next;
         }
       }
+      const fmtPct = (v) => (v >= 0 ? '+' : '−') + (Math.round(Math.abs(Number(v) || 0) * 100) / 100).toFixed(2).replace(/\.00$/, '.0') + '%';
+      const mv7 = fmtPct(coin.move7d);
+      const mv30 = fmtPct(coin.move30d);
+      const pill7 = document.querySelector('[data-field="coin.w-pill.3"]');
+      if (pill7) pill7.textContent = mv7;
+      const pill30 = document.querySelector('[data-field="coin.w-pill.5"]');
+      if (pill30) pill30.textContent = mv30;
+      const chartSvg = document.querySelector('svg.w-spark--big, .w-chart svg, main svg.w-spark');
+      if (chartSvg) {
+        const vb = (chartSvg.getAttribute('viewBox') || '0 0 100 100').split(/\s+/).map(Number);
+        const W = vb[2] || 100, H = vb[3] || 100;
+        const seed = coin.id.split('').reduce((a, ch) => a + ch.charCodeAt(0), 0);
+        const ptsPath = [], ptsPoly = [];
+        const steps = 24;
+        const trend = (coin.move24h || 0) / 100;
+        for (let i = 0; i <= steps; i++) {
+          const frac = i / steps;
+          const wave = Math.sin(frac * Math.PI * 3 + seed) * 0.14 + Math.cos(frac * Math.PI * 7 + seed * 0.5) * 0.08;
+          const yNorm = Math.min(0.88, Math.max(0.12, 0.55 - frac * trend * 1.8 + wave));
+          const x = (frac * W).toFixed(1), y = (yNorm * H).toFixed(1);
+          ptsPath.push((i === 0 ? 'M' : 'L') + x + ' ' + y);
+          ptsPoly.push(x + ',' + y);
+        }
+        const pathEl = chartSvg.querySelector('path[d]');
+        const polyEl = chartSvg.querySelector('polyline[points]');
+        if (pathEl) pathEl.setAttribute('d', ptsPath.join(' '));
+        if (polyEl) polyEl.setAttribute('points', ptsPoly.join(' '));
+        chartSvg.setAttribute('data-p35-coin-series', coin.id);
+      }
       document.querySelectorAll('span').forEach((el) => {
         if (el.textContent.trim() === 'Lands on' && el.nextElementSibling) {
           el.nextElementSibling.textContent = coin.chain;
         }
       });
+    }
+
+    if (!isCoinTradable(coin)) {
+      const mainEl3 = document.querySelector('main');
+      if (mainEl3 && !document.getElementById('p35-sale0-banner')) {
+        const ban = document.createElement('div');
+        ban.id = 'p35-sale0-banner';
+        ban.className = 'p35-blocked-banner';
+        ban.textContent = coin.sym + ' cannot be bought right now: ' + (coin.sellStatus || 'Not sell-tested yet') + ' (sale=0 quality gate).';
+        mainEl3.insertBefore(ban, mainEl3.firstChild);
+      }
     }
 
     let orderAmt = 25;
@@ -1343,15 +1450,23 @@
           dd.textContent = qtyStr + ' ' + coin.sym;
         }
       });
+      const blocked = !isCoinTradable(coin);
       if (addBtn) {
         addBtn.dataset.a = coin.id + ':' + orderAmt;
+        addBtn.dataset.p33Side = activeSide;
+        addBtn.disabled = blocked;
+        if (blocked) addBtn.style.opacity = '0.45';
         const sp = addBtn.querySelector('span');
-        if (sp) sp.textContent = 'Add ' + coin.sym + ' ($' + orderAmt + ') to cart';
+        const lbl = blocked ? 'Trading paused (sell-test)' : (activeSide === 'sell' ? 'Add Sell ' : 'Add ') + coin.sym + ' ($' + orderAmt + ') to cart';
+        if (sp) sp.textContent = lbl;
+        else addBtn.textContent = lbl;
       }
       if (buyNowBtn) {
         buyNowBtn.dataset.a = coin.id + ':' + orderAmt;
         buyNowBtn.dataset.p33Side = activeSide;
-        buyNowBtn.textContent = (activeSide === 'sell' ? 'Sell ' : 'Buy ') + coin.sym + ' now · $' + orderAmt;
+        buyNowBtn.disabled = blocked;
+        if (blocked) buyNowBtn.style.opacity = '0.45';
+        buyNowBtn.textContent = blocked ? 'Blocked (sale=0)' : (activeSide === 'sell' ? 'Sell ' : 'Buy ') + coin.sym + ' now · $' + orderAmt;
       }
     };
 
@@ -1393,8 +1508,8 @@
       const buyParent = buyNowBtn.parentElement;
       if (buyParent && !buyParent.querySelector('.p33-trade-seg')) {
         const st = loadState();
-        const activeP = PERSONAS[st.personaId] || PERSONAS.guest;
-        const held = (activeP.holdings || []).find((h) => h.id === coin.id && h.usd >= 10);
+        const heldUsd = getPersonaHoldingUsd(st.personaId, coin.id, st);
+        const held = heldUsd >= 10 ? { id: coin.id, usd: heldUsd } : null;
         const seg = document.createElement('div');
         seg.className = 'p33-trade-seg';
         seg.innerHTML =
@@ -1701,6 +1816,15 @@
           showToast('Refreshed ' + coin.sym + ' pulse (' + activeSpan + ')');
         });
       }
+      suite.querySelectorAll('[data-p33-expand-map]').forEach((eb) => {
+        eb.addEventListener('click', (ev) => {
+          ev.preventDefault(); ev.stopPropagation();
+          mapExpanded = !mapExpanded;
+          const wrap = eb.closest('.p33-bubble-wrap');
+          if (wrap) wrap.classList.toggle('is-expanded', mapExpanded);
+          eb.textContent = mapExpanded ? 'Close map' : 'Expand map';
+        });
+      });
       suite.querySelectorAll('[data-p29-bubble]').forEach((el) => {
         const pick = () => { selectedWalletId = el.dataset.p29Bubble; renderSuite(); };
         el.addEventListener('click', pick);
@@ -1733,7 +1857,12 @@
     const qs = new URLSearchParams(location.search);
     let currentId = qs.get('addr') || 'w-smart-1';
     if (!WALLETS[currentId]) currentId = 'w-smart-1';
-    const fromCoin = qs.get('coin') || 'ethereum';
+    let fromCoin = qs.get('from') || qs.get('coin') || '';
+    if (!fromCoin && document.referrer) {
+      try { const refUrl = new URL(document.referrer); fromCoin = refUrl.searchParams.get('coin') || ''; } catch (_) {}
+    }
+    if (!fromCoin || !resolveCoin(fromCoin)) fromCoin = 'ethereum';
+    const fromCoinObj = resolveCoin(fromCoin) || COINS.ethereum;
 
     function renderWallet() {
       const w = WALLETS[currentId] || WALLETS['w-smart-1'];
@@ -1742,7 +1871,12 @@
       document.title = 'world.lol · Wallet · ' + w.shortLabel;
 
       const copyPackIds = w.holdings.slice(0, 3).map((h) => h.id);
-      const totalHold = w.holdings.reduce((s, h) => s + h.usd, 0) || 1;
+      const totalHold = w.holdings.reduce((s, h) => s + h.usd, 0);
+      const reconciledTotal = totalHold > 0 ? totalHold : w.totalUsd;
+      const chainSet = new Set();
+      w.holdings.forEach((h) => { const hc = resolveCoin(h.id); if (hc && hc.chain) chainSet.add(hc.chain); });
+      (w.swaps || []).forEach((sw) => { const m = String(sw.via || '').split('·').pop(); if (m && m.trim()) chainSet.add(m.trim()); });
+      const activeChains = chainSet.size ? [...chainSet] : (w.chains || ['Ethereum']);
 
       const holdingsRows = w.holdings.map((h) => {
         const c = COINS[h.id] || COINS.ethereum;
@@ -1792,7 +1926,7 @@
 
       root.innerHTML =
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
-          '<a class="p29-btn p29-btn--sm" href="../coin/' + vf + '?coin=' + encodeURIComponent(fromCoin) + '">← Back to ' + esc((COINS[fromCoin]?.sym || 'ETH')) + ' deep page</a>' +
+          '<a class="p29-btn p29-btn--sm" href="../coin/' + vf + '?coin=' + encodeURIComponent(fromCoinObj.id) + '">← Back to ' + esc(fromCoinObj.sym) + ' deep page</a>' +
           '<a class="p29-btn p29-btn--sm" href="../home/' + vf + '">Home storefront</a>' +
         '</div>' +
 
@@ -1801,7 +1935,7 @@
             '<div>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
                 '<span class="p29-pill p29-pill--violet">' + esc(w.clusterName) + '</span>' +
-                w.chains.map((ch) => '<span class="p29-pill">' + esc(ch) + '</span>').join('') +
+                activeChains.map((ch) => '<span class="p29-pill">' + esc(ch) + '</span>').join('') +
                 '<span class="p29-pill">Demo wallet data</span>' +
               '</div>' +
               '<h1>' + esc(w.label) + '</h1>' +
@@ -1816,8 +1950,8 @@
             '</div>' +
           '</div>' +
           '<div class="p29-kpi-grid" style="margin-top:14px;">' +
-            '<div class="p29-kpi"><div class="p29-kpi__label">Total portfolio</div><div class="p29-kpi__val">$' + w.totalUsd.toLocaleString() + '</div><div class="p29-kpi__note">Across ' + w.chains.length + ' chains</div></div>' +
-            '<div class="p29-kpi"><div class="p29-kpi__label">Active chains</div><div class="p29-kpi__val" style="color:var(--p29-up);font-size:16px;">' + esc((w.chains || ['Ethereum']).join(', ')) + '</div><div class="p29-kpi__note">Historical wallet estimate only — not a projection of returns.</div></div>' +
+            '<div class="p29-kpi"><div class="p29-kpi__label">Total portfolio</div><div class="p29-kpi__val">$' + reconciledTotal.toLocaleString() + '</div><div class="p29-kpi__note">Across ' + activeChains.length + ' chains · sum of holdings</div></div>' +
+            '<div class="p29-kpi"><div class="p29-kpi__label">Active chains</div><div class="p29-kpi__val" style="color:var(--p29-up);font-size:16px;">' + esc(activeChains.join(', ')) + '</div><div class="p29-kpi__note">Historical wallet estimate only — not a projection of returns.</div></div>' +
             '<div class="p29-kpi"><div class="p29-kpi__label">Profile type</div><div class="p29-kpi__val" style="font-size:16px;">' + 'Demo wallet' + '</div><div class="p29-kpi__note">Closed swaps</div></div>' +
             '<div class="p29-kpi"><div class="p29-kpi__label">7d net flow</div><div class="p29-kpi__val" style="font-size:16px;">' + esc(w.net7d) + '</div><div class="p29-kpi__note">On-chain net change</div></div>' +
           '</div>' +
@@ -1901,9 +2035,11 @@
     const buyLeaves = roundCents(buySubtotal + buyFee + buyExtra);
 
     const sellSubtotal = roundCents(sells.reduce((s, i) => s + i.usd, 0));
-    const sellRawFees = sells.reduce((s, i) => s + calcItemEconomics(i).rawFeeUsd, 0);
-    const sellFee = roundCents(sellRawFees);
-    const sellArrives = roundCents(Math.max(0, sellSubtotal - sellFee));
+    const sellShopFee = roundCents(sells.reduce((s, i) => s + calcItemEconomics(i).rawFeeUsd, 0));
+    const sellRedeemFee = roundCents(sells.reduce((s, i) => s + calcItemEconomics(i).redeemFeeUsd, 0));
+    const sellRouteFee = roundCents(sells.reduce((s, i) => s + calcItemEconomics(i).extraRouteUsd, 0));
+    const sellFee = roundCents(sellShopFee + sellRedeemFee + sellRouteFee);
+    const sellArrives = roundCents(sells.reduce((s, i) => s + calcItemEconomics(i).sellArrives, 0));
 
     const totalLol = roundCents(state.cart.reduce((s, i) => s + calcItemEconomics(i).lol, 0));
     const netCashNeeded = roundCents(Math.max(0, buyLeaves - sellArrives));
@@ -1942,7 +2078,7 @@
                 '<div>' + (isSell ? '<span class="p34-sell-tag">SELL</span>' : '') + '<strong>' + esc(item.sym) + '</strong> <span style="color:var(--p29-muted);">· ' + esc(item.chain) + ' · ' + feePct + ' · +' + econ.lol.toFixed(2).replace(/\.00$/, '') + ' LOL</span></div>' +
               '</div>' +
               '<div style="display:flex;align-items:center;gap:6px;">' +
-                '<strong>' + (isSell ? '+$' + roundCents(item.usd - econ.feeUsd).toFixed(2) + ' proceeds' : '$' + item.usd.toLocaleString()) + '</strong>' +
+                '<strong>' + (isSell ? '+$' + econ.sellArrives.toFixed(2) + ' net' : '$' + item.usd.toLocaleString()) + '</strong>' +
                 '<button type="button" class="p29-btn p29-btn--sm" data-p29-cart-inc="' + esc(item.id) + '" data-p29-side="' + (isSell ? 'sell' : 'buy') + '">+$25</button>' +
                 '<button type="button" class="p29-btn p29-btn--sm" data-p29-cart-rem="' + esc(item.id) + '" data-p29-side="' + (isSell ? 'sell' : 'buy') + '">✕</button>' +
               '</div>' +
@@ -1953,7 +2089,7 @@
           (buys.length ? '<div class="p29-ev-row"><span>Buy subtotal</span><strong>$' + buySubtotal.toFixed(2) + '</strong></div>' +
             '<div class="p29-ev-row"><span>Shop fees' + (buyExtra > 0 ? ' + route/reserve ($' + buyExtra.toFixed(2) + ')' : '') + '</span><strong>$' + roundCents(buyFee + buyExtra).toFixed(2) + '</strong></div>' +
             '<div class="p29-ev-row"><span>Leaves wallet (Buys)</span><strong>$' + buyLeaves.toFixed(2) + '</strong></div>' : '') +
-          (sells.length ? '<div class="p29-ev-row"><span>Sell proceeds arriving in wallet (after $' + sellFee.toFixed(2) + ' fee)</span><strong style="color:#0f766e;">+$' + sellArrives.toFixed(2) + '</strong></div>' : '') +
+          (sells.length ? '<div class="p29-ev-row"><span>Sell proceeds arriving in wallet (after $' + sellShopFee.toFixed(2) + ' shop' + (sellRedeemFee > 0 ? ' + $' + sellRedeemFee.toFixed(2) + ' Ensemble 0.30% redeem' : '') + (sellRouteFee > 0 ? ' + $' + sellRouteFee.toFixed(2) + ' route' : '') + ')</span><strong style="color:#0f766e;">+$' + sellArrives.toFixed(2) + '</strong></div>' : '') +
           '<div class="p29-ev-row"><span>LOL reward rebate</span><strong style="color:#6f4bd7;">+' + totalLol.toFixed(2).replace(/\.00$/, '') + ' LOL</strong></div>' +
         '</div>' +
         (insufficient ? '<div class="p34-balance-err">Order requires $' + netCashNeeded.toFixed(2) + ', which exceeds your $' + availCash.toFixed(2) + ' Demo wallet balance. Reduce order size or remove an item.</div>' : '') +
@@ -1999,25 +2135,33 @@
       return;
     }
 
+    const toggleForYou = t.closest('[data-p29-toggle-foryou]');
+    if (toggleForYou) {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      phoneForYouOpen = !phoneForYouOpen;
+      syncHomePage(loadState());
+      return;
+    }
+
     const tilePlus = t.closest('button[data-act="addUsd"][data-a]');
     if (tilePlus) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
+      ev.preventDefault(); ev.stopImmediatePropagation();
       const parts = String(tilePlus.dataset.a).split(':');
       const cid = parts[0];
-      const selAmt = document.querySelector('select[data-on="amt"]');
-      const usd = selAmt ? Number(selAmt.value || 25) : Number(parts[1] || 25);
+      const onPerpTokenPage = /\/(ivol|vol|bear)\//.test(location.pathname);
+      const selAmt = !onPerpTokenPage ? document.querySelector('select[data-on="amt"]') : null;
+      const usd = (selAmt && Number(selAmt.value) > 0) ? Number(selAmt.value) : Number(parts[1] || 25);
       addToCart(cid, usd);
       return;
     }
 
-    // 4. Add 3-pack to cart
-    const packBtn = t.closest('[data-p29-add-pack]');
+    const packBtn = t.closest('[data-p29-add-pack], button[data-act="trio"], button[data-act="pack.add"]');
     if (packBtn) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
-      const ids = String(packBtn.dataset.p29AddPack).split(',').filter(Boolean);
-      addPackToCart(ids, Number(packBtn.dataset.p29Usd || 25));
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      const rawIds = packBtn.dataset.p29AddPack || packBtn.dataset.a || '';
+      const ids = String(rawIds).split(/[,:\s]+/).filter((x) => x && !/^\d+$/.test(x));
+      const usdEach = Number(packBtn.dataset.p29Usd || packBtn.dataset.usd || 25);
+      addPackToCart(ids, usdEach);
       return;
     }
 
@@ -2120,6 +2264,7 @@
     syncHeader(state);
     syncHomePage(state);
     syncCartPage(state);
+    if (typeof perpsRefreshFn === 'function') perpsRefreshFn();
   }
 
   window.addEventListener('wl:state', syncAll);
@@ -2178,18 +2323,6 @@
     const t = ev.target;
     if (!t || !t.closest) return;
 
-    const expandBtn = t.closest('[data-p33-expand-map]');
-    if (expandBtn) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
-      const wrap = expandBtn.closest('.p33-bubble-wrap');
-      if (wrap) {
-        const exp = wrap.classList.toggle('is-expanded');
-        expandBtn.textContent = exp ? 'Close map' : 'Expand map';
-      }
-      return;
-    }
-
     const sellBtn = t.closest('[data-p33-sell]');
     if (sellBtn) {
       ev.preventDefault();
@@ -2200,29 +2333,44 @@
 
     const submitOrder = t.closest('[data-p33-submit-demo-order]');
     if (submitOrder) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
+      ev.preventDefault(); ev.stopImmediatePropagation();
       const st = loadState();
       const p = PERSONAS[st.personaId] || PERSONAS.guest;
-      if (p.id === 'guest') {
-        openPersonaModal();
-        showToast('Connect a Demo wallet before placing an order');
-        return;
+      if (p.id === 'guest') { openPersonaModal(); showToast('Connect a Demo wallet before placing an order'); return; }
+      for (const item of st.cart) {
+        const coin = resolveCoin(item.id);
+        if (!isCoinTradable(coin)) { showToast('Order blocked: ' + (coin ? coin.sym : item.id) + ' failed sell-test (sale=0)'); return; }
+        if ((item.side || 'buy') === 'buy' && coin.isPerp) {
+          const cap = enforceVaultCap(coin, item.usd, p.id, st);
+          if (item.usd > cap.maxUsd + 0.001) { showToast('Order blocked: ' + coin.sym + ' exceeds remaining 10% vault cap ($' + cap.maxUsd.toFixed(2) + ' left)'); return; }
+        }
       }
       const buys = st.cart.filter((i) => (i.side || 'buy') !== 'sell');
       const sells = st.cart.filter((i) => i.side === 'sell');
       const buyLeaves = roundCents(buys.reduce((s, i) => s + i.usd + calcItemEconomics(i).extraRouteUsd, 0) + roundCents(buys.reduce((s, i) => s + calcItemEconomics(i).rawFeeUsd, 0)));
-      const sellArrives = roundCents(sells.reduce((s, i) => s + i.usd, 0) - roundCents(sells.reduce((s, i) => s + calcItemEconomics(i).rawFeeUsd, 0)));
+      const sellArrives = roundCents(sells.reduce((s, i) => s + calcItemEconomics(i).sellArrives, 0));
       const avail = getPersonaCash(st, p.id);
       const netNeeded = roundCents(Math.max(0, buyLeaves - sellArrives));
-      if (netNeeded > avail) {
-        showToast('Insufficient Demo balance ($' + avail.toFixed(2) + ' available vs $' + netNeeded.toFixed(2) + ' needed)');
-        return;
-      }
+      if (netNeeded > avail) { showToast('Insufficient Demo balance ($' + avail.toFixed(2) + ' available vs $' + netNeeded.toFixed(2) + ' needed)'); return; }
       const lolGain = roundCents(st.cart.reduce((s, i) => s + calcItemEconomics(i).lol, 0));
       const count = st.cart.length;
       st.balances = st.balances || {};
       st.balances[p.id] = roundCents(avail - buyLeaves + sellArrives);
+      st.holdingsByPersona = st.holdingsByPersona || {};
+      const nextHoldings = getPersonaHoldings(st, p.id).map((h) => ({ ...h }));
+      for (const item of st.cart) {
+        const idx = nextHoldings.findIndex((h) => h.id === item.id);
+        if ((item.side || 'buy') === 'sell') {
+          if (idx >= 0) {
+            nextHoldings[idx].usd = roundCents(Math.max(0, nextHoldings[idx].usd - item.usd));
+            if (nextHoldings[idx].usd <= 0.01) nextHoldings.splice(idx, 1);
+          }
+        } else {
+          if (idx >= 0) nextHoldings[idx].usd = roundCents(nextHoldings[idx].usd + item.usd);
+          else nextHoldings.push({ id: item.id, usd: roundCents(item.usd) });
+        }
+      }
+      st.holdingsByPersona[p.id] = nextHoldings;
       st.lolEarned = roundCents((st.lolEarned || 0) + lolGain);
       st.orders = st.orders || [];
       st.orders.unshift({ at: new Date().toISOString(), persona: p.id, items: st.cart, buyLeaves, sellArrives, lolGain });
@@ -2235,20 +2383,25 @@
 
     const catAdd = t.closest('button[data-act="add"][data-a], button[data-act="coin.add"][data-a]');
     if (catAdd) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
+      ev.preventDefault(); ev.stopImmediatePropagation();
       const parts = String(catAdd.dataset.a).split(':');
-      addToCart(parts[0], Number(parts[1] || 25), 'buy');
+      const isTileAdd = catAdd.dataset.act === 'add';
+      const selAmt = isTileAdd ? document.querySelector('select[data-on="amt"]') : null;
+      const usd = (selAmt && Number(selAmt.value) > 0) ? Number(selAmt.value) : Number(parts[1] || 25);
+      const side = catAdd.dataset.p33Side === 'sell' ? 'sell' : 'buy';
+      addToCart(parts[0], usd, side);
       return;
     }
 
     const directBtn = t.closest('button[data-act="direct"][data-a], button[data-act="pt.buy"][data-a]');
     if (directBtn) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
+      ev.preventDefault(); ev.stopImmediatePropagation();
       const parts = String(directBtn.dataset.a).split(':');
       const side = directBtn.dataset.p33Side === 'sell' ? 'sell' : 'buy';
-      addToCart(parts[0], Number(parts[1] || 25), side);
+      const isBuyNow = directBtn.dataset.act === 'direct';
+      addToCart(parts[0], Number(parts[1] || 25), side, false, (ok) => {
+        if (ok && isBuyNow) location.href = '../checkout/' + viewFile();
+      });
       return;
     }
   }, true);
@@ -2274,10 +2427,14 @@
     const m = location.pathname.match(/\/perps-([a-z0-9]+)\//i);
     const qs = new URLSearchParams(location.search);
     const sym = (qs.get('market') || (m ? m[1] : 'BTC')).toUpperCase();
-    const rec = (CATALOG.perps || {})[sym] || { sym, mark: sym === 'ETH' ? 1502.12 : sym === 'SOL' ? 58.71 : sym === 'DOGE' ? 0.04883 : sym === 'HYPE' ? 66.72 : sym === 'XRP' ? 0.7629 : 46789.2, d1: 2.3, maxLev: 20 };
-    return rec;
+    const rec = (CATALOG.perps || {})[sym];
+    const spot = resolveCoin(rec && rec.coinId ? rec.coinId : sym);
+    const mark = (spot && spot.price > 0) ? spot.price : (rec ? rec.mark : (sym === 'ETH' ? 1499.62 : sym === 'SOL' ? 58.57 : 46764));
+    const d1 = (spot && typeof spot.move24h === 'number') ? spot.move24h : (rec ? rec.d1 : 2.12);
+    return { sym, coinId: (spot && spot.id) || (rec && rec.coinId) || '', mark, d1, maxLev: (rec && rec.maxLev) || 20 };
   }
 
+  var perpsRefreshFn = null;
   function initPerpsPage() {
     if (!location.pathname.includes('/perps')) return;
     const vf = viewFile();
@@ -2286,10 +2443,14 @@
     const p = PERSONAS[st.personaId] || PERSONAS.guest;
     const market = resolvePerpMarket();
 
+    document.querySelectorAll('[data-field$=".15"], .price48 strong, figcaption strong').forEach((el) => {
+      if (/\$[\d,]+\.\d{2}/.test(el.textContent || '')) el.textContent = formatPrice(market.mark);
+    });
+
     const top = document.querySelector('header.top48');
     if (top) {
       top.className = 'p34-perps-header';
-      const personaText = p.id === 'guest' ? 'Connect wallet' : (p.shortName || p.name);
+      const personaText = p.id === 'guest' ? 'Connect wallet' : (p.shortName.split('·')[0].trim() + ' · ' + compactUsd(getPersonaCash(st, p.id)));
       top.innerHTML =
         '<a class="p34-perps-header__brand" href="../home/' + vf + '">' +
           '<img src="../../assets/brand/world-lol-wordmark-dark.svg" alt="world.lol" height="22">' +
@@ -2298,7 +2459,7 @@
         '<div class="p34-perps-header__nav">' +
           '<a class="p34-perps-header__pill" href="../search/' + vf + '">Search</a>' +
           '<button type="button" class="p34-perps-header__pill p34-perps-header__pill--solid" data-p29-open-personas>' + esc(personaText) + '</button>' +
-          '<a class="p34-perps-header__pill" href="../cart/' + vf + '" data-p29-cart-link>Cart' + (st.cart.length ? ' <span class="p34-perps-header__badge">' + st.cart.length + '</span>' : '') + '</a>' +
+          '<a class="p34-perps-header__pill" href="../cart/' + vf + '" data-p29-cart-link>Cart</a>' +
         '</div>';
     }
 
@@ -2311,7 +2472,7 @@
         '<a href="../all-coins/phone.html">Shop</a>' +
         '<a href="../perps/phone.html" class="is-active">Perps</a>' +
         '<a href="../cart/phone.html" data-p29-cart-link>Cart</a>' +
-        '<a href="../lol/phone.html">LOL</a>';
+        '<a href="../your-coins/phone.html">Your coins</a>';
       document.body.appendChild(nav);
       document.body.style.paddingBottom = '64px';
     }
@@ -2323,13 +2484,11 @@
       const range = lev.querySelector('input[type="range"]');
       if (range && market.maxLev) range.max = String(market.maxLev);
       const getLev = () => (range ? Number(range.value || 5) : 5);
-      const availUsd = p.id === 'guest' ? 4140 : getPersonaCash(st, p.id);
-
-      const cashStrongs = document.querySelectorAll('.cash48 strong');
-      if (cashStrongs.length >= 2 && p.id !== 'guest') {
-        cashStrongs[0].textContent = '$' + availUsd.toLocaleString() + '.00';
-        cashStrongs[1].textContent = '$' + p.totalUsd.toLocaleString() + '.00';
-      }
+      const getAvail = () => {
+        const cur = loadState();
+        const cp = PERSONAS[cur.personaId] || PERSONAS.guest;
+        return cp.id === 'guest' ? 4140 : getPersonaCash(cur, cp.id);
+      };
 
       const wrap = document.createElement('div');
       wrap.id = 'p33-perps-controls';
@@ -2344,7 +2503,7 @@
             '<button type="button" class="p33-quick-pill" data-p33-q="50">$50</button>' +
             '<button type="button" class="p33-quick-pill is-active" data-p33-q="100">$100</button>' +
             '<button type="button" class="p33-quick-pill" data-p33-q="250">$250</button>' +
-            '<button type="button" class="p33-quick-pill" data-p33-q="half">50% ($' + Math.round(availUsd * 0.5).toLocaleString() + ')</button>' +
+            '<button type="button" class="p33-quick-pill" data-p33-q="half">50% ($' + Math.round(getAvail() * 0.5).toLocaleString() + ')</button>' +
           '</div>' +
           '<div class="p33-order-preview" id="p33-perps-preview"></div>' +
         '</div>';
@@ -2352,7 +2511,17 @@
 
       const input = wrap.querySelector('#p33-collat-in');
       const prevEl = wrap.querySelector('#p33-perps-preview');
+      const halfBtn = wrap.querySelector('[data-p33-q="half"]');
       const updatePreview = () => {
+        const cur = loadState();
+        const cp = PERSONAS[cur.personaId] || PERSONAS.guest;
+        const availUsd = getAvail();
+        const cashStrongs = document.querySelectorAll('.cash48 strong');
+        if (cashStrongs.length >= 2) {
+          cashStrongs[0].textContent = '$' + availUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          cashStrongs[1].textContent = '$' + (cp.id === 'guest' ? 5867.59 : cp.totalUsd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        if (halfBtn) halfBtn.textContent = '50% ($' + Math.round(availUsd * 0.5).toLocaleString() + ')';
         const L = getLev();
         const notional = roundCents(collateral * L);
         const builderFee = roundCents(notional * 0.001);
@@ -2360,12 +2529,15 @@
         prevEl.innerHTML =
           '<span>' + (side === 'long' ? 'Long ' : 'Short ') + esc(market.sym) + ' <strong>$' + notional.toLocaleString() + '</strong> (' + L + '×)</span>' +
           '<span>Mark <strong>' + formatPrice(market.mark) + '</strong> · 0.10% fee ($' + builderFee.toFixed(2) + ') · <strong>+' + lol + ' LOL</strong></span>';
+        document.querySelectorAll('a.cta48[href*="partial-stop"]').forEach((a) => {
+          a.href = '../../pages/partial-stop/' + vf + '?market=' + encodeURIComponent(market.sym) + '&side=' + encodeURIComponent(side) + '&lev=' + encodeURIComponent(String(L)) + '&collat=' + encodeURIComponent(String(collateral));
+        });
       };
+      perpsRefreshFn = updatePreview;
       wrap.addEventListener('click', (ev) => {
         const sb = ev.target.closest('[data-p33-pside]');
         if (sb) {
-          ev.preventDefault();
-          ev.stopPropagation();
+          ev.preventDefault(); ev.stopPropagation();
           side = sb.dataset.p33Pside;
           wrap.querySelectorAll('[data-p33-pside]').forEach((x) => x.classList.toggle('is-active', x === sb));
           updatePreview();
@@ -2373,21 +2545,44 @@
         }
         const qb = ev.target.closest('[data-p33-q]');
         if (qb) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          collateral = qb.dataset.p33Q === 'half' ? Math.round(availUsd * 0.5) : Number(qb.dataset.p33Q);
+          ev.preventDefault(); ev.stopPropagation();
+          collateral = qb.dataset.p33Q === 'half' ? Math.round(getAvail() * 0.5) : Number(qb.dataset.p33Q);
           input.value = String(collateral);
           wrap.querySelectorAll('[data-p33-q]').forEach((x) => x.classList.toggle('is-active', x === qb));
           updatePreview();
         }
       });
-      input.addEventListener('input', () => {
-        collateral = Math.max(10, Number(input.value) || 10);
-        updatePreview();
-      });
+      input.addEventListener('input', () => { collateral = Math.max(10, Number(input.value) || 10); updatePreview(); });
       if (range) range.addEventListener('input', updatePreview);
       updatePreview();
     }
+    syncHeader(loadState());
+  }
+
+  function initPartialStopPage() {
+    if (!location.pathname.includes('/partial-stop/')) return;
+    const qs = new URLSearchParams(location.search);
+    const sym = (qs.get('market') || 'ETH').toUpperCase();
+    const side = (qs.get('side') || 'long').toLowerCase() === 'short' ? 'Short' : 'Long';
+    const lev = Number(qs.get('lev') || 5);
+    const collat = Number(qs.get('collat') || 100);
+    const st = loadState();
+    const p = PERSONAS[st.personaId] || PERSONAS.guest;
+    const availUsd = p.id === 'guest' ? 4140 : getPersonaCash(st, p.id);
+    const equityUsd = p.id === 'guest' ? 5867.59 : p.totalUsd;
+    document.title = 'world.lol · ' + sym + ' · Stop pending';
+    if (sym !== 'BTC') {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = w.nextNode())) {
+        if (/\bBTC\b/.test(node.nodeValue || '')) node.nodeValue = node.nodeValue.replace(/\bBTC\b/g, sym);
+        if (/Long 5×/.test(node.nodeValue || '')) node.nodeValue = node.nodeValue.replace(/Long 5×/g, side + ' ' + lev + '× ($' + collat + ' collat)');
+      }
+    }
+    const availEl = document.querySelector('[data-field="partial-stop.39"]');
+    if (availEl) availEl.textContent = '$' + availUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const eqEl = document.querySelector('[data-field="partial-stop.40"]');
+    if (eqEl) eqEl.textContent = '$' + equityUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function initPerpTokenReceipt() {
@@ -2404,18 +2599,35 @@
     const largestBuyEl = document.querySelector('[data-field="' + prefix + '.w-bill.7"]');
     if (largestBuyEl) largestBuyEl.textContent = '$' + coin.capUsd.toLocaleString() + ' (10% vault cap)';
 
+    const depDt = document.querySelector('[data-field="' + prefix + '.w-bill.13"]');
+    const depDd = document.querySelector('[data-field="' + prefix + '.w-bill.14"]');
+    let depNoteEl = document.getElementById('p35-dep-note');
+    if (depDt && depDt.parentElement && !depNoteEl) {
+      const row = depDt.parentElement;
+      const dl = row.parentElement;
+      depNoteEl = document.createElement('div');
+      depNoteEl.id = 'p35-dep-note';
+      depNoteEl.className = 'p35-vault-fee-note';
+      depNoteEl.innerHTML = '<span>Ensemble deposit · 0.10% (deducted inside vault from principal)</span><span data-p35-dep-amt>$0.025</span>';
+      if (dl && dl.parentElement) dl.parentElement.insertBefore(depNoteEl, dl);
+      row.style.display = 'none';
+    }
+
     const recalc = (rawAmt) => {
       const st = loadState();
-      const cap = enforceVaultCap(coin, Math.max(10, Number(rawAmt) || 25), st.personaId);
+      const cap = enforceVaultCap(coin, Math.max(10, Number(rawAmt) || 25), st.personaId, st);
       const amt = cap.usd;
       const econ = calcItemEconomics({ id: coinId, usd: amt, isPerp: true, side: 'buy' });
       const leaves = roundCents(amt + econ.feeUsd + econ.extraRouteUsd);
-      const shares = Math.round(amt / coin.price);
-      const minShares = Math.round(shares * 0.985);
+      const netPrincipal = amt * (1 - 0.001);
+      const shares = Math.round((netPrincipal / coin.price) * 100) / 100;
+      const minShares = Math.round(shares * 0.985 * 100) / 100;
 
       const setField = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
-      setField('[data-field="' + prefix + '.is-sum.1"]', shares.toLocaleString() + ' ' + coin.sym);
-      setField('[data-field="' + prefix + '.w-bill.11"]', minShares.toLocaleString());
+      setField('[data-field="' + prefix + '.is-sum.1"]', shares.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + coin.sym);
+      setField('[data-field="' + prefix + '.w-bill.11"]', minShares.toLocaleString('en-US', { maximumFractionDigits: 2 }));
+      setField('[data-p35-dep-amt]', '$' + (amt * 0.001).toFixed(3));
+      if (depDd) depDd.textContent = '$' + (amt * 0.001).toFixed(3);
       setField('[data-field="' + prefix + '.w-bill.17"]', '$' + econ.rawFeeUsd.toFixed(4));
       setField('[data-field="' + prefix + '.w-bill.19"]', '+' + econ.lol.toFixed(2).replace(/\.00$/, ''));
       setField('[data-field="' + prefix + '.w-bill.20"]', '$' + leaves.toFixed(2));
@@ -2434,10 +2646,9 @@
       if (ev.target.closest('.sim14')) return;
       const preset = ev.target.closest('button[data-act="pt.amt"], button[data-act="pt.usd"], button[data-amt]');
       if (preset) {
-        ev.preventDefault();
-        ev.stopPropagation();
+        ev.preventDefault(); ev.stopPropagation();
         const val = Number(preset.dataset.amt || String(preset.dataset.a || '').replace(/[^0-9.]/g, '') || preset.textContent.replace(/[^0-9.]/g, ''));
-        if (val > 0) recalc(val);
+        if (val > 0) { const ti = document.querySelector('input[data-in="pt.type"]'); if (ti) ti.value = String(val); document.querySelectorAll('button[data-act="pt.usd"]').forEach((b) => b.setAttribute('aria-pressed', b === preset ? 'true' : 'false')); recalc(val); }
       }
     }, true);
   }
@@ -2474,6 +2685,7 @@
     syncHeader(loadState());
     if (location.pathname.includes('/home/')) applyPass31HomeOrder();
     initPerpsPage();
+    initPartialStopPage();
     initPerpTokenReceipt();
     initCategoryDedupe();
     fixHonestPerpTiles();
