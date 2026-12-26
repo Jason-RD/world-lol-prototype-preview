@@ -2919,7 +2919,8 @@
   }, true);
 
   function syncHomePackPrices() {
-    if (!location.pathname.includes('/home/')) return;
+    // Pass 37: coin and category pack cards use the same trio buttons as Home.
+    if (!document.querySelector('button[data-act="trio"]')) return;
     document.querySelectorAll('section.s-box button[data-act="trio"]').forEach((btn) => {
       let legs = null;
       try { legs = JSON.parse(btn.dataset.a || ''); } catch (_) {}
