@@ -8,16 +8,17 @@ const bars=(choices,field,val)=>choices.map(([k,v])=>`<button type="button" data
 function panel(sym){
  if(S.restricted||sym&&!active.some(c=>sym===c.sym))return '';
  const context=S.route.name+'/'+(sym||'')+'/'+S.who;
- if(S.look.calc?.context!==context)S.look.calc={context,sym:sym||'VOL',basis:'cash',amount:S.amt||100,fraction:'0.5',span:'sinceSep30'};
- const a=S.look.calc;
+ if(S.look.calc?.context!==context)S.look.calc={context,sym:sym||'VOL',basis:'cash',amount:S.amt||100,fraction:'0.5',span:'1D'};
+ const a=S.look.calc,cap=W.maxOf(active.find(x=>x.sym===a.sym));
+ if(a.basis==='cash')a.amount=Math.min(cap,+a.amount);
  return `<section class="sim14"><div class="sim-inputs"><small>ENSEMBLE  /  DEMO</small><h2>Position &amp; Hedge Simulator</h2>
  <label>Perp Token<select aria-label="Simulation token" id="sim-token">${active.map(c=>`<option value="${c.sym}" ${c.sym===a.sym?'selected':''}>${c.sym} · ${c.exposure}</option>`).join('')}</select></label>
  <div class="sim-rail">${bars([['cash','Token amount'],['btc','BTC holding']], 'basis',a.basis)}</div>
- <label>${a.basis==='cash'?'Amount to model':'BTC value'} in USD<input id="sim-cash" inputmode="decimal" type="number" step="0.01" min=".01" max="1000000000" value="${esc(String(a.amount))}"></label>
- <div class="sim-rail">${bars((P13.amounts()||[10,25,50]).map(n=>[String(n),'$'+n.toLocaleString('en-US')]),'amount',String(a.amount))}
+ <label>${a.basis==='cash'?'Amount to model':'BTC value'} in USD<input id="sim-cash" inputmode="decimal" type="number" step="0.01" min=".01" max="${a.basis==='cash'?cap:1e9}"  value="${esc(String(a.amount))}"></label>
+ <div class="sim-rail">${bars([...new Set((P13.amounts()||[10,25,50]).map(v=>a.basis==='cash'?Math.min(v,cap):v))].filter(v=>v>0).map(n=>[String(n),'$'+n.toLocaleString('en-US')]),'amount',String(a.amount))}
  ${a.basis==='btc'&&P13.plan.profile.btcUsd>0?`<button data-simkey="amount" data-val="${P13.plan.profile.btcUsd.toFixed(2)}">My BTC</button>`:''}</div>
  ${a.basis==='btc'?`<p>BTC exposure to model</p><div class="sim-rail">${bars([['0.25','25%'],['0.5','50%'],['1','100%']],'fraction',a.fraction)}</div>`:''}</div>
- <div class="sim-report"><div class="sim-rail">${bars(Object.entries(labels),'span',a.span)}</div>
+ <div class="sim-report"><small>Starting NAV per share · USD</small><div class="sim-rail windows19">${bars(Object.entries(labels).map(([k,v])=>[k,(k==='sinceSep30'?'Sep 30':v)+'<b>'+(marks[a.sym]?.[k]?.baselineNavPerShareUsd?.toFixed(4)??'—')+'</b>']),'span',a.span)}</div>
  <div class="sim-result" aria-live="polite">${result(a)}</div></div></section>`
 }
 function result(a){
@@ -40,7 +41,7 @@ function result(a){
 }
 document.addEventListener('input',e=>{
  if(e.target.id!=='sim-cash')return;
- const a=S.look.calc;a.amount=e.target.value;
+ const a=S.look.calc;if(+e.target.value>+e.target.max)e.target.value=e.target.max;a.amount=e.target.value;
  const panel=e.target.closest('.sim14');
  panel.querySelector('.sim-result').innerHTML=result(a);
  panel.querySelectorAll('[data-simkey=amount]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.val===+a.amount))

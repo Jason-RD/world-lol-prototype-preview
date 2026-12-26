@@ -94,7 +94,7 @@ function addAll(l){
  if(!l.length||sum.length>20)return fail((byId[l.at(-1)?.id]?.sym||'Pack')+' needs room. A cart holds 20 coins.');
  for(const x of l){
  const c=byId[x.id],y=sum.find(z=>z.id===x.id);
- if(!ok(c)||!Number.isInteger(x.usd)||x.usd<5||!c.chains.includes(y.chain)||y.usd>(W.roomOn(c,y.chain)??c.room))return fail((c?.sym||'This coin')+" can't be bought right now. Nothing was added.")
+ if(!ok(c)||!Number.isInteger(x.usd)||x.usd<5||!c.chains.includes(y.chain)||y.usd>(c.pt?W.maxOf(c):W.roomOn(c,y.chain)??c.room))return fail((c?.sym||'This coin')+" can't be bought right now. Nothing was added.")
  }
  simulate(sum);const back=S.cart,land=S.land;S.land={...land};S.cart=sum.map(({id,usd,chain})=>{S.land[id]=chain;return {id,usd}});
  close();fresh({pack:true,n:l.length,id:l[0].id,usd:l.reduce((z,x)=>z+x.usd,0),back,land});draw(true)
@@ -159,7 +159,8 @@ const routes={BTC:['BTC','iVOL','VOL'],ETH:['BTC, ETH and SOL','iBEAR','BEAR'],H
 const basket=c=>routes[c.lev===6?'BTC':c.lev===2?'ETH':'HYPE'][0];
 const plus=(c,n=S.amt)=>{
  if(!c.sale||S.restricted)return '';
- const u=Math.max(10,n),inBag=S.cart.find(x=>x.id===c.id);
+ const u=Math.min(Math.max(10,n),globalThis.WLVol.remaining(c)),inBag=S.cart.find(x=>x.id===c.id);
+ if(u<10)return inBag?'<a href="#/cart" class="w-add p-plus" aria-label="Review cart">✓</a>':'';
  return `<button class="w-add p-plus ${inBag?'in-bag':''}" aria-label="${c.name} · Add ${usd(u)}" ${go('addUsd',c.id+':'+u)}><span>${ico('plus')}</span>${inBag?'<b>'+usd(inBag.usd)+'</b>':''}</button>`
 };
 const periods={d:['24H',24,'d1'],w:['7D',168,'d7'],m:['30D',720,'d30'],y:['Since Sep 30',Infinity,'since']};
@@ -214,7 +215,9 @@ function ptPage(){
  ${k==='All'?`<details class="view-pt"><summary>View-only tokens (3)</summary>${l.filter(c=>!c.sale).map(c=>token(c)).join('')}</details>`:''}</section>${globalThis.Sim14?.panel()||''}<wl-signals data-page="ptoks"></wl-signals>`
 }
 function ask(action,arg){
- const [id,u]=arg.split(':'),c=byId[id],n=Math.max(10,+(u||S.amt));
+ const [id,u]=arg.split(':'),c=byId[id],n=Math.min(WLVol.remaining(c),Math.max(10,+(u||S.amt)));
+ if(n<10){W.fresh({note:'No room for another $10. Review your cart.'});return true}
+ if(u)arg=id+':'+n;
  if(!c.sale||S.restricted)return true;
  if(S.mode!=='now'&&action!=='pt.buy'){open('separate',{action,arg});return true}
  if(approved(c))return false;
@@ -275,7 +278,7 @@ function region(val){
  P13.apply(false);W.save();draw(true)
 }
 ACT.region=v=>region(+v);
-globalThis.SH={addAll,listConsent,resetConsent,row,box,pack,homePacks,popular,offer,simulate,small,aisle,hedge,bundle,feature,token,tabs,ptPage,ask,approved,subtitle,flag,region};
+globalThis.SH={merged,addAll,listConsent,resetConsent,row,box,pack,homePacks,popular,offer,simulate,small,aisle,hedge,bundle,feature,token,tabs,ptPage,ask,approved,subtitle,flag,region};
 ACT.splitPT=()=>{S.splitDraft=structuredClone({cart:S.cart,land:S.land,mode:S.beforeSplitMode||S.mode,dest:S.dest,pay:S.pay,payPlan:S.payPlan,heldCart:null});
  delete S.beforeSplitMode;S.heldCart=S.cart.filter(x=>byId[x.id].pt);S.cart=S.cart.filter(x=>!byId[x.id].pt);S.payPlan={};draw(true)};
 

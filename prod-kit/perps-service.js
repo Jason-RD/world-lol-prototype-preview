@@ -68,29 +68,23 @@ export function paperAccount({cash=10000,capital=25000}={}){
  }
  return {state,submit,tick,lookup:id=>structuredClone(orders.get(id)),setLimit:n=>{need(Number.isFinite(n)&&n>=0);limit=n},ready:now=>priceValid(tape,now)}
 }
-// Score sub-periods between external cash flows. Each close is before the next deposit or withdrawal.
-export function weeklyBoard(accounts,{start,netRevenueCents,priceMicros,carryMicros=0}){
- need(start===monday(start)&&[netRevenueCents,carryMicros,priceMicros].every(n=>Number.isSafeInteger(n)&&n>=0)&&priceMicros>0);
- const pool=BigInt(netRevenueCents)*500_000_000n/BigInt(priceMicros)+BigInt(carryMicros);
+// Weekly activity. Preserve period and duplicate checks. No awards or price input.
+export function weeklyBoard(accounts,{start}){
+ need(Number.isSafeInteger(start)&&start===monday(start));
  const seen=new Set(),rows=[];
  for(const a of accounts){
   if(a.book!=='live')continue;
   need(/^[\w-]+\/[\w-]+$/.test(a.id)&&!seen.has(a.id),'BAD_ID');seen.add(a.id);
-  let t=start,product=1,avg=0;
+  let t=start,avg=0;
   for(const b of a.periods){
    need(b.start===t&&b.end>t&&b.end<=start+week&&positive(b.open)&&Number.isFinite(b.close)&&b.close>=0);
-   t=b.end;product*=b.close/b.open;avg+=(b.open+b.close)*.5*((b.end-b.start)/week);
+   t=b.end;avg+=(b.open+b.close)*.5*((b.end-b.start)/week);
   }
-  need(Number.isFinite(product)&&Number.isFinite(avg)&&t===start+week,'WEEK_GAP');
+  need(Number.isFinite(avg)&&t===start+week,'WEEK_GAP');
   const trades=new Set(a.fills.filter(x=>x.at>=start&&x.at<t&&x.heldMs>=30000&&x.id).map(x=>x.id)).size;
   if(trades<20||avg<100)continue;
-  need(Number.isSafeInteger(a.feesCents)&&a.feesCents>=0);
-  rows.push({id:a.id,score:product-1,trades,avg,cap:BigInt(a.feesCents)*2500000000n/BigInt(priceMicros)})
+  rows.push({id:a.id,trades})
  }
- let rest=pool;
- const winners=rows.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,10).map(({cap,...a},i)=>{
-  const share=i<3?pool*[30n,20n,12n][i]/100n:pool*38n/700n,award=share<cap?share:cap;
-  rest-=award;return {...a,rank:i+1,awardMicros:award.toString()}
- });
- return {start,end:start+week,rows:winners,poolMicros:pool.toString(),rolloverMicros:rest.toString()}
+ const ranked=rows.sort((a,b)=>b.trades-a.trades||a.id.localeCompare(b.id)).slice(0,10);
+ return {start,end:start+week,rows:ranked.map((a,i)=>({...a,rank:i+1}))}
 }

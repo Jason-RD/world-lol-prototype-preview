@@ -1,0 +1,85 @@
+PASS 19 light {
+  phone: { width: 390, height: 664 },
+  desktop: { width: 1440, height: 900 }
+}
+Verified phone 95
+Verified phone 96
+Verified phone 97
+Pass15 static gate, delta buyers -3 false
+Verified phone 98
+CATALOG phone { known: 549, missing: 183, fail: [] }
+Verified phone 99
+Verified phone 100
+DECODED phone 39
+Verified phone 101
+Verified phone 102
+Verified phone 103
+Verified phone 104
+Verified phone 105
+Verified phone 106
+Verified phone 107
+Verified phone 108
+Verified phone 109
+Verified phone 110
+Verified phone 111
+Verified phone 112
+Verified phone 113
+Verified phone 114
+Verified phone 115
+Verified phone 116
+Verified phone 117
+Verified phone 118
+Verified desktop 95
+Verified desktop 96
+Verified desktop 97
+Pass15 static gate, delta buyers -3 false
+Verified desktop 98
+CATALOG desktop { known: 549, missing: 183, fail: [] }
+Verified desktop 99
+Verified desktop 100
+DECODED desktop 39
+Verified desktop 101
+Verified desktop 102
+Verified desktop 103
+Verified desktop 104
+Verified desktop 105
+Verified desktop 106
+Verified desktop 107
+Verified desktop 108
+Verified desktop 109
+Verified desktop 110
+Verified desktop 111
+Verified desktop 112
+Verified desktop 113
+Verified desktop 114
+Verified desktop 115
+Verified desktop 116
+Verified desktop 117
+Verified desktop 118
+pass  A95   both    Visible first-screen identity for 15 connected personas
+pass  A96   both    Pinned positions including with prior custom order
+pass  A97   both    Distinct matching offers across wallets
+pass  A98   both    Paired simulation vs old positions, report static delta
+pass  A99   both    Catalog top ten fallback and bands across 732
+pass  A100  both    Flow and holder map kept separate
+pass  A101  both    Wallet logos decode at supported sizes
+pass  A102  both    Skip both thin holdings and verify the replacement pack
+pass  A103  both    Pack commit rechecks merged cart size
+pass  A104  both    Leaderboard and prize tiers
+pass  A105  both    Trader profiles deep link
+pass  A106  both    Dollar pressure across crypto and stock markets
+pass  A107  both    View-only stock market
+pass  A108  both    Ticket leverage updates size and liquidation
+pass  A109  both    Cash presets and TP/SL
+pass  A110  both    One-tap long, close and short
+pass  A111  both    Practice fills refresh rank and profile
+pass  A112  both    Halted price blocks fast orders
+pass  A113  both    LOL fair launch and fee rules
+pass  A114  both    Mixed-volume rebate and referral totals
+pass  A115  both    Halving and cross-era allocation
+pass  A116  both    Invalid volume and reset
+pass  A117  both    Pinned policy honors restrictions
+pass  A118  both    Error-free views
+24 of 24 checks passed
+28-E emulated. 28-M physical Safari + Android PENDING.
+exit 0

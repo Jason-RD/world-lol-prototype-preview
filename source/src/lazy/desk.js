@@ -32,6 +32,7 @@ class Desk extends HTMLElement {
         onCapacity:data=>globalThis.WLVol.update(data),
         holdings:()=>({
           btcUsd:Math.max(holdingOf('bitcoin')?.usd||0,globalThis.P13?.active()?P13.plan.profile.btcUsd||0:0),
+          cart:Object.fromEntries(S.cart.map(x=>[W.byId[x.id]?.sym,x.usd])),
           volInCart:S.cart.find(x=>x.id==='pt-vol')?.usd||0,
           ownsVol:!!holdingOf('pt-vol')
         }),

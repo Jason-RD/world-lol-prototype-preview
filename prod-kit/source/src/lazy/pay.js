@@ -99,7 +99,7 @@ Object.assign(ACT, {
 /** everything is signed, or the part that was signed before the shopper declined */
 function finish(me, only) {
   if (me.kind==='buy' && globalThis.WLVol?.exceeded()){
-    A=null;S.over=null;S.live='VOL capacity changed. Check your cart.';draw(true);return;
+    A=null;S.over=null;S.live='Perp Token capacity changed. Check your cart.';draw(true);return;
   }
   A = null; S.over = null; const to = me.make(only); save(); if (to) visit(to); else draw(); }
 // ---- money in and out of the demo wallet

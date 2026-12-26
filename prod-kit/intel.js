@@ -12,13 +12,14 @@ export function pulse(h,period=7){
 }
 export function tokenIntel(t,period=7){
  if(!t)return '<p>Token details unavailable.</p>';
- const h=t.holders||{},list=(h.topHolders||[]).slice(0,20),story=t.story||{},feed=isPerp(t)?[]:(t.xFeed||[]).filter(x=>x?.text&&!lintD55(x.text,'copy').length&&!/[%％]/.test(x.text));
+ const h=t.holders||{},wrapper=({BTC:'WBTC',ETH:'WETH',SOL:'WSOL'})[t.symbol||t.sym],list=(h.topHolders||[]).filter(x=>!x.demo&&!/^demo-/i.test(x.address)&&!/^demo/i.test(x.source||'')&&!/^demo/i.test(x.label||'')).slice(0,20),story=t.story||{},feed=isPerp(t)?[]:(t.xFeed||[]).filter(x=>x?.text&&!lintD55(x.text,'copy').length&&!/[%％]/.test(x.text));
  const rows=list.map(x=>`<li><a href="#/wallet/${key(t.chain)}/${key(x.address)}?from=${key(t.symbol)}">${e(x.label||x.address)}</a> · ${pulse(x,period)} · ${usd(x.valueUsd)}</li>`).join('');
- const top=concentration(h.top10SharePct,t.top10);
- const show=top||list.length||t.holderCount>0;
+ const top=wrapper?null:concentration(h.top10SharePct,t.top10);
+ const count=Number.isSafeInteger(t.holderCount)&&t.holderCount>0&&(!wrapper||t.measured===wrapper)?t.holderCount:0;
+ const show=top||list.length||count;
  const safe=x=>lintD55(x,'story').length?'':e(x);
  const lines=(t.xNarrativeDraft?.whatXIsSaying||[]).filter(x=>!lintD55(x,'summary').length);
- return (show?`<details><summary>Top-Holder Pulse</summary><p>${top?.text||''} ${t.holderCount?e(t.holderCount)+' holders':''}</p><ol>${rows}</ol></details>`:'')+
+ return (show?`<details><summary>Top-Holder Pulse</summary><p>${top?.text||''} ${count?e(count)+(wrapper?' '+wrapper+' holders · Wrapper only':' holders'):''}</p><ol>${rows}</ol></details>`:'')+
  (story.whatItDoes?`<details><summary>Story &amp; key dates</summary><p>${safe(story.whatItDoes)}</p><p>${safe(story.whereItCameFrom)}</p>${(story.dramaAndCatalysts||[]).filter(d=>safe(d.text)).map(d=>`<p>${e(d.date)} · ${safe(d.text)} ${source(d.source,'Source')}</p>`).join('')}</details>`:'')+
  (feed.length?`<details><summary>What X said, ${e(t.asOf||'Dec 25')}</summary>${feed.map(p=>`<article>${source(p.url,p.authorHandle)} · ${e(p.authorFollowers)} followers · ${e(p.createdAtMt)}<p>${e(p.text)}</p>${e(p.likes)} likes · ${e(p.reposts)} reposts</article>`).join('')}<ul>${lines.map(x=>'<li>'+e(x)+'</li>').join('')}</ul></details>`:'')
 }
@@ -38,11 +39,13 @@ export function walletModel(w,{resolve,held=()=>false,dust=1000,limits=()=>({}),
 export function walletPage(w,opts){
  if(!w)return '<p>Wallet not checked yet.</p>';
  const {visible,picks,pack,offer}=walletModel(w,opts);
+ const quote=pack.length?opts.quoteMerged?.(pack):null;
+ const complete=Number.isSafeInteger(quote?.totalCents)&&quote.totalCents>=100*offer.total;
  return `<section><h1>${e(w.address)}</h1><p>${w.source==='demo_simulation'?'Demo':w.source==='real_onchain'?'On-chain snapshot':'Unverified'} · ${e(w.chain)}</p>
  ${['7d','30d'].filter(d=>w.flow?.[d]).map(d=>'<p>'+e(d)+' · '+e(w.flow[d])+'</p>').join('')}
  <h2>Holdings</h2>${visible.map(p=>`<p>${e(p.token)} · ${usd(p.usd)}</p>`).join('')}
  ${w.newPositions7d?.length?'<h2>New this week</h2>':''}${(w.newPositions7d||[]).map(p=>e(p.token||p)).join(' · ')}
  ${w.recentMoves?.length?'<h2>Recent moves</h2>':''}${(w.recentMoves||[]).map(p=>`<p>${e(p.atMt)} · ${e(p.direction)} ${e(p.amount)} ${e(p.token)} ${source(p.explorer,'Transaction')}</p>`).join('')}
  ${picks.map(p=>`<button data-quick="${e(p.id)}">+ ${e(p.sym)}</button>`).join('')}
- ${offer.reason?'<p>'+e(offer.reason)+'</p>':''}${pack.length?`<button data-pack="${e(JSON.stringify(pack))}">Copy their top 3 as a pack · ${usd(offer.total)}</button>`:''}</section>`
+ ${offer.reason?'<p>'+e(offer.reason)+'</p>':''}${complete?`<button data-pack="${e(JSON.stringify(pack))}">Shop 3 of their coins · Cart total $${(quote.totalCents/100).toFixed(2)}</button>`:pack.length?'<p>Waiting for the full cart quote.</p>':''}</section>`
 }

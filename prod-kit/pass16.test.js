@@ -70,16 +70,17 @@ test('Eligibility, UTC Monday, duplicates and boundary',()=>{
  assert.equal(w.weeklyBoard([acct(0),{...acct(1),book:'paper'},x,low],input).rows.length,1);
  assert.throws(()=>w.weeklyBoard([acct(0),acct(0)],input));
 });
-test('Weekly splits, caps, dust and carry',()=>{
- const accounts=Array.from({length:10},(_,i)=>acct(i));const r=w.weeklyBoard(accounts,input);
- assert.deepEqual(r.rows.slice(0,3).map(x=>x.awardMicros),['300000000','200000000','120000000']);
- assert.equal(r.rows[3].awardMicros,r.rows[9].awardMicros);accounts[0].feesCents=100;
- const p=w.weeklyBoard(accounts,input);assert.equal(p.rows[0].awardMicros,'2500000');
- assert.equal(p.rows.reduce((a,x)=>a+BigInt(x.awardMicros),BigInt(p.rolloverMicros)),BigInt(p.poolMicros));
+test('Weekly ranking ignores old awards and orders by eligible trade count',()=>{
+ const accounts=Array.from({length:10},(_,i)=>acct(i));
+ accounts[9].fills.push({id:'21',at:start+700000,heldMs:30000});
+ const r=w.weeklyBoard(accounts,input);
+ assert.deepEqual(r.rows[0],{id:'base/9',trades:21,rank:1});
+ assert.doesNotMatch(JSON.stringify(r),/pool|rollover|score|award/i);
+ assert.deepEqual(w.weeklyBoard(accounts.reverse(),{start}),r)
 });
-test('Time weighting excludes deposit jumps',()=>{
+test('Deposit jumps cannot change activity',()=>{
  const a=acct(0);a.periods=[{start,end:start+1000,open:100,close:100},{start:start+1000,end,open:2000,close:2000}];
- assert.equal(w.weeklyBoard([a],input).rows[0].score,0)
+ assert.deepEqual(w.weeklyBoard([a],input),w.weeklyBoard([acct(0)],input))
 });
 test('Paper HTTP handler, event subscriber and live denial',async()=>{
  let now=0;const s=w.createPaperAPI({clock:()=>now,weekly:()=>input});let seen=0;const off=s.subscribe(()=>seen++);
@@ -103,11 +104,11 @@ for(const mode of ['turtle','fox'])test(mode+' conserves cents, reconciles repla
  assert.equal(a.sellBackCapCents,mode==='fox'?5000:0)
 });
 
-test('Calculator caps BTC-based VOL example without altering cash replay',()=>{
+test('Calculator caps BTC-based VOL example and cash replay',()=>{
  const z={amount:740000,token:{sym:'VOL',lev:6,side:-1,of:[['bitcoin',100]],vaultSize:76437.24},marks:{baselineNavPerShareUsd:1,endNavPerShareUsd:2}};
- assert.equal(w.position({...z,basis:'btc'}).principal,7640);assert.equal(w.position(z).principal,z.amount);z.token.vaultSize=null;assert.equal(w.position({...z,basis:'btc'}),null)
+ assert.equal(w.position({...z,basis:'btc'}).principal,7640);assert.equal(w.position(z).principal,7640);z.token.vaultSize=null;assert.equal(w.position({...z,basis:'btc'}),null)
 })
-test('Weekly HTTP read returns the same eligible addresses, ranks and capped awards as the calculator',async()=>{
+test('Weekly HTTP read returns the same eligible addresses, ranks and trade counts as the calculator',async()=>{
  const accounts=[acct(3),acct(4),{...acct(2),book:'paper'}];
  const api=w.createPaperAPI({weekly:async()=>({...input,accounts})});
  const r=await api.handle(new Request('https://demo.invalid/v1/leaderboard'));
@@ -126,5 +127,5 @@ test('Versioned paper routes only and atomic closed weeks with no eligible winne
   assert.equal((await api.handle(new Request('https://demo.invalid'+p))).status,403)
  }
  const data=await (await api.handle(new Request('https://demo.invalid/v1/leaderboard'))).json();
- assert.equal(data.poolMicros,'1000000000');assert.equal(data.poolMicros,data.rolloverMicros);assert.deepEqual(data.rows,[])
+ assert.equal(data.poolMicros,undefined);assert.equal(data.rolloverMicros,undefined);assert.deepEqual(data.rows,[])
 });

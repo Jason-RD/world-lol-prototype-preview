@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv,json,math,statistics
 dir=Path(__file__).resolve().parent
-p=dir.parent/'checks'/'timing'
+p=dir/'timing'
 table=[];samples=[]
 def metrics(r):
  z=sorted(r)

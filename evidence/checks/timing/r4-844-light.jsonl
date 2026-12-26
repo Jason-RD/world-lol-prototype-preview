@@ -1,16 +1,16 @@
-{"id":"returning","ms":19.6,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":23.2,"offset":0,"pending":0,"hydrated":12,"layoutMs":28.8}
-{"id":"buyer","ms":17.9,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":22.1,"offset":0,"pending":0,"hydrated":12,"layoutMs":29.3}
-{"id":"holder","ms":17,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":20.4,"offset":0,"pending":0,"hydrated":12,"layoutMs":26.1}
-{"id":"trouble","ms":17.2,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":20,"offset":0,"pending":0,"hydrated":12,"layoutMs":25.1}
-{"id":"btc_hodler","ms":14.5,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":18.3,"offset":0,"pending":0,"hydrated":12,"layoutMs":24.7}
-{"id":"eth_maxi","ms":18.1,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":21.7,"offset":0,"pending":0,"hydrated":12,"layoutMs":28.1}
-{"id":"sol_meme_sniper","ms":21.2,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":24.1,"offset":0,"pending":0,"hydrated":12,"layoutMs":28.9}
-{"id":"dry_powder_whale","ms":34.1,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":42.7,"offset":0,"pending":0,"hydrated":12,"layoutMs":60.3}
-{"id":"base_social","ms":24.6,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":27.2,"offset":0,"pending":0,"hydrated":12,"layoutMs":31.8}
-{"id":"bnb_retail","ms":17.2,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":20.9,"offset":0,"pending":0,"hydrated":12,"layoutMs":26.2}
-{"id":"hyperevm_perps","ms":22,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":24.9,"offset":0,"pending":0,"hydrated":12,"layoutMs":30.4}
-{"id":"rwa_allocator","ms":15,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":17.9,"offset":0,"pending":0,"hydrated":12,"layoutMs":23.1}
-{"id":"cycle_whale","ms":14.2,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":17.2,"offset":0,"pending":0,"hydrated":12,"layoutMs":22.3}
-{"id":"ai_gaming","ms":14.9,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":17.8,"offset":0,"pending":0,"hydrated":12,"layoutMs":22.7}
-{"id":"micro_degen","ms":19.9,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":22.7,"offset":0,"pending":0,"hydrated":12,"layoutMs":27.8}
-{"id":"new","ms":13.9,"kept":true,"picks":12,"view":100,"line":"Most swapped in 24 hours","toFrameMs":16.8,"offset":0,"pending":0,"hydrated":12,"layoutMs":22}
+{"id":"returning","ms":18.8,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":19.7,"offset":0,"pending":0,"hydrated":12,"layoutMs":19.7}
+{"id":"buyer","ms":16,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":16.8,"offset":0,"pending":0,"hydrated":12,"layoutMs":16.8}
+{"id":"holder","ms":19.6,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":20.5,"offset":0,"pending":0,"hydrated":12,"layoutMs":20.6}
+{"id":"trouble","ms":17.9,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":18.7,"offset":0,"pending":0,"hydrated":12,"layoutMs":18.8}
+{"id":"btc_hodler","ms":16.2,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":17.2,"offset":0,"pending":0,"hydrated":12,"layoutMs":17.3}
+{"id":"eth_maxi","ms":16.5,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":17.3,"offset":0,"pending":0,"hydrated":12,"layoutMs":17.4}
+{"id":"sol_meme_sniper","ms":22.3,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":23.1,"offset":0,"pending":0,"hydrated":12,"layoutMs":23.1}
+{"id":"dry_powder_whale","ms":19.6,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":20.9,"offset":0,"pending":0,"hydrated":12,"layoutMs":21}
+{"id":"base_social","ms":28.3,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":29.4,"offset":0,"pending":0,"hydrated":12,"layoutMs":29.4}
+{"id":"bnb_retail","ms":17.4,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":18.2,"offset":0,"pending":0,"hydrated":12,"layoutMs":18.2}
+{"id":"hyperevm_perps","ms":20.9,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":21.6,"offset":0,"pending":0,"hydrated":12,"layoutMs":21.6}
+{"id":"rwa_allocator","ms":17.5,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":18.4,"offset":0,"pending":0,"hydrated":12,"layoutMs":18.4}
+{"id":"cycle_whale","ms":16.8,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":17.5,"offset":0,"pending":0,"hydrated":12,"layoutMs":17.6}
+{"id":"ai_gaming","ms":14.5,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":15.3,"offset":0,"pending":0,"hydrated":12,"layoutMs":15.4}
+{"id":"micro_degen","ms":15.8,"kept":true,"picks":12,"view":100,"line":"Popular · not in your wallet yet","toFrameMs":16.6,"offset":0,"pending":0,"hydrated":12,"layoutMs":16.7}
+{"id":"new","ms":15.3,"kept":true,"picks":12,"view":100,"line":"Most swapped in 24 hours","toFrameMs":16.1,"offset":0,"pending":0,"hydrated":12,"layoutMs":16.2}

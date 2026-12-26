@@ -248,6 +248,7 @@ export class Engine {
       held = a.holdings[o.symbol] || 0n;
     const ceiling = o.symbol === 'VOL' ? policy(this.volReport, at).size : micro(v.vaultSizeUsd);
     ensure(ceiling > 0n, 'VAULT_UNAVAILABLE');
+    ensure(amount>=10n*U,'MIN_TOKEN');
     ensure(amount <= tokenCap(ceiling, held), 'VAULT_CAP');
     ensure(amount <= a.cash, 'INSUFFICIENT_CASH');
     const fee = ceil(amount * cfg.trade, U),
@@ -540,36 +541,19 @@ export class Engine {
         name: a.alias,
         position: null,
       })),
-    ].sort(byScore);
+    ].sort((a,b)=>b.trades-a.trades || a.id.localeCompare(b.id));
   }
   roll(t: Tick) {
     for (const k of periods) {
       const period = this.s.periods[k],
         next = startOf(t.at, k);
       if (next <= period.start) continue;
-      const { winners, carry } = settlement(this.rows(k, t), period.budget, (usd) => usd * 100n);
-      for (const w of winners) {
-        const a = this.s.users[w.id];
-        if (a) {
-          a.prizes += w.prize;
-          a.lol += w.prize;
-          a.awards.unshift({ period: k, at: t.at, prize: dec(w.prize) });
-        }
-        this.log(
-          t.at,
-          'award ' + k,
-          [
-            [w.id, w.prize],
-            ['paper:prizes', -w.prize],
-          ],
-          'LOL',
-        );
-      }
+      // Period rollover clears activity counters only. No contest credits.
       for (const a of Object.values(this.s.users)) {
         a.stats[k] = stats(t.at, balance(a, t), k);
         if (k === 'daily') a.dailyBlocked = false;
       }
-      this.s.periods[k] = { start: next, budget: budgets[k] + carry };
+      this.s.periods[k] = { start: next, budget: 0n };
       this.s.ranking[k] = { current: [], previous: [], bucket: 0 };
       this.dirty = true;
     }
@@ -599,15 +583,15 @@ export class Engine {
             delta: prev < 0 ? 0 : prev - i,
             mine: r.id === id,
             trades: r.trades,
-            eligible: qualify(r),
+            eligible: false,
             position: r.position,
           };
         })
         .filter((r) => r.rank <= 20 || r.mine);
       return {
         start,
-        pool: dec(budget),
-        tiers: [0, 1, 2, 3].map((i) => dec(tier(i, budget))),
+        pool: 0,
+        tiers: [] as number[],
         rows: list,
       };
     });
@@ -644,7 +628,7 @@ export class Engine {
         fees: dec(a.fees),
         lol: dec(a.lol),
         bonus: dec(a.bonus),
-        prizes: dec(a.prizes),
+        prizes: 0,
         code: a.code,
         settings: a.settings,
         position:
@@ -673,7 +657,7 @@ export class Engine {
         shares: Object.fromEntries(Object.entries(a.shares).map(([k, v]) => [k, dec(v)])),
         holdings: Object.fromEntries(Object.entries(a.holdings).map(([k, v]) => [k, dec(v)])),
         fills: a.fills.slice(0, 25),
-        awards: a.awards.slice(0, 10),
+        awards: [],
       },
       boards,
     };

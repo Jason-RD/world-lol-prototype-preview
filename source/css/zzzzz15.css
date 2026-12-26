@@ -71,7 +71,9 @@
 .wl .ip-post>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .wl .ip-pack small,.wl .ip-pack b{display:block}.wl .ip-pack small{margin-top:8px}
 .wl .ip-wallet summary,.more16 summary{cursor:pointer;font-weight:650;padding:12px 0}
-.wl .ip-wallet .ip-related img{max-width:32px;max-height:32px}
+.wl .ip-wallet .ip-related .w-coin--32{flex:0 0 32px}
+.wl .ip-wallet .ip-related .w-coin__s{max-width:none;max-height:none}
+.ip-wallet :is(h1,h2){font-family:var(--font-display);font-weight:800}
 .wl button[data-act="co.sign"]:not([disabled]),.wl button[data-act="co.sign"]:not([disabled]):active{background:var(--cbd1033)!important;color:white!important;opacity:1}
 .wl .ip-pair:empty,.wl .ip-stack:empty{display:none}
 @media(max-width:719px){

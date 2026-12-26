@@ -170,7 +170,7 @@ function coinPage(id) {
  <div class="bar note"><span>Circles grow with balance. Small balances have a minimum size. Select a line to check the transfer.</span><span>Retrieved ${date(t.at)}</span></div>
  ${t.refreshFailed ? '<p>Last refresh failed. Showing the previous snapshot.</p>' : ''}
  ${t.top10 == null ? '<p>Supply was unavailable for this mint, so concentration is omitted.</p>' : ''}
- ${see ? `<a class="promo bar" href="${route(wallet.chain, wallet.address, id)}"><span>${logo(id)} <b>Explore a wallet holding ${t.measured} and ${wallet.positions.length - 1} other sampled assets</b></span> <b>Copy their top 3 →</b></a>` : ''}
+ ${see ? `<a class="promo bar" href="${route(wallet.chain, wallet.address, id)}"><span>${logo(id)} <b>Explore a wallet holding ${t.measured} and ${wallet.positions.length - 1} other sampled assets</b></span> <b>Shop 3 of their coins →</b></a>` : ''}
  <section class="grid low"><article class="card evidence"><h2>Transfer evidence</h2><p>${direct} between ranked holders · ${outside} shared sender${outside === 1 ? '' : 's'}. Arrows show sampled transfers. Dashed arrows share an outside sender, which may be an exchange.</p>
  ${t.edges.map((e, i) => `<button class="line" data-edge="${i}"><span class="grow"><strong>${esc(who(e.from))} → ${esc(who(e.to))}</strong><small>${kind(e)} · ${short(e.proof.hash)}</small></span>View ↗</button>`).join('') || '<p>No verified transfer in this sample.</p>'}</article>
  <article class="card sources"><h2>Source details</h2><p>${network(t.chain)} · ${t.measured}</p><code>${t.contract}</code>
@@ -195,7 +195,7 @@ function boards(c, id) {
   if (id && !focus) return missing();
   const rows = leaderRows(db, c, id);
   main.innerHTML = `<div class="title"><div class="eyebrow">Wallet discovery</div><h1>Whale boards</h1><p>Largest observed share per address on each network. We exclude identified services, contracts and burn addresses. Unclassified addresses may still be services.</p></div>
- ${c === 'ethereum' && !id && sample && token('aave') ? '<a class="promo bar" href="' + route(c, sample.address, 'aave') + '"><span>' + logo('aave') + '<b>Explore a wallet holding AAVE</b></span><b>Copy their top 3 →</b></a>' : ''}
+ ${c === 'ethereum' && !id && sample && token('aave') ? '<a class="promo bar" href="' + route(c, sample.address, 'aave') + '"><span>' + logo('aave') + '<b>Explore a wallet holding AAVE</b></span><b>Shop 3 of their coins →</b></a>' : ''}
  <div class="tabs">${Object.keys(chains)
    .map((k) => `<a href="#/whales/${k}" class="${k === c ? 'on' : ''}">${network(k)}</a>`)
    .join('')}</div>
@@ -231,7 +231,7 @@ function wallet(c, a, id) {
  <div class="identity title">${logo(h.id, 54)}<div><h1>${esc(user.name)}</h1><small>${network(c)} · ${short(a)} · ${ext(explorer, 'Explorer')}</small></div></div>
  <section class="grid wallet"><article class="card positions"><div class="featured"><div class="eyebrow">${h.symbol} balance</div><h2>${unit(h.balance)} ${h.symbol}</h2>
  <p>${h.rank ? 'Rank ' + h.rank + ' · ' : ''}${h.share != null ? esc(pct(h.share)) + ' of supply · ' : ''}${date(h.at)}</p>
- ${pack(db, user, budget).lines.length ? '<button class="jump link" id="jump">Copy their top 3 ↓</button>' : ''}<details><summary>View full balance and address</summary><p>${h.balance} ${h.symbol}</p><code>${user.address}</code>${ext(h.url, h.source)} ${r?.labelUrl ? ext(r.labelUrl, 'Label source') : ''}
+ ${pack(db, user, budget).lines.length ? '<button class="jump link" id="jump">Shop 3 of their coins ↓</button>' : ''}<details><summary>View full balance and address</summary><p>${h.balance} ${h.symbol}</p><code>${user.address}</code>${ext(h.url, h.source)} ${r?.labelUrl ? ext(r.labelUrl, 'Label source') : ''}
  ${r?.tokenAccounts?.map((k) => `<p>${ext('https://solscan.io/account/' + k, 'Token account ' + short(k))}</p>`).join('') || ''}</details></div>
  <h2>Observed holdings</h2><p>Only observed assets are shown. An unclassified address may belong to a service.</p>
  ${user.positions
@@ -246,7 +246,7 @@ function wallet(c, a, id) {
 function drawPack() {
   const x = pack(db, user, budget);
   $('#pack').innerHTML = x.lines.length
-    ? `<article class="card offer"><div class="eyebrow">Demo pack</div><h2>Copy their top 3</h2><p>Three eligible holdings, weighted by sampled values. ${user.block ? 'Nine token contracts checked at block ' + user.block + ' using store prices from ' + db.poolDate.slice(0, 10) : 'Portfolio snapshot ' + user.at.slice(0, 10)}. $5 minimum per coin.</p>
+    ? `<article class="card offer"><div class="eyebrow">Demo pack</div><h2>Shop 3 of their coins</h2><p>Three eligible holdings, weighted by sampled values. ${user.block ? 'Nine token contracts checked at block ' + user.block + ' using store prices from ' + db.poolDate.slice(0, 10) : 'Portfolio snapshot ' + user.at.slice(0, 10)}. $5 minimum per coin.</p>
  <div class="budgets">${[25, 50, 100].map((b) => `<button data-budget="${b}" class="${budget === b ? 'on' : ''}">$${b}</button>`).join('')}</div>
  ${x.lines.map((l) => `<div class="line">${logo(l.id)}<span class="grow"><strong>${esc(l.name)} · ${l.symbol}</strong><small>${network(l.chain)} · $${fmt(Math.floor(l.depth))} pool</small></span><b>$${l.usd}</b></div>`).join('')}
  <button class="primary" id="add">Add 3 to demo cart · $${budget}</button>

@@ -1,4 +1,4 @@
-# Pass 18 session ownership
+# Pass 19 session ownership
 
 **Store** owns the Demo shopper's wallet, cross-chain bill, LOL preview, order history and cart. **BTC trading desk** owns isolated paper collateral, orders, positions, funding, simulated fills and paper rewards. The desk's copy drawer edits a pending ticket and requires a distinct confirmation. The six token pages can route an item into the store cart. This passes item and amount, never a credit to spend twice. **Markets** retains the earlier local practice experiences described below. A reset in one does not reset the other.
 
@@ -14,7 +14,7 @@ The supplied GodCandle V1 rules for a house book differ from the existing Hyperl
 |---|---|---|
 | #/perps/BTC | Long, short, limit, TP/SL, partial close, flip, leverage, fee estimate and stale replay guard | Signed builder terms and fresh Hyperliquid venue adapter |
 | #/perps?tab=quick | Isolated UP, DOWN, FLAT with the V1 fee and capacity basis. First accepted observation at least 300 ms later. Same-direction duplicates are blocked. | Independent mid and mark, heartbeat, signed capacity snapshots, persistent journal and risk operator |
-| #/perps?tab=leaders | Weekly distribution preview computed from three simulated eligible records. Separate session fills re-rank by volume, unprized. Profiles open wallet routes. Whale panels use snapshot dollars. | Seven days of reconciled marked equity, public identity permission and an approved contest |
+| #/perps?tab=leaders | Weekly completed-trade count from three simulated accounts. Separate session fills re-rank by volume, unprized. Profiles open wallet routes. Whale panels use snapshot dollars. | Seven days of reconciled marked equity, public identity permission and an approved contest |
 | #/lol | Locked Solana SPL rebate mechanics. Displays only simulations. | Verified fee events and program authority. No GOD contract, GOD discount tiers, token-price-based mint or real prize action is wired. |
 
 The prototype uses D25 and D49 as the authority for LOL. The legacy GOD supply, ERC-20 mint, treasury model and pool-price cap are incompatible with the Solana product. V1 section 4.2 disallows minting for paper trades. The instant pop shows a **hypothetical** opening or closing fee rebate. No journal entry credits LOL on this book, including after 30 seconds. L17 must approve an eligibility and supply policy before any live implementation. V1's audit, sign-off and risk gates stay open.
@@ -53,11 +53,11 @@ stop()
 
 Price is paused at observation age 3 s, on invalid funding, or when mid and mark diverge by more than 0.5%. The helper assumes a continuous feed. On lost hours, stop the service and use audited historical marks to reconcile missing charges before resuming. No trade-fee discount applies. Notional equals leverage times balance divided by one plus 0.001 times leverage, capped at 5% of three times house capital. Base fixture capital is $25,000. Entry and ordinary exit each cost 0.1%. Insurance receives 10% of ordinary fees. Hourly holding charges use the higher of 0.002% and paying-side funding. Stops settle on the next eligible tick. The maintenance threshold is 2.5%, and the liquidation charge of 1% replaces the exit fee, capped by remaining equity. Host must reserve gross and net exposure atomically across accounts and persist the entire ordered stream. Floating-point paper arithmetic is unsuitable for settlement. No custody or withdrawals exist here.
 
-## R31 weekly leaderboard
+## R31 weekly activity
 
-Use ISO weeks starting Monday at 00:00 UTC. Pass start in milliseconds, integer netRevenueCents, observed priceMicros and carryMicros in integer LOL base units. Accounts must contain a unique chain/address id, live classification, feesCents, fills with unique round-trip id, at and heldMs, and contiguous marked equity periods {start,end,open,close}. The sample generator creates fictitious live-eligible inputs solely to exercise this function. Never mix these with authenticated accounts.
+Use weeks starting Monday at 00:00 UTC. The host supplies complete non-overlapping periods and distinct fill IDs. The activity API keeps the existing eligibility checks of at least $100 average equity over the whole week and 20 distinct completed trades held at least 30 seconds. It excludes practice records from an actual account query. Sort by completed trade count, then by account ID. The response contains start, end and up to ten rows with id, trades and rank. The service neither calculates nor issues an award. Drop any cached pre-19 leaderboard DTOs before displaying this endpoint.
 
-Score equals the product of close/open over subperiods minus one. Split at deposits and withdrawals. Integrate the mean of opening and closing equity for each interval weighted by its duration. Production sampling needs marks at each flow and frequent equity samples between flows. Require $100 average equity and 20 distinct trades held at least 30 seconds. Equal scores use the account ID as deterministic tie-break. Budget 5% of week net revenue from operations, with no prize issuance. Split the purchased pool 30/20/12, then 38 divided equally over ranks 4–10. Floor to integer micro-LOL. Cap each at one quarter of weekly trading fees converted on the same basis. Return all unused and rounded units as rollover. Never present these demo numbers as an entitlement.
+The storefront separately labels the weekly sample and the current Demo session by filled volume. The integrated desk shows its own practice activity. Fee rebates on individual simulated trades are distinct from rankings.
 
 ## R32 route gateway
 
@@ -84,12 +84,9 @@ Mount only at /v1. The leaderboard provider returns one atomic snapshot includin
 const service = createPaperAPI({
   weekly: async () => ({
     start: Date.UTC(2026, 11, 14),
-    netRevenueCents: 200000,
-    priceMicros: 100000,
-    carryMicros: 0,
     accounts: [] // Replace with the approved, complete host observation.
   })
 })
 const result = await service.handle(new Request('https://demo.invalid/v1/leaderboard'))
-// Sample empty week. 200 with rows [], poolMicros and rolloverMicros both "1000000000".
+// Sample empty week. 200 with start, end and rows [].
 ~~~

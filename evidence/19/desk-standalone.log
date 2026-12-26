@@ -1,0 +1,71 @@
+[WebServer] (node:976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 25 tests using 1 worker
+
+(node:984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/acceptance.spec.ts:44:7 › 390×664 light › Ticket, brand, chart and order book (681ms)
+  ✓   2 tests/acceptance.spec.ts:64:7 › 390×664 light › All six snapshot charts, risk line and Buy Box in the viewport (871ms)
+  ✓   3 tests/acceptance.spec.ts:87:7 › 390×664 light › Three periods, ranking rules, inspect and copy without submission (524ms)
+  ✓   4 tests/acceptance.spec.ts:44:7 › 390×664 dark › Ticket, brand, chart and order book (512ms)
+  ✓   5 tests/acceptance.spec.ts:64:7 › 390×664 dark › All six snapshot charts, risk line and Buy Box in the viewport (887ms)
+  ✓   6 tests/acceptance.spec.ts:87:7 › 390×664 dark › Three periods, ranking rules, inspect and copy without submission (625ms)
+  ✓   7 tests/acceptance.spec.ts:44:7 › 393×852 light › Ticket, brand, chart and order book (529ms)
+  ✓   8 tests/acceptance.spec.ts:64:7 › 393×852 light › All six snapshot charts, risk line and Buy Box in the viewport (730ms)
+  ✘   9 tests/acceptance.spec.ts:87:7 › 393×852 light › Three periods, ranking rules, inspect and copy without submission (584ms)
+(node:1141) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 tests/acceptance.spec.ts:87:7 › 393×852 light › Three periods, ranking rules, inspect and copy without submission (retry #1) (640ms)
+  ✓  11 tests/acceptance.spec.ts:44:7 › 393×852 dark › Ticket, brand, chart and order book (491ms)
+  ✓  12 tests/acceptance.spec.ts:64:7 › 393×852 dark › All six snapshot charts, risk line and Buy Box in the viewport (765ms)
+  ✓  13 tests/acceptance.spec.ts:87:7 › 393×852 dark › Three periods, ranking rules, inspect and copy without submission (507ms)
+  ✓  14 tests/acceptance.spec.ts:44:7 › 1440×900 light › Ticket, brand, chart and order book (545ms)
+  ✓  15 tests/acceptance.spec.ts:64:7 › 1440×900 light › All six snapshot charts, risk line and Buy Box in the viewport (1.0s)
+  ✓  16 tests/acceptance.spec.ts:87:7 › 1440×900 light › Three periods, ranking rules, inspect and copy without submission (844ms)
+  ✓  17 tests/acceptance.spec.ts:44:7 › 1440×900 dark › Ticket, brand, chart and order book (523ms)
+  ✓  18 tests/acceptance.spec.ts:64:7 › 1440×900 dark › All six snapshot charts, risk line and Buy Box in the viewport (830ms)
+  ✓  19 tests/acceptance.spec.ts:87:7 › 1440×900 dark › Three periods, ranking rules, inspect and copy without submission (708ms)
+  ✓  20 tests/acceptance.spec.ts:110:1 › Market long, immediate rebate, close and ledger history (3.1s)
+  ✓  21 tests/acceptance.spec.ts:128:1 › Resting limit, reload and cancel (647ms)
+  ✓  22 tests/acceptance.spec.ts:139:1 › Wallet settings, threshold, cap, token shares and recovery (1.0s)
+  ✓  23 tests/acceptance.spec.ts:161:1 › Settings, shortcut, search, alternate chart, indicators, rewards, theme (2.1s)
+  ✓  24 tests/acceptance.spec.ts:193:1 › Advanced order guards, presets and cross short flip (3.3s)
+  ✓  25 tests/acceptance.spec.ts:211:1 › React mount uses same snapshot, token UI and theme (273ms)
+  ✓  26 tests/acceptance.spec.ts:221:1 › Mobile reward pop clears on navigation and stays clear of the Buy Box (2.2s)
+
+
+  1) tests/acceptance.spec.ts:87:7 › 393×852 light › Three periods, ranking rules, inspect and copy without submission 
+
+    Error: locator.click: Target crashed 
+    Call log:
+      - waiting for getByRole('button', { name: 'Copy trade to ticket', exact: true })
+        - locator resolved to <button class="cta">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+      12 | const btn = (p: Page, name: string | RegExp) =>
+      13 |   p.getByRole('button', { name, exact: typeof name === 'string' });
+    > 14 | const click = async (p: Page, name: string | RegExp) => btn(p, name).click();
+         |                                                                      ^
+      15 | const errors = new WeakMap<Page, string[]>();
+      16 | test.beforeEach(async ({ page }) => {
+      17 |   errors.set(page, []);
+        at click (/workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/acceptance.spec.ts:14:70)
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/acceptance.spec.ts:103:15
+
+    Error Context: test-results/acceptance-393×852-light-T-948ca-and-copy-without-submission/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/acceptance-393×852-light-T-948ca-and-copy-without-submission/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/acceptance-393×852-light-T-948ca-and-copy-without-submission/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 flaky
+    tests/acceptance.spec.ts:87:7 › 393×852 light › Three periods, ranking rules, inspect and copy without submission 
+  24 passed (27.0s)
+exit 0

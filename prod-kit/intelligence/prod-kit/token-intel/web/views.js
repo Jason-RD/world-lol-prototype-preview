@@ -118,7 +118,7 @@ function shop(w, s) {
   return `<div class="shop"><div class="between"><h3>Shop this wallet</h3><div class="switch">${[25, 50, 100].map((n) => pill('budget', n, '$' + n, n === s.budget)).join('')}</div></div>
  <div class="picks">${p.lines.map((l) => `<div>${logo(l.id, l.sym)}<span>${e(l.sym)} <b>$${l.usd}</b></span></div>`).join('')}</div>
  <div class="cost" data-quote>${money(p.totalCents)} total · ${p.signatures} signature${p.signatures === 1 ? '' : 's'}${s.preview ? ' · est.' : ''}</div>
- ${button('pack', inCart ? 'Already in your cart' : 'Copy their top 3 as a pack', 'primary full', inCart ? 'disabled' : '')}
+ ${button('pack', inCart ? 'Already in your cart' : 'Shop 3 of their coins', 'primary full', inCart ? 'disabled' : '')}
  ${inCart && matching.length < 3 ? '<small>' + e(matching.map((l) => l.sym).join(', ')) + ' already added. Use + for the other holdings.</small>' : ''}
  <details class="notes"><summary>How this pack was built</summary>
  <p>The three largest eligible holdings are weighted by value. We skip pools under $100,000, restricted assets and orders without enough room. Each leg starts at $5.</p>

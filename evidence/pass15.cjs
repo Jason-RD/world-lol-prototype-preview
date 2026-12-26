@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8'),snap=JSON.parse(read('source/gen/ptok-nav.json'));
- const b=await launch(),names=['Visible first-screen identity for 15 connected personas','Pinned positions including with prior custom order','Distinct matching offers across wallets','Paired simulation vs old positions, report static delta','Catalog top ten fallback and bands across 732','Flow and holder map kept separate','Wallet logos decode at supported sizes','Skip both thin holdings and verify the replacement pack','Pack commit rechecks merged cart size','Leaderboard and prize tiers','Trader profiles deep link','Dollar pressure across crypto and stock markets','View-only stock market','Ticket leverage updates size and liquidation','Cash presets and TP/SL','One-tap long, close and short','Practice fills refresh rank and profile','Halted price blocks fast orders','LOL fair launch and fee rules','Mixed-volume rebate and referral totals','Halving and cross-era allocation','Invalid volume and reset','Pinned policy honors restrictions','Error-free views'];
+ let b;const names=['Visible first-screen identity for 15 connected personas','Pinned positions including with prior custom order','Distinct matching offers across wallets','Paired simulation vs old positions, report static delta','Catalog top ten fallback and bands across 732','Flow and holder map kept separate','Wallet logos decode at supported sizes','Skip both thin holdings and verify the replacement pack','Pack commit rechecks merged cart size','Leaderboard and prize tiers','Trader profiles deep link','Dollar pressure across crypto and stock markets','View-only stock market','Ticket leverage updates size and liquidation','Cash presets and TP/SL','One-tap long, close and short','Practice fills refresh rank and profile','Halted price blocks fast orders','LOL fair launch and fee rules','Mixed-volume rebate and referral totals','Halving and cross-era allocation','Invalid volume and reset','Pinned policy honors restrictions','Error-free views'];
  const bad=names.map(()=>[]);
  async function device(size){
  const vp=SIZES[size],phone=size==='phone',p=await b.newPage({viewport:vp,colorScheme:theme,isMobile:phone,hasTouch:phone,reducedMotion:'reduce',timezoneId:'America/Denver'});
@@ -53,6 +53,9 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
    for(const c of W.coins){
     d.innerHTML=Intel.panels(c.id);
     const v=d.querySelector('[data-top10]'),x=({ethena:58.45,'ondo-finance':68.9})[c.id]??c.top10;
+    const obs=HolderMaps.records[c.id];
+    if(obs?.wrapped){if(Number.isFinite(x))known++;else missing++;
+     if(v||!d.querySelector('.a-read')?.textContent.includes(obs.measured)||/concentrated/i.test(d.querySelector('[data-ip=people]').textContent))fail.push(c.id);continue}
     if(!Number.isFinite(x)){missing++;if(v)fail.push(c.id);continue}
     known++;
     if(!v||+v.dataset.top10!==x||!v.textContent.includes(x.toFixed(2)+'%')||!v.textContent.includes(x<30?'Spread out':x<50?'Somewhat concentrated':'Concentrated'))fail.push([c.id,x,v?.dataset.top10])
@@ -64,7 +67,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  await test(100,async()=>{
   await open('coin/bitcoin');
   if(phone)await click('[data-ip=people] button');
-  await focus('.share15');assert.match(await L('#panel-people').innerText(),/Top 10 · [0-9.]+%/);await shot('102-pulse')
+  await focus('.a-read');assert.match(await L('#panel-people').innerText(),/WBTC holders.*Ethereum/);assert.doesNotMatch(await L('#panel-people').innerText(),/Concentrated/i);await shot('102-pulse')
  });
  const multi=await E(()=>Intel.packet.wallets.find(w=>w.walletId==='multi-token-rotator').route.slice(2));
  await test(101,async()=>{
@@ -78,7 +81,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   assert(count>0);console.log('DECODED',size,count)
  });
  await open(multi);
- await test(102,async()=>{await focus('.ip-pack');await shot('103-room');assert.match(await L('.ip-wallet').innerText(),/LIT .*ENA .*SHIB/);assert.match(await L('.ip-pack').innerText(),/\$100/)});
+ await test(102,async()=>{await focus('.ip-pack');await shot('103-room');assert.match(await L('.ip-wallet').innerText(),/LIT .*ENA .*SHIB/);assert.match(await L('.ip-pack').innerText(),/Shop 3 of their coins[\s\S]*Cart total \$[0-9,.]+/)});
  await test(103,async()=>{
   await E(()=>{const id=Intel.resolve(Intel.walletData(W.S.route).positions[2]).id;W.S.land={...W.S.land,[id]:'ethereum'};W.S.cart=[{id,usd:W.roomOn(W.byId[id],'ethereum')}]});
   await click('.ip-pack button');assert.equal(await E(()=>W.S.cart.length),1);
@@ -86,7 +89,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   await E(()=>W.S.cart=[])
  });
  await open('perps');
- await test(104,async()=>{await click('.hub15 a:first-of-type');await L('.rank15').waitFor();assert.equal(await all('.prizes15 b').count(),3);assert.match(await L('.rank15').innerText(),/No payout/);await shot('104-board')});
+ await test(104,async()=>{await click('.hub15 a[href*=leaders]');await L('.rank15').waitFor();assert.equal(await all('.prizes15 b').count(),0);assert.match(await L('.rank15').innerText(),/Ranked by filled dollar volume/);assert.doesNotMatch(await L('.rank15').innerText(),/prize|award|LOL/i);await shot('104-board')});
  await test(105,async()=>{for(let i=0;i<3;i++){const link='.rank15 li:nth-child('+(i+1)+') a';await click(link);await L('.ip-profile-head').waitFor();assert.match(await L('.ip-profile-head').innerText(),/Demo data/);await open('perps?tab=leaders')}});
  await test(106,async()=>{
   for(const [ix,kind] of [[1,'crypto'],[2,'stock']]){
@@ -130,6 +133,6 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  await test(118,async()=>{assert.deepEqual(errs,[])});
  await p.close()
  }
- try{await Promise.all(['desktop','phone'].map(device))}finally{await b.close()}
+ for(const size of ['phone','desktop']){b=await launch();try{await device(size)}finally{await b.close()}}
  names.forEach((name,i)=>check('A'+(95+i),'both',name,bad[i]))
 };

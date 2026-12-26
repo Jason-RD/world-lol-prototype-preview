@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8'),snap=JSON.parse(read('source/gen/ptok-nav.json'));
- const b=await launch(),names=['Three guest quick amounts','Manual hourly Popular changes','Two 1h wallet displays','BTC hedge headline','Isolated click-through-layout timing and shelf identity','Formula lazy activation','All aisles and all four window programs','Observed data changes order','Personalization changes discovery','Reorder and reload','Move handle and reset','Dynamic row quick add','Category chart sync','Pro hub links and six products','All six historical window calculations','Partial BTC size and signed basket exposure','Cash input error and recovery','20 Perp Token rows and historical controls','Detail pages show the matching simulator','Restricted mode suppresses leverage tools','No page errors or overflow'];
+ let b;const names=['Three guest quick amounts','Manual hourly Popular changes','Two 1h wallet displays','BTC hedge headline','Isolated click-through-layout timing and shelf identity','Formula lazy activation','All aisles and all four window programs','Observed data changes order','Personalization changes discovery','Reorder and reload','Move handle and reset','Dynamic row quick add','Category chart sync','Pro hub links and six products','All six historical window calculations','Partial BTC size and signed basket exposure','Cash input error and recovery','20 Perp Token rows and historical controls','Detail pages show the matching simulator','Restricted mode suppresses leverage tools','No page errors or overflow'];
  const bad=names.map(()=>[]);
  async function device(size){
  const vp=SIZES[size],phone=size==='phone',p=await b.newPage({viewport:vp,colorScheme:theme,isMobile:phone,hasTouch:phone,reducedMotion:'reduce',timezoneId:'America/Denver'});
@@ -48,6 +48,6 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  await test(94,async()=>{assert.deepEqual(errs,[])});
  await p.close()
  }
- try{await Promise.all(['desktop','phone'].map(device))}finally{await b.close()}
+ for(const size of ['phone','desktop']){b=await launch();try{await device(size)}finally{await b.close()}}
  names.forEach((name,i)=>check('A'+(74+i),'both',name,bad[i]))
 };

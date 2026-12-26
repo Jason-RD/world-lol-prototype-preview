@@ -1,4 +1,8 @@
-# Cross Communicator · Pass 18
+# Cross Communicator · Pass 19
+
+Use the compiled `store/` and `source/` here together. The root project is the review copy. See `SERVICE.md` for the revised weekly activity contract. The standalone `walletPage` helper expects `quoteMerged(lines)` returning the complete current `{totalCents}`. It withholds the add action without a complete quote. For BTC, ETH and SOL, only a named matching `measured` wrapper can supply a displayed wrapper count. Production imports must preserve observation scope. The integrated frontend already handles both cases.
+
+
 
 Start with Node 24.12+ and `node start-demo.mjs` in **this directory**. It serves the compiled Demo storefront and practice desk. No browser keys or real wallet needed. Keep feed mode on Demo. The application, test sources and build inputs are bundled. Install dependencies in a disposable copy.
 
@@ -13,7 +17,7 @@ Start with Node 24.12+ and `node start-demo.mjs` in **this directory**. It serve
 
 Use a matching Playwright Chromium installation. For a custom binary set CHROMIUM_PATH and CHROME_BIN. The desk bundles must be refreshed after changes to the perps package. Rebuild the guest entry after changes to the storefront. The checked-in guest document corresponds to this package's default empty session. Never cache a personalized HTML response publicly.
 
-The integration guide and the following Pass 17 reference cover the other host adapters. Use the Pass 18 gate above for the newly integrated code. Do not carry an earlier test result into a deployment.
+The integration guide and the following Pass 17 reference cover the other host adapters. Use the Pass 19 gate above for the newly integrated code. Do not carry an earlier test result into a deployment.
 
 # Cross Communicator · Pass 17
 
@@ -140,4 +144,4 @@ Use source/tools/index16.mjs only to reproduce this dated packet. In production 
 
 ## Paper service and routing
 
-See [paper and routing API](SERVICE.md) for examples. Use the separate weeklyBoard and weeklyPanel for prizes. rankPanel displays session activity only. Never supply prize tiers to the paper list. Run node --test in this directory and rebuild the bundled example with npm install and npm run build from source/. No library is required at browser runtime.
+See [paper and routing API](SERVICE.md) for examples. Use weeklyBoard and weeklyPanel for completed trade counts. rankPanel displays session activity only. Never supply prize tiers to the paper list. Run node --test in this directory and rebuild the bundled example with npm install and npm run build from source/. No library is required at browser runtime.

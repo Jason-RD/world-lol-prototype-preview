@@ -239,7 +239,7 @@ test('Eligibility, deterministic ranking, fee cap and rollover', () => {
   assert.equal(result.winners[1].prize, 200n * U);
   assert.equal(result.carry + result.winners.reduce((s, r) => s + r.prize, 0n), 1000n * U);
 });
-test('Award rollover is idempotent at a boundary', () => {
+test('Period rollover does not issue any prize', () => {
   const { engine, a } = setup();
   const s = a.stats.daily;
   s.trades = 25;
@@ -247,8 +247,8 @@ test('Award rollover is idempotent at a boundary', () => {
   s.base = 5000n * U;
   engine.step(tick(DAY));
   engine.step(tick(DAY + 1000));
-  assert.equal(a.awards.length, 1);
-  assert(a.prizes > 0n);
+  assert.equal(a.awards.length, 0);
+  assert.equal(a.prizes,0n);
 });
 test('10,000 double-entry postings replay exactly', () => {
   const rows = Array.from({ length: 10000 }, (_, i) => {
@@ -408,6 +408,7 @@ test('A resting sell fills only at the first eligible midpoint', () => {
 test('Rank delta measures movement against the prior interval', () => {
   const { engine } = setup();
   engine.frame('one', tick(), at);
+  engine.account('one').stats.weekly.trades=100;
   const f = engine.frame('one', tick(18000), at + 18000);
   assert(f.boards.weekly.rows.some((r) => r.delta !== 0));
 });
@@ -429,14 +430,29 @@ test('VOL keeps the absolute ceiling even if the vault grows', () => {
 });
 test('Small prior purchases cannot unlock rounding slack',()=>{
   const {engine}=setup();
-  const o={book:'paper',clientOrderId:'cap_small_fill',symbol:'VOL',amount:1.01};
+  const o={book:'paper',clientOrderId:'cap_small_fill',symbol:'VOL',amount:10.01};
+  assert.throws(()=>engine.buy('one',{...o,amount:1.01},at),/MIN_TOKEN/);
   engine.buy('one',o,at);
-  const next={...o,clientOrderId:'cap_next_fill',amount:7639};
+  const next={...o,clientOrderId:'cap_next_fill',amount:7630};
   assert.throws(()=>engine.buy('one',next,at+1001),/VAULT_CAP/);
-  engine.buy('one',{...next,amount:7638.99},at+1001);
+  engine.buy('one',{...next,amount:7629.99},at+1001);
   assert.equal(engine.account('one').holdings.VOL,micro(7640));
 });
 test('A residual below the storefront minimum is not suggested',()=>{
   assert.equal(suggestion(micro(1500000),micro(76437.24),micro(7630.01)),0n);
   assert.equal(suggestion(micro(1500000),micro(76437.24),micro(7630)),micro(10));
 });
+
+// A client-side maximum alone is insufficient. Reject one cent too much,
+// accept the exact boundary and prevent a second order using the same room.
+for (const [symbol,limit] of Object.entries({VOL:7640,iVOL:2880,BULL:3870,iBULL:5300,BEAR:2210,iBEAR:2510})) {
+  test(symbol+' execution enforces the boundary across purchases',()=>{
+    const {engine,a}=setup();
+    const order={book:'paper',symbol,clientOrderId:'boundary_first',amount:limit};
+    assert.throws(()=>engine.buy('one',{...order,amount:limit+0.01},at),/VAULT_CAP/);
+    assert.equal(a.cash,10000n*U);
+    engine.buy('one',order,at);
+    assert.equal(a.holdings[symbol as keyof typeof vaults],micro(limit));
+    assert.throws(()=>engine.buy('one',{...order,clientOrderId:'boundary_next',amount:10},at+1001),/VAULT_CAP/);
+  })
+}

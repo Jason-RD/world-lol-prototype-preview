@@ -1849,3 +1849,11 @@ dialog .item {
 @media (max-width: 560px) and (max-height: 700px) {
   :host([embedded][data-view='tokens']) .sub {order:0;margin:0}
 }
+
+:host .toast, :host([embedded]) .toast, :host([embedded][data-view]) .toast, :host([data-view='tokens']) .toast{
+  top:max(10px,env(safe-area-inset-top));bottom:auto;pointer-events:none;max-width:calc(100vw - 24px)
+}
+.activity19{padding:10px 0;flex-wrap:wrap;gap:8px}
+.activity19 button{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.navchart .times button{white-space:nowrap}
+@media(max-width:520px){.navchart .times button{padding-inline:5px;font-size:11px}}

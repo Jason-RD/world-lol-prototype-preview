@@ -16,3 +16,11 @@
 .map18 .a-edge{gap:10px}
 .map18 .picked18 small{overflow-wrap:anywhere}
 
+
+.sim14 .windows19{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.sim14 .windows19 button{flex-direction:column;gap:1px;padding:6px 0;font-size:12px;min-width:0;line-height:1.45;border-radius:10px}
+.sim14 .windows19 b{display:block;font-size:11px;font-variant-numeric:tabular-nums}
+.w-ptbuy .pt-room{display:block;margin:6px 0;font-size:13px;color:var(--muted)}
+.w-ptbuy .w-tk__q button{min-width:0;padding-inline:6px}
+
+.wl output.receipt19{position:fixed;z-index:125;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);bottom:auto;width:max-content;max-width:94vw;background:var(--slip);color:white;pointer-events:none;padding:10px 14px;border-radius:16px}

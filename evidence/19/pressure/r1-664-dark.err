@@ -1,0 +1,8 @@
+locator.tap: Target crashed 
+Call log:
+[2m  - waiting for locator('.wallet-choice').first()[22m
+
+    at /workspace/library-files/temporary-pass19-CtEApPKR/w/p/evidence/switch.cjs:29:45 {
+  log: [ "  - waiting for locator('.wallet-choice').first()" ],
+  name: 'Error'
+}

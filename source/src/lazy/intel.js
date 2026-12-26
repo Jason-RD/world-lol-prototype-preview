@@ -31,15 +31,15 @@ const coinLink=c=>href('coin/'+c.id);
 const visible=w=>(w?.portfolio||[]).filter(p=>!p.spam&&!p.airdrop&&!w.hiddenSpamOrDustTokens?.includes(p.token)&&(p.usd>=1000||demo(w)&&p.sharePct>0)).sort((a,b)=>(b.usd??b.sharePct)-(a.usd??a.sharePct));
 const positionName=x=>x.isNewPosition===true||x.isNewPosition==='demo'?'New this week':'Received this week';
 function addresses(t,d,id){
- const top=concentration(t?.holders?.top10SharePct,byId[id]?.top10);
+ const wrapped=map18.records[id]?.wrapped;
+ const top=wrapped?null:concentration(t?.holders?.top10SharePct,byId[id]?.top10);
  const count=packet.pulses[id]?.holders,metric=top?.text||(map18.records[id]?fmt(map18.records[id].count)+' '+map18.records[id].measured+' holders':atlas[id]?.count?(atlas[id].approx?'≈ ':'')+fmt(atlas[id].count)+' holders':top?.text||(count?fmt(count)+' holders':'Observed wallets'));
  const band=(count&&!map18.records[id]?`<p class="count16"><b>${fmt(count)} holders</b> · Dec 23</p>`:'')+(top?`<p class="share15" data-top10="${top.pct}"><strong>${top.text}</strong><small>${top.source==='detail'?'Dec 25':'Dec 23'} · Includes contract and exchange addresses</small></p>`:'');
  const all=holders(t),scored=all.filter(h=>!excluded(h));
  const counts=['Adding','Holding','Trimming','Not checked'].map(s=>scored.filter(h=>status(h,d)===s).length);
  const known=counts.slice(0,3).reduce((a,b)=>a+b,0);
  const summary=all.length?counts.map((n,i)=>n+' '+['adding','holding','trimming','not checked'][i]).join(' · '):'Holder map not checked yet';
- const profilesFor=(t?.keyPlayerWallets||[]).map(k=>packet.wallets.find(w=>w.walletId===k||'demo-'+w.walletId===k)).filter(Boolean);
- if(!all.length)return [metric,band+evidence(id,top)+profilesFor.map(w=>`<a class="ip-profile" href="${e(w.route)}">${chip('Demo data')} ${e(w.archetype.replace(/^Demo:\s*/,'').replace('high-win-rate ',''))} ${ico('right')}</a>`).join('')];
+ if(!all.length||wrapped)return [metric,band+evidence(id,top)];
  const issuer=all.find(h=>h.walletClass.startsWith('issuer'));
  const spread=all.slice(0,10).map(h=>`<i style="width:${h.sharePctOfSupply}%" title="${h.sharePctOfSupply}%"></i>`).join('');
  const rows=all.map(h=>{
@@ -116,13 +116,22 @@ ACT['intel.copy3']=key=>{
 };
 ACT['intel.address']=async()=>{const a=walletData(S.route).address;try{await navigator.clipboard.writeText(a);W.fresh({note:'Address copied'})}catch{W.open('ipAddress',a)}};
 W.OVER.ipAddress=()=>W.sheet('Wallet address',`<input class="ip-address" readonly aria-label="Select this address" value="${e(walletData(S.route).address)}" onclick="this.select()">`);
+// Estimate the actual resulting cart, including existing destinations and reserve.
+function shopThree(q){
+ if(!q?.lines.length)return '';
+ const combined=SH.merged(q.lines),bill=SH.simulate(q.added?S.cart:combined);
+ const total=W.cents(bill.total),reserve=bill.keep?' · '+W.cents(bill.keep)+' stays in your wallet':'';
+ return `<section class="ip-pack"><b>Shop 3 of their coins</b><p>${q.lines.map(x=>e(byId[x.id].sym)+' '+usd(x.usd)).join(' · ')}</p>
+ <button ${go('intel.copy3',JSON.stringify(q.lines))}>${q.added?'Already in your cart':'Add 3 · Cart total '+total}</button>
+ <small>${total} with costs · ${bill.sigs.length} signature${bill.sigs.length===1?'':'s'}${reserve}.${S.cart.length&&!q.added?' Includes your current cart.':''}</small></section>`
+}
 function wallet(r){
  if(r.args[0]==='solana'&&r.args[1]==='demo-paper'){
   const a=S.perp||{},fills=a.fills15||[];
   return `<article class="ip-wallet"><a class="ip-back" href="#/perps?tab=leaders">‹ Trader leaderboard</a><section class="ip-profile-head"><small>Demo · Practice session</small><h1>Your paper wallet</h1><p>${fills.length} fills · ${money(fills.reduce((a,b)=>a+b,0))} in volume</p><p>${money(a.cash??10000)} available</p></section><section class="ip-section ip-panel"><h2>Positions</h2>${(a.pos||[]).map(p=>`<p><a href="#/perps/${encodeURIComponent(p.m)}">${e(p.m)} · ${p.side===1?'Long':'Short'} · ${p.lev}× ↗</a></p>`).join('')||'No open positions'}<p><a href="#/perps/positions">Open activity →</a></p></section></article>`
  }
  const qmap=map18.records[r.q?.asset]?review(walletData(r)):null;
- const offer=qmap?.lines.length?`<section class="ip-pack"><b>Copy their top 3 as a pack</b><p>${qmap.lines.map(x=>e(byId[x.id].sym)+' '+usd(x.usd)).join(' · ')}</p><button ${go('intel.copy3',JSON.stringify(qmap.lines))}>${qmap.added?'Already in your cart':'Copy their top 3 as a pack · '+usd(qmap.total)}</button></section>`:'';
+ const offer=shopThree(qmap);
  const detail=!r.q?.asset&&profiles.has(r.args[1])?null:profile(r,offer);if(detail)return detail;
  const d=walletData(r),{h,t,address,network,w,positions}=d,real=!!h||w?.source==='real_onchain',sym=t?.symbol||w?.holdsTokens[0];
  const title=w?.archetype?.replace('high-win-rate ','')||label(h||{})||'Wallet address',items=[...positions,...d.found.filter(y=>!positions.some(x=>x.token===y.t.symbol)).map(y=>({token:y.t.symbol,usd:y.h.valueUsd,chain:network}))].sort((a,b)=>+(b.token===sym)- +(a.token===sym));
@@ -131,7 +140,7 @@ function wallet(r){
  const chart=items.filter(i=>i.sharePct!=null).map((x,i)=>{let from=at;at+=x.sharePct;return colors[i%colors.length]+' '+from+'% '+at+'%'}).join(',');
  const {reason:why,lines:ready,total,added}=review(d);
  const reason=!ready.length&&network==='solana'&&demo(w)?({'sol-demo-whale':'Only two eligible positions. USDC is a stablecoin and stays out of copy packs.','wif-demo-whale':'Only two eligible positions. BONK’s pool is below the $1 million pack minimum.'})[w.walletId]||why:why;
- const preview=ready.length&&!added?SH.simulate(ready):null;
+
  const related=items.filter(x=>x.token!==sym);
  const flows=[7,30].map(n=>{const x=h&&value(h,n),f=w?.flow?.[n+'d'];if(!x&&(!f||/not checked/i.test(f)))return '';return `<div class="ip-panel"><small>${n} days · ${e(sym||'Activity')}</small><b>${e(x?status(h,n):badges[f]||f)}</b>${x?`<span>${x.net>0?'+':''}${fmt(x.net)} ${sym}</span>`:''}</div>`}).join('');
  const rows=items.map((x,i)=>{const c=resolve(x);return `<div class="ip-asset" style="--ip:${colors[i%colors.length]};--pct:${x.sharePct||0}%">
@@ -143,7 +152,7 @@ function wallet(r){
  <h1>${e(title)}</h1><button class="ip-copy" ${go('intel.address')}>${e(short(address))} ${ico('copy')} Copy</button>
  <p>${sym?e(sym)+(h?' · ':''):''}${h?h.sharePctOfSupply+'% of supply':''}</p>
  <small>${real?'Ethplorer · ':''}Data as of ${time}</small></section>
- ${ready.length?`<section class="ip-pack"><b>Copy their top 3 as a pack</b><p>${ready.map(x=>e(byId[x.id].sym)+' '+usd(x.usd)).join(' · ')}</p><button ${go('intel.copy3',JSON.stringify(ready))}>${added?'Already in your cart':'Copy their top 3 as a pack · '+usd(total)}</button><small>${preview?`Pack alone · ${W.cents(preview.total)} with costs · ${preview.sigs.length} signature${preview.sigs.length===1?'':'s'}. `:''}Skips thin pools and coins you hold.</small></section>`:reason?blank(e(reason)):''}
+ ${ready.length?shopThree({lines:ready,added}):reason?blank(e(reason)):''}
  ${flows?`<div class="ip-pair">${flows}</div>`:''}
  ${rows.length?`<section class="ip-panel ip-section"><h2>Portfolio</h2><p>${positions.length?e(w.portfolioNote||'Known positions only'):'Only balances seen in the holder lists are shown.'}</p>
  <div class="ip-breakdown">${chart?`<div class="ip-pie" style="background:conic-gradient(${chart})"><strong>${positions.length}<small>positions</small></strong></div>`:''}<div>${small&&rows.length>3?rows.slice(0,3).join('')+`<details><summary>Show ${rows.length-3} more holdings</summary>${rows.slice(3).join('')}</details>`:rows.join('')}</div></div></section>`:blank('No positions recorded for this address.')}

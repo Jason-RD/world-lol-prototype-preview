@@ -55,10 +55,17 @@ export function fill(p, { dir = '', peg = false, top = 24, bot = 60, end = 94, m
 /** a coin without one recorded price: plain words only, never a synthetic line */
 export const freshState = (c, small) => `<span class="w-new${small?' w-new--s':''}" data-history="unread" role="img" aria-label="Price history unavailable for this period"><b>Price history unavailable</b></span>`;
 /** the picture of a coin over a span. Its points can still be on their way: then the field says nothing for a moment and is drawn when they are here */
+// An immutable series may be projected repeatedly. Cache only SVG, never prices,
+// wallet data, actions or labels. Replacement data has a new object identity.
+const images=new WeakMap();
 export function spark(c, span = 'w', o = {}) {
   if (c.pt) { span = 'y'; o = { ...o, gap: 1 }; if (!G.ptok) { lines('ptok'); return '<span class="w-wait" aria-hidden="true"></span>'; } }
   if (!hasLine(c, span)) return freshState(c, o.small); const p = series(c, span, 1); if (!p) { lines(c.pt ? 'ptok' : span, c); return '<span class="w-wait" aria-hidden="true"></span>'; }
-  return fill(p, { dir: dirOf(changeOf(c, span)), peg: c.pegged, ...o });
+  const settings={dir:dirOf(changeOf(c,span)),peg:c.pegged,...o};
+  if(c.pt)return fill(p,settings);
+  const key=JSON.stringify(settings),hit=images.get(p);
+  if(hit?.key===key)return hit.mark;
+  const mark=fill(p,settings);images.set(p,{key,mark});return mark;
 }
 /** several coins as one line: the plain average of their changes since the first point */
 export function indexOf(list, span = 'w', n = 40) {

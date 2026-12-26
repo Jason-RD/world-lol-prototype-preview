@@ -80,19 +80,19 @@ for (const [width, height] of [
           if (k === 'iBEAR') await expect(p.locator('.navchart')).toContainText('about twice');
         }
         await click(p, '30D');
-        await click(p, '1D');
+        await click(p, '24H');
         await click(p, 'Trade BTC perps');
         await expect(p.locator('.ticket')).toBeVisible();
       });
-      test('Three periods, prize rules, inspect and copy without submission', async ({ page: p }) => {
+      test('Three periods, ranking rules, inspect and copy without submission', async ({ page: p }) => {
         await start(p, '/perps/leaderboard/');
         await check(p);
         for (const key of ['Daily', 'Weekly', 'Season']) {
           await click(p, key);
           await expect(btn(p, key)).toHaveAttribute('aria-pressed', 'true');
         }
-        await click(p, 'Prize rules');
-        await expect(p.locator('dialog')).toContainText('20 trades');
+        await click(p, 'Ranking rules');
+        await expect(p.locator('dialog')).toContainText('completed trades');
         await click(p, 'Close drawer');
         await p
           .locator('button.standing')
@@ -148,7 +148,7 @@ test('Wallet settings, threshold, cap, token shares and recovery', async ({ page
   await click(p, 'Use $7,640 of VOL');
   await expect(p.getByLabel('Spend')).toHaveValue('7640');
   await p.getByLabel('Spend').fill('7641');
-  await expect(p.locator('.buy .cta')).toBeDisabled();
+  await expect(p.getByLabel('Spend')).toHaveValue('7640');
   await p.getByLabel('Spend').fill('100');
   await click(p, 'Buy VOL · Demo');
   await expect(p.locator('.ticketBottom')).toContainText('$100.00');

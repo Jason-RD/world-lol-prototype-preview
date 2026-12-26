@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  const read=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),snap=JSON.parse(read('source/gen/ptok-nav.json'));
  const names=['Table geometry and active column','Wallet change, true holdings and title','Matched hourly NAV, marks, sizes, dates','Local payment and explicit override','Two-source funding, signatures and receipt','Order Boxes, bridge, deposit and gas reserve','Canonical compilation, row policy and load bytes','Eligible route and error-free handoff'];
- const failures=names.map(()=>[]),browser=await launch();
+ const failures=names.map(()=>[]);let browser;
  const {config}=await import(require('node:url').pathToFileURL(path.join(ROOT,'source/tools/formula.mjs')));
  async function device(size){
  const phone=size==='phone',vp=SIZES[size],ctx=await browser.newContext({viewport:vp,isMobile:phone,hasTouch:phone,offline:true,colorScheme:theme,reducedMotion:'reduce'});
@@ -117,6 +117,6 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  await test(47,async()=>{await pay([['solana',100]]);const d=await map();assert(d.can&&d.sources[0]==='usdc-solana'&&d.count===1&&!d.bridge);assert.deepEqual(errors,[])});
  await ctx.close();
  }
- try{await Promise.all(['phone','desktop'].map(device))}finally{await browser.close()}
+ for(const size of ['phone','desktop']){browser=await launch();try{await device(size)}finally{await browser.close()}}
  names.forEach((name,i)=>check('A'+(40+i),'both',name,failures[i]));
 }

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "fair launch and restricted-sale share",
+    "pass": true
+  },
+  {
+    "name": "bitcoin wrapper scope",
+    "pass": true
+  },
+  {
+    "name": "ethereum wrapper scope",
+    "pass": true
+  },
+  {
+    "name": "solana wrapper scope",
+    "pass": true
+  },
+  {
+    "name": "weekly volume and count, no prizes",
+    "pass": true
+  },
+  {
+    "name": "neutral exposure on all four perp markets",
+    "pass": true
+  },
+  {
+    "name": "24H first on markets and category with equal controls",
+    "pass": true
+  },
+  {
+    "name": "presets, typing, Add and capacity iVOL",
+    "pass": true
+  },
+  {
+    "name": "presets, typing, Add and capacity VOL",
+    "pass": true
+  },
+  {
+    "name": "presets, typing, Add and capacity BULL",
+    "pass": true
+  },
+  {
+    "name": "presets, typing, Add and capacity BEAR",
+    "pass": true
+  },
+  {
+    "name": "presets, typing, Add and capacity iBULL",
+    "pass": true
+  },
+  {
+    "name": "presets, typing, Add and capacity iBEAR",
+    "pass": true
+  },
+  {
+    "name": "all six plus buttons with oversized wallet default",
+    "pass": true
+  },
+  {
+    "name": "ten logo cells, identity, nonblank and unmixed sprite offsets",
+    "pass": true
+  },
+  {
+    "name": "pack wording, basket identity, costs and checkout",
+    "pass": true
+  },
+  {
+    "name": "no invalid sol pack",
+    "pass": true
+  },
+  {
+    "name": "no invalid wif pack",
+    "pass": true
+  },
+  {
+    "name": "top practice confirmation lasts six seconds",
+    "pass": true
+  },
+  {
+    "name": "no page errors",
+    "pass": true
+  }
+]

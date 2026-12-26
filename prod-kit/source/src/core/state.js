@@ -94,7 +94,7 @@ export const visit = (to) => { if (location.hash === href(to)) goTo(href(to)); e
 
 // ---- drawing
 export function morph(a, html) { const T = document.createElement('template'); T.innerHTML = html; kids(a, T.content); }
-const keyOf = (n) => (n.nodeType !== 1 ? '' : n.dataset.k ? (n.dataset.is || '') + '/' + n.dataset.k : n.id || '');   // several parts of one coin stand side by side, so the part is in the key
+const keyOf = (n) => (n.nodeType !== 1 ? '' : n.hasAttribute('data-k') ? (n.getAttribute('data-is') || '') + '/' + n.getAttribute('data-k') : n.id || '');   // several parts of one coin stand side by side, so the part is in the key
 function kids(a, b) {
   if(!a.firstChild){if(b.firstChild)a.append(...b.childNodes);return}
   const by = new Map(); for (let n=a.firstElementChild;n;n=n.nextElementSibling){const k=keyOf(n);if(k)by.set(k,n)}let x=a.firstChild;

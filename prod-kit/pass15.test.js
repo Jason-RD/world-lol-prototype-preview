@@ -30,9 +30,9 @@ test('Wallet contract limits and chain passed end to end',()=>{
  assert.doesNotMatch(m.walletPage(w,opts),/data-pack/);assert.match(m.walletPage(w,opts),/Fewer than three/)
 });
 test('Paper rank changes with session fills and has valid wallet links',()=>{
- const b=m.traderBoard(m.sampleTraders,[25,10]);assert.equal(b[0].prize,25);
+ const b=m.traderBoard(m.sampleTraders,[25,10]);assert.equal(b[0].volume,7000);assert.ok(b.every(x=>!('prize' in x)));
  assert.match(m.rankPanel([8000]),/data-mine15><strong>1/);
- assert.match(m.rankPanel([]),/Outside tiers/);
+ assert.doesNotMatch(m.rankPanel([],m.sampleTraders,[300,200,120]),/tiers|prize|LOL/i);
  assert.throws(()=>m.traderBoard([...m.sampleTraders,...m.sampleTraders],[]));
  assert.throws(()=>m.traderBoard([{name:'x',address:'bad<>',chain:'base',fills:[1]}],[]));
  assert.throws(()=>m.traderBoard([{name:'x',address:'ok',chain:'base',fills:[-1]}],[]))

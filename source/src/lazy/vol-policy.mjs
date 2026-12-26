@@ -4,6 +4,7 @@
 import {hedgeSize} from '../../../prod-kit/personalization-engine.js';
 const W=globalThis.W, connected=document.body.dataset.book==='server';
 const frozen=W.byId['pt-vol'].vaultSize;
+let deskHeld={};
 let report=connected?null:{source:'snapshot',sizeUsd:frozen,heldUsd:0}, dead, rev=0;
 function size(){
   if(!report || !['snapshot','verified'].includes(report.source))return 0;
@@ -18,14 +19,24 @@ function held(){
 }
 const policy=globalThis.WLVol={
   note:()=>report?.source==='snapshot'?'Demo snapshot limit.':'Checked against current vault capacity.',
-  limit:()=>Math.max(0,Math.floor(Math.min(7640,Math.floor(size()/100)*10)-held())),
+  limit(c=W.byId['pt-vol']){
+    const vol=c.sym==='VOL';
+    const observed=vol?size():c.vaultSize;
+    const ceiling=Number.isFinite(observed)&&observed>0?Math.floor(observed/100)*10:0;
+    const used=vol?held():Number(deskHeld[c.sym]||0);
+    return Math.max(0,Math.floor(ceiling-used));
+  },
+  remaining(c){
+    return Math.max(0,W.maxOf(c)-(W.S.cart.find(x=>x.id===c.id)?.usd||0));
+  },
   exceeded(){
-    return W.S.cart.some(x=>x.id==='pt-vol' && (W.S.restricted || x.usd>policy.limit()));
+    return W.S.cart.find(x=>{const c=W.byId[x.id];return c?.pt && (W.S.restricted || !c.sale || !Number.isFinite(x.usd) || x.usd<10 || x.usd>W.maxOf(c))});
   },
   suggest(btc){
     return hedgeSize(btc,size(),W.S.cart.find(x=>x.id==='pt-vol')?.usd||0,W.maxOf(W.byId['pt-vol']));
   },
   update(next){
+    if(next?.holdings)deskHeld={...next.holdings};
     ++rev;
     const old=report;
     report=next;

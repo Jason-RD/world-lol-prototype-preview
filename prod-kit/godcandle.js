@@ -1,4 +1,4 @@
-// Paper-only presentation and fill ranking. The live adapter must supply approved prize tiers.
+// Activity only. Legacy tier arguments cannot create awards.
 import {escapeText as e} from './storefront.js';
 export const sampleTraders=[
  ['Solana whale','sol-demo-whale',[3500,2400,1100]],
@@ -6,21 +6,21 @@ export const sampleTraders=[
  ['PUMP trader','pump-demo-insider',[140,180]]
 ].map(([name,key,fills])=>({name,address:'demo-'+key,chain:'solana',fills}));
 const fmt=(n,d=2)=>n.toLocaleString('en-US',{maximumFractionDigits:d});
-export function traderBoard(peers,tiers){
+export function traderBoard(peers){
  const seen=new Set();
  return peers.map(p=>{
   const key=p.chain+'/'+p.address;
   if(!/^[\w-]+\/[\w-]+$/.test(key)||seen.has(key)||!p.fills.every(x=>Number.isFinite(x)&&x>0))throw Error('Invalid trader or fill');
   seen.add(key);
   return {...p,href:'#/wallet/'+key,volume:p.fills.reduce((a,b)=>a+b,0)}
- }).sort((a,b)=>b.volume-a.volume||a.href.localeCompare(b.href)).map((p,i)=>({...p,rank:i+1,prize:p.volume?(tiers[i]??0):0}))
+ }).sort((a,b)=>b.volume-a.volume||a.href.localeCompare(b.href)).map((p,i)=>({...p,rank:i+1}))
 }
-export function rankPanel(fills,peers=sampleTraders,tiers=[]){
- const board=traderBoard([...peers,{name:'You',mine:true,address:'demo-paper',chain:'solana',fills}],tiers);
+export function rankPanel(fills,peers=sampleTraders){
+ const board=traderBoard([...peers,{name:'You',mine:true,address:'demo-paper',chain:'solana',fills}]);
  return `<section class="rank15"><header><small>DEMO · PAPER FILLS</small><h2>Paper activity</h2>
  <p>Ranked by filled dollar volume, including closes. Your rank updates with each practice fill. Other profiles are samples.</p>
- <div class="practiceTiers">${tiers.map((x,i)=>`<div>#${i+1}<b>${fmt(x)} LOL</b></div>`).join('')}</div><small>No payout. Paper volume never enters the weekly contest.</small></header>
- <ol aria-live="polite">${board.map(p=>`<li><a href="${p.href}" ${p.mine?'data-mine15':''}><strong>${p.volume?p.rank:'–'}</strong><span>${e(p.name)} ↗<small>${p.fills.length} fill${p.fills.length===1?'':'s'}</small></span><span>$${fmt(p.volume)}<small>${p.prize?fmt(p.prize)+' LOL':'Outside tiers'}</small></span></a></li>`).join('')}</ol><a class="trade15" href="#/perps/BTC">Practice on BTC →</a></section>`
+ <small>Practice fills only.</small></header>
+ <ol aria-live="polite">${board.map(p=>`<li><a href="${p.href}" ${p.mine?'data-mine15':''}><strong>${p.volume?p.rank:'–'}</strong><span>${e(p.name)} ↗<small>${p.fills.length} fill${p.fills.length===1?'':'s'}</small></span><span>$${fmt(p.volume)}</span></a></li>`).join('')}</ol><a class="trade15" href="#/perps/BTC">Practice on BTC →</a></section>`
 }
 export function pressure(long,short){
  return [long,short].every(x=>Number.isFinite(x)&&x>=0)&&long+short>0?100*long/(long+short):null

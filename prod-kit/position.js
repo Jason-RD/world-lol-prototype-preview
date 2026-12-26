@@ -8,7 +8,7 @@ export function position({token,marks,amount,basis='cash',fraction=0.5}){
  const requested=basis==='btc'?Math.round(100*amount*fraction/(Math.abs(beta)*weight))/100:amount;
  const hedge=basis==='btc'&&token.sym==='VOL';
  if(hedge&&(!Number.isFinite(token.vaultSize)||token.vaultSize<100))return null;
- const principal=hedge?Math.min(requested,Math.floor(token.vaultSize/100)*10):requested;
+ const principal=Number.isFinite(token.vaultSize)?Math.min(requested,Math.floor(token.vaultSize/100)*10):requested;
  const units=principal/w.baselineNavPerShareUsd;
  return {principal,capped:principal<requested,units,notional:principal*beta,btc:principal*beta*weight,marked:units*w.endNavPerShareUsd,move:(w.endNavPerShareUsd/w.baselineNavPerShareUsd-1)*100,weight,offset:basis==='btc'?amount+principal*beta*weight:null}
 }

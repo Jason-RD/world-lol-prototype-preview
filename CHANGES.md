@@ -1,3 +1,36 @@
+# Changes from Pass 18
+
+The starting point is the verified Pass 18 ZIP. See `evidence/19/before.log` for observations on the running build before editing.
+
+| Finding | Previous behavior | Pass 19 |
+|---|---|---|
+| Fair launch | Insider language conflicted with the unlock rule. | The requested sentence is verbatim in `source/src/lazy/lol.js`. The neighboring text distinguishes the locked starting pool and the restricted half of each daily unlock, as specified in the Dec 23 kit's LOL rules and `source/src/lazy/ledger.js`. |
+| Wrapper data | The source was identified but an unrelated concentration summary appeared above it on BTC and ETH. | `intel.js` and `coin.js` retain the named, sourced WBTC, WETH and WSOL observations. No native inference, concentration badge or simulated seller row on these real token pages. |
+| Historical views | The market wording was already neutral. The simulator selected the longest window. | `simulator.js` and the separate BTC desk show 24H first. Four equal controls select the history. Historical NAV is labelled by window. The BTC, ETH, SOL and HYPE product descriptions remain factual. |
+| Capacity | Full-wallet presets exceeded the vault limit outside the VOL hedge. | `vol-policy.mjs`, `money.js`, `cart.js`, `shop.js`, `ptok.js` and `checkout.js` enforce limits before and after adding. The desk validates purchases in `prod-kit/perps/backend`. A stale cart must be corrected before continuing. |
+| Leaderboards | Weekly examples displayed unapproved awards. | `gc-view.js`, `godcandle.js`, `perps-service.js` and the practice desk use trading activity. Fee rebates remain separate. |
+| Logos | Wallet CSS shrank a whole 4×4 image sheet inside one frame. | `zzzzz15.css` constrains the 32 px frame and leaves its 128 px sheet at the intended scale. The ten rendered cells are recorded for each viewport and theme. |
+| Pack | The button advertised only the principal. | `Shop 3 of their coins` uses the quote for the merged basket. The visible total includes any reserve. The quoted total may change with funding, wallet or cart contents. Only eligible coins enter the order. |
+| Confirmation | Bottom notices obscured information. | Top, nonblocking notices in the storefront, quick practice and integrated desk clear after six seconds. |
+| Home | Additional chart insertion and a redundant rail scan on the next frame. | Synchronous chart fragments, cached paths for immutable input series and keyed nodes preserve the actual twelve charts and scroll position reset. |
+
+## Snapshot order limits
+
+For each active Ensemble token, round the 10% limit **down** to whole $10 steps. Subtract outstanding use and cart reservations before offering another add. A remaining amount below $10 cannot be added. The figures below are before deductions. The live production host needs current provider capacity.
+
+| Token | Dec 25 size | Limit |
+|---|---:|---:|
+| VOL | $76,437.24 | $7,640 |
+| iVOL | $28,878.90 | $2,880 |
+| BULL | $38,777.20 | $3,870 |
+| BEAR | $22,129.59 | $2,210 |
+| iBULL | $53,094.56 | $5,300 |
+| iBEAR | $25,108.69 | $2,510 |
+
+The brief used the displayed $28.9K. The actual iVOL record permits $2,887.89 before rounding. Offering $2,890 would exceed that by $2.11.
+
+---
+
 # Changes from the Pass 17 master
 
 | Surface | What changed | Files |

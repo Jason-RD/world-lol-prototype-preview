@@ -216,7 +216,7 @@ export function mountPerps(host, opt = {}) {
     stop = '',
     take = '',
     advanced = false,
-    win = '7D',
+    win = '1D',
     size = '100';
   let busy = false,
     toast = '',
@@ -236,7 +236,7 @@ export function mountPerps(host, opt = {}) {
     toastTimeout = setTimeout(() => {
       toast = '';
       paint();
-    }, 4200);
+    }, 6000);
     if (good && state?.account.settings.sound)
       try {
         const ac = new AudioContext(),
@@ -276,7 +276,7 @@ export function mountPerps(host, opt = {}) {
       last = a.fills[0];
     const old = state?.market;
     state = data;
-    opt.onCapacity?.({ ...data.vol, heldUsd: a.holdings.VOL || 0 });
+    opt.onCapacity?.({ ...data.vol, heldUsd: a.holdings.VOL || 0, holdings:a.holdings });
     if (
       old &&
       m.at !== old.at &&
@@ -400,6 +400,7 @@ export function mountPerps(host, opt = {}) {
     clearTimeout(toastTimeout);
     toast = '';
     tab = next;
+    if(symbol!==sym||tab!=='tokens')win='1D';
     symbol = sym;
     sheet = '';
     cursor = null;
@@ -504,7 +505,8 @@ export function mountPerps(host, opt = {}) {
     return h`<label class="input"><span>${label}</span><input inputmode="decimal" aria-label=${label} autocomplete="off" .value=${v} @input=${(
       e,
     ) => {
-      set(e.target.value);
+      const next=set(e.target.value);
+      if(label==='Spend'&&next!==e.target.value)e.target.value=next;
       paint();
     }}><b>${unit}</b></label>`;
   }
@@ -526,7 +528,7 @@ export function mountPerps(host, opt = {}) {
           ...vaults[symbol].history,
           [Date.parse(vaults[symbol].asOfIso) / 1000, vaults[symbol].navPerShareUsd],
         ],
-        cut = data.at(-1)[0] - parseInt(win) * 86400;
+        cut = win==='all'?data[0][0]:data.at(-1)[0] - parseInt(win) * 86400;
       draw(
         chart,
         data.filter((v) => v[0] >= cut),
@@ -740,11 +742,9 @@ export function mountPerps(host, opt = {}) {
    ['daily', 'weekly', 'season'],
    (v) => v[0].toUpperCase() + v.slice(1),
  )}</div>
- <div class="podium">
- <div class="pool"><div class="row">${coin(40)}<div><small>Demo prize pool</small><strong>${lol(board.pool)}</strong></div></div><button @click=${() => open('rules')}>Prize rules ${icon('CircleHelp', 15)}</button></div>
- ${board.tiers.map((v, i) => h`<div class="tier"><div class="rank">${icon(i ? 'Medal' : 'Trophy', 21)} ${['1st', '2nd', '3rd', '4–10'][i]}</div><b>${lol(Math.floor(v * 100) / 100)}</b>${i === 3 ? h`<small>each</small>` : nothing}</div>`)}
- </div><p>Demo standings · Includes simulated traders. Your rank is <b>#${you?.rank}</b>. ${you?.trades} of 20 qualifying trades. No payouts.</p>
- <section class="card standings"><div class="standing captions"><span>Rank</span><span>Trader</span><span>Position</span><span>Trades</span><span>Prize status</span><span></span></div>
+ <div class="row between activity19"><p>Demo · Ranked by completed trades</p><button @click=${() => open('rules')}>Ranking rules ${icon('CircleHelp', 15)}</button></div>
+ <p>Your rank is <b>#${you?.rank}</b> · ${you?.trades} trades. Includes simulated activity.</p>
+ <section class="card standings"><div class="standing captions"><span>Rank</span><span>Trader</span><span>Position</span><span>Trades</span><span>Profile</span><span></span></div>
  ${board.rows.map(
    (r, i) => h`<button class="standing ${r.mine ? 'mine' : ''}" @click=${() => {
      selected = r;
@@ -756,7 +756,7 @@ export function mountPerps(host, opt = {}) {
    .map((x) => x[0])
    .join('')}</span><b>${r.name}</b></div>
  <span>${r.position ? dir(r.position.side) + ' ' + r.position.leverage + '×' : r.mine ? (a.position ? dir(a.position.side) : 'Flat') : 'Private'}</span>
- <span>${r.trades}</span><span>${r.eligible ? 'Eligible' : 'Qualifying'}</span>${icon('ChevronRight', 16)}
+ <span>${r.trades}</span><span>${r.mine ? 'You' : 'View'}</span>${icon('ChevronRight', 16)}
  </button>`,
  )}
  </section></section>`;
@@ -774,9 +774,10 @@ export function mountPerps(host, opt = {}) {
         ? 0
         : state.vol.sizeUsd;
     const availableSize = symbol === 'VOL' ? checkedSize : v.vaultSizeUsd;
-    const cap = dec(tokenCap(micro(availableSize), micro(held + (symbol === 'VOL' ? reserved : 0))));
+    const cap = dec(tokenCap(micro(availableSize), micro(held + (Number(linked.cart?.[symbol]) || (symbol === 'VOL'?reserved:0)))));
+    if(+size>cap)size=String(Math.floor(cap*100)/100);
     const qty = Number(size),
-      valid = /^\d+(\.\d{0,2})?$/.test(size) && qty >= 1 && qty <= cap && qty <= a.cash;
+      valid = /^\d+(\.\d{0,2})?$/.test(size) && qty >= 10 && qty <= cap && qty <= a.cash;
     const hedge =
       offline || linked.ownsVol
         ? 0
@@ -790,14 +791,14 @@ export function mountPerps(host, opt = {}) {
  <div class="row between"><b>NAV ${usd(v.navPerShareUsd, 6)}</b>${choice(
    win,
    (x) => (win = x),
-   ['1D', '7D', '30D'],
-   (x) => x,
+   ['1D', '7D', '30D','all'],
+   (x) => x==='1D'?'24H':x==='all'?'Sep 30':x,
    'times',
  )}</div>
- ${canvas(true)}<small>Ensemble snapshot · Dec 25, 2026 · ${v.asOfIso.slice(11, 16)} UTC</small></section>
+ ${canvas(true)}<small>Ensemble · Dec 25, 2026 · ${v.asOfIso.slice(11, 16)} UTC</small></section>
  <section class="card buy">
  <div class="row between"><h2>Buy ${symbol}</h2><small class="compactLimit">Max ${usd(cap, Number.isInteger(cap) ? 0 : 2)}</small><span class="pill">Demo</span></div>
- ${input('Spend', size, (v) => (size = v))}
+ ${input('Spend', size, (v) => (size = +v>cap?String(Math.floor(cap*100)/100):v))}
  <div class="row between shortcuts"><small>Max ${usd(cap, Number.isInteger(cap) ? 0 : 2)}</small>${[
    25, 100, 250,
  ]
@@ -858,7 +859,7 @@ export function mountPerps(host, opt = {}) {
       search: 'Find a market',
       indicators: 'Chart indicators',
       inspect: selected?.name,
-      rules: 'Prize rules',
+      rules: 'Ranking rules',
       rewards: 'LOL fee rebates',
     };
     const items = [
@@ -889,9 +890,9 @@ export function mountPerps(host, opt = {}) {
         case 'account':
           return h`<p>${a.alias} · Paper funds only</p><div class="values">${pair('Perps equity', usd(a.balance))}${pair('Free cash', usd(a.cash))}${pair('Fees paid', usd(a.fees, 4))}${pair('LOL balance', lol(a.lol))}</div>
  <button class="flat" @click=${() => open('rewards')}>${coin(20)} View LOL rebates</button><h3>Perp Tokens</h3>${Object.keys(a.holdings).length ? Object.entries(a.holdings).map(([k, x]) => h`<button class="item" @click=${() => go('tokens', k)}>${emblem(k, 30)}<b>${k}</b> ${format(a.shares[k], 6)} shares · ${usd(x)} ${icon('ChevronRight')}</button>`) : h`<p>No Demo shares yet.</p>`}
- ${a.awards.map((v) => h`<p>${v.period} prize · ${lol(v.prize)}</p>`)}
+
  <button class="flat" @click=${() => open('settings')}>Trading settings</button>
- <p>Reset cash to $10,000 and restart qualification. Close positions and cancel orders first. Token purchases and fee history stay visible.</p>
+ <p>Reset cash to $10,000 and reset your activity. Close positions and cancel orders first. Token purchases and fee history stay visible.</p>
  <button class="cta" ?disabled=${busy || !!a.position || a.orders.some((o) => o.status === 'open')} @click=${() =>
    run(async () => {
      await request('/paper/refill', 'POST', {});
@@ -937,12 +938,10 @@ export function mountPerps(host, opt = {}) {
      notify('Demo referral link copied');
    })}>${icon('Copy', 16)} Copy referral link</button>`;
         case 'rules':
-          return h`<p>Rank follows time-weighted equity performance. Arrows compare rank with the previous ten-second interval. Open positions of other visitors stay private.</p>
- <p>Eligibility takes 20 trades held at least 30 seconds each and $100 average equity over the period. Only eligible accounts share the pool.</p>
- <p>Top three shares are 30%, 20% and 12%. Fourth through tenth split 38%. Each prize is capped at a quarter of qualifying trading fees converted at the Demo rate. Leftovers roll over.</p>
- <p>Days reset at midnight UTC, weeks on Monday and seasons every four weeks. Simulated accounts and Demo LOL only. No payouts.</p>`;
+          return h`<p>Rank follows completed trades. A close counts after at least 30 seconds. Liquidations do not count. Ties use a stable account identifier. Arrows show changes over the last ten seconds.</p>
+ <p>Days reset at midnight UTC, weeks on Monday and seasons every four weeks. The board includes simulated traders.</p>`;
         case 'inspect':
-          return h`<p>Rank #${selected.rank} · ${selected.trades} qualifying trades</p>
+          return h`<p>Rank #${selected.rank} · ${selected.trades} completed trades</p>
  ${
    pos
      ? h`<h3>BTC perpetual · Demo trader</h3><div class="values">${pair('Direction', dir(pos.side))}${pair('Leverage', pos.leverage + '×')}${pair('Margin type', pos.mode)}${pair('Margin', usd(pos.amount))}${pair('Entry', usd(pos.entry))}${pair('Exposure', usd(pos.amount * pos.leverage))}</div>

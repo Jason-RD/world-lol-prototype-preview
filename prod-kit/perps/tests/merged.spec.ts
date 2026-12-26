@@ -130,16 +130,17 @@ for (const [width, height] of [
           JSON.stringify(boxes, null, 2),
         );
       });
-      test('Leaderboard, prize rules, copy drawer and draft survive host redraw', async ({ page: p }) => {
+      test('Leaderboard, ranking rules, copy drawer and draft survive host redraw', async ({ page: p }) => {
         await opened(p, '/perps/leaderboard/');
         for (const period of ['Daily', 'Weekly', 'Season']) {
           await button(p, period).click();
           await expect(button(p, period)).toHaveAttribute('aria-pressed', 'true');
-          await expect(desk(p).locator('.pool')).toContainText('LOL');
+          await expect(desk(p).locator('.board')).not.toContainText(/prize|LOL|award/i);
+          const counts=await desk(p).locator('button.standing > span:nth-child(4)').allTextContents();expect(counts.length).toBeGreaterThan(1);expect(counts.map(Number)).toEqual(counts.map(Number).sort((a,b)=>b-a));
         }
         await expect(desk(p).locator('.board')).not.toContainText(/\bGOD\b/);
-        await button(p, 'Prize rules').click();
-        await expect(desk(p).locator('dialog')).toContainText('20 trades');
+        await button(p, 'Ranking rules').click();
+        await expect(desk(p).locator('dialog')).toContainText('completed trades');
         await button(p, 'Close drawer').click();
         await desk(p)
           .locator('button.standing')

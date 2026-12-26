@@ -32,7 +32,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   'Home-qualified 50/25/25 wallet basket, checkout and settled receipt',
   'Offline runtime, error and layout guards'
  ];
- const failures=names.map(()=>[]),browser=await launch();
+ const failures=names.map(()=>[]);let browser;
  const canon=s=>({WBTC:'BTC',CBBTC:'BTC',WETH:'ETH',STETH:'ETH',WSTETH:'ETH',MSOL:'SOL',JITOSOL:'SOL'}[s.toUpperCase()]||s.toUpperCase());
  const leads=[null,'BEAR','BEAR','iBEAR',null,'VOL','BEAR',null,'BEAR','BEAR',null,'iBEAR',null,'VOL',null,null];
  const defaults=['24h','24h','24h','24h','24h','30d','7d','1h','24h','24h','24h','24h','7d','30d','24h','1h'];
@@ -91,7 +91,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  await test(53,all((r,i)=>{const held=new Set(personas[i].holdings.map(h=>canon(h.symbol)));assert.equal(r.picks.length,12);assert.equal(r.recs.length,10);for(let s of [...r.recs,...r.picks,...r.packs.flatMap(x=>x.syms)])assert(!held.has(canon(s)),r.id+' owns '+s)}));
  await test(54,all((r,i)=>{if(i){const a=[8,13].includes(i)?[500,2500,10000]:i===5?[100,500,1000]:[4,7,10,15].includes(i)?[10,25,50]:[25,100,250];assert.deepEqual(r.presets,a);assert(a.includes(r.add));if(a[2]>=1000)assert(r.slices.includes(a[2]))}}));
  await test(55,all((r,i)=>{assert.equal(new Set(r.packs.map(x=>x.syms.slice().sort().join())).size,i?3:4);for(let b of r.packs){assert(b.valid&&b.cost<=10200);assert.deepEqual(b.usd,[50,25,25])}}));
- await test(56,all((r,i)=>{assert.equal(r.lead.token,leads[i]);if(!leads[i])assert.equal(r.actual,undefined);if(leads[i]){assert.equal(r.actual,'#/perps/tokens/'+leads[i]);assert(r.lead.ensembleSizeUsd>0);if(r.lead.token==='VOL')assert(r.lead.btcHeldUsd>=120&&r.lead.caveat.includes('drift')&&Number(r.cta.split(':')[1])===Math.min(r.limit,r.lead.suggestedUsd))}}));
+ await test(56,all((r,i)=>{assert.equal(r.lead.token,leads[i]);if(!leads[i])assert.equal(r.actual,undefined);if(leads[i]){assert.equal(r.actual,'#/perp-tokens/'+leads[i]);assert(r.lead.ensembleSizeUsd>0);if(r.lead.token==='VOL')assert(r.lead.btcHeldUsd>=120&&r.lead.caveat.includes('drift')&&Number(r.cta.split(':')[1])===Math.min(r.limit,r.lead.suggestedUsd))}}));
  await test(57,all(r=>{assert(r.ms[4]<5&&r.stable);assert.deepEqual(api,[])}));
  await test(58,async()=>{
    await who('holder');const before=await E(()=>[P13.version,...document.querySelectorAll('.w-row--popular [data-coin]')].map(x=>x.dataset?.coin||x));
@@ -158,7 +158,12 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  });
  await test(66,async()=>{
    for(const t of tokens){const a=obs[t.symbol];assert(!a.body.includes('Holder map not checked yet'));if(t.holders?.topHolders?.length)assert(a.body.includes('Recorded transfers'));if(!t.holders?.topHolders?.length)assert(!a.holders.length)}
-   await go('coin/ethereum');await L('.ip-stack').waitFor();assert.equal(await p.locator('.ip-stack .ip-missing').count(),0);assert.equal(await p.locator('.ip-post,.ip-row').count(),0);assert.equal(await p.locator('.a-map .a-dot').count(),10);
+   await go('coin/ethereum');await L('.ip-stack').waitFor();assert.equal(await p.locator('.ip-stack .ip-missing').count(),0);assert.equal(await p.locator('.ip-post,.ip-row').count(),0);await expand('people');
+   const ranks=fixture('18/snapshot.json').tokens.find(x=>x.id==='ethereum').rows.length;
+   assert.equal(ranks,30);await tap('.map18[data-atlas=ethereum] .graph18 summary');
+   await L('.map18[data-atlas=ethereum] .plot18 g[data-rank]').waitFor();
+   assert.equal(await p.locator('.map18[data-atlas=ethereum] .plot18 g[data-rank]').count(),ranks);
+   assert.equal(await p.locator('.map18[data-atlas=ethereum] .a-edge[href^="#"]').count(),ranks);
    // A30 expects an actionable pack on both majors. For a buyer who already
    // holds the anchor, all three replacement legs must also pass alias checks.
    await E(()=>W.run('who','buyer'));
@@ -229,6 +234,6 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  assert.equal(ran.size,names.length);
  await ctx.close()
  }
- try{await Promise.all(['phone','desktop'].map(device))}finally{await browser.close()}
+ for(const size of ['phone','desktop']){browser=await launch();try{await device(size)}finally{await browser.close()}}
  names.forEach((name,i)=>check('A'+(48+i),'both',name,failures[i]));
 };

@@ -61,7 +61,7 @@ function apply(reset=false){
    S.look.up.add('home:popular');
    const id=S.who;
    const resetRails=()=>{if(id===S.who)for(const t of document.querySelectorAll('.w-row--popular .w-row__track,[class*="w-row--pw_"] .w-row__track')){if(t.scrollLeft)t.scrollTo({left:0,behavior:'instant'})}};
-   requestAnimationFrame(resetRails);
+   // The keyed rail already owns a fresh track at offset zero.
    requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(id!==S.who||S.route.name!=='home')return;
     S.look.up.add('home:ptoks');S.look.up.add('home:trios');W.draw();requestAnimationFrame(resetRails)

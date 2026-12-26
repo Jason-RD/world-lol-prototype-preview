@@ -1,4 +1,4 @@
-# world.lol · Round 4 · Pass 18 candidate
+# world.lol · Round 4 · Pass 19 candidate
 
 Extract the entire folder. Open [Phone](pages/home/phone.html) or [Desktop](pages/home/desktop.html) with the assets alongside them. For the HTTP demo run `node start-demo.mjs` from the package root using Node 24.12+ and follow the local address printed in the terminal. Keep the default Demo feed. No credentials are needed. No real funds move.
 
@@ -16,8 +16,8 @@ The BTC desk keeps an independent practice account for positions, funding, liqui
 
 ## Review and engineering
 
-- [Test report](Pass18-TEST-REPORT.md) · [Open items](Pass18-OPEN-ITEMS.md) · [Changes](CHANGES.md)
-- [Pass 18 browser captures](evidence/18/shots/) · [Served Home byte and control measurements](evidence/lane6/)
+- [Pass 19 test report](Pass19-TEST-REPORT.md) · [Limits and open items](Pass19-OPEN-ITEMS.md) · [What changed](CHANGES.md)
+- [Baseline and browser evidence](evidence/19/) · [Initial resources](evidence/checks/initial-bytes.json)
 - [Cross Communicator kit](prod-kit/README.md) · [Lane handoff](engineering/18-LANE-INTEGRATION-AND-DELTA-SPEC.md)
-- The inherited screenshots, design dictionaries, older suites and their evidence support historical review. Pass 18 release evidence lives in `evidence/18`, `evidence/lane6`, `evidence/checks/initial-bytes.json` and `evidence/checks/timing`. Older reports do not certify this build.
+- Earlier acceptance scripts, screenshots, agreements and reports are historical. The new UI and service rules below take precedence over those materials.
 - Verify shipment integrity before installing packages. Run `sha256sum --check --quiet SHA256SUMS.txt`, `python3 check.py` and `python3 evidence/verify-delivery.py` in the extracted root. The structural verdict covers the local design package. Publication and live trading require separate approval.

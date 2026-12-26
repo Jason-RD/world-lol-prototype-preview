@@ -1,3 +1,14 @@
+# Pass 19 overrides
+
+These decisions replace incompatible behavior in all earlier lane notes.
+
+| Team | Implementation | Integration check |
+|---|---|---|
+| L1, L11 | `source/src/core/chart.js`, `tile.js` and `state.js` | Cache immutable series paths only. Load all 12 Popular charts on wallet change. Keep rail identity, zero scroll offset and Perp Tokens then Packs at positions 3 and 4. |
+| L1, L5, L9, L15 | `source/src/lazy/intel.js`, `coin.js`, `intel.js` in the kit, `source/css/zzzzz15.css` | Map every holder read to chain, contract and measured symbol. Never merge a wrapper observation into a native headline. Keep sample profiles out of the sourced list. Preserve the sprite sheet geometry. |
+| L1, L3, L4, L16 | `source/src/lazy/vol-policy.mjs`, `ptok.js`, `shop.js`, `checkout.js` and the desk risk and execution modules | Enforce the six capacities in CHANGES.md at selection and commit. Reject stale or missing live observations. Serialize reservations per wallet and token on the server before enabling live orders. Compute a wallet-pack button from the merged cart quote including any retained reserve. |
+| L1, rewards and trading teams | `perps-service.js`, `perps/backend`, `gc-view.js`, `source/src/lazy/lol.js` | GET /v1/leaderboard returns activity rows. Remove cached scores, tiers and disbursement jobs. Check four equal windows starting at 24H. Display only approved fair-launch and daily unlock language. |
+
 # Round 4 · Pass 18 handoff
 
 This section takes precedence for the Lane 5 and 6 merge. Paths below start inside prod-kit. The original lane table follows.

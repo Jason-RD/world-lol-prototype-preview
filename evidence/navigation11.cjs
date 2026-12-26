@@ -3,7 +3,7 @@
 module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  const fs=require('node:fs'),path=require('node:path');
  const titles=['fixed chrome + confirmation','accessible purchase targets','reload / Back','sheet history','scroll / context','sheet pulls','Quick look','tap areas + Shop','transaction integrity','search + runtime formula','replacement contracts'];
- const browser=await launch(),problems=titles.map(()=>[]),passed=titles.map(()=>0);
+ let browser;const problems=titles.map(()=>[]),passed=titles.map(()=>0);
  async function device(size){
   const phone=size==='phone',viewport=SIZES[size],opts={viewport,isMobile:phone,hasTouch:phone,colorScheme:theme,reducedMotion:'reduce',timezoneId:'America/Denver'},url=BASE+'/pages/home/'+size+'.html';
   const ctx=await browser.newContext(opts),p=await ctx.newPage(),errors=[],H=viewport.height;
@@ -18,7 +18,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   const reset=async(w='buyer',coins=[])=>{await E(async ([w,c])=>{await W.run('who',w);Object.assign(W.S,{land:{},payPlan:{},mode:'now',amt:25,over:null,fresh:null,find:null,recent:[],manualPay:false,heldCart:null,splitDraft:null,cart:c.map(id=>({id,usd:25}))});W.save();W.draw(true)},[w,coins]);await wait(170)};
   const gone=async()=>await E(()=>!document.querySelector('.notice,.w-tray,.w-over')&&!W.S.over&&!W.S.fresh);
   const a='.p-picks .p-plus',deal='.w-row--trios [data-act=adjust]',iv='.s-cat [data-coin="pt-ivol"] .p-plus',demo='.wallet-choice',tab=phone?'.w-tabs a[href="#/cart"]':'.w-cartbtn',look='.p-picks .w-tile__look';
-  async function part(n,label,f){console.log('Probe',size,n,label);try{await f()}catch(e){C(n,false,label+' '+e.message.slice(0,280));await p.keyboard.press('Escape');await wait(180)}}
+  async function part(n,label,f){console.log('Probe',size,n,label);try{await f()}catch(e){C(n,false,label+' '+e.message.slice(0,280));if(!p.isClosed()){await p.keyboard.press('Escape');await wait(180)}}}
   const val=async()=>E(()=>W.S.cart.map(x=>x.id+'='+x.usd).join());
   const which=()=>E(()=>location.hash);
   const dims=async s=>L(s).boundingBox();
@@ -105,7 +105,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
    await go('perps/tokens');await tap('[data-act=ptFilter][data-a=Short]');await tap('.s-grid .w-tile__look');await back();
    C(33,await E(()=>W.S.ptFilter==='Short'&&document.querySelectorAll('.s-cat .s-token').length===3),'Short filter');
    await go('');await L('#find').fill('eth');await wait(160);await p.keyboard.press('Enter');await wait(400);await back();
-   C(33,await E(()=>W.S.find?.q==='eth'&&document.querySelector('#find').value==='eth'),'search context');await p.keyboard.press('Escape');await wait(180)
+   C(33,await E(()=>W.S.find?.q==='eth'&&document.querySelector('#find').value==='eth'),'search context');if(!p.isClosed()){await p.keyboard.press('Escape');await wait(180)}
   });
   await part(34,'gesture',async()=>{
    await go('');for(const dy of [80,42]){
@@ -117,8 +117,8 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
    if(phone){C(35,!await L('.q-look').isVisible(),'phone Quick look hover');return}
    for(const card of (await p.locator('.p-picks article').all()).slice(0,5)){await card.hover();await wait(310);C(35,!await E(()=>!!W.S.over),'hover')}
    await L('.p-picks article').hover();C(35,await L('.q-look').evaluate(x=>getComputedStyle(x).opacity==='1'),'hover reveal');
-   await tap('.q-look');C(35,await E(()=>W.S.over?.name==='quick'),'click');await p.keyboard.press('Escape');await wait(180);
-   await L(look).focus();await p.keyboard.press('Space');await wait(250);C(35,await E(()=>W.S.over?.name==='quick'),'Space');await p.keyboard.press('Escape');await wait(180)
+   await tap('.q-look');C(35,await E(()=>W.S.over?.name==='quick'),'click');if(!p.isClosed()){await p.keyboard.press('Escape');await wait(180)};
+   await L(look).focus();await p.keyboard.press('Space');await wait(250);C(35,await E(()=>W.S.over?.name==='quick'),'Space');if(!p.isClosed()){await p.keyboard.press('Escape');await wait(180)}
   });
   await part(37,'local amount',async()=>{
    await go('');await reset();await run('pulse','home:0');
@@ -166,21 +166,22 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
    C(38,await E(()=>W.S.restricted&&!document.querySelector('.w-find__row[data-coin^="pt-"]')&&!/Perp Tokens|iVOL/.test(document.querySelector('.w-head').innerText)),'restricted search');
   });
   await part(38,'formula',async()=>{
+   await ctx.close();await browser.close();
    const original=JSON.parse(fs.readFileSync(path.join(ROOT,'ai-formula/approved.json'),'utf8'));
    const changed=structuredClone(original);changed.version='11.1qa';changed.copy.popular='Most traded';changed.popular.length=8;changed.packs.home_friction_cap=100.5;changed.shelves.periods.home='w';changed.cues.max_per_opening_five=0;changed.shelves.home_order.splice(2,2,'bubbles','memes');
    for(const [kind,data] of [['changed',changed],['missing',null],['broken',{...changed,ui:{confirm_seconds:12}}]]){
-    const z=await browser.newContext(opts),w=await z.newPage();let intercept=false;w.setDefaultTimeout(4000);
+    browser=await launch();const z=await browser.newContext(opts),w=await z.newPage();let intercept=false;w.setDefaultTimeout(4000);
     try{await w.route('**/formula.js*',route=>{intercept=true;return data?route.fulfill({contentType:'application/javascript',body:'globalThis.__wlSettings='+JSON.stringify(data)}):route.abort()});
      await w.goto(url);await w.waitForFunction(()=>window.W&&window.SH&&document.querySelector('.w-row--popular .p-card'));await w.waitForTimeout(300);
      const s=await w.evaluate(()=>[W.FORMULA?.version,Object.isFrozen(W.FORMULA?.packs?.split),document.querySelector('.w-row--popular').innerText.includes('Most traded'),document.querySelectorAll('.w-row--popular .p-card').length,SH.homePacks().length,document.querySelector('.p-picks article')?.dataset.span,document.querySelectorAll('.p-picks .s-cue').length,document.querySelectorAll('.w-rows>.w-row')[3].dataset.k,!!SH.pack(W.byId.bitcoin)]);
      C(38,intercept&&s[1]&&(kind==='changed'?s.join()==='11.1qa,true,true,8,1,w,0,home:bubbles,false':s[0]===original.version&&s[3]===12&&s[4]===4&&s[5]==='d'&&s[8]),kind+' '+s)
-    }finally{await z.close()}
+    }finally{await browser.close()}
    }
   });
   const file=fs.readFileSync(path.join(ROOT,'pass12-acceptance.js'),'utf8');C(39,!/w-tray__sum|cart\.sheet|15375\.25|2823\.25|Lowest, \$3\.19/.test(file)&&file.includes('reconcile')&&file.includes('nav-tape')&&file.includes('BTC ETH SOL'),'legacy replacements');
-  C(39,!errors.length,'page errors '+errors);await ctx.close()
+  C(39,!errors.length,'page errors '+errors)
  }
- try{await Promise.all(['phone','desktop'].map(device))}finally{await browser.close()}
+ for(const size of ['phone','desktop']){browser=await launch();try{await device(size)}finally{await browser.close()}}
  titles.forEach((t,i)=>{check('A'+(29+i),'both',t+' ('+passed[i]+' assertions)',!passed[i]?['No coverage',...problems[i]]:problems[i])})
 }
 

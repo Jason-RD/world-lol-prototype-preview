@@ -1,0 +1,323 @@
+[WebServer] (node:1410) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 32 tests using 1 worker
+
+(node:1418) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 tests/merged.spec.ts:50:7 › 390×664 light › Cold guest bytes, shelf order, first add and shared cart (1.4s)
+(node:1489) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 tests/merged.spec.ts:50:7 › 390×664 light › Cold guest bytes, shelf order, first add and shared cart (retry #1) (2.1s)
+  ✘   3 tests/merged.spec.ts:88:7 › 390×664 light › Six full Buy Boxes clear the bottom bar with no gain or social panels (487ms)
+(node:1571) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 tests/merged.spec.ts:88:7 › 390×664 light › Six full Buy Boxes clear the bottom bar with no gain or social panels (retry #1) (1.5s)
+  ✓   5 tests/merged.spec.ts:133:7 › 390×664 light › Leaderboard, ranking rules, copy drawer and draft survive host redraw (660ms)
+  ✘   6 tests/merged.spec.ts:50:7 › 390×664 dark › Cold guest bytes, shelf order, first add and shared cart (1.6s)
+(node:1671) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 tests/merged.spec.ts:50:7 › 390×664 dark › Cold guest bytes, shelf order, first add and shared cart (retry #1) (2.3s)
+  ✓   8 tests/merged.spec.ts:88:7 › 390×664 dark › Six full Buy Boxes clear the bottom bar with no gain or social panels (639ms)
+  ✓   9 tests/merged.spec.ts:133:7 › 390×664 dark › Leaderboard, ranking rules, copy drawer and draft survive host redraw (680ms)
+  ✓  10 tests/merged.spec.ts:50:7 › 393×852 light › Cold guest bytes, shelf order, first add and shared cart (2.0s)
+  ✓  11 tests/merged.spec.ts:88:7 › 393×852 light › Six full Buy Boxes clear the bottom bar with no gain or social panels (569ms)
+  ✓  12 tests/merged.spec.ts:133:7 › 393×852 light › Leaderboard, ranking rules, copy drawer and draft survive host redraw (642ms)
+  ✓  13 tests/merged.spec.ts:50:7 › 393×852 dark › Cold guest bytes, shelf order, first add and shared cart (1.9s)
+  ✓  14 tests/merged.spec.ts:88:7 › 393×852 dark › Six full Buy Boxes clear the bottom bar with no gain or social panels (545ms)
+  ✘  15 tests/merged.spec.ts:133:7 › 393×852 dark › Leaderboard, ranking rules, copy drawer and draft survive host redraw (449ms)
+(node:1860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  16 tests/merged.spec.ts:133:7 › 393×852 dark › Leaderboard, ranking rules, copy drawer and draft survive host redraw (retry #1) (167ms)
+(node:1930) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  17 tests/merged.spec.ts:50:7 › 1440×900 light › Cold guest bytes, shelf order, first add and shared cart (2.1s)
+(node:2004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  18 tests/merged.spec.ts:50:7 › 1440×900 light › Cold guest bytes, shelf order, first add and shared cart (retry #1) (1.6s)
+(node:2075) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  19 tests/merged.spec.ts:88:7 › 1440×900 light › Six full Buy Boxes clear the bottom bar with no gain or social panels (766ms)
+  ✓  20 tests/merged.spec.ts:133:7 › 1440×900 light › Leaderboard, ranking rules, copy drawer and draft survive host redraw (672ms)
+  ✓  21 tests/merged.spec.ts:50:7 › 1440×900 dark › Cold guest bytes, shelf order, first add and shared cart (2.1s)
+  ✓  22 tests/merged.spec.ts:88:7 › 1440×900 dark › Six full Buy Boxes clear the bottom bar with no gain or social panels (687ms)
+  ✓  23 tests/merged.spec.ts:133:7 › 1440×900 dark › Leaderboard, ranking rules, copy drawer and draft survive host redraw (761ms)
+  ✓  24 tests/merged.spec.ts:172:5 › Journey 390 › Long, risk, rebate, reload, flip, close, funding and fills (4.3s)
+  ✓  25 tests/merged.spec.ts:202:5 › Journey 390 › Search basket, review, simulate all signatures, confirm order (5.0s)
+  ✓  26 tests/merged.spec.ts:236:5 › Journey 390 › Token cart consent, capacity deduction and separate Demo buy (533ms)
+  ✘  27 tests/merged.spec.ts:172:5 › Journey 1440 › Long, risk, rebate, reload, flip, close, funding and fills (4.1s)
+(node:2264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  28 tests/merged.spec.ts:172:5 › Journey 1440 › Long, risk, rebate, reload, flip, close, funding and fills (retry #1) (4.5s)
+  ✘  29 tests/merged.spec.ts:202:5 › Journey 1440 › Search basket, review, simulate all signatures, confirm order (2.3s)
+(node:2353) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  30 tests/merged.spec.ts:202:5 › Journey 1440 › Search basket, review, simulate all signatures, confirm order (retry #1) (5.0s)
+  ✓  31 tests/merged.spec.ts:236:5 › Journey 1440 › Token cart consent, capacity deduction and separate Demo buy (614ms)
+  ✓  32 tests/merged.spec.ts:257:1 › Static file build uses the same paper engine, including trades (1.3s)
+  ✘  33 tests/merged.spec.ts:267:1 › Cold search, token alias, theme persistence, Home, ETH and other markets (672ms)
+(node:2470) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  34 tests/merged.spec.ts:267:1 › Cold search, token alias, theme persistence, Home, ETH and other markets (retry #1) (1.5s)
+  ✓  35 tests/merged.spec.ts:285:1 › Restricted mode hides the engine, suppresses the shelf, preserves spot checkout (449ms)
+  ✓  36 tests/merged.spec.ts:300:1 › A smaller verified observation and unavailable observation control Home and BTC (1.0s)
+  ✓  37 tests/merged.spec.ts:319:1 › Cold tap opens the host desk and reload restores the order and theme (1.2s)
+  ✓  38 tests/merged.spec.ts:334:1 › An expired capacity reading cannot be checked out and the spot basket survives (815ms)
+  ✓  39 tests/merged.spec.ts:358:1 › Every runtime asset is reachable, while SQL, inputs and source stay private (960ms)
+  ✓  40 tests/merged.spec.ts:386:1 › All six supplied NAVs and vault sizes match the store and accept paper buys (85ms)
+
+
+  1) tests/merged.spec.ts:133:7 › 393×852 dark › Leaderboard, ranking rules, copy drawer and draft survive host redraw 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('wl-perps').locator('.status')
+    Expected substring: "Simulated feed"
+    Error: Target crashed 
+
+    Call log:
+      - Expect "toContainText" locator('wl-perps').locator('.status') with timeout 5000ms
+      - waiting for locator('wl-perps').locator('.status')
+      - Target crashed
+
+
+      26 | async function opened(p: Page, path: string) {
+      27 |   await p.goto(path);
+    > 28 |   await expect(desk(p).locator('.status')).toContainText('Simulated feed');
+         |                                            ^
+      29 |   await expect(desk(p).locator('.warning')).toHaveCount(0);
+      30 |   await expect(p.locator('.w-head .wallet-choice')).toContainText('Demo');
+      31 |   await expect(p.locator('.w-head')).toHaveCount(1);
+        at opened (/workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:28:44)
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:134:9
+
+    Error Context: merged-results/merged-393×852-dark-Leader-3a198-d-draft-survive-host-redraw/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: Page crashed
+    Call log:
+      - navigating to "http://127.0.0.1:4318/perps/leaderboard/", waiting until "load"
+
+
+      25 | });
+      26 | async function opened(p: Page, path: string) {
+    > 27 |   await p.goto(path);
+         |           ^
+      28 |   await expect(desk(p).locator('.status')).toContainText('Simulated feed');
+      29 |   await expect(desk(p).locator('.warning')).toHaveCount(0);
+      30 |   await expect(p.locator('.w-head .wallet-choice')).toContainText('Demo');
+        at opened (/workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:27:11)
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:134:15
+
+    Error Context: merged-results/merged-393×852-dark-Leader-3a198-d-draft-survive-host-redraw-retry1/error-context.md
+
+  2) tests/merged.spec.ts:50:7 › 1440×900 light › Cold guest bytes, shelf order, first add and shared cart 
+
+    Error: locator.click: Target crashed 
+    Call log:
+      - waiting for locator('.desk-enter')
+        - locator resolved to <a class="desk-enter" href="#/perps/desk">BTC trading desk ↗</a>
+
+
+      79 |         await order(p);
+      80 |         await p.locator('[data-act=dismiss]:visible').first().click();
+    > 81 |         await p.locator('.w-aisles__p').click();await p.locator('.desk-enter').click();
+         |                                                                                ^
+      82 |         await expect(desk(p).locator('.ticket')).toBeVisible();
+      83 |         expect(await data(p)).toEqual(basket);
+      84 |         await p.locator(width < 500 ? '.w-tabs [href="#/cart"]' : '.w-cartbtn').click();
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:81:80
+
+    Error Context: merged-results/merged-1440×900-light-Cold-bb3c1-r-first-add-and-shared-cart/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.waitForFunction: Target crashed 
+
+      74 |         expect(await p.locator('.w-row--ptoks').innerText()).not.toMatch(/[%]|All 9/);
+      75 |         await p.locator('.p-picks [data-act=add]').first().click();
+    > 76 |         await p.waitForFunction(() => (window as any).W?.S.cart.length === 1);
+         |                 ^
+      77 |         const basket = await data(p);
+      78 |         expect(basket).toEqual([{ id: 'ethena', usd: 25 }]);
+      79 |         await order(p);
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:76:17
+
+    Error Context: merged-results/merged-1440×900-light-Cold-bb3c1-r-first-add-and-shared-cart-retry1/error-context.md
+
+  3) tests/merged.spec.ts:50:7 › 390×664 light › Cold guest bytes, shelf order, first add and shared cart 
+
+    Error: page.waitForFunction: Target crashed 
+
+      74 |         expect(await p.locator('.w-row--ptoks').innerText()).not.toMatch(/[%]|All 9/);
+      75 |         await p.locator('.p-picks [data-act=add]').first().click();
+    > 76 |         await p.waitForFunction(() => (window as any).W?.S.cart.length === 1);
+         |                 ^
+      77 |         const basket = await data(p);
+      78 |         expect(basket).toEqual([{ id: 'ethena', usd: 25 }]);
+      79 |         await order(p);
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:76:17
+
+    Error Context: merged-results/merged-390×664-light-Cold--789f8-r-first-add-and-shared-cart/error-context.md
+
+  4) tests/merged.spec.ts:88:7 › 390×664 light › Six full Buy Boxes clear the bottom bar with no gain or social panels 
+
+    Error: locator.click: Target crashed 
+    Call log:
+      - waiting for locator('wl-perps').locator('.picker button').filter({ has: getByText('BULL', { exact: true }) })
+        - locator resolved to <button aria-pressed="false">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+       95 |             .locator('.picker button')
+       96 |             .filter({ has: p.getByText(sym, { exact: true }) })
+    >  97 |             .click();
+          |              ^
+       98 |           await expect(desk(p).locator('.buy .cta')).toHaveText('Buy ' + sym + ' · Demo');
+       99 |           await p.waitForFunction((s) => location.hash.endsWith('/' + s + '/'), sym);
+      100 |           await expect(desk(p).locator('.navchart h1')).toHaveText(sym);
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:97:14
+
+    Error Context: merged-results/merged-390×664-light-Six-f-f7758-th-no-gain-or-social-panels/error-context.md
+
+  5) tests/merged.spec.ts:50:7 › 390×664 dark › Cold guest bytes, shelf order, first add and shared cart 
+
+    Error: locator.click: Target crashed 
+    Call log:
+      - waiting for locator('[data-act=dismiss]:visible').first()
+        - locator resolved to <button data-act="dismiss" aria-label="Dismiss">×</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - performing click action
+
+
+      78 |         expect(basket).toEqual([{ id: 'ethena', usd: 25 }]);
+      79 |         await order(p);
+    > 80 |         await p.locator('[data-act=dismiss]:visible').first().click();
+         |                                                               ^
+      81 |         await p.locator('.w-aisles__p').click();await p.locator('.desk-enter').click();
+      82 |         await expect(desk(p).locator('.ticket')).toBeVisible();
+      83 |         expect(await data(p)).toEqual(basket);
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:80:63
+
+    Error Context: merged-results/merged-390×664-dark-Cold-g-33cb9-r-first-add-and-shared-cart/error-context.md
+
+  6) tests/merged.spec.ts:172:5 › Journey 1440 › Long, risk, rebate, reload, flip, close, funding and fills 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('wl-perps').locator('.account')
+    - Expected substring  - 1
+    + Received string     + 9
+
+    - No open positions
+    +
+    +  Positions1Open Orders1Funding HistoryFills
+    +  
+    +  ₿BTC · Short 5×isolated · 0.01307029 BTCClose · Flat
+    +  Entry$94,455.99Open P/L−$0.03Margin$246.91Liquidation$110,582.63Close fee$3.09Hourly cost$0.0247
+    +  
+    +  Liquidation risk12.5% · Maintenance / equity
+    +  
+    +  
+
+    Call log:
+      - Expect "toContainText" locator('wl-perps').locator('.account') with timeout 5000ms
+      - waiting for locator('wl-perps').locator('.account')
+        - locator resolved to <section class="card account">…</section>
+        - unexpected value "
+     Positions1Open Orders1Funding HistoryFills
+     
+     ₿BTC · Short 5×isolated · 0.01307029 BTCClose · Flat
+     Entry$94,455.99Open P/L−$0.02Margin$246.91Liquidation$110,582.63Close fee$3.09Hourly cost$0.0247
+     
+     Liquidation risk12.5% · Maintenance / equity
+     
+     "
+        4 × locator resolved to <section class="card account">…</section>
+          - unexpected value "
+     Positions1Open Orders1Funding HistoryFills
+     
+     ₿BTC · Short 5×isolated · 0.01307029 BTCClose · Flat
+     Entry$94,455.99Open P/L−$0.03Margin$246.91Liquidation$110,582.63Close fee$3.09Hourly cost$0.0247
+     
+     Liquidation risk12.5% · Maintenance / equity
+     
+     "
+      - Page crashed
+
+
+      192 |       await p.waitForTimeout(1050);
+      193 |       await button(p, 'Close · Flat').click();
+    > 194 |       await expect(desk(p).locator('.account')).toContainText('No open positions');
+          |                                                 ^
+      195 |       await expect(desk(p).locator('.toast')).toContainText(/\+.+LOL/);
+      196 |       await button(p, 'Fills').click();
+      197 |       await expect(desk(p).locator('.account .item')).toHaveCount(4);
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:194:49
+
+    Error Context: merged-results/merged-Journey-1440-Long-r-c40a5-lip-close-funding-and-fills/error-context.md
+
+  7) tests/merged.spec.ts:202:5 › Journey 1440 › Search basket, review, simulate all signatures, confirm order 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-act="sig.next"],[data-act="sig.yes"]').first()
+    Expected: visible
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-act="sig.next"],[data-act="sig.yes"]').first() with timeout 10000ms
+      - waiting for locator('[data-act="sig.next"],[data-act="sig.yes"]').first()
+      - Page crashed
+
+
+      217 |       await p.locator('[data-act="co.sign"]:visible').first().click();
+      218 |       const begin = p.locator('[data-act="sig.next"]');
+    > 219 |       await expect(p.locator('[data-act="sig.next"],[data-act="sig.yes"]').first()).toBeVisible({
+          |                                                                                     ^
+      220 |         timeout: 10000,
+      221 |       });
+      222 |       if (await begin.isVisible()) await begin.click();
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:219:85
+
+    Error Context: merged-results/merged-Journey-1440-Search-38ef8-ll-signatures-confirm-order/error-context.md
+
+  8) tests/merged.spec.ts:267:1 › Cold search, token alias, theme persistence, Home, ETH and other markets 
+
+    Error: locator.click: Target crashed 
+    Call log:
+      - waiting for locator('.w-find__row[data-coin=pt-vol] a')
+        - locator resolved to <a href="#/perps/tokens/VOL">…</a>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+
+
+      268 |   await p.goto('/');
+      269 |   await p.locator('#find').fill('hedge');
+    > 270 |   await p.locator('.w-find__row[data-coin=pt-vol] a').click();
+          |                                                       ^
+      271 |   await expect(p.locator('.w-ptbuy')).toContainText(/Buy .*VOL/); await navigate(p,'perp-tokens/VOL');await expect(desk(p).locator('.buy .cta')).toContainText('Buy VOL');
+      272 |   await button(p, 'Switch theme').click();
+      273 |   await expect(p.locator('html')).toHaveAttribute('data-theme', 'dark');
+        at /workspace/library-files/temporary-pass19-CtEApPKR/w/perps/tests/merged.spec.ts:270:55
+
+    Error Context: merged-results/merged-Cold-search-token-a-27bfa--Home-ETH-and-other-markets/error-context.md
+
+  2 failed
+    tests/merged.spec.ts:133:7 › 393×852 dark › Leaderboard, ranking rules, copy drawer and draft survive host redraw 
+    tests/merged.spec.ts:50:7 › 1440×900 light › Cold guest bytes, shelf order, first add and shared cart 
+  6 flaky
+    tests/merged.spec.ts:50:7 › 390×664 light › Cold guest bytes, shelf order, first add and shared cart 
+    tests/merged.spec.ts:88:7 › 390×664 light › Six full Buy Boxes clear the bottom bar with no gain or social panels 
+    tests/merged.spec.ts:50:7 › 390×664 dark › Cold guest bytes, shelf order, first add and shared cart 
+    tests/merged.spec.ts:172:5 › Journey 1440 › Long, risk, rebate, reload, flip, close, funding and fills 
+    tests/merged.spec.ts:202:5 › Journey 1440 › Search basket, review, simulate all signatures, confirm order 
+    tests/merged.spec.ts:267:1 › Cold search, token alias, theme persistence, Home, ETH and other markets 
+  24 passed (1.1m)
+exit 1

@@ -1,0 +1,20 @@
+r1-844-light status=0 samples=16
+r1-844-dark status=0 samples=16
+r1-664-light status=0 samples=16
+r1-664-dark status=0 samples=16
+r2-844-light status=0 samples=16
+r2-844-dark status=0 samples=16
+r2-664-light status=0 samples=16
+r2-664-dark status=0 samples=16
+r3-844-light status=0 samples=16
+r3-844-dark status=1 samples=13
+r3-844-dark status=0 samples=16
+r3-664-light status=0 samples=16
+r3-664-dark status=0 samples=16
+r4-844-light status=0 samples=16
+r4-844-dark status=0 samples=16
+r4-664-light status=0 samples=16
+r4-664-dark status=0 samples=16
+['ms', 'all', 'all', 256, 14.2, 18.37, 17, 21.9, 24.6, 38.3, 48.4, 256]
+['toFrameMs', 'all', 'all', 256, 15, 19.36, 17.9, 23.1, 26.1, 39.7, 51.3, 255]
+['layoutMs', 'all', 'all', 256, 15.1, 19.4, 18, 23.1, 26.1, 39.9, 51.5, 255]

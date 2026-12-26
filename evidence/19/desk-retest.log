@@ -1,0 +1,12 @@
+[WebServer] (node:193) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/merged.spec.ts:133:7 › 393×852 dark › Leaderboard, ranking rules, copy drawer and draft survive host redraw (1.0s)
+  ✓  2 tests/merged.spec.ts:50:7 › 1440×900 light › Cold guest bytes, shelf order, first add and shared cart (2.0s)
+
+  2 passed (3.9s)
+exit 0

@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(a.every(m=>m.kept&&m.ms<50&&m.picks===12&&m.view>0&&m.offset===0&&!m.pending&&m.hydrated===12))
+
+    at /workspace/library-files/temporary-pass19-CtEApPKR/w/p/evidence/switch.cjs:32:66 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

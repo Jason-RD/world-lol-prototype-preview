@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8'),snap=JSON.parse(read('source/gen/ptok-nav.json'));
- const b=await launch(),names=['All 16 switches reset the actual rail','Aligned first three and Why action','Evidence-gated Perp Token ideas and caps','No sparse themed shelves or under-floor spikes','Phone table scroll and amount label','Guest Buy Box amounts','Six Perp Token pages free of issuer feeds, Buy visible','Clean watch summaries and dated events','All 433 sellable catalog entries, source-backed count or share','Five-holder fold and ONDO origin','Wallet top three and repeated tap','32 pixel assets clear ten add controls','Search hedge opens VOL','Weekly board methodology and links','Quick BTC open, flip, flat, fees and preview','Contrast surfaces in current theme','Clean offline run'];
+ let b;const names=['All 16 switches reset the actual rail','Aligned first three and Why action','Evidence-gated Perp Token ideas and caps','No sparse themed shelves or under-floor spikes','Phone table scroll and amount label','Guest Buy Box amounts','Six Perp Token pages free of issuer feeds, Buy visible','Clean watch summaries and dated events','All 433 sellable catalog entries, source-backed count or share','Five-holder fold and ONDO origin','Wallet top three and repeated tap','32 pixel assets clear ten add controls','Search hedge opens VOL','Weekly board methodology and links','Quick BTC open, flip, flat, fees and preview','Contrast surfaces in current theme','Clean offline run'];
  const bad=names.map(()=>[]);
  async function device(size){
  const vp=SIZES[size],phone=size==='phone',p=await b.newPage({viewport:vp,colorScheme:theme,isMobile:phone,hasTouch:phone,reducedMotion:'reduce',timezoneId:'America/Denver'});
@@ -101,7 +101,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   const controls=all('.ip-related button');assert.equal(await controls.count(),10);
   for(const n of await controls.all()){
    await n.evaluate(b=>b.scrollIntoView({block:'center',behavior:'instant'}));await wait(80);
-   assert(await n.evaluate(b=>{const a=b.getBoundingClientRect(),i=b.parentElement.querySelector('img');return i.naturalWidth>0&&i.width===32&&b.contains(document.elementFromPoint(a.left+a.width/2,a.top+a.height/2))}))
+   assert(await n.evaluate(b=>{const a=b.getBoundingClientRect(),i=b.parentElement.querySelector('img');return i.naturalWidth>0&&i.closest('.w-coin').offsetWidth===32&&i.width===(i.classList.contains('w-coin__s')?128:32)&&b.contains(document.elementFromPoint(a.left+a.width/2,a.top+a.height/2))}))
   }
  });
  await test(131,async()=>{
@@ -109,7 +109,7 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
   assert.equal(await L('.w-find__row').getAttribute('data-coin'),'pt-vol');await click('.w-find__row a');await L('.w-ptbuy').waitFor();assert.match(p.url(),/tokens\/VOL/)
  });
  await test(132,async()=>{
-  await open('perps?tab=leaders');await click('.weekly16 summary');assert.match(await L('.weekly16').innerText(),/30%, 20% and 12%/);
+  await open('perps?tab=leaders');await click('.weekly16 summary');assert.match(await L('.weekly16').innerText(),/completed trades/);assert.doesNotMatch(await L('.weekly16').innerText(),/prize|award|LOL|performance/i);
   assert.equal(await all('.weekly16>a').count(),3);await shot('124-weekly');await click('.weekly16>a');await L('.ip-wallet').waitFor()
  });
  await test(133,async()=>{
@@ -126,6 +126,6 @@ module.exports=async({BASE,ROOT,SIZES,theme,launch,check})=>{
  await test(135,async()=>assert.deepEqual(errs,[]));
  await p.close()
  }
- try{await Promise.all(['desktop','phone'].map(device))}finally{await b.close()}
+ for(const size of ['phone','desktop']){b=await launch();try{await device(size)}finally{await b.close()}}
  names.forEach((name,i)=>check('A'+(119+i),'both',name,bad[i]))
 };
