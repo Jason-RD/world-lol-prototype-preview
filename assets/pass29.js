@@ -1,4 +1,4 @@
-/* world.lol Pass 30 (built on Pass 29) — Deep Token Pages, Interactive Wallet Pages, Demo Personas & Instant Home Reorganization */
+/* world.lol Pass 31 (built on Pass 30) — Token Quality & Ordering Audit, Clean Wallet Cluster & Copy Toast, Deep Token Pages & Personalization */
 (() => {
   'use strict';
 
@@ -9,21 +9,21 @@
 
   // --- Catalog of featured tokens (matching assets/logos/<id>.webp) ---
   const COINS = {
-    ethereum: { id: 'ethereum', sym: 'ETH', name: 'Ethereum', chain: 'Ethereum', price: 3342.18, move24h: 2.84, logo: 'ethereum.webp', isPerp: false, vol24h: '$11.6B', pool: '$1.94B', rank: 2 },
-    bitcoin: { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin', chain: 'Bitcoin', price: 96410.00, move24h: 3.28, logo: 'bitcoin.webp', isPerp: false, vol24h: '$34.3B', pool: '$4.10B', rank: 1 },
-    solana: { id: 'solana', sym: 'SOL', name: 'Solana', chain: 'Solana', price: 194.62, move24h: 4.91, logo: 'solana.webp', isPerp: false, vol24h: '$5.82B', pool: '$890M', rank: 3 },
-    ethena: { id: 'ethena', sym: 'ENA', name: 'Ethena', chain: 'Ethereum', price: 1.04, move24h: 5.56, logo: 'ethena.webp', isPerp: false, vol24h: '$612M', pool: '$118M', rank: 8 },
-    'ondo-finance': { id: 'ondo-finance', sym: 'ONDO', name: 'Ondo', chain: 'Ethereum', price: 1.58, move24h: 3.74, logo: 'ondo-finance.webp', isPerp: false, vol24h: '$418M', pool: '$94M', rank: 11 },
-    'pump-fun': { id: 'pump-fun', sym: 'PUMP', name: 'Pump.fun', chain: 'Solana', price: 0.00642, move24h: 14.8, logo: 'pump-fun.webp', isPerp: false, vol24h: '$520M', pool: '$62M', rank: 4 },
-    skyai: { id: 'skyai', sym: 'SKYAI', name: 'SkyAI', chain: 'Solana', price: 0.148, move24h: 18.4, logo: 'skyai.webp', isPerp: false, vol24h: '$142M', pool: '$19.4M', rank: 6 },
-    'virtual-protocol': { id: 'virtual-protocol', sym: 'VIRTUAL', name: 'Virtuals Protocol', chain: 'Base', price: 2.86, move24h: 11.2, logo: 'virtual-protocol.webp', isPerp: false, vol24h: '$388M', pool: '$71M', rank: 5 },
-    'jupiter-exchange-solana': { id: 'jupiter-exchange-solana', sym: 'JUP', name: 'Jupiter', chain: 'Solana', price: 0.94, move24h: 6.12, logo: 'jupiter-exchange-solana.webp', isPerp: false, vol24h: '$294M', pool: '$84M', rank: 9 },
-    aave: { id: 'aave', sym: 'AAVE', name: 'Aave', chain: 'Ethereum', price: 348.20, move24h: 2.15, logo: 'aave.webp', isPerp: false, vol24h: '$480M', pool: '$210M', rank: 12 },
-    chainlink: { id: 'chainlink', sym: 'LINK', name: 'Chainlink', chain: 'Ethereum', price: 24.85, move24h: 3.41, logo: 'chainlink.webp', isPerp: false, vol24h: '$790M', pool: '$265M', rank: 7 },
-    pepe: { id: 'pepe', sym: 'PEPE', name: 'Pepe', chain: 'Ethereum', price: 0.0000192, move24h: 9.65, logo: 'pepe.webp', isPerp: false, vol24h: '$1.42B', pool: '$145M', rank: 10 },
-    'useless-3': { id: 'useless-3', sym: 'USELESS', name: 'Useless', chain: 'Solana', price: 0.0412, move24h: -3.20, logo: 'useless-3.webp', isPerp: false, vol24h: '$64M', pool: '$9.1M', rank: 19 },
-    'collector-crypt': { id: 'collector-crypt', sym: 'CARDS', name: 'Collector Crypt', chain: 'Solana', price: 0.318, move24h: 12.6, logo: 'collector-crypt.webp', isPerp: false, vol24h: '$89M', pool: '$14.2M', rank: 14 },
-    'venice-token': { id: 'venice-token', sym: 'VVV', name: 'Venice Token', chain: 'Base', price: 6.44, move24h: 8.95, logo: 'venice-token.webp', isPerp: false, vol24h: '$112M', pool: '$27M', rank: 13 },
+    ethereum: { id: 'ethereum', sym: 'ETH', name: 'Ethereum', chain: 'Ethereum', price: 1499.62, move24h: 2.10, logo: 'ethereum.webp', isPerp: false, vol24h: '$11.6B', pool: '$1.94B', rank: 2 },
+    bitcoin: { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin', chain: 'Bitcoin', price: 46764.00, move24h: 3.30, logo: 'bitcoin.webp', isPerp: false, vol24h: '$34.3B', pool: '$4.10B', rank: 1 },
+    solana: { id: 'solana', sym: 'SOL', name: 'Solana', chain: 'Solana', price: 58.57, move24h: 2.30, logo: 'solana.webp', isPerp: false, vol24h: '$5.82B', pool: '$890M', rank: 3 },
+    ethena: { id: 'ethena', sym: 'ENA', name: 'Ethena', chain: 'Ethereum', price: 0.1224, move24h: 5.60, logo: 'ethena.webp', isPerp: false, vol24h: '$612M', pool: '$118M', rank: 8 },
+    'ondo-finance': { id: 'ondo-finance', sym: 'ONDO', name: 'Ondo', chain: 'Ethereum', price: 0.1541, move24h: 2.80, logo: 'ondo-finance.webp', isPerp: false, vol24h: '$418M', pool: '$94M', rank: 11 },
+    'pump-fun': { id: 'pump-fun', sym: 'PUMP', name: 'Pump.fun', chain: 'Solana', price: 0.00258, move24h: 2.90, logo: 'pump-fun.webp', isPerp: false, vol24h: '$520M', pool: '$62M', rank: 4 },
+    skyai: { id: 'skyai', sym: 'SKYAI', name: 'SkyAI', chain: 'Solana', price: 0.1114, move24h: 0.91, logo: 'skyai.webp', isPerp: false, vol24h: '$142M', pool: '$19.4M', rank: 6 },
+    'virtual-protocol': { id: 'virtual-protocol', sym: 'VIRTUAL', name: 'Virtuals Protocol', chain: 'Base', price: 0.3009, move24h: 6.80, logo: 'virtual-protocol.webp', isPerp: false, vol24h: '$388M', pool: '$71M', rank: 5 },
+    'jupiter-exchange-solana': { id: 'jupiter-exchange-solana', sym: 'JUP', name: 'Jupiter', chain: 'Solana', price: 0.1889, move24h: 1.70, logo: 'jupiter-exchange-solana.webp', isPerp: false, vol24h: '$294M', pool: '$84M', rank: 9 },
+    aave: { id: 'aave', sym: 'AAVE', name: 'Aave', chain: 'Ethereum', price: 89.66, move24h: -0.04, logo: 'aave.webp', isPerp: false, vol24h: '$480M', pool: '$210M', rank: 12 },
+    chainlink: { id: 'chainlink', sym: 'LINK', name: 'Chainlink', chain: 'Ethereum', price: 7.63, move24h: 1.30, logo: 'chainlink.webp', isPerp: false, vol24h: '$790M', pool: '$265M', rank: 7 },
+    pepe: { id: 'pepe', sym: 'PEPE', name: 'Pepe', chain: 'Ethereum', price: 0.00000387, move24h: 0.10, logo: 'pepe.webp', isPerp: false, vol24h: '$1.42B', pool: '$145M', rank: 10 },
+    'useless-3': { id: 'useless-3', sym: 'USELESS', name: 'Useless', chain: 'Solana', price: 0.1094, move24h: 2.10, logo: 'useless-3.webp', isPerp: false, vol24h: '$64M', pool: '$9.1M', rank: 19 },
+    'collector-crypt': { id: 'collector-crypt', sym: 'CARDS', name: 'Collector Crypt', chain: 'Solana', price: 0.1412, move24h: -3.30, logo: 'collector-crypt.webp', isPerp: false, vol24h: '$89M', pool: '$14.2M', rank: 14 },
+    'venice-token': { id: 'venice-token', sym: 'VVV', name: 'Venice Token', chain: 'Base', price: 29.68, move24h: 1.80, logo: 'venice-token.webp', isPerp: false, vol24h: '$112M', pool: '$27M', rank: 13 },
     'usd-coin': { id: 'usd-coin', sym: 'USDC', name: 'USD Coin', chain: 'Base', price: 1.00, move24h: 0.01, logo: 'usd-coin.webp', isPerp: false, vol24h: '$8.4B', pool: '$3.2B', rank: 15 },
     'pt-ivol': { id: 'pt-ivol', sym: 'iVOL', name: 'iVOL · 6× long BTC', chain: 'Arbitrum', price: 0.022468, move24h: 3.80, logo: 'bitcoin.webp', isPerp: true, vol24h: '$18.4M', pool: '$4.8M', rank: 16 },
     'pt-vol': { id: 'pt-vol', sym: 'VOL', name: 'VOL · BTC volatility hedge', chain: 'Arbitrum', price: 1.184, move24h: 1.92, logo: 'bitcoin.webp', isPerp: true, vol24h: '$12.1M', pool: '$3.9M', rank: 17 },
@@ -1317,7 +1317,7 @@
             const lw = WALLETS[lid];
             if (!lw) return '';
             return '<div class="p29-ev-row">' +
-              '<div><strong>' + esc(lw.label) + '</strong>' + addrHtml(lw.addr) + '</div>' +
+              '<div class="p29-linked-meta"><strong>' + esc(lw.label) + '</strong><span class="p29-linked-addr">' + addrHtml(lw.addr) + '</span></div>' +
               '<button type="button" class="p29-btn p29-btn--ink p29-btn--sm" data-p29-switch-wallet="' + esc(lid) + '">Inspect wallet →</button>' +
             '</div>';
           }).join('')
@@ -1373,16 +1373,24 @@
         '</div>';
 
       root.querySelectorAll('[data-p29-switch-wallet]').forEach((b) => {
-        b.addEventListener('click', () => {
+        b.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           currentId = b.dataset.p29SwitchWallet;
           renderWallet();
           scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
       root.querySelectorAll('[data-p29-copy]').forEach((b) => {
-        b.addEventListener('click', () => {
-          if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.p29Copy).catch(() => {});
-          b.textContent = 'Copied!';
+        b.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const fullAddr = b.dataset.p29Copy || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullAddr).catch(() => {});
+          }
+          showToast('Copied ' + shortAddr(fullAddr));
+          b.textContent = 'Copied';
           setTimeout(() => { b.textContent = 'Copy address'; }, 1600);
         });
       });
@@ -1569,5 +1577,51 @@
     document.addEventListener('DOMContentLoaded', boot);
   } else {
     boot();
+  }
+
+  // --- Pass 31: Enforce flagship volume-first ordering on hydrated Home shelves ---
+  function applyPass31HomeOrder() {
+    if (!location.pathname.includes('/home/')) return;
+    const reorderContainer = (container, orderIds) => {
+      if (!container) return;
+      const cards = [...container.querySelectorAll(':scope > article[data-coin]')];
+      if (cards.length < 2) return;
+      const byId = new Map(cards.map((c) => [c.dataset.coin, c]));
+      const desired = [];
+      const used = new Set();
+      for (const id of orderIds) {
+        if (byId.has(id) && !used.has(id)) { desired.push(byId.get(id)); used.add(id); }
+      }
+      for (const c of cards) {
+        if (!used.has(c.dataset.coin)) { desired.push(c); used.add(c.dataset.coin); }
+      }
+      const currentIds = cards.map((c) => c.dataset.coin).join(',');
+      const desiredIds = desired.map((c) => c.dataset.coin).join(',');
+      if (currentIds !== desiredIds) {
+        desired.forEach((el) => container.appendChild(el)); container.scrollLeft = 0;
+      }
+    };
+    const hero = document.querySelector('section.p-picks');
+    if (hero) reorderContainer(hero, ['bitcoin', 'ethereum', 'solana', 'ethena', 'ondo-finance']);
+    document.querySelectorAll('section.w-row').forEach((sec) => {
+      const h = (sec.querySelector('h2,h3')?.textContent || '').trim();
+      const track = sec.querySelector('.w-row__track');
+      if (!track) return;
+      if (/Popular now/i.test(h)) {
+        reorderContainer(track, ['bitcoin', 'ethereum', 'solana', 'pepe', 'chainlink', 'aave', 'pump-fun', 'skyai', 'venice-token', 'aerodrome-finance']);
+      } else if (/Most swapped in 24 hours/i.test(h)) {
+        reorderContainer(track, ['pepe', 'chainlink', 'aave', 'pump-fun', 'skyai', 'venice-token', 'jupiter-exchange-solana', 'dgrid-ai', 'virtual-protocol', 'pancakeswap-token', 'useless-3', 'collector-crypt']);
+      }
+    });
+  }
+  if (location.pathname.includes('/home/')) {
+    const runHomeOrder = () => {
+      applyPass31HomeOrder();
+      setTimeout(applyPass31HomeOrder, 180);
+      setTimeout(applyPass31HomeOrder, 600);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runHomeOrder);
+    else runHomeOrder();
+    window.addEventListener('load', applyPass31HomeOrder);
   }
 })();

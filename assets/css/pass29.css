@@ -924,3 +924,8 @@
 .p29-compact__re { font-size: 11.5px; }
 .p29-compact .p29-btn--sm { padding: 4px 7px; font-size: 11px; }
 .p29-compact__toggle { padding-left: 8px; padding-right: 8px; }
+
+/* Pass 31: Clean vertical stack for Linked Cluster Wallets */
+.p29-linked-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.p29-linked-meta strong { line-height: 1.3; }
+.p29-linked-addr { display: block; line-height: 1.25; }
