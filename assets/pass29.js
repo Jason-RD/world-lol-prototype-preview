@@ -1107,8 +1107,31 @@
     document.title = 'world.lol · ' + coin.name;
     const h1 = document.querySelector('h1');
     if (h1) h1.textContent = coin.name;
-    const heroPrice = document.querySelector('.w-price, .p-price, [data-field="coin.price"]');
-    if (heroPrice && slug !== 'ethereum') heroPrice.textContent = formatPrice(coin.price);
+    if (slug !== 'ethereum') {
+      const fp = document.querySelector('[data-testid="fact-price"], .w-price, [data-field="coin.w-chart__p.1"]');
+      if (fp) fp.textContent = formatPrice(coin.price);
+      document.querySelectorAll('img[src*="logos/ethereum.webp"]').forEach((img) => {
+        if (img.closest('.w-chart, .w-coin, main')) img.src = rootPrefix() + 'logos/' + coin.logo;
+      });
+      document.querySelectorAll('main p, main span, main small').forEach((el) => {
+        if (el.childNodes.length === 1 && el.textContent.trim() === 'ETH on Ethereum') {
+          el.textContent = coin.sym + ' on ' + coin.chain;
+        }
+      });
+      document.querySelectorAll('h2.w-h2').forEach((el) => {
+        if (el.textContent.trim() === 'Buy ETH') el.textContent = 'Buy ' + coin.sym;
+      });
+      document.querySelectorAll('span').forEach((el) => {
+        if (el.textContent.trim() === 'Lands on' && el.nextElementSibling) {
+          el.nextElementSibling.textContent = coin.chain;
+        }
+      });
+      const qty = 25 / Math.max(1e-9, coin.price);
+      const qtyStr = qty >= 100 ? Math.round(qty).toLocaleString() : qty.toFixed(qty >= 1 ? 3 : 5);
+      document.querySelectorAll('dd').forEach((dd) => {
+        if (/\bETH\b/.test(dd.textContent)) dd.textContent = qtyStr + ' ' + coin.sym;
+      });
+    }
     const addBtn = document.querySelector('button[data-act="coin.add"]');
     const buyNowBtn = document.querySelector('button[data-act="direct"]');
     if (addBtn) {
