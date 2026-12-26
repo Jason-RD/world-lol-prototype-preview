@@ -1346,6 +1346,15 @@ dialog#p29-persona-modal.p29-modal::backdrop {
   text-decoration: none;
   color: #fff;
   font-weight: 800;
+  line-height: 1.2;
+  overflow: visible;
+  padding: 2px 0;
+}
+.p34-perps-header__brand span,
+.p34-perps-header__brand img {
+  line-height: 1.2;
+  overflow: visible;
+  display: inline-block;
 }
 .p34-perps-header__nav {
   display: flex;
