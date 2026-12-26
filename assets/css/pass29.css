@@ -1185,8 +1185,8 @@ dialog#p29-persona-modal.p29-modal::backdrop {
   cursor: pointer;
 }
 .p33-trade-seg button.is-active[data-p33-side="buy"] {
-  background: #e5203f;
-  border-color: #e5203f;
+  background: #111114;
+  border-color: #111114;
   color: #fff;
 }
 .p33-trade-seg button.is-active[data-p33-side="sell"] {
@@ -1247,8 +1247,8 @@ dialog#p29-persona-modal.p29-modal::backdrop {
     font-size: 12px !important;
     min-height: 30px !important;
   }
-  /* 5. Guest Phone Connect Wallet discovery without increasing header height */
-  .w-head__wallet,
+  /* 5. Compact 2-row phone header: hide stray desktop wallet button, keep Demo/Persona pill compact */
+  .w-head__wallet { display: none !important; }
   .wallet-choice {
     display: inline-flex !important;
     align-items: center !important;
@@ -1290,4 +1290,202 @@ dialog#p29-persona-modal.p29-modal::backdrop {
   color: #6b6679;
   margin-top: 6px;
   line-height: 1.35;
+}
+
+
+/* === PASS 34 POLISH === */
+/* Contrast-safe Top up +$25 button in Buy Box held bar */
+.p33-held-bar .p29-btn--primary {
+  background: #111114 !important;
+  color: #ffffff !important;
+  border-color: #111114 !important;
+}
+.p33-held-bar .p29-btn:not(.p29-btn--primary) {
+  background: #ffffff !important;
+  color: #111114 !important;
+  border: 1.5px solid #c9c2b2 !important;
+}
+
+/* Desktop toast bottom-safe, Phone toast above 5-tab nav */
+.p29-toast {
+  top: auto !important;
+  bottom: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  white-space: nowrap;
+  max-width: min(92vw, 460px) !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 720px) {
+  .p29-toast {
+    bottom: 76px !important;
+    font-size: 12.5px !important;
+    padding: 9px 14px !important;
+  }
+  /* Hide duplicate static phone checkout bar when live cart renders */
+  body.p34-live-cart .w-cobar { display: none !important; }
+}
+
+/* Shared Crimson Global Header on Perps pages */
+.p34-perps-header {
+  background: #e5203f;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 0;
+  flex-wrap: wrap;
+}
+.p34-perps-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 800;
+}
+.p34-perps-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.p34-perps-header__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  color: #fff !important;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.28);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.p34-perps-header__pill--solid {
+  background: #111114;
+  border-color: #111114;
+  color: #fff !important;
+}
+.p34-perps-header__badge {
+  background: #fff;
+  color: #e5203f;
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Shared 5-tab Phone Bottom Nav on Perps pages */
+.p34-phone-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  background: #fff;
+  border-top: 1px solid #e6e0d4;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+}
+.p34-phone-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: #5b5668;
+  font-size: 11px;
+  font-weight: 700;
+  position: relative;
+}
+.p34-phone-nav a.is-active { color: #e5203f; }
+
+/* Full-screen expanded Bubblemaps overlay (Desktop & Phone) */
+.p33-bubble-wrap.is-expanded {
+  position: fixed !important;
+  inset: 14px !important;
+  z-index: 9998 !important;
+  background: #fff !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.4) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: auto !important;
+}
+.p33-bubble-wrap.is-expanded svg {
+  width: 100% !important;
+  min-height: 420px !important;
+  flex: 1 1 auto !important;
+}
+
+/* Perp Token Risk Confirmation Modal */
+.p34-risk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(15, 14, 20, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.p34-risk-modal {
+  background: #fff;
+  color: #17161c;
+  max-width: 440px;
+  width: 100%;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.32);
+}
+.p34-risk-modal h3 { margin: 0 0 8px; font-size: 18px; }
+.p34-risk-modal p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.45; color: #3a3744; }
+.p34-risk-modal__warn {
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.p34-risk-modal__actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Sell receipt styling */
+.p34-sell-tag {
+  display: inline-block;
+  background: #111114;
+  color: #fff;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-right: 4px;
+}
+.p34-cart-crumb {
+  font-size: 12.5px;
+  color: #6b6679;
+  margin: 0 0 10px;
+}
+.p34-cart-crumb a { color: #17161c; text-decoration: none; font-weight: 700; }
+.p34-balance-err {
+  background: #fff5f5;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 10px;
 }

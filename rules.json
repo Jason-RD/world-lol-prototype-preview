@@ -1,0 +1,338 @@
+{
+  "version": "2.1.0",
+  "updatedAt": "2026-12-26T18:10:00Z",
+  "schedule": {
+    "dailyRebuildUtc": "00:05",
+    "displayTimezone": "America/Denver",
+    "intradayRefreshMinutes": 15,
+    "note": "Scheduled in UTC (00:05 UTC) so daily candle close never drifts across America/Denver DST transitions."
+  },
+  "fees": {
+    "spotNonMemeRate": 0.0025,
+    "spotMemeRate": 0.01,
+    "ensemblePerpRate": 0.0025,
+    "perpsBuilderFeeRate": 0.001,
+    "ensembleVaultCapPct": 0.1
+  },
+  "shopFeeRate": 0.0025,
+  "lolRebate": {
+    "spotNonMemeLolPer100Usd": 25,
+    "spotMemeLolPer100Usd": 100,
+    "ensemblePerpBuyLolPer100Usd": 50,
+    "ensemblePerpSellLolPer100Usd": 25,
+    "perpsBuilderLolPer100Notional": 10,
+    "standardBuyMultiplier": 1,
+    "standardSellMultiplier": 1,
+    "ensemblePerpBuyMultiplier": 2,
+    "ensemblePerpSellMultiplier": 1
+  },
+  "canonicalAssetGroups": {
+    "eth": [
+      "eth",
+      "ethereum",
+      "weth",
+      "steth",
+      "wsteth",
+      "cbeth",
+      "reth"
+    ],
+    "btc": [
+      "btc",
+      "bitcoin",
+      "wbtc",
+      "cbbtc",
+      "tbtc"
+    ],
+    "sol": [
+      "sol",
+      "solana",
+      "wsol",
+      "jitosol",
+      "msol"
+    ],
+    "usdc": [
+      "usdc",
+      "usd-coin",
+      "usdc.e",
+      "usdbc"
+    ],
+    "usdt": [
+      "usdt",
+      "tether"
+    ]
+  },
+  "executionRouting": {
+    "smallOrderThresholdUsd": 2500,
+    "constrainToConnectedWalletChains": true,
+    "optimizeTotalCostIncludingBridge": true,
+    "lowFeeChainPriority": [
+      "Solana",
+      "Base",
+      "Arbitrum",
+      "BNB Chain",
+      "HyperEVM",
+      "Ethereum"
+    ],
+    "largeOrderStrategy": "lowest_total_cost_deepest_pool"
+  },
+  "qualityGates": {
+    "requireSellSimPass": true,
+    "sellTestMethod": "fresh_wallet_swap_simulation",
+    "sellTestCheckpoints": [
+      "catalog_refresh",
+      "add_to_cart",
+      "pre_sign"
+    ],
+    "intradayRefreshMinutes": 15,
+    "maxSellTaxPct": 5,
+    "maxLpDrop15mPct": 50,
+    "maxLpDropFrom24hHighPct": 50,
+    "requireValidLogo": true,
+    "dedupeByCanonicalKey": true,
+    "antiGaming": {
+      "compareDexVolToDexPool": true,
+      "maxVolToPoolWithoutTraders": 15,
+      "minUniqueTradersForHighVolToPool": 500,
+      "maxTop10WalletVolShare": 0.4,
+      "minNetBuyUsdForNewHolder": 25,
+      "minAvg7dVolFloorFraction": 0.25,
+      "concaveMovePeakMinPct": 5,
+      "concaveMovePeakMaxPct": 35,
+      "concaveMoveBlowoffPct": 80
+    },
+    "floors": {
+      "hero": {
+        "minPoolUsd": 1000000,
+        "minVol24hUsd": 50000000
+      },
+      "blue_chip": {
+        "minPoolUsd": 1000000,
+        "minVol24hUsd": 10000000
+      },
+      "popular": {
+        "minPoolUsd": 500000,
+        "minVol24hUsd": 5000000
+      },
+      "packs": {
+        "minPoolUsd": 500000,
+        "minVol24hUsd": 5000000
+      },
+      "defi": {
+        "minPoolUsd": 500000,
+        "minVol24hUsd": 5000000
+      },
+      "ai": {
+        "minPoolUsd": 500000,
+        "minVol24hUsd": 5000000
+      },
+      "meme": {
+        "minPoolUsd": 250000,
+        "minVol24hUsd": 2000000
+      },
+      "perp_token": {
+        "minVaultUsd": 15000,
+        "minRemainingDepositCapacityUsd": 500,
+        "requireActiveHourlyNav": true
+      }
+    }
+  },
+  "scoringEquation": "Score = wV*norm(log10(effectiveDexVol24h)) + wP*norm(pace) + wL*norm(log10(dexPoolUsd)) + wM*moveScore + wH*norm(qualifiedHolders24h) + wS*norm(smartMoneyNetFlowUsd)",
+  "shelfWeights": {
+    "market_hero": {
+      "wV": 0.35,
+      "wP": 0.2,
+      "wL": 0.25,
+      "wM": 0.05,
+      "wH": 0.07,
+      "wS": 0.08,
+      "limit": 5,
+      "timeframe": "24h"
+    },
+    "volume_spike": {
+      "wV": 0.25,
+      "wP": 0.35,
+      "wL": 0.1,
+      "wM": 0.12,
+      "wH": 0.08,
+      "wS": 0.1,
+      "limit": 12,
+      "timeframe": "24h"
+    },
+    "memes": {
+      "wV": 0.2,
+      "wP": 0.35,
+      "wL": 0.1,
+      "wM": 0.15,
+      "wH": 0.1,
+      "wS": 0.1,
+      "limit": 12,
+      "timeframe": "1h"
+    },
+    "blue_chips": {
+      "wV": 0.35,
+      "wP": 0.12,
+      "wL": 0.33,
+      "wM": 0.05,
+      "wH": 0.07,
+      "wS": 0.08,
+      "limit": 12,
+      "timeframe": "24h"
+    },
+    "defi": {
+      "wV": 0.35,
+      "wP": 0.2,
+      "wL": 0.25,
+      "wM": 0.05,
+      "wH": 0.05,
+      "wS": 0.1,
+      "limit": 12,
+      "timeframe": "24h"
+    },
+    "ai": {
+      "wV": 0.3,
+      "wP": 0.3,
+      "wL": 0.15,
+      "wM": 0.1,
+      "wH": 0.05,
+      "wS": 0.1,
+      "limit": 12,
+      "timeframe": "24h"
+    },
+    "popular": {
+      "wV": 0.3,
+      "wP": 0.25,
+      "wL": 0.2,
+      "wM": 0.08,
+      "wH": 0.09,
+      "wS": 0.08,
+      "limit": 12,
+      "timeframe": "24h"
+    }
+  },
+  "perpTokenOrder": [
+    "pt-ivol",
+    "pt-vol",
+    "pt-bull",
+    "pt-bear",
+    "pt-ibear",
+    "pt-ibull"
+  ],
+  "personaThresholds": {
+    "freshNewcomerMaxUsd": 500,
+    "freshNewcomerPerpOverrideMinUsd": 100,
+    "freshNewcomerPerpMinPositionUsd": 100,
+    "whaleMinUsd": 100000,
+    "whaleMinChains": 2,
+    "perpsMinShare": 0.2,
+    "solanaChainMinShare": 0.45,
+    "solanaDegenMinRiskShare": 0.1,
+    "memeMinShare": 0.35,
+    "blueChipMinShare": 0.55,
+    "stablesMinShare": 0.6,
+    "heldExclusionMinUsd": 10
+  },
+  "twoStagePersonalization": {
+    "cachedRerankBudgetMs": 5,
+    "freshConnectRpcTimeoutMs": 1500,
+    "storageKey": "world_lol_wallet_snapshot_v2"
+  },
+  "personaShelfOrder": {
+    "fresh_newcomer": [
+      "market_hero",
+      "buy_3_pack",
+      "blue_chips",
+      "popping_unowned",
+      "defi",
+      "perp_tokens",
+      "memes"
+    ],
+    "multi_chain_defi_whale": [
+      "popping_unowned",
+      "defi",
+      "perp_tokens",
+      "market_hero",
+      "volume_spike",
+      "buy_3_pack",
+      "blue_chips"
+    ],
+    "perps_leveraged_trader": [
+      "perp_tokens",
+      "volume_spike",
+      "popping_unowned",
+      "buy_3_pack",
+      "market_hero",
+      "memes",
+      "blue_chips"
+    ],
+    "solana_meme_degen": [
+      "popping_unowned",
+      "memes",
+      "volume_spike",
+      "perp_tokens",
+      "buy_3_pack",
+      "market_hero",
+      "blue_chips"
+    ],
+    "blue_chip_accumulator": [
+      "market_hero",
+      "blue_chips",
+      "popping_unowned",
+      "perp_tokens",
+      "buy_3_pack",
+      "defi",
+      "memes"
+    ],
+    "dry_powder_stables": [
+      "market_hero",
+      "buy_3_pack",
+      "popping_unowned",
+      "blue_chips",
+      "defi",
+      "perp_tokens",
+      "memes"
+    ],
+    "active_multi_chain_trader": [
+      "popping_unowned",
+      "market_hero",
+      "volume_spike",
+      "buy_3_pack",
+      "perp_tokens",
+      "defi",
+      "memes"
+    ]
+  },
+  "optimizationLoop": {
+    "cohortWindowDays": 7,
+    "holdoutTrafficShare": 0.1,
+    "championTrafficShare": 0.75,
+    "challengerTrafficShare": 0.15,
+    "stickyAssignment": true,
+    "alphaSpendingCorrection": "obrien_fleming",
+    "minSessionsPerVariant": 25000,
+    "minSwapsPerVariant": 5000,
+    "powerNote": "25,000 sessions/arm powers >=5% relative lift on a 20% swap rate at 80% power (alpha=0.05); >=2% lift requires ~158,000 sessions/arm.",
+    "winsorizePercentile": 0.99,
+    "minConfidenceLevel": 0.95,
+    "minRelativeLift": 0.05,
+    "weightMin": 0.05,
+    "weightMax": 0.35,
+    "maxWeightShiftPerPromotion": 0.05,
+    "fastRollbackMinutes": 60,
+    "rollbackComparisonWindowHours": 24,
+    "rollbackBaseline": "fixed_holdout_10pct",
+    "objectiveWeights": {
+      "swapVolumePerVisitor": 0.35,
+      "ensembleCommissionPerVisitor": 0.3,
+      "cartToSwapCompletion": 0.2,
+      "repeatSwap7dRate": 0.15
+    },
+    "hardGuardrails": {
+      "maxBrokenLogos": 0,
+      "maxFailedSellChecks": 0,
+      "maxQuoteErrorRate": 0.01,
+      "maxSettlementFailureRate": 0.005,
+      "max24hCheckoutDropVsHoldoutPct": 0.1,
+      "excludeWashAndBots": true
+    }
+  }
+}
