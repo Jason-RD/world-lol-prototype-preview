@@ -901,9 +901,12 @@
     } catch (_) { return null; }
   };
 
-  window.__wlBuyPerpToken = function (tokenId, usd) {
+  window.__wlBuyPerpToken = function (tokenId, usd, expectedOwner) {
     try {
       const st = loadState();
+      if (expectedOwner !== undefined && expectedOwner !== st.personaId) {
+        return { ok: false, error: 'Wallet changed. Review the order again.' };
+      }
       const p = PERSONAS[st.personaId] || PERSONAS.guest;
       if (!p || p.id === 'guest') return { ok: false, error: 'Connect a Demo wallet to buy Perp Tokens.' };
       const coin = resolveCoin(tokenId);
@@ -1004,8 +1007,12 @@
     }
   };
 
-  window.__wlAddPerpTokenToCart = function (tokenId, usd) {
+  window.__wlAddPerpTokenToCart = function (tokenId, usd, expectedOwner) {
     try {
+      const st = loadState();
+      if (expectedOwner !== undefined && expectedOwner !== st.personaId) {
+        return { ok: false, error: 'Wallet changed. Review the order again.' };
+      }
       const coin = resolveCoin(tokenId);
       if (!coin || !coin.isPerp) return { ok: false, error: 'Unknown Perp Token.' };
       const cleanUsd = roundCents(Number(usd) || 0);
@@ -1598,6 +1605,13 @@
   let toastEl = null;
   let toastTimer = null;
   function showToast(msg) {
+    const desk = document.querySelector('wl-terminal#terminal');
+    if (desk?.shadowRoot?.getElementById('message') && typeof desk.notify === 'function') {
+      clearTimeout(toastTimer);
+      toastEl?.classList.remove('is-show');
+      desk.notify(msg);
+      return;
+    }
     if (!toastEl) {
       toastEl = document.createElement('div');
       toastEl.className = 'p29-toast';
@@ -5161,6 +5175,14 @@
     if (n >= 0.01) return Math.round(n * 1000000) / 1000000;
     return Number(n.toPrecision(6));
   }
+  function portfolioPerpPrice(px) {
+    const n = Number(px);
+    if (!Number.isFinite(n) || n <= 0) return '—';
+    return '$' + n.toLocaleString('en-US', {
+      minimumFractionDigits: 2, maximumFractionDigits: 12
+    });
+  }
+
   function formatPerpTickPrice(px) {
     const n = Number(px);
     if (!Number.isFinite(n)) return '$0.00';
@@ -7040,7 +7062,7 @@
             return '<tr data-p3815-perps-pos="' + esc(pos.market) + '">' +
               '<td><a href="' + deskHref + '" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:700;"><span>' + esc(pos.market) + ' Perp <span class="p38-chip" style="background:#ede9fe;color:#5b21b6;">' + sideTxt + ' ' + levTxt + '</span></span></a></td>' +
               '<td><span class="p38-chip">Perps Margin</span></td>' +
-              '<td>' + formatPrice(Number(pos.entry) || 0) + '</td>' +
+              '<td>' + portfolioPerpPrice(pos.entry) + '</td>' +
               '<td>' + Number(pos.units || 0).toFixed(4) + ' ' + esc(pos.market) + '</td>' +
               '<td><strong>$' + pm.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></td>' +
               '<td>' + wt.toFixed(1) + '%</td>' +
@@ -7060,11 +7082,11 @@
                 const sideTxt = ord.side === -1 ? 'Short' : 'Long';
                 const levTxt = (ord.lev || 1) + '×';
                 const bdg = roundCents(Number(ord.budget) || 0);
-                const deskHref = '../home/' + vf + '#/perps/' + encodeURIComponent(ord.market);
+                const deskHref = '../home/' + vf + '#/perps/' + encodeURIComponent(ord.market) + '?tab=orders';
                 return '<tr data-p3816-perps-order="' + esc(ord.market) + '">' +
                   '<td><a href="' + deskHref + '" style="font-weight:700;text-decoration:none;color:inherit;">' + esc(ord.market) + ' Perp <span class="p38-chip" style="background:#fef3c7;color:#92400e;">Limit ' + sideTxt + ' ' + levTxt + '</span></a></td>' +
                   '<td>Unfilled limit (reserved)</td>' +
-                  '<td>' + formatPrice(Number(ord.limit) || 0) + '</td>' +
+                  '<td>' + portfolioPerpPrice(ord.limit) + '</td>' +
                   '<td><strong>$' + bdg.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></td>' +
                   '<td><a class="p29-btn p29-btn--sm" href="' + deskHref + '">Manage →</a></td>' +
                 '</tr>';
