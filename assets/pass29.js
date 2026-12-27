@@ -5221,30 +5221,80 @@
     });
   }
 
-  // Pass 38.12 (ChatGPT Pass 38.11 P1-1): validate ALL required chart timeframes in the fetched
-  // document strictly by data-period (never by positional index) before mutating ANY target slot.
+  // Pass 38.13 (ChatGPT Pass 38.12 P1-1): strictly validate complete OHLC candle groups
+  // for every required timeframe (60 Day / 1m candles, 96 Swing / 1h candles) before accepting
+  // or mutating any target chart slot. Rejects truncated candle sets, background grid-only SVGs,
+  // malformed candle groups, duplicate data-period figures, or missing/empty SVGs.
+  const PERP_CHART_EXPECTED_CANDLES = { '1m': 60, '1h': 96 };
+
+  function isValidPerpCandleGroup(g) {
+    if (!g || !(g.classList.contains('up48') || g.classList.contains('dn48'))) return false;
+    const titleEl = g.querySelector('title');
+    if (!titleEl) return false;
+    const ohlc = /\bO\s+([\d.]+)\s+H\s+([\d.]+)\s+L\s+([\d.]+)\s+C\s+([\d.]+)/.exec(titleEl.textContent || '');
+    if (!ohlc) return false;
+    const o = Number(ohlc[1]);
+    const h = Number(ohlc[2]);
+    const l = Number(ohlc[3]);
+    const c = Number(ohlc[4]);
+    if (!(o > 0 && h > 0 && l > 0 && c > 0) || !(h >= l && h >= o && h >= c && l <= o && l <= c)) return false;
+
+    const wick = g.querySelector('path[d]');
+    if (!wick) return false;
+    const wickM = /^M\s*([-+]?\d+(?:\.\d+)?)\s+([-+]?\d+(?:\.\d+)?)\s*V\s*([-+]?\d+(?:\.\d+)?)$/.exec((wick.getAttribute('d') || '').trim());
+    if (!wickM) return false;
+    if (!Number.isFinite(Number(wickM[1])) || !Number.isFinite(Number(wickM[2])) || !Number.isFinite(Number(wickM[3]))) return false;
+
+    const rects = [...g.querySelectorAll('rect')];
+    const bodyRect = rects.find((r) => !r.classList.contains('vol48'));
+    if (!bodyRect) return false;
+    const rx = Number(bodyRect.getAttribute('x'));
+    const ry = Number(bodyRect.getAttribute('y'));
+    const rw = Number(bodyRect.getAttribute('width'));
+    const rh = Number(bodyRect.getAttribute('height'));
+    if (!Number.isFinite(rx) || !Number.isFinite(ry) || !Number.isFinite(rw) || !(rw > 0) || !Number.isFinite(rh) || !(rh >= 0)) return false;
+
+    return true;
+  }
+
+  function isValidPerpChartFigure(fig, period) {
+    const expectedCount = PERP_CHART_EXPECTED_CANDLES[period];
+    if (!expectedCount || !fig) return false;
+    const svg = fig.querySelector('svg');
+    if (!svg) return false;
+    const allGroups = svg.querySelectorAll('g');
+    const candleGroups = svg.querySelectorAll('g.up48, g.dn48');
+    if (allGroups.length !== expectedCount || candleGroups.length !== expectedCount) return false;
+    for (let i = 0; i < candleGroups.length; i++) {
+      if (!isValidPerpCandleGroup(candleGroups[i])) return false;
+    }
+    return true;
+  }
+
   function matchPerpChartFigures(doc, dstFigs) {
     if (!doc || !dstFigs || !dstFigs.length) return null;
     const srcByPeriod = new Map();
-    doc.querySelectorAll('figure.chart48').forEach((sf) => {
+    const srcFigs = doc.querySelectorAll('figure.chart48');
+    for (let i = 0; i < srcFigs.length; i++) {
+      const sf = srcFigs[i];
       const period = (sf.getAttribute('data-period') || '').trim();
-      if (!period || srcByPeriod.has(period)) return;
-      const svg = sf.querySelector('svg');
-      if (!svg) return;
-      const hasCandles = Boolean(svg.querySelector('rect, line, path, polyline, polygon, circle'));
-      if (!hasCandles) return;
+      if (!period) return null;
+      if (srcByPeriod.has(period)) return null;
+      if (!isValidPerpChartFigure(sf, period)) return null;
       srcByPeriod.set(period, sf);
-    });
+    }
     const matched = [];
+    const seenDstPeriods = new Set();
     for (let i = 0; i < dstFigs.length; i++) {
       const dst = dstFigs[i];
       const period = (dst.getAttribute('data-period') || '').trim();
-      if (!period) return null;
+      if (!period || seenDstPeriods.has(period)) return null;
+      seenDstPeriods.add(period);
       const src = srcByPeriod.get(period);
       if (!src) return null;
       matched.push({ dst, src, period });
     }
-    return matched;
+    return matched.length === dstFigs.length ? matched : null;
   }
 
   var p386PartialStopDefaults;
