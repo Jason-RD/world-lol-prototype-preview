@@ -1954,3 +1954,9 @@ body.wl[data-page="wallet"] header.w-head .w-cartbtn svg {
   #p38-portfolio-root .p383-holdings th:nth-child(10) { width: 16%; }
   #p38-portfolio-root .p383-holdings td:nth-child(2) > div { overflow-wrap: anywhere; }
 }
+
+/* Pass 38.4: Phone bottom-nav clearance */
+@media (max-width: 720px) {
+  body, main, .w-page, #p29-cart-live { padding-bottom: max(96px, calc(76px + env(safe-area-inset-bottom, 0px))) !important; }
+  .w-buy { margin-bottom: 24px; }
+}
