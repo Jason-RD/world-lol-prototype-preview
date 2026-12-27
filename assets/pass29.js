@@ -5185,8 +5185,44 @@
     syncHeader(loadState());
   }
 
-  var p386PartialStopDefaults = null;
-  var p387PartialStopKey = '';
+  // Pass 38.11 (ChatGPT Pass 38.10 P1-1): immediately clear mismatched market charts on switch
+  // and render clean market-specific loading / unavailable (+ Retry) states on Positions & Partial Stop.
+  function setPerpChartStatus(kind, sym, opts) {
+    const o = opts || {};
+    if (o.clearPosBody) document.body.dataset.p383PosChart = '';
+    const marketLabel = String(sym || '').toUpperCase() + '-PERP';
+    document.querySelectorAll('figure.chart48').forEach((fig) => {
+      if (o.attrName) fig.removeAttribute(o.attrName);
+      fig.removeAttribute('data-p383-axis');
+      fig.setAttribute('data-p3811-chart-state', kind);
+      fig.setAttribute('data-p3811-chart-sym', String(sym || '').toUpperCase());
+      const period = fig.getAttribute('data-period') || '';
+      const periodSuffix = period ? ' · ' + period : '';
+      if (kind === 'loading') {
+        fig.innerHTML =
+          '<figcaption><strong>' + marketLabel + '</strong> <span>Loading ' + marketLabel + ' chart…' + periodSuffix + '</span></figcaption>' +
+          '<div class="p3811-chart-status p3811-chart-loading" role="status" aria-live="polite" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;gap:8px;border:1px dashed var(--rule48,rgba(255,255,255,.16));border-radius:12px;padding:20px;text-align:center;color:var(--muted48,#9aa0a6);">' +
+            '<strong style="font-size:15px;color:inherit;">Loading ' + marketLabel + ' chart…</strong>' +
+            '<span style="font-size:13px;">Fetching ' + String(sym || '').toUpperCase() + ' candles' + (period ? ' (' + period + ')' : '') + '.</span>' +
+          '</div>';
+      } else {
+        fig.innerHTML =
+          '<figcaption><strong>' + marketLabel + '</strong> <span>' + marketLabel + ' chart unavailable' + periodSuffix + '</span></figcaption>' +
+          '<div class="p3811-chart-status p3811-chart-error" role="alert" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;gap:10px;border:1px solid rgba(239,68,68,.35);border-radius:12px;padding:20px;text-align:center;background:rgba(239,68,68,.06);">' +
+            '<strong style="font-size:15px;">' + marketLabel + ' chart unavailable</strong>' +
+            '<span style="font-size:13px;color:var(--muted48,#9aa0a6);">Could not load ' + String(sym || '').toUpperCase() + ' candles right now.</span>' +
+            '<button type="button" class="p3811-chart-retry" data-p3811-retry="' + String(sym || '').toUpperCase() + '" style="margin-top:4px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:600 13px/1.2 inherit;cursor:pointer;">Retry</button>' +
+          '</div>';
+        const btn = fig.querySelector('.p3811-chart-retry');
+        if (btn && typeof o.onRetry === 'function') {
+          btn.addEventListener('click', () => o.onRetry());
+        }
+      }
+    });
+  }
+
+  var p386PartialStopDefaults;
+  var p387PartialStopKey;
   function syncPartialStopPage(opts) {
     if (!location.pathname.includes('/partial-stop/')) return;
     const fromRestore = Boolean(opts && opts.fromRestore);
@@ -5278,7 +5314,7 @@
       const max0 = document.querySelector('[data-field="partial-stop.44"]');
       if (max0) max0.textContent = (btcMkt.maxLev || 40) + '× market max';
       const dstFigs0 = [...document.querySelectorAll('figure.chart48')];
-      p386PartialStopDefaults.figsHtml.forEach((h, i) => { if (dstFigs0[i]) { dstFigs0[i].innerHTML = h; dstFigs0[i].removeAttribute('data-p37-market'); } });
+      p386PartialStopDefaults.figsHtml.forEach((h, i) => { if (dstFigs0[i]) { dstFigs0[i].innerHTML = h; dstFigs0[i].removeAttribute('data-p37-market'); dstFigs0[i].removeAttribute('data-p3811-chart-state'); dstFigs0[i].removeAttribute('data-p3811-chart-sym'); } });
       if (stopBanner0) {
         const sm = stopBanner0.querySelector('small');
         if (sm) sm.textContent = 'No pending stop';
@@ -5370,38 +5406,59 @@
     if (sym !== 'BTC') {
       const alreadyLoaded = document.querySelector('figure.chart48')?.getAttribute('data-p37-market') === sym;
       if (!alreadyLoaded && p388PsPendingKey !== nextPsKey) {
+        // Pass 38.11 (ChatGPT Pass 38.10 P1-1): immediately clear mismatched chart before fetch completes.
+        setPerpChartStatus('loading', sym, { attrName: 'data-p37-market' });
         p388PsPendingKey = nextPsKey;
         const reqSeq = ++p387PartialStopFetchSeq;
         const pageSlug = 'perps-' + sym.toLowerCase();
         const srcUrl = '../' + pageSlug + '/' + (location.pathname.includes('phone') ? 'phone.html' : 'desktop.html');
-        fetch(srcUrl).then((r) => r.ok ? r.text() : '').then((html) => {
-          if (!html) return;
+        fetch(srcUrl).then((r) => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        }).then((html) => {
           const curSt = loadState();
           const curP = PERSONAS[curSt.personaId] || PERSONAS.guest;
           const curWalletId = curP.walletId || curP.id;
           if (reqSeq !== p387PartialStopFetchSeq || curWalletId !== activeWalletId || p388PsPendingKey !== nextPsKey) return;
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        const srcFigs = [...doc.querySelectorAll('figure.chart48')];
-        const dstFigs = [...document.querySelectorAll('figure.chart48')];
-        srcFigs.forEach((sf, i) => {
-          if (!dstFigs[i]) return;
-          dstFigs[i].innerHTML = sf.innerHTML;
-          dstFigs[i].querySelectorAll('[data-field]').forEach((el) => {
-            el.setAttribute('data-field', String(el.getAttribute('data-field')).replace(/^[a-z0-9-]+\./, 'partial-stop.'));
+          const doc = new DOMParser().parseFromString(html || '', 'text/html');
+          const srcFigs = [...doc.querySelectorAll('figure.chart48')];
+          if (!srcFigs.length || !srcFigs.some((sf) => sf.querySelector('svg'))) {
+            throw new Error('Missing chart figures');
+          }
+          const dstFigs = [...document.querySelectorAll('figure.chart48')];
+          srcFigs.forEach((sf, i) => {
+            if (!dstFigs[i]) return;
+            dstFigs[i].innerHTML = sf.innerHTML;
+            dstFigs[i].removeAttribute('data-p3811-chart-state');
+            dstFigs[i].removeAttribute('data-p3811-chart-sym');
+            dstFigs[i].querySelectorAll('[data-field]').forEach((el) => {
+              el.setAttribute('data-field', String(el.getAttribute('data-field')).replace(/^[a-z0-9-]+\./, 'partial-stop.'));
+            });
           });
-        });
-        const fund = [...doc.querySelectorAll('small')].find((el) => /Funding/.test(el.textContent || ''));
-        const volDst = document.querySelector('[data-field="partial-stop.12"]');
-        const fundDst = document.querySelector('[data-field="partial-stop.13"]');
-        const srcVol = [...doc.querySelectorAll('small')].find((el) => /Est\. volume/.test(el.textContent || ''));
-        if (volDst && srcVol && srcVol.nextElementSibling) volDst.textContent = srcVol.nextElementSibling.textContent;
-        if (fundDst && fund && fund.nextElementSibling) fundDst.textContent = fund.nextElementSibling.textContent;
-        const dstMax = document.querySelector('[data-field="partial-stop.44"]');
-        if (dstMax && market.maxLev) dstMax.textContent = market.maxLev + '× market max';
+          const fund = [...doc.querySelectorAll('small')].find((el) => /Funding/.test(el.textContent || ''));
+          const volDst = document.querySelector('[data-field="partial-stop.12"]');
+          const fundDst = document.querySelector('[data-field="partial-stop.13"]');
+          const srcVol = [...doc.querySelectorAll('small')].find((el) => /Est\. volume/.test(el.textContent || ''));
+          if (volDst && srcVol && srcVol.nextElementSibling) volDst.textContent = srcVol.nextElementSibling.textContent;
+          if (fundDst && fund && fund.nextElementSibling) fundDst.textContent = fund.nextElementSibling.textContent;
+          const dstMax = document.querySelector('[data-field="partial-stop.44"]');
+          if (dstMax && market.maxLev) dstMax.textContent = market.maxLev + '× market max';
           document.querySelectorAll('figure.chart48').forEach((f) => f.setAttribute('data-p37-market', sym));
           p387PartialStopKey = nextPsKey;
           syncPerpChartAxes(document);
-        }).catch(() => {}).finally(() => {
+        }).catch(() => {
+          const curSt = loadState();
+          const curP = PERSONAS[curSt.personaId] || PERSONAS.guest;
+          const curWalletId = curP.walletId || curP.id;
+          if (reqSeq !== p387PartialStopFetchSeq || curWalletId !== activeWalletId || p388PsPendingKey !== nextPsKey) return;
+          setPerpChartStatus('error', sym, {
+            attrName: 'data-p37-market',
+            onRetry: () => {
+              p388PsPendingKey = '';
+              syncPartialStopPage();
+            },
+          });
+        }).finally(() => {
           // Pass 38.10 (ChatGPT P1-1): require BOTH reqSeq and pending key to match so an obsolete overlapping request never clears a newer request's pending key.
           if (reqSeq === p387PartialStopFetchSeq && p388PsPendingKey === nextPsKey) p388PsPendingKey = '';
         });
@@ -5418,6 +5475,8 @@
       p386PartialStopDefaults.figsHtml.forEach((h, i) => {
         if (dstFigs[i]) {
           dstFigs[i].innerHTML = h;
+          dstFigs[i].removeAttribute('data-p3811-chart-state');
+          dstFigs[i].removeAttribute('data-p3811-chart-sym');
           dstFigs[i].setAttribute('data-p37-market', 'BTC');
         }
       });
@@ -5497,7 +5556,7 @@
     syncHeader(st);
   }
 
-  var p385PosDefaults = null;
+  var p385PosDefaults;
   function syncPositionsOpenOrder() {
     if (!location.pathname.includes('/positions/')) return;
     const st = loadState();
@@ -5605,7 +5664,7 @@
       if (fundEl && btcStats) fundEl.textContent = btcStats.fund;
       if (maxEl) maxEl.textContent = btcMaxLev + '× market max';
       const dstFigs = [...document.querySelectorAll('figure.chart48')];
-      p385PosDefaults.figsHtml.forEach((h, i) => { if (dstFigs[i]) { dstFigs[i].innerHTML = h; dstFigs[i].removeAttribute('data-p383-market'); } });
+      p385PosDefaults.figsHtml.forEach((h, i) => { if (dstFigs[i]) { dstFigs[i].innerHTML = h; dstFigs[i].removeAttribute('data-p383-market'); dstFigs[i].removeAttribute('data-p3811-chart-state'); dstFigs[i].removeAttribute('data-p3811-chart-sym'); } });
       if (stopBanner) {
         const sm = stopBanner.querySelector('small');
         if (sm) sm.textContent = 'No open orders';
@@ -5784,19 +5843,31 @@
     const nextPosKey = activeWalletId + ':' + sym;
     const posAlreadyRendered = document.body.dataset.p383PosChart === sym && document.querySelector('figure.chart48')?.getAttribute('data-p383-market') === sym;
     if (sym !== 'BTC' && !posAlreadyRendered && p388PosPendingKey !== nextPosKey) {
+      // Pass 38.11 (ChatGPT Pass 38.10 P1-1): immediately clear mismatched chart before fetch completes.
+      setPerpChartStatus('loading', sym, { attrName: 'data-p383-market', clearPosBody: true });
       p388PosPendingKey = nextPosKey;
       const reqSeq = ++p387PosFetchSeq;
       const srcUrl = '../perps-' + sym.toLowerCase() + '/' + vf;
-      fetch(srcUrl).then((r) => r.ok ? r.text() : '').then((html) => {
-        if (!html) return;
+      fetch(srcUrl).then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then((html) => {
         if (reqSeq !== p387PosFetchSeq || p388PosPendingKey !== nextPosKey) return;
         const curSt = loadState();
         const curP = PERSONAS[curSt.personaId] || PERSONAS.guest;
         if ((curP.walletId || curP.id) !== activeWalletId) return;
-        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const doc = new DOMParser().parseFromString(html || '', 'text/html');
         const srcFigs = [...doc.querySelectorAll('figure.chart48')];
+        if (!srcFigs.length || !srcFigs.some((sf) => sf.querySelector('svg'))) {
+          throw new Error('Missing chart figures');
+        }
         const dstFigs = [...document.querySelectorAll('figure.chart48')];
-        srcFigs.forEach((sf, i) => { if (dstFigs[i]) dstFigs[i].innerHTML = sf.innerHTML; });
+        srcFigs.forEach((sf, i) => {
+          if (!dstFigs[i]) return;
+          dstFigs[i].innerHTML = sf.innerHTML;
+          dstFigs[i].removeAttribute('data-p3811-chart-state');
+          dstFigs[i].removeAttribute('data-p3811-chart-sym');
+        });
         document.querySelectorAll('figure.chart48').forEach((f) => f.setAttribute('data-p383-market', sym));
         document.querySelectorAll('small').forEach((el) => { if (/market max/.test(el.textContent || '')) el.textContent = (maxLev || 40) + '× market max'; });
         const srcVol = doc.querySelector('[data-field$=".12"]');
@@ -5807,7 +5878,20 @@
         if (srcFund && dstFund) dstFund.textContent = srcFund.textContent;
         document.body.dataset.p383PosChart = sym;
         syncPerpChartAxes(document);
-      }).catch(() => {}).finally(() => {
+      }).catch(() => {
+        if (reqSeq !== p387PosFetchSeq || p388PosPendingKey !== nextPosKey) return;
+        const curSt = loadState();
+        const curP = PERSONAS[curSt.personaId] || PERSONAS.guest;
+        if ((curP.walletId || curP.id) !== activeWalletId) return;
+        setPerpChartStatus('error', sym, {
+          attrName: 'data-p383-market',
+          clearPosBody: true,
+          onRetry: () => {
+            p388PosPendingKey = '';
+            syncPositionsOpenOrder();
+          },
+        });
+      }).finally(() => {
         // Pass 38.10 (ChatGPT P1-1): require BOTH reqSeq and pending key to match so an obsolete overlapping request never clears a newer request's pending key.
         if (reqSeq === p387PosFetchSeq && p388PosPendingKey === nextPosKey) p388PosPendingKey = '';
       });
@@ -5816,7 +5900,7 @@
       p388PosPendingKey = '';
       document.body.dataset.p383PosChart = 'BTC';
       const dstFigs = [...document.querySelectorAll('figure.chart48')];
-      p385PosDefaults.figsHtml.forEach((h, i) => { if (dstFigs[i]) { dstFigs[i].innerHTML = h; dstFigs[i].setAttribute('data-p383-market', 'BTC'); } });
+      p385PosDefaults.figsHtml.forEach((h, i) => { if (dstFigs[i]) { dstFigs[i].innerHTML = h; dstFigs[i].removeAttribute('data-p3811-chart-state'); dstFigs[i].removeAttribute('data-p3811-chart-sym'); dstFigs[i].setAttribute('data-p383-market', 'BTC'); } });
       syncPerpChartAxes(document);
     } else {
       // Pass 38.9 (ChatGPT P1-2): invalidate any pending fetch when switching back to an already-rendered chart.
