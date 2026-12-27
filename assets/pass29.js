@@ -12,6 +12,8 @@
   // Initialize before any early sync can start an asynchronous chart fetch.
   var p387PartialStopFetchSeq = 0;
   var p387PosFetchSeq = 0;
+  var p388PosPendingKey = '';
+  var p388PsPendingKey = '';
   const isPhone = () => location.pathname.includes('/phone.html') || innerWidth < 720;
   const viewFile = () => (isPhone() ? 'phone.html' : 'desktop.html');
   const rootPrefix = () => '../../assets/';
@@ -266,7 +268,7 @@
         title: 'DeFi & RWA Expansion 3-Pack',
         subtitle: 'Add ONDO, ENA, and UNI on Ethereum & Base alongside your BTC/ETH core.',
         coins: ['ondo-finance', 'ethena', 'uniswap'],
-        usdEach: 50,
+        usdEach: 25,
       },
       perpPitch: {
         coinId: 'pt-vol',
@@ -4385,7 +4387,7 @@
     syncHomePage(state);
     syncCartPage(state);
     if (typeof perpsRefreshFn === 'function') perpsRefreshFn();
-    if (typeof syncPartialStopPage === 'function') syncPartialStopPage();
+    if (typeof syncPartialStopPage === 'function') syncPartialStopPage({ fromRestore: true });
     if (typeof syncPositionsOpenOrder === 'function') syncPositionsOpenOrder();
     if (typeof p384SyncPtQuote === 'function') p384SyncPtQuote();
     syncHomePackPrices();
@@ -4748,6 +4750,24 @@
     return { sym, coinId: (spot && spot.id) || (rec && rec.coinId) || '', mark, d1, maxLev: (rec && rec.maxLev) || stats.maxLev || 20, stats };
   }
 
+  function roundPerpPriceTick(px) {
+    const n = Number(px);
+    if (!Number.isFinite(n)) return 0;
+    if (n >= 100) return Math.round(n * 100) / 100;
+    if (n >= 1) return Math.round(n * 1000) / 1000;
+    if (n >= 0.01) return Math.round(n * 1000000) / 1000000;
+    return Number(n.toPrecision(6));
+  }
+  function formatPerpTickPrice(px) {
+    const n = Number(px);
+    if (!Number.isFinite(n)) return '$0.00';
+    if (n >= 1000) return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (n >= 100) return '$' + n.toFixed(2);
+    if (n >= 1) return '$' + n.toFixed(3);
+    if (n >= 0.01) return '$' + n.toFixed(6);
+    return '$' + n.toPrecision(6);
+  }
+
   function readStoredPerpOrder(walletId) {
     try {
       const stored = JSON.parse(localStorage.getItem('wl_p38_open_order_v1') || 'null');
@@ -4763,8 +4783,27 @@
         lev: Math.max(1, Number(ctx.lev) || 5),
         collat: Math.max(10, Number(ctx.collat) || 100),
         maxLev: ctx.maxLev || null,
+        rev: Math.max(0, Number(ctx.rev) || 0),
       };
     } catch (_) { return null; }
+  }
+
+  // Pass 38.8 (ChatGPT P0-1): explicit preview persistence with monotonic revision ID.
+  function saveExplicitPerpOrder(ctx) {
+    try {
+      if (!ctx || !ctx.walletId || !ctx.market) return 0;
+      const prevRaw = JSON.parse(localStorage.getItem('wl_p38_open_order_v1') || '{}');
+      const byWallet = (prevRaw && typeof prevRaw === 'object' && prevRaw.byWallet && typeof prevRaw.byWallet === 'object') ? prevRaw.byWallet : {};
+      let maxRev = Math.max(0, Number(prevRaw && prevRaw.revSeq) || 0);
+      Object.values(byWallet).forEach((entry) => {
+        const r = Number(entry && entry.rev) || 0;
+        if (r > maxRev) maxRev = r;
+      });
+      const nextRev = maxRev + 1;
+      byWallet[ctx.walletId] = { ...ctx, rev: nextRev };
+      localStorage.setItem('wl_p38_open_order_v1', JSON.stringify({ revSeq: nextRev, byWallet }));
+      return nextRev;
+    } catch (_) { return 0; }
   }
 
   // Pass 38.7 (ChatGPT P1-5): single collateral eligibility rule across stored orders, URL-derived orders, Positions, and Partial Stop.
@@ -4781,7 +4820,7 @@
       if (!raw || !raw.byWallet || !raw.byWallet[walletId]) return;
       if (!isPerpOrderEligible(raw.byWallet[walletId], personaId, availUsd)) {
         delete raw.byWallet[walletId];
-        localStorage.setItem('wl_p38_open_order_v1', JSON.stringify({ byWallet: raw.byWallet }));
+        localStorage.setItem('wl_p38_open_order_v1', JSON.stringify({ revSeq: Number(raw.revSeq) || 0, byWallet: raw.byWallet }));
       }
     } catch (_) {}
   }
@@ -4792,7 +4831,8 @@
     const lev = Math.max(1, Number((ctx && ctx.lev) || 5));
     const collat = Math.max(10, Number((ctx && ctx.collat) || 100));
     const w = ctx && ctx.walletId ? '&wallet=' + encodeURIComponent(ctx.walletId) : '';
-    return '../../pages/partial-stop/' + (vf || viewFile()) + '?market=' + encodeURIComponent(sym) + '&side=' + encodeURIComponent(side) + '&lev=' + encodeURIComponent(String(lev)) + '&collat=' + encodeURIComponent(String(collat)) + w;
+    const r = ctx && Number(ctx.rev) > 0 ? '&rev=' + encodeURIComponent(String(Number(ctx.rev))) : '';
+    return '../../pages/partial-stop/' + (vf || viewFile()) + '?market=' + encodeURIComponent(sym) + '&side=' + encodeURIComponent(side) + '&lev=' + encodeURIComponent(String(lev)) + '&collat=' + encodeURIComponent(String(collat)) + w + r;
   }
 
   var perpsRefreshFn = null;
@@ -4865,12 +4905,12 @@
     const market = resolvePerpMarket();
 
     document.querySelectorAll('[data-field$=".15"], .price48 strong').forEach((el) => {
-      if (/\$[\d,]+\.\d{2}/.test(el.textContent || '')) el.textContent = formatPrice(market.mark);
+      if (/\$[\d,]+\.\d{2}/.test(el.textContent || '')) el.textContent = formatPerpTickPrice(market.mark);
     });
     document.querySelectorAll('figure.chart48 figcaption').forEach((cap) => {
       if (!/\b1m\b/i.test(cap.textContent || '')) return;
       const strong = cap.querySelector('strong');
-      if (strong && /\$[\d,]+\.\d{2}/.test(strong.textContent || '')) strong.textContent = formatPrice(market.mark);
+      if (strong && /\$[\d,]+\.\d{2}/.test(strong.textContent || '')) strong.textContent = formatPerpTickPrice(market.mark);
     });
     // Pass 38.2: main Perp 24h change uses the synced Dec 25 spot change (SOL +2.32%).
     if (typeof market.d1 === 'number') {
@@ -4986,7 +5026,7 @@
         const canFund = isGuest || availUsd >= validCollat;
         prevEl.innerHTML =
           '<span>' + (side === 'long' ? 'Long ' : 'Short ') + esc(market.sym) + ' <strong>$' + notional.toLocaleString() + '</strong> (' + L + '×)</span>' +
-          '<span>Mark <strong>' + formatPrice(market.mark) + '</strong> · 0.10% fee ($' + builderFee.toFixed(2) + ') · <strong>+' + lol + ' LOL</strong></span>';
+          '<span>Mark <strong>' + formatPerpTickPrice(market.mark) + '</strong> · 0.10% fee ($' + builderFee.toFixed(2) + ') · <strong>+' + lol + ' LOL</strong></span>';
         document.querySelectorAll('a.cta48[data-p387-cta="partial-stop"], a.cta48[href*="partial-stop"]').forEach((a) => {
           a.setAttribute('data-p387-cta', 'partial-stop');
           if (!canFund) {
@@ -5023,12 +5063,54 @@
           updatePreview();
         }
       });
+      // Pass 38.8 (ChatGPT P1-2): normalize visible collateral input on blur, change, and immediately before Preview navigation.
+      const normalizeCollateralInput = () => {
+        const raw = Number(input.value);
+        const valid = Math.max(10, Number.isFinite(raw) && raw > 0 ? raw : 10);
+        collateral = valid;
+        input.value = String(valid);
+        updatePreview();
+        return valid;
+      };
       input.addEventListener('input', () => {
         const parsed = Math.max(10, Number(input.value) || 10);
         collateral = parsed;
         updatePreview();
       });
+      input.addEventListener('blur', normalizeCollateralInput);
+      input.addEventListener('change', normalizeCollateralInput);
       if (range) range.addEventListener('input', updatePreview);
+      // Pass 38.8 (ChatGPT P0-1 & P1-2): persist explicit preview order on initiating click with monotonic rev.
+      document.querySelectorAll('a.cta48[data-p387-cta="partial-stop"], a.cta48[href*="partial-stop"]').forEach((a) => {
+        a.addEventListener('click', (ev) => {
+          const validCollat = normalizeCollateralInput();
+          const cur = loadState();
+          const cp = PERSONAS[cur.personaId] || PERSONAS.guest;
+          const availUsd = getAvail();
+          const canFund = cp.id === 'guest' || availUsd >= validCollat;
+          if (!canFund || a.getAttribute('aria-disabled') === 'true') {
+            ev.preventDefault();
+            return;
+          }
+          const L = getLev();
+          const notional = roundCents(validCollat * L);
+          const normSide = side === 'short' ? 'Short' : 'Long';
+          const stopPx = normSide === 'Short' ? roundPerpPriceTick(market.mark * 1.03) : roundPerpPriceTick(market.mark * 0.97);
+          const walletId = cp.walletId || cp.id;
+          const rev = saveExplicitPerpOrder({
+            walletId,
+            market: market.sym,
+            side: normSide,
+            lev: L,
+            collat: validCollat,
+            notional,
+            mark: market.mark,
+            stop: stopPx,
+            maxLev: market.maxLev || null,
+          });
+          a.href = buildPartialStopHref({ market: market.sym, side, lev: L, collat: validCollat, walletId, rev }, vf);
+        });
+      });
       updatePreview();
     }
     syncHeader(loadState());
@@ -5036,8 +5118,11 @@
 
   var p386PartialStopDefaults = null;
   var p387PartialStopKey = '';
-  function syncPartialStopPage() {
+  function syncPartialStopPage(opts) {
     if (!location.pathname.includes('/partial-stop/')) return;
+    const fromRestore = Boolean(opts && opts.fromRestore);
+    const navEntries = (typeof performance !== 'undefined' && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
+    const isHistoryRestore = fromRestore || Boolean(navEntries && navEntries[0] && navEntries[0].type === 'back_forward');
     const st = loadState();
     const p = PERSONAS[st.personaId] || PERSONAS.guest;
     const activeWalletId = p.walletId || p.id;
@@ -5090,6 +5175,7 @@
     const ticket0 = document.querySelector('.ticket48');
     if (!activeCtx) {
       p387PartialStopKey = activeWalletId + ':EMPTY';
+      p388PsPendingKey = '';
       p387PartialStopFetchSeq++;
       // Pass 38.6 / 38.7 (ChatGPT P0-2, P1-6): empty / unfunded wallet restores EVERY canonical BTC field (chg, vol, funding, maxLev, slider max).
       document.title = 'world.lol · Perps · No pending stop';
@@ -5146,19 +5232,8 @@
     const notional = roundCents(collat * lev);
     const coinObj = resolveCoin(sym) || COINS.ethereum;
     const markPx = market.mark || coinObj.price || 1499.62;
-    const roundPriceTick = (px) => {
-      if (px >= 100) return Math.round(px * 100) / 100;
-      if (px >= 1) return Math.round(px * 1000) / 1000;
-      if (px >= 0.01) return Math.round(px * 1000000) / 1000000;
-      return Number(px.toPrecision(6));
-    };
-    const formatTickPrice = (px) => {
-      if (px >= 1000) return '$' + px.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      if (px >= 100) return '$' + px.toFixed(2);
-      if (px >= 1) return '$' + px.toFixed(3);
-      if (px >= 0.01) return '$' + px.toFixed(6);
-      return '$' + Number(px).toPrecision(6);
-    };
+    const roundPriceTick = roundPerpPriceTick;
+    const formatTickPrice = formatPerpTickPrice;
     const stopPx = side === 'Short' ? roundPriceTick(markPx * 1.03) : roundPriceTick(markPx * 0.97);
 
     document.title = 'world.lol · ' + sym + ' ' + side + ' ' + lev + '× · Stop pending';
@@ -5185,9 +5260,9 @@
 
     // 3. Re-anchor chart captions & candle tooltips to actual market price (NEVER $50,042 BTC replay!)
     const cap1m = document.querySelector('[data-field="partial-stop.15"]');
-    if (cap1m) cap1m.textContent = formatPrice(markPx);
+    if (cap1m) cap1m.textContent = formatTickPrice(markPx);
     const cap1h = document.querySelector('[data-field="partial-stop.26"]');
-    if (cap1h) cap1h.textContent = formatPrice(roundCents(markPx * 0.9968));
+    if (cap1h) cap1h.textContent = formatTickPrice(roundPriceTick(markPx * 0.9968));
     document.querySelectorAll('.chart48 svg').forEach((svg) => {
       svg.setAttribute('aria-label', sym + ' candles in UTC');
     });
@@ -5203,17 +5278,17 @@
     const nextPsKey = activeWalletId + ':' + sym;
     if (sym !== 'BTC') {
       const alreadyLoaded = document.querySelector('figure.chart48')?.getAttribute('data-p37-market') === sym;
-      if (nextPsKey !== p387PartialStopKey || !alreadyLoaded) {
-        p387PartialStopKey = nextPsKey;
+      if (!alreadyLoaded && p388PsPendingKey !== nextPsKey) {
+        p388PsPendingKey = nextPsKey;
         const reqSeq = ++p387PartialStopFetchSeq;
         const pageSlug = 'perps-' + sym.toLowerCase();
         const srcUrl = '../' + pageSlug + '/' + (location.pathname.includes('phone') ? 'phone.html' : 'desktop.html');
         fetch(srcUrl).then((r) => r.ok ? r.text() : '').then((html) => {
-          if (!html) return;
+          if (!html) { if (p388PsPendingKey === nextPsKey) p388PsPendingKey = ''; return; }
           const curSt = loadState();
           const curP = PERSONAS[curSt.personaId] || PERSONAS.guest;
           const curWalletId = curP.walletId || curP.id;
-          if (reqSeq !== p387PartialStopFetchSeq || curWalletId !== activeWalletId || p387PartialStopKey !== nextPsKey) return;
+          if (reqSeq !== p387PartialStopFetchSeq || curWalletId !== activeWalletId || p388PsPendingKey !== nextPsKey) return;
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const srcFigs = [...doc.querySelectorAll('figure.chart48')];
         const dstFigs = [...document.querySelectorAll('figure.chart48')];
@@ -5233,11 +5308,14 @@
         const dstMax = document.querySelector('[data-field="partial-stop.44"]');
         if (dstMax && market.maxLev) dstMax.textContent = market.maxLev + '× market max';
           document.querySelectorAll('figure.chart48').forEach((f) => f.setAttribute('data-p37-market', sym));
+          p387PartialStopKey = nextPsKey;
+          p388PsPendingKey = '';
           syncPerpChartAxes(document);
-        }).catch(() => {});
+        }).catch(() => { if (p388PsPendingKey === nextPsKey) p388PsPendingKey = ''; });
       }
     } else {
       p387PartialStopKey = nextPsKey;
+      p388PsPendingKey = '';
       p387PartialStopFetchSeq++;
       const dstFigs = [...document.querySelectorAll('figure.chart48')];
       p386PartialStopDefaults.figsHtml.forEach((h, i) => {
@@ -5266,10 +5344,24 @@
       });
       const levOut = ticket.querySelector('[data-field="partial-stop.41"], .lev48 output');
       if (levOut) levOut.textContent = lev + '×';
+      // Pass 38.8 (ChatGPT P1-3): Partial Stop leverage control is strictly read-only so slider cannot desync from order summary.
       const levInp = ticket.querySelector('[data-field="partial-stop.42"], .lev48 input[type="range"]');
       if (levInp) {
         if (market.maxLev) levInp.max = String(market.maxLev);
         levInp.value = String(lev);
+        levInp.disabled = true;
+        levInp.setAttribute('aria-disabled', 'true');
+        levInp.setAttribute('data-p388-readonly', '1');
+        levInp.style.opacity = '0.55';
+        levInp.style.cursor = 'not-allowed';
+        const levBox = levInp.closest('.lev48');
+        if (levBox && !levBox.querySelector('#p388-ps-lev-hint')) {
+          const hint = document.createElement('small');
+          hint.id = 'p388-ps-lev-hint';
+          hint.style.cssText = 'display:block;margin-top:4px;font-size:11px;color:#6b6679;';
+          hint.textContent = 'Leverage locked on partial fill · Edit leverage in Positions';
+          levBox.appendChild(hint);
+        }
       }
       let sumBox = document.getElementById('p36-partial-summary');
       if (!sumBox) {
@@ -5297,17 +5389,21 @@
     if (availEl) availEl.textContent = '$' + availUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const eqEl = document.querySelector('[data-field="partial-stop.40"]');
     if (eqEl) eqEl.textContent = '$' + equityUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    // Pass 38.6 (ChatGPT P0-2): ONLY persist explicitly navigated valid orders with sufficient collateral.
-    const orderCtx = { walletId: activeWalletId, market: sym, side, lev, collat, notional, mark: markPx, stop: stopPx, maxLev: market.maxLev || null };
-    if (activeCtx.fromUrl && (p.id === 'guest' || availUsd >= collat) && market.sym === sym && markPx > 0 && lev >= 1 && lev <= (market.maxLev || 40)) {
+    // Pass 38.8 (ChatGPT P0-1): NEVER overwrite a newer saved order from browser Back, pageshow, wallet sync, or historical URL.
+    const qRev = Math.max(0, Number(qs.get('rev') || 0));
+    const storedRev = storedCtx ? (Number(storedCtx.rev) || 0) : 0;
+    const canPersistFromUrl = activeCtx.fromUrl && !isHistoryRestore && (storedRev === 0 || qRev > storedRev) && (p.id === 'guest' || availUsd >= collat) && market.sym === sym && markPx > 0 && lev >= 1 && lev <= (market.maxLev || 40);
+    if (canPersistFromUrl) {
       try {
         const prevRaw = JSON.parse(localStorage.getItem('wl_p38_open_order_v1') || '{}');
         const byWallet = (prevRaw && typeof prevRaw === 'object' && prevRaw.byWallet && typeof prevRaw.byWallet === 'object') ? prevRaw.byWallet : {};
-        byWallet[activeWalletId] = orderCtx;
-        localStorage.setItem('wl_p38_open_order_v1', JSON.stringify({ byWallet }));
+        const revSeq = Math.max(Number(prevRaw && prevRaw.revSeq) || 0, qRev);
+        byWallet[activeWalletId] = { walletId: activeWalletId, market: sym, side, lev, collat, notional, mark: markPx, stop: stopPx, maxLev: market.maxLev || null, rev: qRev };
+        localStorage.setItem('wl_p38_open_order_v1', JSON.stringify({ revSeq, byWallet }));
       } catch (_) {}
     }
-    const q = '?market=' + encodeURIComponent(sym) + '&side=' + encodeURIComponent(side.toLowerCase()) + '&lev=' + encodeURIComponent(String(lev)) + '&collat=' + encodeURIComponent(String(collat)) + '&wallet=' + encodeURIComponent(activeWalletId);
+    const effectiveRev = qRev > 0 ? qRev : storedRev;
+    const q = '?market=' + encodeURIComponent(sym) + '&side=' + encodeURIComponent(side.toLowerCase()) + '&lev=' + encodeURIComponent(String(lev)) + '&collat=' + encodeURIComponent(String(collat)) + '&wallet=' + encodeURIComponent(activeWalletId) + (effectiveRev > 0 ? '&rev=' + encodeURIComponent(String(effectiveRev)) : '');
     document.querySelectorAll('a[href*="positions/"]').forEach((a) => {
       if (/Review open orders/i.test(a.textContent || '')) a.setAttribute('href', '../../pages/positions/' + viewFile() + q);
     });
@@ -5372,19 +5468,24 @@
     // Pass 38.7 (ChatGPT P1-5): prune any unfunded stored order & apply ONE collateral eligibility rule everywhere.
     pruneUnfundedPerpOrder(activeWalletId, p.id, availUsd);
     const qs = new URLSearchParams(location.search);
+    const stored = readStoredPerpOrder(activeWalletId);
+    const eligibleStored = (stored && isPerpOrderEligible(stored, p.id, availUsd)) ? stored : null;
     let ctx = null;
     if (qs.get('market')) {
       const qWallet = qs.get('wallet');
+      const qRev = Math.max(0, Number(qs.get('rev') || 0));
       if (!qWallet || qWallet === activeWalletId) {
-        const cand = { walletId: activeWalletId, market: qs.get('market').toUpperCase(), side: (qs.get('side') || 'long').toLowerCase() === 'short' ? 'Short' : 'Long', lev: Math.max(1, Number(qs.get('lev') || 5)), collat: Math.max(10, Number(qs.get('collat') || 100)) };
-        if (isPerpOrderEligible(cand, p.id, availUsd)) ctx = cand;
+        if (eligibleStored && (Number(eligibleStored.rev) || 0) > qRev) {
+          ctx = eligibleStored;
+        } else {
+          const cand = { walletId: activeWalletId, market: qs.get('market').toUpperCase(), side: (qs.get('side') || 'long').toLowerCase() === 'short' ? 'Short' : 'Long', lev: Math.max(1, Number(qs.get('lev') || 5)), collat: Math.max(10, Number(qs.get('collat') || 100)) };
+          if (isPerpOrderEligible(cand, p.id, availUsd)) ctx = cand;
+        }
       } else {
-        const stored = readStoredPerpOrder(activeWalletId);
-        if (stored && isPerpOrderEligible(stored, p.id, availUsd)) ctx = stored;
+        ctx = eligibleStored;
       }
     } else {
-      const stored = readStoredPerpOrder(activeWalletId);
-      if (stored && isPerpOrderEligible(stored, p.id, availUsd)) ctx = stored;
+      ctx = eligibleStored;
     }
 
     const pickSum = document.querySelector('.pick48 > summary');
@@ -5397,6 +5498,7 @@
 
     if (!ctx || !ctx.market) {
       p387PosFetchSeq++;
+      p388PosPendingKey = '';
       // Pass 38.7 (ChatGPT P0-1 & P1-6): canonical BTC restore + bind live empty-order leverage slider + disable preview if wallet cannot fund $10 min.
       const stale = document.getElementById('p383-open-order');
       if (stale) stale.remove();
@@ -5444,11 +5546,28 @@
             a.setAttribute('aria-disabled', 'true');
             a.style.pointerEvents = 'none';
             a.style.opacity = '0.45';
+            a.onclick = (ev) => { ev.preventDefault(); };
           } else {
             a.href = buildPartialStopHref({ market: 'BTC', side: 'long', lev: curLev, collat: emptyCollat, walletId: activeWalletId }, vf);
             a.removeAttribute('aria-disabled');
             a.style.pointerEvents = '';
             a.style.opacity = '';
+            a.onclick = (ev) => {
+              if (a.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); return; }
+              const stopPx = roundPerpPriceTick(btcMkt.mark * 0.97);
+              const rev = saveExplicitPerpOrder({
+                walletId: activeWalletId,
+                market: 'BTC',
+                side: 'Long',
+                lev: curLev,
+                collat: emptyCollat,
+                notional: roundCents(emptyCollat * curLev),
+                mark: btcMkt.mark,
+                stop: stopPx,
+                maxLev: btcMaxLev,
+              });
+              a.href = buildPartialStopHref({ market: 'BTC', side: 'long', lev: curLev, collat: emptyCollat, walletId: activeWalletId, rev }, vf);
+            };
           }
         });
       };
@@ -5536,6 +5655,22 @@
         a.removeAttribute('aria-disabled');
         a.style.pointerEvents = '';
         a.style.opacity = '';
+        a.onclick = (ev) => {
+          if (a.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); return; }
+          const stopPx = curSide === 'Short' ? roundPerpPriceTick(market.mark * 1.03) : roundPerpPriceTick(market.mark * 0.97);
+          const rev = saveExplicitPerpOrder({
+            walletId: activeWalletId,
+            market: sym,
+            side: curSide,
+            lev: curLev,
+            collat,
+            notional: curNotional,
+            mark: market.mark,
+            stop: stopPx,
+            maxLev: maxLev || null,
+          });
+          a.href = buildPartialStopHref({ market: sym, side: curSide, lev: curLev, collat, walletId: activeWalletId, rev }, vf);
+        };
       });
     };
     if (ticket) {
@@ -5555,13 +5690,17 @@
     }
     applyPositionsTicket(lev, side);
 
-    // Show this market's own candles, volume, funding and leverage max instead of the static BTC example.
-    if (sym !== 'BTC' && document.body.dataset.p383PosChart !== sym) {
+    // Pass 38.8 (ChatGPT P1-1): track pending (walletId:sym) and rendered (p383PosChart) separately;
+    // set p383PosChart ONLY after successfully applying the fetched chart to the DOM.
+    const nextPosKey = activeWalletId + ':' + sym;
+    const posAlreadyRendered = document.body.dataset.p383PosChart === sym && document.querySelector('figure.chart48')?.getAttribute('data-p383-market') === sym;
+    if (sym !== 'BTC' && !posAlreadyRendered && p388PosPendingKey !== nextPosKey) {
+      p388PosPendingKey = nextPosKey;
       const reqSeq = ++p387PosFetchSeq;
-      document.body.dataset.p383PosChart = sym;
       const srcUrl = '../perps-' + sym.toLowerCase() + '/' + vf;
       fetch(srcUrl).then((r) => r.ok ? r.text() : '').then((html) => {
-        if (!html || reqSeq !== p387PosFetchSeq || document.body.dataset.p383PosChart !== sym) return;
+        if (!html) { if (p388PosPendingKey === nextPosKey) p388PosPendingKey = ''; return; }
+        if (reqSeq !== p387PosFetchSeq || p388PosPendingKey !== nextPosKey) return;
         const curSt = loadState();
         const curP = PERSONAS[curSt.personaId] || PERSONAS.guest;
         if ((curP.walletId || curP.id) !== activeWalletId) return;
@@ -5577,10 +5716,13 @@
         const srcFund = doc.querySelector('[data-field$=".13"]');
         const dstFund = document.querySelector('[data-field="positions.13"]');
         if (srcFund && dstFund) dstFund.textContent = srcFund.textContent;
+        document.body.dataset.p383PosChart = sym;
+        p388PosPendingKey = '';
         syncPerpChartAxes(document);
-      }).catch(() => {});
+      }).catch(() => { if (p388PosPendingKey === nextPosKey) p388PosPendingKey = ''; });
     } else if (sym === 'BTC') {
       p387PosFetchSeq++;
+      p388PosPendingKey = '';
       document.body.dataset.p383PosChart = 'BTC';
       const dstFigs = [...document.querySelectorAll('figure.chart48')];
       p385PosDefaults.figsHtml.forEach((h, i) => { if (dstFigs[i]) { dstFigs[i].innerHTML = h; dstFigs[i].setAttribute('data-p383-market', 'BTC'); } });
@@ -6106,7 +6248,7 @@
         sc.src = rootUrl + 'store/data/' + f + '.js';
         sc.onload = res; sc.onerror = res;
         document.head.appendChild(sc);
-      }))).then(() => renderPortfolioCommandCenter());
+      }))).then(() => syncPortfolioAndSubpages());
     }
     const wChange = (field) => {
       if (exactTotal <= 0) return 0;
@@ -6121,7 +6263,15 @@
       return Math.round(weighted * 100) / 100;
     };
     const ch24 = wChange('move24h'), ch7 = wChange('move7d'), ch30 = wChange('move30d');
-    const fmtChg = (v) => '<span class="' + (v >= 0 ? 'p38-up' : 'p38-dn') + '">' + (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + '%</span>';
+    const fmtChg = (v) => {
+      if (v === null || v === undefined || !Number.isFinite(v)) {
+        return '<span class="p38-unavail" style="color:#6b6679;">—</span>';
+      }
+      const absFmt = Math.abs(v) >= 1000
+        ? Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : Math.abs(v).toFixed(2);
+      return '<span class="' + (v >= 0 ? 'p38-up' : 'p38-dn') + '">' + (v >= 0 ? '+' : '−') + absFmt + '%</span>';
+    };
 
     const byChain = {};
     holdings.forEach((h) => {
@@ -6154,9 +6304,9 @@
         '<td>' + (qty >= 100 ? Math.round(qty).toLocaleString() : qty.toFixed(qty >= 1 ? 3 : 5)) + ' ' + esc(c.sym) + '</td>' +
         '<td><strong>$' + usd.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></td>' +
         '<td>' + weight.toFixed(1) + '%</td>' +
-        '<td>' + fmtChg(Number(c.move24h) || 0) + '</td>' +
-        '<td>' + fmtChg(Number(c.move7d) || 0) + '</td>' +
-        '<td>' + fmtChg(Number(c.move30d) || 0) + '</td>' +
+        '<td>' + fmtChg(resolveCoinPeriodMove(c, 'd')) + '</td>' +
+        '<td>' + fmtChg(resolveCoinPeriodMove(c, 'w')) + '</td>' +
+        '<td>' + fmtChg(resolveCoinPeriodMove(c, 'm')) + '</td>' +
         '<td style="white-space:nowrap;">' +
           (!FUNDING_IDS.has(c.id) ? '<button type="button" class="p38-act-btn p38-act-btn--buy" data-p29-add="' + esc(c.id) + '" data-p29-chain="' + esc(chainKey(h.chain || c.chain)) + '" data-p29-usd="25">Buy $25</button> ' +
           '<button type="button" class="p38-act-btn p38-act-btn--sell" data-p33-sell="' + esc(c.id) + '" data-p33-chain="' + esc(chainKey(h.chain || c.chain)) + '" data-p33-usd="' + sellAmt.toFixed(2) + '">Sell $' + sellAmt.toFixed(0) + '</button>' : '<span style="color:#6b6679;font-size:12px;">Funding</span>') +

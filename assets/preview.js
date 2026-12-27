@@ -34,7 +34,7 @@
  d.addEventListener('input',ev=>{
   const input=ev.target,box=input.closest('.lev48')
   if(!box)return
-  if(input.type==='range')box.querySelector('output').textContent=input.value+'×'
+  if(input.type==='range'){if(input.disabled||input.readOnly||input.dataset.p388Readonly==='1'||location.pathname.includes('/partial-stop/'))return;box.querySelector('output').textContent=input.value+'×'}
   if(input.hasAttribute('data-cross'))box.querySelector('summary span').textContent=input.checked?'Cross':'Isolated'
  })
  d.addEventListener('keydown',e=>{
