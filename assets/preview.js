@@ -16,12 +16,12 @@
   }
   d.querySelectorAll('.pick48[open]').forEach(node=>{if(!node.contains(t))node.open=false})
   const to=t.closest('[data-destination]')
-  if(to&&!to.closest('[data-act="addUsd"],[data-act="add"],[data-act="pt.buy"],[data-act="coin.add"],[data-act="direct"],[data-act="intel.copy3"]')){ev.preventDefault();location.href=to.dataset.destination;return}
+  if(to&&!to.closest('[data-act="addUsd"],[data-act="add"],[data-act="pt.buy"],[data-act="pt.copy"],[data-act="coin.add"],[data-act="direct"],[data-act="intel.copy3"]')){ev.preventDefault();location.href=to.dataset.destination;return}
   const ctrl=t.closest('[data-act],button,a[data-preview-label]')
   const handledByPass29 = ctrl && (
     ctrl.closest('a[href]') ||
     ctrl.closest('#p29-wallet-root,#p29-suite-root,#p29-deep-suite,#p29-personalize,#p29-home-bar,#p29-cart-live,#p33-perps-controls,#p38-portfolio-root,.p29-btn,.p33-trade-seg,.p33-held-bar,.p34-risk-modal,.p34-perps-header,.p34-phone-nav,.p38-pt-seg,.p38-sim') ||
-    ctrl.matches('[data-p29-copy],[data-p29-add],[data-p29-add-pack],[data-p29-switch-wallet],[data-p29-open-personas],[data-p33-sell],[data-p33-side],[data-p33-submit-demo-order],[data-p33-expand-map],[data-act="add"],[data-act="addUsd"],[data-act="coin.add"],[data-act="direct"],[data-act="pt.buy"],[data-act="intel.copy3"],[data-act="pt.amt"],[data-act="pt.usd"],[data-act="coin.amt"],[data-act="coin.span"],[data-act="span"],[data-span],[data-act="amt"],[data-amt],[data-p38-sim],[data-p38-pt-side],[data-p38-pt-sell]')
+    ctrl.matches('[data-p29-copy],[data-p29-add],[data-p29-add-pack],[data-p29-switch-wallet],[data-p29-open-personas],[data-p33-sell],[data-p33-side],[data-p33-submit-demo-order],[data-p33-expand-map],[data-act="add"],[data-act="addUsd"],[data-act="coin.add"],[data-act="direct"],[data-act="pt.buy"],[data-act="intel.copy3"],[data-act="pt.copy"],[data-act="pt.amt"],[data-act="pt.usd"],[data-act="coin.amt"],[data-act="coin.span"],[data-act="span"],[data-span],[data-act="amt"],[data-amt],[data-p38-sim],[data-p38-pt-side],[data-p38-pt-sell]')
   );
   if(ctrl&&ctrl.closest('.wl')&&!handledByPass29){
    ev.preventDefault()
