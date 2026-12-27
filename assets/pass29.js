@@ -763,11 +763,12 @@
         const holdingsByPersona = parsed.holdingsByPersona && typeof parsed.holdingsByPersona === 'object' ? parsed.holdingsByPersona : {};
         const orders = Array.isArray(parsed.orders) ? parsed.orders : [];
         const lolByPersona = parsed.lolByPersona && typeof parsed.lolByPersona === 'object' ? parsed.lolByPersona : {};
+        const perpsByPersona = parsed.perpsByPersona && typeof parsed.perpsByPersona === 'object' ? parsed.perpsByPersona : {};
         const lolEarned = typeof lolByPersona[personaId] === 'number' ? lolByPersona[personaId] : 0;
-        return { personaId, cart, cartsByPersona: { ...cartsByPersona, [personaId]: cart }, balances, holdingsByPersona, orders, lolByPersona, lolEarned };
+        return { personaId, cart, cartsByPersona: { ...cartsByPersona, [personaId]: cart }, balances, holdingsByPersona, orders, lolByPersona, perpsByPersona, lolEarned };
       }
     } catch (_) {}
-    return { personaId: 'guest', cart: [], cartsByPersona: { guest: [] }, balances: {}, holdingsByPersona: {}, orders: [], lolByPersona: {}, lolEarned: 0 };
+    return { personaId: 'guest', cart: [], cartsByPersona: { guest: [] }, balances: {}, holdingsByPersona: {}, orders: [], lolByPersona: {}, perpsByPersona: {}, lolEarned: 0 };
   }
 
   window.__wlCanonicalWallet = function () {
@@ -775,8 +776,92 @@
       const st = loadState();
       const p = PERSONAS[st.personaId] || PERSONAS.guest;
       if (!p || p.id === 'guest') return null;
-      return { personaId: p.id, name: p.name, cash: getPersonaCash(st, p.id), equity: getPersonaTotalPortfolio(st, p.id) };
+      const cash = getPersonaCash(st, p.id);
+      const equity = getPersonaTotalPortfolio(st, p.id);
+      const perpsEq = getPersonaPerpsEquity(st, p.id);
+      const spotNonStable = roundCents(Math.max(0, equity - cash - perpsEq));
+      const perps = getPersonaPerpsState(st, p.id);
+      const shortNameOnly = p.shortName.split('·')[0].trim();
+      const label = shortNameOnly + ' · ' + compactUsd(equity);
+      return {
+        personaId: p.id,
+        name: p.name,
+        label,
+        cash,
+        equity,
+        spotNonStable,
+        perpsEquity: perpsEq,
+        perps: perps ? JSON.parse(JSON.stringify(perps)) : null,
+      };
     } catch (_) { return null; }
+  };
+
+  // Pass 38.15 (ChatGPT P0-1, P0-2): commit Perps desk fills/margin/fees/LOL into the canonical wallet ledger.
+  window.__wlCommitPerpsState = function (payload) {
+    try {
+      if (!payload || !payload.personaId || payload.personaId === 'guest') return false;
+      const st = loadState();
+      const p = PERSONAS[st.personaId] || PERSONAS.guest;
+      if (!p || p.id === 'guest' || p.id !== payload.personaId) return false;
+      const pid = p.id;
+      const targetCash = roundCents(Math.max(0, Number(payload.cash) || 0));
+      const nextHoldings = getPersonaHoldings(st, pid).map((h) => ({ ...h }));
+      let reserve = getPersonaCashReserve(st, pid);
+      const currentCash = roundCents(nextHoldings.filter((h) => FUNDING_IDS.has(h.id)).reduce((s, h) => s + (Number(h.usd) || 0), 0) + reserve);
+      const delta = roundCents(targetCash - currentCash);
+      if (delta < -0.004) {
+        let need = roundCents(-delta);
+        if (reserve > 0.004 && need > 0.004) {
+          const take = Math.min(reserve, need);
+          reserve = roundCents(reserve - take);
+          need = roundCents(need - take);
+        }
+        const fundingOrder = nextHoldings
+          .map((h) => h)
+          .filter((h) => FUNDING_IDS.has(h.id) && h.usd > 0.004)
+          .sort((a, b) => (b.usd - a.usd) || (a.id === 'usd-coin' ? -1 : 1));
+        for (const h of fundingOrder) {
+          if (need <= 0.004) break;
+          const take = Math.min(h.usd, need);
+          h.usd = roundCents(h.usd - take);
+          need = roundCents(need - take);
+        }
+        for (let k = nextHoldings.length - 1; k >= 0; k--) {
+          if (FUNDING_IDS.has(nextHoldings[k].id) && nextHoldings[k].usd <= 0.005) nextHoldings.splice(k, 1);
+        }
+      } else if (delta > 0.004) {
+        const usdc = nextHoldings.find((h) => h.id === 'usd-coin');
+        const usdt = nextHoldings.find((h) => h.id === 'tether');
+        if (usdc) usdc.usd = roundCents(usdc.usd + delta);
+        else if (usdt) usdt.usd = roundCents(usdt.usd + delta);
+        else {
+          const destFund = typeof resolveFundingChainForPersona === 'function'
+            ? resolveFundingChainForPersona(p, nextHoldings)
+            : { id: 'usd-coin', chain: (p.chains && p.chains[0]) || 'Base' };
+          const ch = chainKey(destFund.chain || 'Base');
+          nextHoldings.push({ id: destFund.id || 'usd-coin', usd: delta, chain: ch, contract: contractFor(destFund.id || 'usd-coin', ch) });
+        }
+      }
+      st.balances = st.balances || {};
+      st.balances[pid] = reserve;
+      st.holdingsByPersona = st.holdingsByPersona || {};
+      st.holdingsByPersona[pid] = nextHoldings;
+      st.perpsByPersona = st.perpsByPersona || {};
+      st.perpsByPersona[pid] = {
+        book: payload.book ? JSON.parse(JSON.stringify(payload.book)) : null,
+        margin: Math.max(0, Number(payload.margin) || 0),
+        reserved: Math.max(0, Number(payload.reserved) || 0),
+        openPnl: Number(payload.openPnl) || 0,
+        transit: Math.max(0, Number(payload.transit) || 0),
+        fees: Math.max(0, Number(payload.fees) || 0),
+        lol: Math.max(0, Number(payload.lol) || 0),
+        updatedAt: Date.now(),
+      };
+      saveState(st);
+      syncHeader(st);
+      if (typeof syncPortfolioAndSubpages === 'function') syncPortfolioAndSubpages();
+      return true;
+    } catch (_) { return false; }
   };
 
   function mirrorToShopStore(state) {
@@ -784,9 +869,22 @@
       const p = PERSONAS[state.personaId] || PERSONAS.guest;
       const mapped = (state.cart || []).map((i) => ({ id: i.id, usd: i.usd, side: i.side || 'buy', chain: i.chain }));
       const raw = JSON.parse(localStorage.getItem('world-lol-demo-r4') || '{}') || {};
+      const cash = p.id === 'guest' ? 0 : getPersonaCash(state, p.id);
+      const total = p.id === 'guest' ? 0 : getPersonaTotalPortfolio(state, p.id);
+      const perpsEq = p.id === 'guest' ? 0 : getPersonaPerpsEquity(state, p.id);
+      const spotNonStable = p.id === 'guest' ? 0 : roundCents(Math.max(0, total - cash - perpsEq));
       raw.cart = mapped;
       raw.personaId = state.personaId;
-      raw.p38Wallet = p.id === 'guest' ? null : { id: p.id, name: p.name, cash: getPersonaCash(state, p.id), total: getPersonaTotalPortfolio(state, p.id) };
+      raw.perpsByPersona = state.perpsByPersona || {};
+      raw.p38Wallet = p.id === 'guest' ? null : {
+        id: p.id,
+        name: p.name,
+        cash,
+        total,
+        spotNonStable,
+        perpsEquity: perpsEq,
+        perps: getPersonaPerpsState(state, p.id),
+      };
       raw.orders = state.orders || [];
       raw.lolEarned = getPersonaLol(state, p.id);
       localStorage.setItem('world-lol-demo-r4', JSON.stringify(raw));
@@ -805,6 +903,7 @@
     try {
       const cartsByPersona = { ...(state.cartsByPersona || {}), [state.personaId]: state.cart || [] };
       const lolByPersona = { ...(state.lolByPersona || {}) };
+      const perpsByPersona = { ...(state.perpsByPersona || {}) };
       const payload = {
         personaId: state.personaId,
         cart: state.cart || [],
@@ -813,7 +912,8 @@
         holdingsByPersona: state.holdingsByPersona || {},
         orders: state.orders || [],
         lolByPersona,
-        lolEarned: lolByPersona[state.personaId] || 0,
+        perpsByPersona,
+        lolEarned: getPersonaLol({ lolByPersona, perpsByPersona }, state.personaId),
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       mirrorToShopStore(payload);
@@ -963,20 +1063,37 @@
     return roundCents(stableUsd + getPersonaCashReserve(state, pid));
   }
 
+  function getPersonaPerpsState(state, personaId) {
+    const pid = personaId || (state && state.personaId) || 'guest';
+    if (pid === 'guest') return null;
+    const ps = state && state.perpsByPersona && state.perpsByPersona[pid];
+    return ps && typeof ps === 'object' ? ps : null;
+  }
+
+  function getPersonaPerpsEquity(state, personaId) {
+    const ps = getPersonaPerpsState(state, personaId);
+    if (!ps) return 0;
+    const eq = (Number(ps.margin) || 0) + (Number(ps.reserved) || 0) + (Number(ps.openPnl) || 0) + (Number(ps.transit) || 0);
+    return roundCents(Math.max(0, eq));
+  }
+
   function getPersonaTotalPortfolio(state, personaId) {
     const pid = personaId || (state && state.personaId) || 'guest';
     const p = PERSONAS[pid] || PERSONAS.guest;
     if (p.id === 'guest') return 0;
     const holdings = getPersonaHoldings(state, pid);
-    // Pass 38.3: one portfolio calculation everywhere = sum of positions + any cash reserve.
+    // Pass 38.15: one portfolio calculation everywhere = sum of spot positions + cash reserve + Perps equity (margin + reserved + open PnL + transit).
     const holdingsUsd = holdings.reduce((s, h) => s + (Number(h.usd) || 0), 0);
-    return roundCents(Math.max(0, holdingsUsd + getPersonaCashReserve(state, pid)));
+    return roundCents(Math.max(0, holdingsUsd + getPersonaCashReserve(state, pid) + getPersonaPerpsEquity(state, pid)));
   }
 
   function getPersonaLol(state, personaId) {
     const pid = personaId || (state && state.personaId) || 'guest';
     if (pid === 'guest') return 0;
-    return roundCents((state && state.lolByPersona && state.lolByPersona[pid]) || 0);
+    const spotLol = (state && state.lolByPersona && state.lolByPersona[pid]) || 0;
+    const ps = getPersonaPerpsState(state, pid);
+    const perpsLol = Number(ps && ps.lol) || 0;
+    return roundCents(spotLol + perpsLol);
   }
 
   function resolveChainForPersona(coin, persona, explicitChain) {
@@ -1499,6 +1616,7 @@
   }
 
   // --- Sync Header Wallet & Cart Badge across ALL pages ---
+  window.__wlSyncHeader = function () { try { syncHeader(loadState()); } catch (_) {} };
   function syncHeader(state) {
     const p = PERSONAS[state.personaId] || PERSONAS.guest;
     const phone = isPhone();
@@ -1506,9 +1624,11 @@
     const shortNameOnly = p.id === 'guest' ? 'Connect' : p.shortName.split('·')[0].trim();
     const shortPersona = p.id === 'guest' ? 'Connect wallet' : (shortNameOnly + ' · ' + compactUsd(totalEquity));
 
+    const walletAria = p.id === 'guest' ? 'Connect wallet' : shortPersona;
     document.querySelectorAll('.w-walletbtn, [data-p29-wallet-btn]').forEach((wbtn) => {
       wbtn.setAttribute('data-act', 'wal.open');
       wbtn.setAttribute('data-p29-open-personas', '1');
+      wbtn.setAttribute('aria-label', walletAria);
       const b = wbtn.querySelector('b');
       if (b) b.textContent = shortPersona;
       else wbtn.textContent = shortPersona;
@@ -1516,6 +1636,11 @@
 
     document.querySelectorAll('.p34-perps-header__pill--solid').forEach((btn) => {
       btn.textContent = shortPersona;
+      btn.setAttribute('aria-label', walletAria);
+    });
+
+    document.querySelectorAll('[aria-label*="Your coins, worth"]').forEach((el) => {
+      el.setAttribute('aria-label', walletAria);
     });
 
     document.querySelectorAll('.wallet-choice, [data-act="demo.people"]').forEach((demoBtn) => {
@@ -4550,7 +4675,8 @@
       const sells = st.cart.filter((i) => i.side === 'sell');
       const nextHoldings = getPersonaHoldings(st, p.id).map((h) => ({ ...h }));
       let reserve = getPersonaCashReserve(st, p.id);
-      const beforeTotal = roundCents(nextHoldings.reduce((acc, h) => acc + (Number(h.usd) || 0), 0) + reserve);
+      const perpsEqBefore = getPersonaPerpsEquity(st, p.id);
+      const beforeTotal = roundCents(nextHoldings.reduce((acc, h) => acc + (Number(h.usd) || 0), 0) + reserve + perpsEqBefore);
       const findPos = (item) => {
         let idx = nextHoldings.findIndex((h) => samePosition(h, item.id, item.chain));
         if (idx < 0 && !item.chain) idx = nextHoldings.findIndex((h) => h.id === item.id);
@@ -4642,7 +4768,7 @@
       const totalFeeCents = buys.reduce((acc, i) => acc + calcItemEconomics(i).totalFeeCents, 0)
         + sells.reduce((acc, i) => acc + calcItemEconomics(i).totalFeeCents, 0);
       const fees = totalFeeCents / 100;
-      const afterTotal = roundCents(nextHoldings.reduce((acc, h) => acc + (Number(h.usd) || 0), 0) + reserve);
+      const afterTotal = roundCents(nextHoldings.reduce((acc, h) => acc + (Number(h.usd) || 0), 0) + reserve + perpsEqBefore);
       const expected = roundCents(beforeTotal - fees - vaultHaircut);
       if (Math.abs(afterTotal - expected) > 0.02) {
         showToast('Order blocked: portfolio check failed ($' + afterTotal.toFixed(2) + ' vs expected $' + expected.toFixed(2) + '). Nothing was changed.');
@@ -6538,8 +6664,12 @@
       main.insertBefore(root, main.firstChild);
     }
 
-    const invested = roundCents(holdings.filter((h) => !FUNDING_IDS.has(h.id)).reduce((s, h) => s + (Number(h.usd) || 0), 0));
-    const exactTotal = roundCents(holdings.reduce((s, h) => s + (Number(h.usd) || 0), 0) + getPersonaCashReserve(st, p.id));
+    const perpsState = getPersonaPerpsState(st, p.id);
+    const perpsEq = getPersonaPerpsEquity(st, p.id);
+    const perpsMargin = roundCents(Number(perpsState && perpsState.margin) || 0);
+    const perpsPositions = (perpsState && perpsState.book && Array.isArray(perpsState.book.positions)) ? perpsState.book.positions : [];
+    const invested = roundCents(holdings.filter((h) => !FUNDING_IDS.has(h.id)).reduce((s, h) => s + (Number(h.usd) || 0), 0) + perpsEq);
+    const exactTotal = roundCents(holdings.reduce((s, h) => s + (Number(h.usd) || 0), 0) + getPersonaCashReserve(st, p.id) + perpsEq);
 
     // Pass 38.7 (ChatGPT P1-9): if any held non-stablecoin has missing/0 move metadata and series files aren't loaded yet, load them and refresh Portfolio.
     const needsSeries = holdings.some((h) => {
@@ -6608,6 +6738,7 @@
     });
     const reserveCash = getPersonaCashReserve(st, p.id);
     if (reserveCash > 0.01) byChain['Cash Reserve'] = roundCents((byChain['Cash Reserve'] || 0) + reserveCash);
+    if (perpsEq > 0.01) byChain['Perps Margin'] = roundCents((byChain['Perps Margin'] || 0) + perpsEq);
     const palette = ['#9e1b32', '#0d7a5f', '#2563eb', '#7c3aed', '#d97706', '#475569'];
     const chainEntries = Object.entries(byChain).sort((a, b) => b[1] - a[1]);
 
@@ -6663,9 +6794,9 @@
         '<div class="p38-kpis">' +
           '<div class="p38-kpi"><small>Total portfolio · sum of holdings</small><strong data-p38-port-total>$' + exactTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></div>' +
           '<div class="p38-kpi"><small>Available cash</small><strong data-p38-port-cash>$' + cash.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></div>' +
-          '<div class="p38-kpi"><small>Invested positions</small><strong>$' + invested.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></div>' +
+          '<div class="p38-kpi"><small>Invested positions</small><strong data-p38-port-invested>$' + invested.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong>' + (perpsMargin > 0.004 ? '<div data-p3815-perps-margin style="font-size:11px;color:#6b6679;margin-top:3px;">Incl. $' + perpsMargin.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Perps margin</div>' : '') + '</div>' +
           '<div class="p38-kpi"><small>Historical 24H / 7D / 30D</small><strong data-p389-port-chg style="font-size:15px;">' + fmtChg(ch24) + ' · ' + fmtChg(ch7) + ' · ' + fmtChg(ch30) + '</strong>' + (partialNotes.length ? '<div data-p389-coverage-note style="font-size:11px;color:#6b6679;margin-top:3px;">Partial history (' + esc(partialNotes.join(', ')) + ' of holdings)</div>' : '') + '</div>' +
-          '<div class="p38-kpi"><small>LOL earned (this wallet)</small><strong style="color:#6f4bd7;">' + lol.toFixed(2).replace(/\.00$/, '') + ' LOL</strong></div>' +
+          '<div class="p38-kpi"><small>LOL earned (this wallet)</small><strong data-p38-port-lol style="color:#6f4bd7;">' + lol.toFixed(2).replace(/\.00$/, '') + ' LOL</strong></div>' +
         '</div>' +
         '<div class="p38-alloc-bar">' +
           chainEntries.map(([ch, val], idx) => '<div title="' + esc(ch) + ': $' + val.toFixed(2) + '" style="width:' + (exactTotal > 0 ? ((val / exactTotal) * 100).toFixed(2) : 0) + '%;background:' + palette[idx % palette.length] + ';"></div>').join('') +
@@ -6680,9 +6811,24 @@
           '<span style="font-size:12px;color:#6b6679;">Sum of holdings + cash = <strong>$' + exactTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></span>' +
         '</div>' +
         '<table><thead><tr><th>Asset</th><th>Chain &amp; Contract</th><th>Price</th><th>Quantity</th><th>Value</th><th>Weight</th><th>24H</th><th>7D</th><th>30D</th><th>Actions</th></tr></thead><tbody>' +
-          (rowsHtml || '<tr><td colspan="10" style="color:#6b6679;">No holdings yet — browse the shop to add coins.</td></tr>') +
+          ((rowsHtml || '') + (perpsPositions.map((pos) => {
+            const pm = roundCents(Number(pos.margin) || 0);
+            const wt = exactTotal > 0 ? (pm / exactTotal) * 100 : 0;
+            const sideTxt = pos.side === -1 ? 'Short' : 'Long';
+            const levTxt = (pos.lev || 1) + '×';
+            return '<tr data-p3815-perps-pos="' + esc(pos.market) + '">' +
+              '<td><a href="../perps/' + vf + '#/perps/' + encodeURIComponent(pos.market) + '" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:700;"><span>' + esc(pos.market) + ' Perp <span class="p38-chip" style="background:#ede9fe;color:#5b21b6;">' + sideTxt + ' ' + levTxt + '</span></span></a></td>' +
+              '<td><span class="p38-chip">Perps Margin</span></td>' +
+              '<td>' + formatPrice(Number(pos.entry) || 0) + '</td>' +
+              '<td>' + Number(pos.units || 0).toFixed(4) + ' ' + esc(pos.market) + '</td>' +
+              '<td><strong>$' + pm.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></td>' +
+              '<td>' + wt.toFixed(1) + '%</td>' +
+              '<td>—</td><td>—</td><td>—</td>' +
+              '<td><a class="p29-btn p29-btn--sm" href="../perps/' + vf + '#/perps/' + encodeURIComponent(pos.market) + '">Manage →</a></td>' +
+            '</tr>';
+          }).join('')) || '<tr><td colspan="10" style="color:#6b6679;">No holdings yet — browse the shop to add coins.</td></tr>') +
         '</tbody></table>' +
-        (p.id !== 'guest' && holdings.length === 0 ? emptyStarterHtml(p, vf) : '') +
+        (p.id !== 'guest' && holdings.length === 0 && perpsPositions.length === 0 ? emptyStarterHtml(p, vf) : '') +
         '<table style="display:none"><tbody>' +
         '</tbody></table>' +
       '</div>' +
