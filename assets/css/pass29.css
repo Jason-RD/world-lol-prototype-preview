@@ -1438,6 +1438,22 @@ dialog#p29-persona-modal.p29-modal::backdrop {
 }
 
 /* Perp Token Risk Confirmation Modal */
+dialog.p34-risk-backdrop::backdrop { background: transparent; }
+dialog.p34-risk-backdrop:not([open]) { display: none; }
+dialog.p34-risk-backdrop {
+  box-sizing: border-box;
+  border: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+dialog.p34-risk-backdrop .p34-risk-modal {
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow: auto;
+}
 .p34-risk-backdrop {
   position: fixed;
   inset: 0;
@@ -1469,7 +1485,28 @@ dialog#p29-persona-modal.p29-modal::backdrop {
   font-weight: 700;
   margin-bottom: 14px;
 }
-.p34-risk-modal__actions { display: flex; justify-content: flex-end; gap: 8px; }
+.p34-risk-modal__actions {
+  --p29-bg: #fff;
+  --p29-wash: #f3f0ea;
+  --p29-rule: #dddad3;
+  --p29-ink: #1b1a1f;
+  --p29-red: #cc1a36;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.p34-risk-modal__actions .p29-btn {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.p34-risk-modal__actions .p29-btn:focus-visible {
+  outline: 3px solid #24378f;
+  outline-offset: 2px;
+}
 
 /* Sell receipt styling */
 .p34-sell-tag {

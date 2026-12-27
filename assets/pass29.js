@@ -1400,7 +1400,7 @@
   function expireChangedRisk(st) {
     const modal = document.querySelector('.p34-risk-backdrop');
     if (!modal || modal._wlRiskSnapshot === riskSnapshot(st)) return false;
-    modal.remove();
+    closeRiskPrompt(modal);
     showToast('Wallet or cart changed. Review the order again.');
     return true;
   }
@@ -1409,29 +1409,44 @@
     const titleSyms = list.map((c) => c.sym + ' (' + (c.leverageLabel || 'Perp Token') + ')').join(', ');
     const btnSyms = list.map((c) => c.sym).join(' + ');
     const existing = document.querySelector('.p34-risk-backdrop');
-    if (existing) existing.remove();
-    const back = document.createElement('div');
+    if (existing) closeRiskPrompt(existing);
+    const back = document.createElement('dialog');
     back.className = 'p34-risk-backdrop';
+    back.setAttribute('aria-labelledby', 'p34-risk-title');
+    back.setAttribute('aria-describedby', 'p34-risk-warning p34-risk-details');
     back._wlRiskSnapshot = riskSnapshot(initial);
     back.innerHTML =
-      '<div class="p34-risk-modal" role="dialog" aria-modal="true" aria-labelledby="p34-risk-title">' +
+      '<div class="p34-risk-modal">' +
         '<h3 id="p34-risk-title">Before you add ' + esc(titleSyms) + '</h3>' +
-        '<div class="p34-risk-modal__warn">Made for days, not weeks. It can go to zero.</div>' +
-        '<p>Ensemble Perp Tokens reset leverage on-chain and can lose value fast in choppy markets. 0.25% shop fee each way · 2× LOL on buys, 1× on sells.</p>' +
+        '<div class="p34-risk-modal__warn" id="p34-risk-warning">Made for days, not weeks. It can go to zero.</div>' +
+        '<p id="p34-risk-details">Ensemble Perp Tokens reset leverage on-chain and can lose value fast in choppy markets. 0.25% shop fee each way · 2× LOL on buys, 1× on sells.</p>' +
         '<div class="p34-risk-modal__actions">' +
           '<button type="button" class="p29-btn" data-p34-risk-cancel>Cancel</button>' +
           '<button type="button" class="p29-btn p29-btn--primary" data-p34-risk-ok>I understand · Add ' + esc(btnSyms) + '</button>' +
         '</div>' +
       '</div>';
-    document.body.appendChild(back);
-    back.querySelector('[data-p34-risk-cancel]').addEventListener('click', () => back.remove());
+    const cancel = back.querySelector('[data-p34-risk-cancel]');
+    cancel.autofocus = true;
+    cancel.addEventListener('click', () => closeRiskPrompt(back));
+    back.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeRiskPrompt(back);
+    });
+    back.addEventListener('close', () => back.remove(), { once: true });
     back.querySelector('[data-p34-risk-ok]').addEventListener('click', () => {
-      if (!back.isConnected) return;
+      if (!back.isConnected || !back.open) return;
       const current = loadState();
       if (expireChangedRisk(current)) return;
-      back.remove();
+      closeRiskPrompt(back);
       onConfirm(current);
     }, { once: true });
+    document.body.appendChild(back);
+    back.showModal();
+  }
+
+  function closeRiskPrompt(dialog) {
+    if (dialog.open) dialog.close();
+    dialog.remove();
   }
 
   function commitAddToCart(coin, usd, side, onDone, wantChain, state = loadState()) {
@@ -1619,7 +1634,12 @@
     syncAll();
     const p = PERSONAS[nextId];
     if (nextId === 'guest') showToast('Disconnected Demo wallet · Guest view');
-    else showToast(p.shortName + ' · Home updated' + (migrated ? ' (' + migrated + ' guest cart item' + (migrated === 1 ? '' : 's') + ' kept)' : ''));
+    else {
+      const name = p.shortName.split('·')[0].trim();
+      const equity = compactUsd(getPersonaTotalPortfolio(state, nextId));
+      showToast(name + ' · ' + equity + ' · Home updated' +
+        (migrated ? ' (' + migrated + ' guest cart item' + (migrated === 1 ? '' : 's') + ' kept)' : ''));
+    }
   }
 
   let toastEl = null;
@@ -3639,7 +3659,7 @@
       '<div id="p38-order-receipt" class="p29-card" style="margin-top:14px;border-color:#0d7a5f;background:#f0fdf4;">' +
         '<div class="p29-card__head">' +
           '<div><h2 class="p29-card__title" style="color:#0d7a5f;">Demo Order Receipt · ' + esc(lastOrder.id || 'W-1053') + '</h2>' +
-          '<p class="p29-card__sub">Wallet: <strong>' + esc(lastOrder.personaName || p.name) + '</strong> · Remaining cash: <strong>$' + roundCents(availCash).toFixed(2) + '</strong></p></div>' +
+          '<p class="p29-card__sub">Wallet: <strong>' + esc(lastOrder.personaName || p.name) + '</strong> · Cash after this order: <strong>' + (Number.isFinite(lastOrder.remainingCash) ? '$' + roundCents(lastOrder.remainingCash).toFixed(2) : '—') + '</strong></p></div>' +
           '<a class="p29-btn p29-btn--sm" href="../your-coins/' + vf + '">View Portfolio →</a>' +
         '</div>' +
         '<div class="p29-evidence__rows">' +
@@ -7056,7 +7076,7 @@
         '<td>' + fmtChg(resolveCoinPeriodMove(c, 'm')) + '</td>' +
         '<td style="white-space:nowrap;">' +
           (!FUNDING_IDS.has(c.id) ? '<button type="button" class="p38-act-btn p38-act-btn--buy" data-p29-add="' + esc(c.id) + '" data-p29-chain="' + esc(chainKey(h.chain || c.chain)) + '" data-p29-usd="25">Buy $25</button> ' +
-          '<button type="button" class="p38-act-btn p38-act-btn--sell" data-p33-sell="' + esc(c.id) + '" data-p33-chain="' + esc(chainKey(h.chain || c.chain)) + '" data-p33-usd="' + sellAmt.toFixed(2) + '">Sell $' + sellAmt.toFixed(0) + '</button>' : '<span style="color:#6b6679;font-size:12px;">Funding</span>') +
+          '<button type="button" class="p38-act-btn p38-act-btn--sell" data-p33-sell="' + esc(c.id) + '" data-p33-chain="' + esc(chainKey(h.chain || c.chain)) + '" data-p33-usd="' + sellAmt.toFixed(2) + '">Sell $' + (Number.isInteger(sellAmt) ? String(sellAmt) : sellAmt.toFixed(2)) + '</button>' : '<span style="color:#6b6679;font-size:12px;">Funding</span>') +
         '</td>' +
       '</tr>';
     }).join('');
