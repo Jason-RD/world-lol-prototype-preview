@@ -1,5 +1,5 @@
 /* world.lol Pass 29 — Strictly scoped .p29-* styles (zero bleed onto Pass 19 Home tiles) */
-.p29-bar, .p29-deep, .p29-wallet-page, .p29-modal, .p29-toast, .p29-cart-live {
+.p29-bar, .p29-deep, .p29-wallet-page, .p29-modal, .p29-toast, .p29-cart-live, #p38-cat-panel, #p38-search-live {
   --p29-bg: var(--sheet48, #ffffff);
   --p29-wash: var(--wash48, #f3f0ea);
   --p29-ink: var(--ink48, #1b1a1f);
@@ -1756,4 +1756,201 @@ body.p34-live-cart main > nav.w-crumbs { display: none !important; }
     overflow: hidden !important;
     text-overflow: clip !important;
   }
+}
+
+/* === Pass 38.2 scoped fixes (p382). Home .p-card/.p-stats tile size and full-bleed look unchanged. === */
+
+/* P0-3: phone Home round + quick-add sits in the top-right corner so the ticker stays readable. */
+@media (max-width: 719px) {
+  html[data-page="home"] article.p-card > .p-buy {
+    top: 6px;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+  }
+  html[data-page="home"] article.p-card > .p-buy > button.p-plus {
+    width: 32px !important;
+    min-width: 0 !important;
+    height: 32px !important;
+    padding: 0 !important;
+    justify-content: center;
+    justify-items: center;
+  }
+}
+
+/* P0-2: phone Perp Token buy box stacks its buttons full width; the duplicate white Add button is removed. */
+@media (max-width: 719px) {
+  html[data-page="tokens"] .w-buy.w-ptbuy {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html[data-page="tokens"] .w-buy.w-ptbuy > button[data-act="pt.buy"] {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    justify-content: center;
+  }
+  html[data-page="tokens"] .w-buy.w-ptbuy > button[data-act="addUsd"] {
+    display: none !important;
+  }
+}
+
+/* P0-5: network & bridge row matches the other bill rows. */
+.w-buy [data-p382-net-row] {
+  display: contents;
+}
+
+/* P1-9: no "Back to iVOL details" link while already on the iVOL page. */
+html[data-scene="ivol-rev2"] .sim-result a[href*="/ivol/"] {
+  display: none !important;
+}
+
+/* P1-6: Your coins uses the unified crimson header. */
+body[data-page="wallet"] header.w-head {
+  display: block;
+}
+
+/* P1-6: Your coins cart button keeps the dark label used by the unified header. */
+body.wl[data-page="wallet"] header.w-head .w-cartbtn,
+body.wl[data-page="wallet"] header.w-head .w-cartbtn span,
+body.wl[data-page="wallet"] header.w-head .w-cartbtn svg {
+  color: #1b1a1f;
+}
+
+/* Pass 38.3 (Claude P0-8): readable Buy buttons in category and search panels. */
+#p38-cat-panel, #p38-search-live {
+  --p29-red: #c8102e;
+}
+#p38-cat-panel .p29-btn--primary,
+#p38-search-live .p29-btn--primary,
+#p38-cat-panel button[data-p29-add],
+#p38-search-live button[data-p29-add] {
+  --p29-red: #c8102e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 5px 11px;
+  border: 1px solid var(--p29-red) !important;
+  border-radius: 999px;
+  background: var(--p29-red) !important;
+  background-color: var(--p29-red) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 1;
+  cursor: pointer;
+}
+#p38-cat-panel button[data-p29-add]:hover,
+#p38-search-live button[data-p29-add]:hover {
+  background: #a50d26 !important;
+  border-color: #a50d26 !important;
+}
+
+/* Pass 38.3 (Claude P1-13): keep portfolio Buy and Sell actions inside the viewport. */
+#p38-portfolio-root { width: 100%; max-width: 1180px; min-width: 0; box-sizing: border-box; }
+#p38-portfolio-root .p383-holdings { width: 100%; max-width: 100%; box-sizing: border-box; overflow: visible; }
+#p38-portfolio-root .p383-holdings table { width: 100%; min-width: 0 !important; table-layout: fixed; }
+#p38-portfolio-root .p383-holdings th,
+#p38-portfolio-root .p383-holdings td { box-sizing: border-box; padding: 10px 6px; overflow-wrap: anywhere; white-space: normal !important; }
+#p38-portfolio-root .p383-holdings th:nth-child(1) { width: 17%; }
+#p38-portfolio-root .p383-holdings th:nth-child(2) { width: 12%; }
+#p38-portfolio-root .p383-holdings th:nth-child(10) { width: 15%; }
+#p38-portfolio-root .p383-holdings td:first-child a { min-width: 0; }
+#p38-portfolio-root .p383-holdings td:first-child img { flex-shrink: 0; }
+#p38-portfolio-root .p383-holdings .p38-chip { white-space: normal; }
+#p38-portfolio-root .p383-holdings td:last-child { display: table-cell; }
+#p38-portfolio-root .p383-holdings .p38-act-btn { margin: 2px 0; max-width: 100%; padding: 6px 8px; box-sizing: border-box; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  #p38-portfolio-root .p383-holdings table,
+  #p38-portfolio-root .p383-holdings tbody { display: block; width: 100%; }
+  #p38-portfolio-root .p383-holdings thead { display: none; }
+  #p38-portfolio-root .p383-holdings tbody tr {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 10px; padding: 14px 12px; border-bottom: 1px solid #ebe5da;
+    box-sizing: border-box; width: 100%;
+  }
+  #p38-portfolio-root .p383-holdings td {
+    display: block !important; width: auto !important; min-width: 0;
+    padding: 0 !important; border: 0 !important; text-align: left !important;
+  }
+  #p38-portfolio-root .p383-holdings td:nth-child(1) { grid-column: 1 / 3; }
+  #p38-portfolio-root .p383-holdings td:nth-child(2) { grid-column: 3; }
+  #p38-portfolio-root .p383-holdings td:nth-child(n+3):nth-child(-n+9)::before {
+    display: block; color: #6b6679; font-size: 11px; margin-bottom: 2px;
+  }
+  #p38-portfolio-root .p383-holdings td:nth-child(3)::before { content: "Price"; }
+  #p38-portfolio-root .p383-holdings td:nth-child(4)::before { content: "Quantity"; }
+  #p38-portfolio-root .p383-holdings td:nth-child(5)::before { content: "Value"; }
+  #p38-portfolio-root .p383-holdings td:nth-child(6)::before { content: "Weight"; }
+  #p38-portfolio-root .p383-holdings td:nth-child(7)::before { content: "24H"; }
+  #p38-portfolio-root .p383-holdings td:nth-child(8)::before { content: "7D"; }
+  #p38-portfolio-root .p383-holdings td:nth-child(9)::before { content: "30D"; }
+  #p38-portfolio-root .p383-holdings td:nth-child(10) { grid-column: 1 / -1; display: flex !important; gap: 8px; }
+  #p38-portfolio-root .p383-holdings td:nth-child(10) .p38-act-btn { flex: 1; min-height: 40px; }
+  #p38-portfolio-root .p383-holdings td[colspan] { grid-column: 1 / -1; }
+}
+
+@media (min-width: 901px) {
+  #p38-portfolio-root .p383-holdings th:nth-child(1) { width: 15%; }
+  #p38-portfolio-root .p383-holdings th:nth-child(2) { width: 11%; }
+  #p38-portfolio-root .p383-holdings th:nth-child(10) { width: 19%; }
+  #p38-portfolio-root .p383-holdings .p38-act-btn { padding: 6px 5px; }
+}
+
+@media (max-width: 900px) {
+  #p38-portfolio-root .p383-holdings tbody tr { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #p38-portfolio-root .p383-holdings td { grid-column: span 2; }
+  #p38-portfolio-root .p383-holdings td:nth-child(1) { grid-column: span 3; }
+  #p38-portfolio-root .p383-holdings td:nth-child(2) { grid-column: span 3; text-align: right !important; }
+  #p38-portfolio-root .p383-holdings td:nth-child(2) > div { font-size: 10px !important; overflow-wrap: normal; white-space: nowrap; }
+  #p38-portfolio-root .p383-holdings td:nth-child(5) { grid-column: span 2; }
+  #p38-portfolio-root .p383-holdings td:nth-child(6) { grid-column: 1 / -1; display: flex !important; gap: 6px; }
+  #p38-portfolio-root .p383-holdings td:nth-child(6)::before { content: "Weight:"; margin: 0; }
+  #p38-portfolio-root .p383-holdings td:nth-child(10),
+  #p38-portfolio-root .p383-holdings td[colspan] { grid-column: 1 / -1; }
+}
+
+@media (min-width: 901px) {
+  main.wrap48:has(> #p38-portfolio-root),
+  main.wrap48:has(> #p383-orders-root) {
+    width: 100%;
+    max-width: 1240px;
+    box-sizing: border-box;
+  }
+  #p38-portfolio-root .p383-holdings th {
+    letter-spacing: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  #p38-portfolio-root .p383-holdings td {
+    overflow-wrap: break-word;
+  }
+  #p38-portfolio-root .p383-holdings td:nth-child(n+3):nth-child(-n+9) {
+    white-space: nowrap !important;
+  }
+}
+
+@media (min-width: 901px) {
+  #p38-portfolio-root .p383-holdings td:nth-child(n+3):nth-child(-n+9) {
+    white-space: normal !important;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  #p38-portfolio-root .p383-holdings th:nth-child(1) { width: 14%; }
+  #p38-portfolio-root .p383-holdings th:nth-child(2) { width: 12%; }
+  #p38-portfolio-root .p383-holdings th:nth-child(3) { width: 10%; }
+  #p38-portfolio-root .p383-holdings th:nth-child(4) { width: 12%; }
+  #p38-portfolio-root .p383-holdings th:nth-child(5) { width: 9%; }
+  #p38-portfolio-root .p383-holdings th:nth-child(6) { width: 6%; }
+  #p38-portfolio-root .p383-holdings th:nth-child(7),
+  #p38-portfolio-root .p383-holdings th:nth-child(8),
+  #p38-portfolio-root .p383-holdings th:nth-child(9) { width: 7%; }
+  #p38-portfolio-root .p383-holdings th:nth-child(10) { width: 16%; }
+  #p38-portfolio-root .p383-holdings td:nth-child(2) > div { overflow-wrap: anywhere; }
 }

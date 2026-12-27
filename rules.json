@@ -102,7 +102,7 @@
     },
     "floors": {
       "hero": {
-        "minPoolUsd": 1000000,
+        "minPoolUsd": 2000000,
         "minVol24hUsd": 50000000
       },
       "blue_chip": {
