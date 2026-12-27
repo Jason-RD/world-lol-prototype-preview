@@ -924,11 +924,43 @@
     return pool[0] || coin.chain || 'Ethereum';
   }
 
-  function getPersonaHoldingUsd(personaId, coinId, stateOpt) {
+  function getPersonaHoldingUsd(personaId, coinId, stateOpt, chainOpt) {
     const st = stateOpt || loadState();
-    const list = getPersonaHoldings(st, personaId);
-    const h = list.find((x) => x.id === coinId);
-    return h ? roundCents(h.usd) : 0;
+    const list = getPersonaHoldings(st, personaId).filter((x) => x.id === coinId && (!chainOpt || chainKey(x.chain) === chainKey(chainOpt)));
+    return roundCents(list.reduce((s, x) => s + (Number(x.usd) || 0), 0));
+  }
+
+  function allocateSellLegs(positions, requestedUsd, existingSells) {
+    let rem = Math.max(0, roundCents(requestedUsd));
+    const legs = [];
+    for (const pos of positions) {
+      if (rem <= 0.004) break;
+      const posChain = chainKey(pos.chain);
+      const alreadyQueued = existingSells
+        ? roundCents(existingSells.filter((c) => chainKey(c.chain) === posChain).reduce((s, c) => s + (Number(c.usd) || 0), 0))
+        : 0;
+      const avail = Math.max(0, roundCents((Number(pos.usd) || 0) - alreadyQueued));
+      if (avail <= 0.004) continue;
+      const take = Math.min(avail, rem);
+      if (take > 0.004) {
+        legs.push({ chain: posChain, contract: pos.contract, usd: roundCents(take), maxUsd: roundCents(pos.usd) });
+        rem = roundCents(rem - take);
+      }
+    }
+    return legs;
+  }
+
+  function resolveFundingChainForPersona(persona, holdings) {
+    const list = Array.isArray(holdings) ? holdings : [];
+    const usdc = list.find((h) => h.id === 'usd-coin' && (Number(h.usd) || 0) > 0.004);
+    if (usdc && usdc.chain) return { id: 'usd-coin', chain: chainKey(usdc.chain) };
+    const usdt = list.find((h) => h.id === 'tether' && (Number(h.usd) || 0) > 0.004);
+    if (usdt && usdt.chain) return { id: 'tether', chain: chainKey(usdt.chain) };
+    const pChains = (persona && Array.isArray(persona.chains) && persona.chains.length) ? persona.chains.map(chainKey) : ['Ethereum'];
+    const usdcCoin = resolveCoin('usd-coin');
+    const usdcChains = (usdcCoin && Array.isArray(usdcCoin.chains) ? usdcCoin.chains : ['Ethereum', 'Base', 'Solana', 'Arbitrum', 'HyperEVM']).map(chainKey);
+    const eligible = pChains.find((ch) => usdcChains.includes(ch)) || pChains[0] || 'Ethereum';
+    return { id: 'usd-coin', chain: eligible };
   }
 
   // Pass 37: ONE side-aware economics function shared by the storefront cart, checkout, receipts and the shop engine.
@@ -1017,30 +1049,40 @@
   }
 
   function commitAddToCart(coin, usd, side, onDone, wantChain) {
-    if (!isCoinTradable(coin)) { showToast(coin.sym + ' is blocked — failed or missing live sell-test (sale=0)'); return false; }
+    if (!isCoinTradable(coin)) { showToast(coin.sym + ': Trading unavailable · Sell check failed.'); return false; }
     const state = loadState();
     const p = PERSONAS[state.personaId] || PERSONAS.guest;
     if (side === 'sell') {
-      // Sell from the actual funded position: use the chain/contract recorded on the holding.
-      // Pass 38.3 (ChatGPT P0-5): a sell keeps the exact (coin, chain) position it was started from.
-      let chainWant = wantChain ? chainKey(wantChain) : '';
-      if (!chainWant) {
-        const queued = state.cart.find((c) => c.id === coin.id && c.side === 'sell' && c.chain);
-        if (queued) chainWant = chainKey(queued.chain);
-      }
+      // Pass 38.5 (ChatGPT P0-3): bind chain-specific sells strictly to that chain's holding;
+      // aggregate multi-chain sells split cleanly into separate funded chain legs.
+      const chainWant = wantChain ? chainKey(wantChain) : '';
       const allPos = getPersonaHoldings(state, p.id).filter((x) => x.id === coin.id && x.usd > 0.005).sort((a, b) => b.usd - a.usd);
       const positions = chainWant ? allPos.filter((x) => chainKey(x.chain) === chainWant) : allPos;
-      const pos = positions[0] || null;
-      const heldUsd = pos ? roundCents(positions.reduce((acc, x) => acc + x.usd, 0)) : 0;
-      if (heldUsd <= 0) { showToast('You do not hold ' + coin.sym + (chainWant ? ' on ' + chainWant : '') + ' in this Demo wallet to sell'); return false; }
-      const existingSell = state.cart.find((c) => c.id === coin.id && c.side === 'sell' && chainKey(c.chain) === chainKey(pos.chain));
-      const nextSell = Math.min(heldUsd, roundCents((existingSell ? existingSell.usd : 0) + usd));
-      if (existingSell) { existingSell.usd = nextSell; existingSell.chain = pos.chain; existingSell.contract = pos.contract; }
-      else state.cart.push({ id: coin.id, sym: coin.sym, name: coin.name, chain: pos.chain, contract: pos.contract, logo: coin.logo, isPerp: !!coin.isPerp, sector: coin.sector || 'defi', side: 'sell', usd: nextSell });
+      const totalHeldUsd = roundCents(positions.reduce((acc, x) => acc + x.usd, 0));
+      if (totalHeldUsd <= 0) { showToast('You do not hold ' + coin.sym + (chainWant ? ' on ' + chainWant : '') + ' in this Demo wallet to sell'); return false; }
+      const existingSells = state.cart.filter((c) => c.id === coin.id && c.side === 'sell');
+      const legs = allocateSellLegs(positions, usd, existingSells);
+      if (!legs.length) {
+        showToast('Your full ' + coin.sym + (chainWant ? ' (' + chainWant + ')' : '') + ' balance is already queued to sell');
+        return false;
+      }
+      let totalSellUsd = 0;
+      let totalArrives = 0;
+      let totalLol = 0;
+      for (const leg of legs) {
+        const existingSell = state.cart.find((c) => c.id === coin.id && c.side === 'sell' && chainKey(c.chain) === leg.chain);
+        const nextSell = Math.min(leg.maxUsd, roundCents((existingSell ? existingSell.usd : 0) + leg.usd));
+        if (existingSell) { existingSell.usd = nextSell; existingSell.chain = leg.chain; existingSell.contract = leg.contract; }
+        else state.cart.push({ id: coin.id, sym: coin.sym, name: coin.name, chain: leg.chain, contract: leg.contract, logo: coin.logo, isPerp: !!coin.isPerp, sector: coin.sector || 'defi', side: 'sell', usd: nextSell });
+        const econ = calcItemEconomics({ id: coin.id, usd: nextSell, isPerp: !!coin.isPerp, sector: coin.sector, side: 'sell', chain: leg.chain });
+        totalSellUsd = roundCents(totalSellUsd + nextSell);
+        totalArrives = roundCents(totalArrives + econ.sellArrives);
+        totalLol = roundCents(totalLol + econ.lol);
+      }
       saveState(state);
       syncAll();
-      const econ = calcItemEconomics({ id: coin.id, usd: nextSell, isPerp: !!coin.isPerp, sector: coin.sector, side: 'sell', chain: pos.chain });
-      showToast('Queued Sell ' + coin.sym + ' ($' + nextSell.toLocaleString() + ' → $' + econ.sellArrives.toFixed(2) + ' net) · +' + econ.lol.toFixed(2).replace(/\.00$/, '') + ' LOL');
+      const legNote = legs.length > 1 ? (' across ' + legs.map((l) => l.chain).join(' + ')) : '';
+      showToast('Queued Sell ' + coin.sym + legNote + ' ($' + totalSellUsd.toLocaleString() + ' → $' + totalArrives.toFixed(2) + ' net) · +' + totalLol.toFixed(2).replace(/\.00$/, '') + ' LOL');
       if (typeof onDone === 'function') onDone(true);
       return true;
     }
@@ -1066,7 +1108,7 @@
   function addToCart(coinId, usd = 25, side = 'buy', skipRiskCheck = false, onDone = null, chain = '') {
     const coin = resolveCoin(coinId);
     if (!coin) { showToast('Coin not found in catalog: ' + coinId); return; }
-    if (!isCoinTradable(coin)) { showToast(coin.sym + ' is blocked — failed or missing live sell-test (sale=0)'); return; }
+    if (!isCoinTradable(coin)) { showToast(coin.sym + ': Trading unavailable · Sell check failed.'); return; }
     const cleanUsd = Math.max(1, roundCents(usd));
     if (coin.isPerp && side === 'buy' && !skipRiskCheck) {
       confirmPerpTokenRisk(coin, () => commitAddToCart(coin, cleanUsd, 'buy', onDone, chain));
@@ -1167,6 +1209,10 @@
         migrated++;
       }
       cartsByPersona.guest = [];
+    }
+    if (nextId !== prevId) {
+      p383HeroUserScrolled = false;
+      document.querySelectorAll('section.p-picks').forEach((hero) => { hero.scrollLeft = 0; });
     }
     state.personaId = nextId;
     cartsByPersona[nextId] = nextCart;
@@ -1794,7 +1840,7 @@
     const phone = isPhone();
     bar.classList.toggle('p29-bar--phone', phone);
     if (phone) {
-      renderPhonePersonalizationBar(bar, p, { vf, unownedHtml, ownedHtml, packTotal, packCoins, effPackCoins, perpCoin, perpDest, packSubtitle });
+      renderPhonePersonalizationBar(bar, p, { vf, unownedHtml, ownedHtml, packTotal, packCoins, effPackCoins, perpCoin, perpDest, packSubtitle, dynamicPerpPitchBody });
       return;
     }
     bar.innerHTML =
@@ -1864,7 +1910,7 @@
       (p.perpPitch && bits.perpCoin ? '<div class="p29-subbox">' +
         '<div class="p29-subbox__head"><h3>Perp Tokens · Ensemble</h3><span class="p29-pill p29-pill--violet">2× LOL buys</span></div>' +
         '<div style="font-weight:800;font-size:13px;margin-bottom:4px;">' + esc(p.perpPitch.title) + '</div>' +
-        '<p class="p29-pitch-copy">' + esc(p.perpPitch.body) + '</p>' +
+        '<p class="p29-pitch-copy">' + esc(bits.dynamicPerpPitchBody || p.perpPitch.body) + '</p>' +
         '<div class="p29-pitch-row">' +
           '<button type="button" class="p29-btn p29-btn--ink p29-btn--sm" data-p29-add="' + esc(p.perpPitch.coinId) + '" data-p29-usd="25">Add ' + esc(bits.perpCoin.sym) + ' $25</button>' +
           '<a class="p29-btn p29-btn--sm" href="../' + esc(p.perpPitch.page) + '/' + vf + '">Inspect ' + esc(bits.perpCoin.sym) + ' →</a>' +
@@ -2087,7 +2133,7 @@
           if (tfKey === 'y') {
             const yEntry = rawEntryFor('y');
             if (Array.isArray(yEntry) && typeof yEntry[3] === 'number' && Number.isFinite(yEntry[3])) return yEntry[3];
-            return Number(coin.sinceSep30Pct ?? coin.move30d);
+            return null;
           }
           return tfKey === 'w' ? Number(coin.move7d) : tfKey === 'm' ? Number(coin.move30d) : Number(coin.move24h);
         };
@@ -2096,6 +2142,41 @@
           activeTf = tfKey;
           const recorded = seriesFor(tfKey);
           const endPx = Math.max(1e-12, Number(coin.price) || 1);
+          const plotIn = chartSvg.closest('.w-plot__in');
+          const plot = chartSvg.closest('.w-plot');
+          const hiEl = document.querySelector('.w-chart__plot .w-plot__hi, .w-plot__hi');
+          const loEl = document.querySelector('.w-chart__plot .w-plot__lo, .w-plot__lo');
+          let unavailNote = document.getElementById('p385-1y-unavail');
+          // Pass 38.5 (ChatGPT P1-4): NEVER substitute 30D change for missing 1Y annual history.
+          if (tfKey === 'y' && !recorded) {
+            chartSvg.innerHTML = '';
+            chartSvg.classList.remove('is-up', 'is-down');
+            chartSvg.setAttribute('data-p37-coin-series', coin.id);
+            chartSvg.setAttribute('data-p35-coin-series', coin.id);
+            chartSvg.setAttribute('data-p37-tf', 'y');
+            chartSvg.setAttribute('data-p37-points', '0');
+            chartSvg.setAttribute('data-p37-source', 'unavailable');
+            chartSvg.setAttribute('data-p383-snapshot', '2026-12-23');
+            chartSvg.setAttribute('data-p383-move', '');
+            if (hiEl) hiEl.textContent = '—';
+            if (loEl) loEl.textContent = '—';
+            if (plotIn) {
+              plotIn.setAttribute('data-read', 'y');
+              plotIn.setAttribute('aria-label', coin.name + ': 1Y history unavailable for this coin (Dec 23 snapshot)');
+              if (!unavailNote) {
+                unavailNote = document.createElement('div');
+                unavailNote.id = 'p385-1y-unavail';
+                unavailNote.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font:600 13px/1.4 Figtree,system-ui,sans-serif;color:#6b6679;background:rgba(255,255,255,0.88);pointer-events:none;';
+                plotIn.style.position = plotIn.style.position || 'relative';
+                plotIn.appendChild(unavailNote);
+              }
+              unavailNote.textContent = '1Y history unavailable for this coin (Dec 23 snapshot)';
+              unavailNote.style.display = 'flex';
+            }
+            if (plot) plot.setAttribute('data-span', 'y');
+            return;
+          }
+          if (unavailNote) unavailNote.style.display = 'none';
           let prices;
           let source;
           if (recorded) {
@@ -2155,17 +2236,13 @@
           chartSvg.setAttribute('data-p383-move', String(Number(tfMoveOf(activeTf)) || 0));
           chartSvg.setAttribute('data-p37-min', String(minP));
           chartSvg.setAttribute('data-p37-max', String(maxP));
-          const hiEl = document.querySelector('.w-chart__plot .w-plot__hi, .w-plot__hi');
-          const loEl = document.querySelector('.w-chart__plot .w-plot__lo, .w-plot__lo');
           const fmtAxis = (v) => v >= 1 ? formatPrice(v) : '$' + Number(v).toPrecision(4).replace(/\.?0+$/, '');
           if (hiEl) hiEl.textContent = fmtAxis(maxP);
           if (loEl) loEl.textContent = fmtAxis(minP);
-          const plotIn = chartSvg.closest('.w-plot__in');
           if (plotIn) {
             plotIn.setAttribute('data-read', tfKey);
             plotIn.setAttribute('aria-label', coin.name + ', ' + (TF_LABEL[tfKey] || '24H') + ': ' + fmtPct(tfMoveOf(tfKey)) + ', ends at ' + formatPrice(endPx));
           }
-          const plot = chartSvg.closest('.w-plot');
           if (plot) plot.setAttribute('data-span', tfKey);
         };
         let candleMode = false;
@@ -2173,6 +2250,7 @@
           renderCoinChart(tfKey);
           if (!candleMode) return;
           const recorded = seriesFor(tfKey);
+          if (tfKey === 'y' && !recorded) return;
           const endPx = Math.max(1e-12, Number(coin.price) || 1);
           const originalSpot = tfKey === 'y' || Object.prototype.hasOwnProperty.call(P383_DEC23_SPOT, coin.id);
           const pts = recorded ? (originalSpot ? recorded.slice() : alignSeriesToMove(recorded, endPx, Number(tfMoveOf(tfKey)) || 0)) : [];
@@ -2255,7 +2333,7 @@
         const ban = document.createElement('div');
         ban.id = 'p35-sale0-banner';
         ban.className = 'p35-blocked-banner';
-        ban.textContent = coin.sym + ' cannot be bought right now: ' + (coin.sellStatus || 'Not sell-tested yet') + ' (sale=0 quality gate).';
+        ban.textContent = coin.sym + ': Trading unavailable · Sell check failed.';
         mainEl3.insertBefore(ban, mainEl3.firstChild);
       }
     }
@@ -2268,31 +2346,60 @@
     const buyBox = document.querySelector('.w-buy, .w-cp__side, [data-buy-box], [data-is="buy"]');
 
     const syncCoinOrderBox = () => {
-      const qty = orderAmt / Math.max(1e-9, coin.price);
-      const minQty = qty * 0.997;
       const fmtQty = (q) => q >= 100 ? Math.round(q).toLocaleString() : q.toFixed(q >= 1 ? 3 : 5);
+      const fmtAmtStr = (v) => v.toLocaleString('en-US', Math.abs(v - Math.round(v)) >= 0.005 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
       const orderState = loadState();
       const orderPersona = PERSONAS[orderState.personaId] || PERSONAS.guest;
+      const personaHoldings = getPersonaHoldings(orderState, orderPersona.id);
       let orderChain = chainKey(resolveChainForPersona(coin, orderPersona));
+      let effAmt = Math.max(1, roundCents(Number(orderAmt) || 0));
+      let econ;
+      let sellDestChain = '';
       if (activeSide === 'sell') {
-        const heldPositions = getPersonaHoldings(orderState, orderPersona.id).filter((h) => h.id === coin.id && h.usd > 0.005).sort((a, b) => b.usd - a.usd);
-        const queuedSell = (orderState.cart || []).find((c) => c.id === coin.id && c.side === 'sell' && c.chain);
-        if (queuedSell) orderChain = chainKey(queuedSell.chain);
-        else if (heldPositions.length) orderChain = chainKey(heldPositions[0].chain);
+        const heldPositions = personaHoldings.filter((h) => h.id === coin.id && h.usd > 0.005).sort((a, b) => b.usd - a.usd);
+        const existingSells = (orderState.cart || []).filter((c) => c.id === coin.id && c.side === 'sell');
+        const availLegs = allocateSellLegs(heldPositions, effAmt, existingSells);
+        const totalAvailUsd = roundCents(heldPositions.reduce((s, h) => s + (Number(h.usd) || 0), 0));
+        const legs = availLegs.length ? availLegs : allocateSellLegs(heldPositions, effAmt, []);
+        effAmt = legs.length ? roundCents(legs.reduce((s, l) => s + l.usd, 0)) : 0;
+        orderChain = legs.length > 1
+          ? legs.map((l) => l.chain).join(' + ')
+          : (legs[0] ? legs[0].chain : (heldPositions[0] ? chainKey(heldPositions[0].chain) : orderChain));
+        const destFund = resolveFundingChainForPersona(orderPersona, personaHoldings);
+        sellDestChain = destFund.chain;
+        if (legs.length > 1) {
+          const legEcons = legs.map((l) => calcItemEconomics({ id: coin.id, usd: l.usd, isPerp: !!coin.isPerp, isMeme: !!coin.isMeme, side: 'sell', chain: l.chain }));
+          econ = {
+            side: 'sell',
+            isPerp: !!coin.isPerp,
+            isMeme: legEcons[0].isMeme,
+            rawFeeUsd: legEcons.reduce((s, e) => s + e.rawFeeUsd, 0),
+            networkBridgeFeeUsd: roundCents(legEcons.reduce((s, e) => s + e.networkBridgeFeeUsd, 0)),
+            sellArrives: roundCents(legEcons.reduce((s, e) => s + e.sellArrives, 0)),
+            buyLeaves: 0,
+            lol: roundCents(legEcons.reduce((s, e) => s + e.lol, 0)),
+          };
+        } else {
+          econ = calcItemEconomics({ id: coin.id, usd: effAmt, isPerp: !!coin.isPerp, isMeme: !!coin.isMeme, side: 'sell', chain: orderChain });
+        }
+        void totalAvailUsd;
+      } else {
+        econ = calcItemEconomics({ id: coin.id, usd: effAmt, isPerp: !!coin.isPerp, isMeme: !!coin.isMeme, side: 'buy', chain: orderChain });
       }
-      const econ = calcItemEconomics({ id: coin.id, usd: orderAmt, isPerp: !!coin.isPerp, isMeme: !!coin.isMeme, side: activeSide, chain: orderChain });
+      const qty = effAmt / Math.max(1e-9, coin.price);
+      const minQty = qty * 0.997;
       const feePctStr = (econ.isMeme ? '1%' : '0.25%');
       const scope = buyBox || document;
       const tradeTitle = scope.querySelector('.w-buy__h h2');
       if (tradeTitle) p383Text(tradeTitle, (activeSide === 'sell' ? 'Sell ' : 'Buy ') + coin.sym);
       const land = scope.querySelector('.w-buy__net b');
-      if (land) p383Text(land, orderChain);
+      if (land) p383Text(land, activeSide === 'sell' && sellDestChain ? (orderChain + ' → USDC on ' + sellDestChain) : orderChain);
       const landLabel = scope.querySelector('.w-buy__net .w-buy__l');
       if (landLabel) p383Text(landLabel, activeSide === 'sell' ? 'Sells from' : 'Lands on');
       const summaryEl = scope.querySelector('[data-field="coin.s-more.1"], details.s-more summary');
       const feeDisp = econ.rawFeeUsd >= 0.01 ? '$' + econ.rawFeeUsd.toFixed(2) : '$' + econ.rawFeeUsd.toFixed(4);
       if (summaryEl) {
-        summaryEl.textContent = (activeSide === 'sell' ? ('You get $' + econ.sellArrives.toFixed(2) + ' USDC') : ('You pay $' + econ.buyLeaves.toFixed(2))) + ' · fee ' + feePctStr + ' (' + feeDisp + ') + $' + econ.networkBridgeFeeUsd.toFixed(2) + ' net · +' + econ.lol.toFixed(2).replace(/\.00$/, '') + ' LOL';
+        summaryEl.textContent = (activeSide === 'sell' ? ('You get $' + econ.sellArrives.toFixed(2) + ' USDC' + (sellDestChain ? ' (' + sellDestChain + ')' : '')) : ('You pay $' + econ.buyLeaves.toFixed(2))) + ' · fee ' + feePctStr + ' (' + feeDisp + ') + $' + econ.networkBridgeFeeUsd.toFixed(2) + ' net · +' + econ.lol.toFixed(2).replace(/\.00$/, '') + ' LOL';
       }
       const feeBill = scope.querySelector('[data-field="coin.w-bill.3"]');
       if (feeBill) feeBill.textContent = 'world.lol fee ' + feePctStr;
@@ -2340,25 +2447,29 @@
       if (ypEl) ypEl.textContent = activeSide === 'sell' ? ('$' + econ.sellArrives.toFixed(2) + ' arrives') : ('$' + econ.buyLeaves.toFixed(2));
       scope.querySelectorAll('.w-buy__amt button, button[data-act="coin.amt"]').forEach((b) => {
         const bv = Number(String(b.dataset.a || b.textContent || '').replace(/[^0-9.]/g, ''));
-        b.setAttribute('aria-pressed', bv === orderAmt ? 'true' : 'false');
+        b.setAttribute('aria-pressed', bv === effAmt ? 'true' : 'false');
       });
       const blocked = !isCoinTradable(coin);
+      const noSellBalance = activeSide === 'sell' && effAmt <= 0;
+      const amtDisp = fmtAmtStr(effAmt);
       if (addBtn) {
-        addBtn.dataset.a = coin.id + ':' + orderAmt;
+        addBtn.dataset.a = coin.id + ':' + effAmt;
         addBtn.dataset.p33Side = activeSide;
-        addBtn.disabled = blocked;
-        if (blocked) addBtn.style.opacity = '0.45';
+        addBtn.disabled = blocked || noSellBalance;
+        if (blocked || noSellBalance) addBtn.style.opacity = '0.45';
+        else addBtn.style.opacity = '';
         const sp = addBtn.querySelector('span');
-        const lbl = blocked ? 'Trading paused (sell-test)' : (activeSide === 'sell' ? 'Add Sell ' : 'Add ') + coin.sym + ' ($' + orderAmt + ') to cart';
+        const lbl = blocked ? 'Trading unavailable · Sell check failed.' : noSellBalance ? ('No ' + coin.sym + ' held to sell') : (activeSide === 'sell' ? 'Add Sell ' : 'Add ') + coin.sym + ' ($' + amtDisp + ') to cart';
         if (sp) sp.textContent = lbl;
         else addBtn.textContent = lbl;
       }
       if (buyNowBtn) {
-        buyNowBtn.dataset.a = coin.id + ':' + orderAmt;
+        buyNowBtn.dataset.a = coin.id + ':' + effAmt;
         buyNowBtn.dataset.p33Side = activeSide;
-        buyNowBtn.disabled = blocked;
-        if (blocked) buyNowBtn.style.opacity = '0.45';
-        buyNowBtn.textContent = blocked ? 'Blocked (sale=0)' : (activeSide === 'sell' ? 'Sell ' : 'Buy ') + coin.sym + ' now · $' + orderAmt;
+        buyNowBtn.disabled = blocked || noSellBalance;
+        if (blocked || noSellBalance) buyNowBtn.style.opacity = '0.45';
+        else buyNowBtn.style.opacity = '';
+        buyNowBtn.textContent = blocked ? 'Trading unavailable · Sell check failed.' : noSellBalance ? ('No ' + coin.sym + ' held to sell') : (activeSide === 'sell' ? 'Sell ' : 'Buy ') + coin.sym + ' now · $' + amtDisp;
       }
     };
     if (buyBox) {
@@ -2972,9 +3083,9 @@
           (() => {
             const its = lastOrder.items || [];
             const es = its.map((it) => calcItemEconomics(it));
-            const shop = es.reduce((a, e) => a + (e.rawFeeUsd || 0), 0);
-            const route = es.reduce((a, e) => a + (e.networkBridgeFeeUsd || 0), 0);
-            const redeem = its.reduce((a, it, i) => a + (it.side === 'sell' ? (es[i].redeemFeeUsd || 0) : 0), 0);
+            const shop = es.reduce((a, e) => a + (e.allocatedShopFeeCents || 0), 0) / 100;
+            const route = es.reduce((a, e) => a + (e.networkBridgeCents || 0), 0) / 100;
+            const redeem = its.reduce((a, it, i) => a + (it.side === 'sell' ? (es[i].redeemFeeCents || 0) : 0), 0) / 100;
             return '<div class="p29-ev-row" data-p383-fee-breakdown="1"><span>Fee breakdown</span><strong>Shop fee $' + shop.toFixed(2) + (redeem > 0 ? ' · Ensemble redemption fee $' + redeem.toFixed(2) : '') + ' · Network &amp; bridge fee $' + route.toFixed(2) + '</strong></div>';
           })() +
           '<div class="p29-ev-row"><span>LOL earned</span><strong style="color:#6f4bd7;">+' + Number(lastOrder.lolGain || 0).toFixed(2).replace(/\.00$/, '') + ' LOL</strong></div>' +
@@ -3066,7 +3177,7 @@
     if (addBtn) {
       ev.preventDefault();
       ev.stopImmediatePropagation();
-      addToCart(addBtn.dataset.p29Add, Number(addBtn.dataset.p29Usd || 25));
+      addToCart(addBtn.dataset.p29Add, Number(addBtn.dataset.p29Usd || 25), 'buy', false, null, addBtn.dataset.p29Chain || '');
       return;
     }
 
@@ -3089,8 +3200,9 @@
       // Pass 38.3 (ChatGPT P0-1): in Sell mode every buy-box action queues a SELL, and the amount
       // comes only from the buy box's own amount field (never the simulator, never stale data-a).
       if (onPerpTokenPage && tilePlus.closest('.w-buy')) {
+        const clampedAmt = Number(document.body.dataset.p383PtAmt || 0);
         const boxInp = document.querySelector('.w-buy input[data-in="pt.type"]');
-        const boxAmt = boxInp && Number(boxInp.value) > 0 ? Number(boxInp.value) : Number(document.body.dataset.p383PtAmt || 0);
+        const boxAmt = clampedAmt > 0 ? clampedAmt : (boxInp && Number(boxInp.value) > 0 ? Number(boxInp.value) : 0);
         if (boxAmt > 0) usd = boxAmt;
         if (document.body.dataset.p383PtSide === 'sell') { addToCart(cid, usd, 'sell'); return; }
       }
@@ -4184,7 +4296,7 @@
       if (p.id === 'guest') { openPersonaModal(); showToast('Connect a Demo wallet before placing an order'); return; }
       for (const item of st.cart) {
         const coin = resolveCoin(item.id);
-        if (!isCoinTradable(coin)) { showToast('Order blocked: ' + (coin ? coin.sym : item.id) + ' failed sell-test (sale=0)'); return; }
+        if (!isCoinTradable(coin)) { showToast((coin ? coin.sym : item.id) + ': Trading unavailable · Sell check failed.'); return; }
         if ((item.side || 'buy') === 'buy' && coin.isPerp) {
           const cap = enforceVaultCap(coin, item.usd, p.id, st);
           if (item.usd > cap.maxUsd + 0.001) { showToast('Order blocked: ' + coin.sym + ' exceeds remaining 10% vault cap ($' + cap.maxUsd.toFixed(2) + ' left)'); return; }
@@ -4244,7 +4356,7 @@
         if (usdc) creditFunding('usd-coin', usdc.chain, proceeds);
         else if (usdt) creditFunding('tether', usdt.chain, proceeds);
         else if (reserve > 0.004) reserve = roundCents(reserve + proceeds);
-        else creditFunding('usd-coin', (p.chains || []).includes('Base') ? 'Base' : 'Base', proceeds);
+        else { const destFund = resolveFundingChainForPersona(p, nextHoldings); creditFunding(destFund.id, destFund.chain, proceeds); }
       }
       let need = roundCents(buyLeaves);
       if (reserve > 0.004 && need > 0.004) {
@@ -4332,8 +4444,10 @@
       let side = directBtn.dataset.p33Side === 'sell' ? 'sell' : 'buy';
       if (/\/(ivol|vol|bear)\//.test(location.pathname) && document.body.dataset.p383PtSide === 'sell') side = 'sell';
       if (/\/(ivol|vol|bear)\//.test(location.pathname)) {
+        const clampedAmt = Number(document.body.dataset.p383PtAmt || 0);
         const boxInp = document.querySelector('.w-buy input[data-in="pt.type"]');
-        if (boxInp && Number(boxInp.value) > 0) parts[1] = String(Number(boxInp.value));
+        if (clampedAmt > 0) parts[1] = String(clampedAmt);
+        else if (boxInp && Number(boxInp.value) > 0) parts[1] = String(Number(boxInp.value));
       }
       const isBuyNow = directBtn.dataset.act === 'direct' || directBtn.dataset.act === 'pt.buy';
       let chain = '';
@@ -4411,15 +4525,58 @@
     });
   }
 
-  function resolvePerpMarket() {
+  function getPerpStats(sym) {
+    const map = {
+      BTC:  { chg: '+1.12%', up: true,  vol: '$2.94B',   fund: '0.00032%',  maxLev: 40 },
+      ETH:  { chg: '+2.12%', up: true,  vol: '$614.92M', fund: '0.00125%',  maxLev: 25 },
+      SOL:  { chg: '+0.17%', up: true,  vol: '$135.03M', fund: '0.00125%',  maxLev: 20 },
+      HYPE: { chg: '-0.21%', up: false, vol: '$152.30M', fund: '0.00125%',  maxLev: 10 },
+      XRP:  { chg: '+0.97%', up: true,  vol: '$42.42M',  fund: '0.00102%',  maxLev: 20 },
+      DOGE: { chg: '+0.54%', up: true,  vol: '$5.22M',   fund: '0.00125%',  maxLev: 10 },
+      LINK: { chg: '+0.26%', up: true,  vol: '$3.32M',   fund: '0.00125%',  maxLev: 10 },
+      SUI:  { chg: '+1.14%', up: true,  vol: '$3.27M',   fund: '-0.00031%', maxLev: 10 },
+    };
+    return map[String(sym || 'BTC').toUpperCase()] || map.BTC;
+  }
+
+  function resolvePerpMarket(explicitSym) {
     const m = location.pathname.match(/\/perps-([a-z0-9]+)\//i);
     const qs = new URLSearchParams(location.search);
-    const sym = (qs.get('market') || (m ? m[1] : 'BTC')).toUpperCase();
+    const sym = String(explicitSym || qs.get('market') || (m ? m[1] : 'BTC')).toUpperCase();
     const rec = (CATALOG.perps || {})[sym];
+    const stats = getPerpStats(sym);
     const spot = resolveCoin(rec && rec.coinId ? rec.coinId : sym);
     const mark = P383_FOUNDER_CHOICES.Q1_spotData === 'dec23' && rec ? rec.mark : (spot && spot.price > 0) ? spot.price : (rec ? rec.mark : (sym === 'ETH' ? 1499.62 : sym === 'SOL' ? 58.57 : 46764));
     const d1 = rec && typeof rec.d1 === 'number' ? rec.d1 : (spot && typeof spot.move24h === 'number') ? spot.move24h : 2.12;
-    return { sym, coinId: (spot && spot.id) || (rec && rec.coinId) || '', mark, d1, maxLev: (rec && rec.maxLev) || 20 };
+    return { sym, coinId: (spot && spot.id) || (rec && rec.coinId) || '', mark, d1, maxLev: (rec && rec.maxLev) || stats.maxLev || 20, stats };
+  }
+
+  function readStoredPerpOrder(walletId) {
+    try {
+      const stored = JSON.parse(localStorage.getItem('wl_p38_open_order_v1') || 'null');
+      if (!stored || !stored.byWallet || typeof stored.byWallet !== 'object') return null;
+      const ctx = stored.byWallet[walletId] || null;
+      if (!ctx || !ctx.market) return null;
+      const sym = String(ctx.market).toUpperCase();
+      if (!(CATALOG.perps || {})[sym] && !getPerpStats(sym)) return null;
+      return {
+        walletId,
+        market: sym,
+        side: ctx.side === 'Short' || String(ctx.side).toLowerCase() === 'short' ? 'Short' : 'Long',
+        lev: Math.max(1, Number(ctx.lev) || 5),
+        collat: Math.max(10, Number(ctx.collat) || 100),
+        maxLev: ctx.maxLev || null,
+      };
+    } catch (_) { return null; }
+  }
+
+  function buildPartialStopHref(ctx, vf) {
+    const sym = String((ctx && ctx.market) || 'BTC').toUpperCase();
+    const side = (ctx && (ctx.side === 'Short' || String(ctx.side).toLowerCase() === 'short')) ? 'short' : 'long';
+    const lev = Math.max(1, Number((ctx && ctx.lev) || 5));
+    const collat = Math.max(10, Number((ctx && ctx.collat) || 100));
+    const w = ctx && ctx.walletId ? '&wallet=' + encodeURIComponent(ctx.walletId) : '';
+    return '../../pages/partial-stop/' + (vf || viewFile()) + '?market=' + encodeURIComponent(sym) + '&side=' + encodeURIComponent(side) + '&lev=' + encodeURIComponent(String(lev)) + '&collat=' + encodeURIComponent(String(collat)) + w;
   }
 
   var perpsRefreshFn = null;
@@ -4592,7 +4749,7 @@
           '<span>' + (side === 'long' ? 'Long ' : 'Short ') + esc(market.sym) + ' <strong>$' + notional.toLocaleString() + '</strong> (' + L + '×)</span>' +
           '<span>Mark <strong>' + formatPrice(market.mark) + '</strong> · 0.10% fee ($' + builderFee.toFixed(2) + ') · <strong>+' + lol + ' LOL</strong></span>';
         document.querySelectorAll('a.cta48[href*="partial-stop"]').forEach((a) => {
-          a.href = '../../pages/partial-stop/' + vf + '?market=' + encodeURIComponent(market.sym) + '&side=' + encodeURIComponent(side) + '&lev=' + encodeURIComponent(String(L)) + '&collat=' + encodeURIComponent(String(collateral));
+          a.href = buildPartialStopHref({ market: market.sym, side, lev: L, collat: collateral, walletId: cp.walletId || cp.id }, vf);
         });
       };
       perpsRefreshFn = updatePreview;
@@ -4623,15 +4780,22 @@
 
   function initPartialStopPage() {
     if (!location.pathname.includes('/partial-stop/')) return;
-    const qs = new URLSearchParams(location.search);
-    const sym = (qs.get('market') || 'ETH').toUpperCase();
-    const side = (qs.get('side') || 'long').toLowerCase() === 'short' ? 'Short' : 'Long';
-    const lev = Math.max(1, Number(qs.get('lev') || 5));
-    const collat = Math.max(10, Number(qs.get('collat') || 100));
-    const notional = roundCents(collat * lev);
-    const market = resolvePerpMarket();
     const st = loadState();
     const p = PERSONAS[st.personaId] || PERSONAS.guest;
+    const activeWalletId = p.walletId || p.id;
+    const qs = new URLSearchParams(location.search);
+    const qMarket = qs.get('market');
+    const qWallet = qs.get('wallet');
+    const storedCtx = readStoredPerpOrder(activeWalletId);
+    const useQs = Boolean(qMarket && (!qWallet || qWallet === activeWalletId));
+    const sym = String(useQs ? qMarket : (storedCtx ? storedCtx.market : 'BTC')).toUpperCase();
+    const market = resolvePerpMarket(sym);
+    const rawSide = useQs ? (qs.get('side') || 'long') : (storedCtx ? storedCtx.side : 'long');
+    const side = String(rawSide).toLowerCase() === 'short' ? 'Short' : 'Long';
+    const rawLev = useQs ? Number(qs.get('lev') || 5) : (storedCtx ? Number(storedCtx.lev || 5) : 5);
+    const lev = Math.min(market.maxLev || 40, Math.max(1, rawLev));
+    const collat = Math.max(10, useQs ? Number(qs.get('collat') || 100) : (storedCtx ? Number(storedCtx.collat || 100) : 100));
+    const notional = roundCents(collat * lev);
     const availUsd = p.id === 'guest' ? 4140 : getPersonaCash(st, p.id);
     const equityUsd = p.id === 'guest' ? 5867.59 : getPersonaTotalPortfolio(st, p.id);
     const coinObj = resolveCoin(sym) || COINS.ethereum;
@@ -4744,25 +4908,34 @@
         sumBox.style.margin = '8px 0';
         sumBox.innerHTML =
           '<span><strong>' + esc(sym) + ' ' + esc(side) + ' ' + lev + '×</strong> · $' + collat.toLocaleString() + ' collat ($' + notional.toLocaleString() + ' notional)</span>' +
-          '<span>Mark <strong>' + formatPrice(markPx) + '</strong> · Pending stop <strong>' + formatPrice(stopPx) + '</strong></span>';
+          '<span>Mark <strong>' + formatTickPrice(markPx) + '</strong> · Pending stop <strong>' + formatTickPrice(stopPx) + '</strong></span>';
         const cashSec = ticket.querySelector('.cash48');
         if (cashSec && cashSec.parentElement) cashSec.parentElement.insertBefore(sumBox, cashSec.nextSibling);
       }
     }
 
+    const volNow = document.querySelector('[data-field="partial-stop.12"]');
+    const fundNow = document.querySelector('[data-field="partial-stop.13"]');
+    const maxNow = document.querySelector('[data-field="partial-stop.44"]');
+    if (market.stats) {
+      if (volNow) volNow.textContent = market.stats.vol;
+      if (fundNow) fundNow.textContent = market.stats.fund;
+      if (maxNow) maxNow.textContent = (market.maxLev || market.stats.maxLev) + '× market max';
+    }
     const availEl = document.querySelector('[data-field="partial-stop.39"]');
     if (availEl) availEl.textContent = '$' + availUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const eqEl = document.querySelector('[data-field="partial-stop.40"]');
     if (eqEl) eqEl.textContent = '$' + equityUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    // Pass 38.4 (ChatGPT P0-3): isolate open-order context strictly per walletId.
-    const activeWalletId = p.walletId || p.id;
+    // Pass 38.5 (ChatGPT P0-1): validate consistent market + order context before saving per walletId.
     const orderCtx = { walletId: activeWalletId, market: sym, side, lev, collat, notional, mark: markPx, stop: stopPx, maxLev: market.maxLev || null };
-    try {
-      const prevRaw = JSON.parse(localStorage.getItem('wl_p38_open_order_v1') || '{}');
-      const byWallet = (prevRaw && typeof prevRaw === 'object' && prevRaw.byWallet && typeof prevRaw.byWallet === 'object') ? prevRaw.byWallet : {};
-      byWallet[activeWalletId] = orderCtx;
-      localStorage.setItem('wl_p38_open_order_v1', JSON.stringify({ byWallet }));
-    } catch (_) {}
+    if (market.sym === sym && markPx > 0 && lev >= 1 && lev <= (market.maxLev || 40)) {
+      try {
+        const prevRaw = JSON.parse(localStorage.getItem('wl_p38_open_order_v1') || '{}');
+        const byWallet = (prevRaw && typeof prevRaw === 'object' && prevRaw.byWallet && typeof prevRaw.byWallet === 'object') ? prevRaw.byWallet : {};
+        byWallet[activeWalletId] = orderCtx;
+        localStorage.setItem('wl_p38_open_order_v1', JSON.stringify({ byWallet }));
+      } catch (_) {}
+    }
     const q = '?market=' + encodeURIComponent(sym) + '&side=' + encodeURIComponent(side.toLowerCase()) + '&lev=' + encodeURIComponent(String(lev)) + '&collat=' + encodeURIComponent(String(collat)) + '&wallet=' + encodeURIComponent(activeWalletId);
     document.querySelectorAll('a[href*="positions/"]').forEach((a) => {
       if (/Review open orders/i.test(a.textContent || '')) a.setAttribute('href', '../../pages/positions/' + viewFile() + q);
@@ -4771,11 +4944,54 @@
     syncHeader(st);
   }
 
+  var p385PosDefaults = null;
   function syncPositionsOpenOrder() {
     if (!location.pathname.includes('/positions/')) return;
     const st = loadState();
     const p = PERSONAS[st.personaId] || PERSONAS.guest;
     const activeWalletId = p.walletId || p.id;
+    const vf = viewFile();
+    const availUsd = p.id === 'guest' ? 4140 : getPersonaCash(st, p.id);
+    const equityUsd = p.id === 'guest' ? 5867.59 : getPersonaTotalPortfolio(st, p.id);
+
+    // Snapshot static BTC defaults once so wallet switches can cleanly restore them without reload.
+    if (!p385PosDefaults) {
+      const pickSum0 = document.querySelector('.pick48 > summary');
+      const stop0 = document.querySelector('aside.stop48');
+      const figs0 = [...document.querySelectorAll('figure.chart48')].map((f) => f.innerHTML);
+      const chg0 = document.querySelector('[data-field="positions.11"]');
+      const vol0 = document.querySelector('[data-field="positions.12"]');
+      const fund0 = document.querySelector('[data-field="positions.13"]');
+      const max0 = document.querySelector('[data-field="positions.44"]');
+      const rowPosSpan0 = [...document.querySelectorAll('.ticket48 .row48 span')].find((el) => /·\s*(Long|Short)/.test(el.textContent || ''));
+      const openListRow0 = [...document.querySelectorAll('.row48')].find((r) => r.querySelector('b') && /·\s*Limit/.test(r.querySelector('b').textContent || ''));
+      p385PosDefaults = {
+        pickHtml: pickSum0 ? pickSum0.innerHTML : '',
+        stopHtml: stop0 ? stop0.innerHTML : '',
+        figsHtml: figs0,
+        chgText: chg0 ? chg0.textContent : '+1.12%',
+        chgClass: chg0 ? chg0.className : 'up48',
+        volText: vol0 ? vol0.textContent : '$2.94B',
+        fundText: fund0 ? fund0.textContent : '0.00032%',
+        maxText: max0 ? max0.textContent : '40× market max',
+        openListHtml: openListRow0 ? openListRow0.innerHTML : '',
+        rowPosSpanEl: rowPosSpan0 || null,
+        openListRowEl: openListRow0 || null,
+      };
+    }
+
+    // Pass 38.5 (ChatGPT P0-2): ALWAYS bind Available & Total equity directly to current wallet ledger.
+    const fmtUsd2 = (v) => '$' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const availEl = document.querySelector('[data-field="positions.39"]');
+    if (availEl) availEl.textContent = fmtUsd2(availUsd);
+    const eqEl = document.querySelector('[data-field="positions.40"]');
+    if (eqEl) eqEl.textContent = fmtUsd2(equityUsd);
+    const cashStrongs = document.querySelectorAll('.cash48 strong');
+    if (cashStrongs.length >= 2) {
+      cashStrongs[0].textContent = fmtUsd2(availUsd);
+      cashStrongs[1].textContent = fmtUsd2(equityUsd);
+    }
+
     const qs = new URLSearchParams(location.search);
     let ctx = null;
     if (qs.get('market')) {
@@ -4784,46 +5000,98 @@
         ctx = { walletId: activeWalletId, market: qs.get('market').toUpperCase(), side: (qs.get('side') || 'long').toLowerCase() === 'short' ? 'Short' : 'Long', lev: Math.max(1, Number(qs.get('lev') || 5)), collat: Math.max(10, Number(qs.get('collat') || 100)) };
       }
     } else {
-      try {
-        const stored = JSON.parse(localStorage.getItem('wl_p38_open_order_v1') || 'null');
-        if (stored && stored.byWallet && typeof stored.byWallet === 'object') {
-          ctx = stored.byWallet[activeWalletId] || null;
-        }
-      } catch (_) { ctx = null; }
+      ctx = readStoredPerpOrder(activeWalletId);
     }
+
+    const pickSum = document.querySelector('.pick48 > summary');
+    const stopBanner = document.querySelector('aside.stop48');
+    const ticket = document.querySelector('.ticket48');
+    const chgEl = document.querySelector('[data-field="positions.11"]');
+    const volEl = document.querySelector('[data-field="positions.12"]');
+    const fundEl = document.querySelector('[data-field="positions.13"]');
+    const maxEl = document.querySelector('[data-field="positions.44"]');
+
     if (!ctx || !ctx.market) {
+      // Pass 38.5 (ChatGPT P0-2): full reset of Positions state when active wallet has no open orders.
       const stale = document.getElementById('p383-open-order');
       if (stale) stale.remove();
+      document.body.dataset.p383PosChart = '';
+      document.title = 'world.lol · Open orders';
+      if (pickSum && p385PosDefaults.pickHtml) pickSum.innerHTML = p385PosDefaults.pickHtml;
+      if (chgEl) { chgEl.textContent = p385PosDefaults.chgText; chgEl.className = p385PosDefaults.chgClass; }
+      if (volEl) volEl.textContent = p385PosDefaults.volText;
+      if (fundEl) fundEl.textContent = p385PosDefaults.fundText;
+      if (maxEl) maxEl.textContent = p385PosDefaults.maxText;
+      const dstFigs = [...document.querySelectorAll('figure.chart48')];
+      p385PosDefaults.figsHtml.forEach((h, i) => { if (dstFigs[i]) { dstFigs[i].innerHTML = h; dstFigs[i].removeAttribute('data-p383-market'); } });
+      if (stopBanner) {
+        const sm = stopBanner.querySelector('small');
+        if (sm) sm.textContent = 'No open orders';
+        const h2 = stopBanner.querySelector('h2');
+        if (h2) h2.textContent = 'No open orders in this wallet';
+        const pEl = stopBanner.querySelector('p');
+        if (pEl) pEl.textContent = 'Switch to a market to preview a Demo Perps order.';
+      }
+      if (p385PosDefaults.openListRowEl) {
+        p385PosDefaults.openListRowEl.innerHTML = '<b>No open orders</b><span>—</span>';
+      }
+      if (p385PosDefaults.rowPosSpanEl) {
+        p385PosDefaults.rowPosSpanEl.textContent = 'Empty';
+      }
+      if (ticket) {
+        const levOut = ticket.querySelector('[data-field$=".41"], .lev48 output');
+        if (levOut) levOut.textContent = '5×';
+        const levInp = ticket.querySelector('input[type="range"]');
+        if (levInp) { levInp.max = '40'; levInp.value = '5'; }
+      }
+      document.querySelectorAll('a.cta48[href*="partial-stop"]').forEach((a) => {
+        a.href = buildPartialStopHref({ market: 'BTC', side: 'long', lev: 5, collat: 100, walletId: activeWalletId }, vf);
+      });
+      syncPerpChartAxes(document);
       return;
     }
+
     const sym = String(ctx.market).toUpperCase();
+    const market = resolvePerpMarket(sym);
     const side = ctx.side === 'Short' || String(ctx.side).toLowerCase() === 'short' ? 'Short' : 'Long';
-    const lev = Number(ctx.lev) || 5;
-    const collat = Number(ctx.collat) || 100;
+    const lev = Math.min(market.maxLev || 40, Math.max(1, Number(ctx.lev) || 5));
+    const collat = Math.max(10, Number(ctx.collat) || 100);
     const notional = roundCents(collat * lev);
     const builder = roundCents(notional * 0.001);
     document.title = 'world.lol · ' + sym + ' · Open orders';
-    const setText = (el, from, to) => { if (el) el.textContent = (el.textContent || '').replace(from, to); };
-    // Banner + open orders list
-    document.querySelectorAll('small, strong, span, b, h2, h3, p').forEach((el) => {
-      if (el.children.length) return;
-      const t = el.textContent || '';
-      if (/^BTC · Partly filled$/.test(t.trim())) el.textContent = sym + ' · Partly filled';
-      else if (/^BTC · Limit$/.test(t.trim())) el.textContent = sym + ' · Limit';
-      else if (/^BTC · Long$/.test(t.trim())) el.textContent = sym + ' · ' + side;
-    });
-    const pickSum = document.querySelector('.pick48 > summary');
-    if (pickSum && sym !== 'BTC') {
-      const coinObj = resolveCoin(sym);
-      pickSum.innerHTML = '<img width="31" height="31" alt="" src="../../assets/logos/' + esc((coinObj && coinObj.logo) || 'ethereum.webp') + '">' + esc(sym) + ' <span>Perp</span> <span>⌄</span>';
+
+    // Restore banner & open-order list structure before writing active market values
+    if (stopBanner && p385PosDefaults.stopHtml) stopBanner.innerHTML = p385PosDefaults.stopHtml;
+    if (p385PosDefaults.openListRowEl && p385PosDefaults.openListHtml) p385PosDefaults.openListRowEl.innerHTML = p385PosDefaults.openListHtml;
+
+    if (stopBanner) {
+      const sm = stopBanner.querySelector('small');
+      if (sm) sm.textContent = sym + ' · Partly filled';
     }
-    const ticket = document.querySelector('.ticket48');
+    if (p385PosDefaults.openListRowEl) {
+      const bEl = p385PosDefaults.openListRowEl.querySelector('b');
+      if (bEl) bEl.textContent = sym + ' · Limit';
+    }
+    if (p385PosDefaults.rowPosSpanEl) {
+      p385PosDefaults.rowPosSpanEl.textContent = sym + ' · ' + side;
+    }
+
+    if (pickSum) {
+      const coinObj = resolveCoin(sym);
+      pickSum.innerHTML = '<img width="31" height="31" alt="" src="../../assets/logos/' + esc((coinObj && coinObj.logo) || 'bitcoin.webp') + '">' + esc(sym) + ' <span>Perp</span> <span>⌄</span>';
+    }
+    // Pass 38.5 (ChatGPT P1-5): bind market-specific change, Est. volume, Funding / h, and market max synchronously.
+    const stats = market.stats || getPerpStats(sym);
+    if (chgEl && stats) { chgEl.textContent = stats.chg; chgEl.className = stats.up ? 'up48' : 'dn48'; }
+    if (volEl && stats) volEl.textContent = stats.vol;
+    if (fundEl && stats) fundEl.textContent = stats.fund;
+    if (maxEl && stats) maxEl.textContent = (market.maxLev || stats.maxLev) + '× market max';
+
     if (ticket) {
       const levOut = ticket.querySelector('[data-field$=".41"], .lev48 output');
       if (levOut) levOut.textContent = lev + '×';
       const levInp = ticket.querySelector('input[type="range"]');
-      const mkt = (window.WL_CATALOG && window.WL_CATALOG.perps && window.WL_CATALOG.perps[sym]) || null;
-      if (levInp) { if (mkt && mkt.maxLev) levInp.max = String(mkt.maxLev); levInp.value = String(lev); }
+      if (levInp) { levInp.max = String(market.maxLev || 40); levInp.value = String(lev); }
       ticket.querySelectorAll('button').forEach((b) => {
         if (/Short|Long/.test(b.textContent || '') && b.textContent.trim().split(/\s+/).length <= 3) {
           const isShortBtn = /Short/.test(b.textContent);
@@ -4831,6 +5099,11 @@
         }
       });
     }
+    // Pass 38.5 (ChatGPT P0-1): carry the resolved market + order context onto Positions' Preview a partial fill CTA.
+    document.querySelectorAll('a.cta48[href*="partial-stop"]').forEach((a) => {
+      a.href = buildPartialStopHref({ market: sym, side, lev, collat, walletId: activeWalletId }, vf);
+    });
+
     let box = document.getElementById('p383-open-order');
     if (!box) {
       box = document.createElement('div');
@@ -4840,17 +5113,18 @@
       const anchor = document.querySelector('.ticket48') || document.querySelector('main');
       if (anchor) anchor.insertBefore(box, anchor.firstChild);
     }
-    const maxLev = ctx.maxLev || ((window.WL_CATALOG && window.WL_CATALOG.perps && window.WL_CATALOG.perps[sym] && window.WL_CATALOG.perps[sym].maxLev) || '');
+    const maxLev = market.maxLev || ctx.maxLev || (stats ? stats.maxLev : '');
     box.innerHTML = '<span data-p383-open-order-title><strong>' + esc(sym) + ' ' + esc(side) + ' ' + lev + '×</strong> · Partly filled · Stop pending</span>' +
       '<span>$' + collat.toLocaleString('en-US') + ' collateral · $' + notional.toLocaleString('en-US') + ' notional · Builder fee $' + builder.toFixed(2) + (maxLev ? ' · ' + maxLev + '× market max' : '') + '</span>';
     box.setAttribute('data-p383-market', sym);
     box.setAttribute('data-p383-side', side);
-    // Show this market's own candles and leverage max instead of the static BTC example.
-    if (sym !== 'BTC' && !document.body.dataset.p383PosChart) {
+
+    // Show this market's own candles, volume, funding and leverage max instead of the static BTC example.
+    if (sym !== 'BTC' && document.body.dataset.p383PosChart !== sym) {
       document.body.dataset.p383PosChart = sym;
-      const srcUrl = '../perps-' + sym.toLowerCase() + '/' + viewFile();
+      const srcUrl = '../perps-' + sym.toLowerCase() + '/' + vf;
       fetch(srcUrl).then((r) => r.ok ? r.text() : '').then((html) => {
-        if (!html) return;
+        if (!html || document.body.dataset.p383PosChart !== sym) return;
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const srcFigs = [...doc.querySelectorAll('figure.chart48')];
         const dstFigs = [...document.querySelectorAll('figure.chart48')];
@@ -4861,8 +5135,19 @@
         const srcChg = doc.querySelector('[data-field$=".11"]');
         const dstChg = document.querySelector('[data-field$=".11"]');
         if (srcChg && dstChg) { dstChg.textContent = srcChg.textContent; dstChg.className = srcChg.className; }
+        const srcVol = doc.querySelector('[data-field$=".12"]');
+        const dstVol = document.querySelector('[data-field="positions.12"]');
+        if (srcVol && dstVol) dstVol.textContent = srcVol.textContent;
+        const srcFund = doc.querySelector('[data-field$=".13"]');
+        const dstFund = document.querySelector('[data-field="positions.13"]');
+        if (srcFund && dstFund) dstFund.textContent = srcFund.textContent;
         syncPerpChartAxes(document);
       }).catch(() => {});
+    } else if (sym === 'BTC') {
+      document.body.dataset.p383PosChart = 'BTC';
+      const dstFigs = [...document.querySelectorAll('figure.chart48')];
+      p385PosDefaults.figsHtml.forEach((h, i) => { if (dstFigs[i]) { dstFigs[i].innerHTML = h; dstFigs[i].setAttribute('data-p383-market', 'BTC'); } });
+      syncPerpChartAxes(document);
     } else {
       syncPerpChartAxes(document);
     }
@@ -4896,16 +5181,28 @@
       row.style.display = 'none';
     }
 
+    const flowList = document.querySelector('ol.w-frt');
+    const flowOrigItems = flowList ? [...flowList.children] : [];
+    const flowOrigSmalls = flowOrigItems.map((li) => {
+      const sm = li.querySelector('small');
+      return sm ? sm.textContent : '';
+    });
+
     let lastRawAmt = 25;
     const recalc = (rawAmt, sideOverride) => {
       if (rawAmt !== undefined && rawAmt !== null && Number(rawAmt) > 0) lastRawAmt = Number(rawAmt);
       const side = (sideOverride || document.body.dataset.p383PtSide || 'buy') === 'sell' ? 'sell' : 'buy';
       const st = loadState();
       const reqAmt = Math.max(1, roundCents(lastRawAmt || 25));
-      const cap = side === 'buy'
-        ? enforceVaultCap(coin, reqAmt, st.personaId, st)
-        : { usd: reqAmt, capped: false, maxUsd: getPersonaHoldingUsd(st.personaId, coin.id, st), totalVaultMax: coin.capUsd };
-      const amt = side === 'buy' ? cap.usd : reqAmt;
+      const queuedBuyUsd = roundCents((st.cart || []).filter((c) => c.id === coin.id && (c.side || 'buy') === 'buy').reduce((s, c) => s + (Number(c.usd) || 0), 0));
+      const queuedSellUsd = roundCents((st.cart || []).filter((c) => c.id === coin.id && c.side === 'sell').reduce((s, c) => s + (Number(c.usd) || 0), 0));
+      const capNow = enforceVaultCap(coin, 0, st.personaId, st);
+      const remainBuyRoom = Number.isFinite(capNow.maxUsd) ? Math.max(0, roundCents(capNow.maxUsd - queuedBuyUsd)) : Infinity;
+      const heldUsd = getPersonaHoldingUsd(st.personaId, coin.id, st);
+      const remainSellRoom = Math.max(0, roundCents(heldUsd - queuedSellUsd));
+      const amt = side === 'buy'
+        ? (remainBuyRoom > 0 ? Math.min(reqAmt, remainBuyRoom) : 0)
+        : (remainSellRoom > 0 ? Math.min(reqAmt, remainSellRoom) : 0);
       const econ = calcItemEconomics({ id: coinId, usd: amt, isPerp: true, side, chain: 'HyperEVM' });
       const leaves = econ.buyLeaves;
       const arrives = econ.sellArrives;
@@ -4919,6 +5216,24 @@
       document.body.dataset.p383PtAmt = String(amt);
 
       const setField = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+      // Pass 38.5 (Gemini P2-1): toggle Order Box heading & reverse flow diagram on Sell mode.
+      const orderHeading = document.querySelector('[data-field="' + prefix + '.w-h2.3"]');
+      if (orderHeading) {
+        const baseTitle = (orderHeading.textContent || coin.name).replace(/^(Buy|Sell)\s+/i, '');
+        orderHeading.textContent = (side === 'sell' ? 'Sell ' : 'Buy ') + baseTitle;
+      }
+      if (flowList && flowOrigItems.length === 4) {
+        const ordered = side === 'sell'
+          ? [flowOrigItems[3], flowOrigItems[2], flowOrigItems[1], flowOrigItems[0]]
+          : flowOrigItems;
+        ordered.forEach((li) => flowList.appendChild(li));
+        const sellSmalls = ['from your wallet', 'redeems on HyperEVM', 'to USDC', 'to your wallet'];
+        ordered.forEach((li, i) => {
+          const sm = li.querySelector('small');
+          if (sm) sm.textContent = side === 'sell' ? sellSmalls[i] : flowOrigSmalls[i];
+        });
+      }
+
       setField('[data-field="' + prefix + '.is-sum.1"]', side === 'sell'
         ? ('$' + arrives.toFixed(2) + ' USDC')
         : (shares.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + coin.sym));
@@ -4932,8 +5247,7 @@
           ? ('Ensemble withdrawal · 0.30%: $' + econ.redeemFeeUsd.toFixed(2) + ' (charged separately by Ensemble on sells)')
           : ('Ensemble deposit · 0.10%: $' + (amt * 0.001).toFixed(3) + ' (deducted inside vault from $' + fmtAmt(amt) + ' principal)');
       }
-      const capNow = enforceVaultCap(coin, 0, st.personaId, st);
-      const remain = Number.isFinite(capNow.maxUsd) ? Math.max(0, capNow.maxUsd) : null;
+      const remain = Number.isFinite(remainBuyRoom) ? Math.max(0, remainBuyRoom) : null;
       if (remain != null) {
         document.querySelectorAll('small, span, p, div').forEach((el) => {
           if (el.children.length === 0 && /Up to \$[\d,.]+ more · 10% vault limit/.test(el.textContent || '')) {
@@ -4955,6 +5269,8 @@
         if (dt) dt.textContent = label;
       });
       setField('[data-field="' + prefix + '.w-bill.17"]', '$' + econ.rawFeeUsd.toFixed(4));
+      // Pass 38.5 (ChatGPT P1-3): side-aware LOL multiplier label (2x Buy, 1x Sell).
+      setField('[data-field="' + prefix + '.w-bill.18"]', side === 'sell' ? '1× Demo LOL' : '2× Demo LOL');
       setField('[data-field="' + prefix + '.w-bill.19"]', '+' + econ.lol.toFixed(2).replace(/\.00$/, ''));
       const totalDd = document.querySelector('[data-field="' + prefix + '.w-bill.20"]');
       if (totalDd) {
@@ -5273,13 +5589,25 @@
     const lol = getPersonaLol(st, p.id);
     syncLegacyPackPreview(st, p);
 
-    if (/\/(positions|swing|limit|explore|pack-cart|pack-checkout|wallet-pack)\//.test(location.pathname)) {
+    if (/\/(positions|swing|limit|partial-stop|explore|pack-cart|pack-checkout|wallet-pack)\//.test(location.pathname)) {
+      const fmt2 = (v) => '$' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const availDisp = p.id === 'guest' ? 4140 : cash;
+      const totalDisp = p.id === 'guest' ? 5867.59 : total;
+      const f39 = document.querySelector('[data-field$=".39"]');
+      if (f39) f39.textContent = fmt2(availDisp);
+      const f40 = document.querySelector('[data-field$=".40"]');
+      if (f40) f40.textContent = fmt2(totalDisp);
+      const cashStrongs = document.querySelectorAll('.cash48 strong');
+      if (cashStrongs.length >= 2) {
+        cashStrongs[0].textContent = fmt2(availDisp);
+        cashStrongs[1].textContent = fmt2(totalDisp);
+      }
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
         const txt = node.nodeValue || '';
-        if (/\$4,140(\.00)?/.test(txt)) node.nodeValue = txt.replace(/\$4,140(\.00)?/g, () => '$' + cash.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-        else if (/\$5,867\.59|\$5,868/.test(txt)) node.nodeValue = txt.replace(/\$5,867\.59|\$5,868/g, () => '$' + total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+        if (/\$4,140(\.00)?/.test(txt)) node.nodeValue = txt.replace(/\$4,140(\.00)?/g, () => fmt2(availDisp));
+        else if (/\$5,867\.59|\$5,868/.test(txt)) node.nodeValue = txt.replace(/\$5,867\.59|\$5,868/g, () => fmt2(totalDisp));
       }
     }
 
@@ -5342,7 +5670,7 @@
         '<td>' + fmtChg(Number(c.move7d) || 0) + '</td>' +
         '<td>' + fmtChg(Number(c.move30d) || 0) + '</td>' +
         '<td style="white-space:nowrap;">' +
-          (!FUNDING_IDS.has(c.id) ? '<button type="button" class="p38-act-btn p38-act-btn--buy" data-p29-add="' + esc(c.id) + '" data-p29-usd="25">Buy $25</button> ' +
+          (!FUNDING_IDS.has(c.id) ? '<button type="button" class="p38-act-btn p38-act-btn--buy" data-p29-add="' + esc(c.id) + '" data-p29-chain="' + esc(chainKey(h.chain || c.chain)) + '" data-p29-usd="25">Buy $25</button> ' +
           '<button type="button" class="p38-act-btn p38-act-btn--sell" data-p33-sell="' + esc(c.id) + '" data-p33-chain="' + esc(chainKey(h.chain || c.chain)) + '" data-p33-usd="' + sellAmt.toFixed(2) + '">Sell $' + sellAmt.toFixed(0) + '</button>' : '<span style="color:#6b6679;font-size:12px;">Funding</span>') +
         '</td>' +
       '</tr>';
