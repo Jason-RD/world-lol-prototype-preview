@@ -770,6 +770,15 @@
     return { personaId: 'guest', cart: [], cartsByPersona: { guest: [] }, balances: {}, holdingsByPersona: {}, orders: [], lolByPersona: {}, lolEarned: 0 };
   }
 
+  window.__wlCanonicalWallet = function () {
+    try {
+      const st = loadState();
+      const p = PERSONAS[st.personaId] || PERSONAS.guest;
+      if (!p || p.id === 'guest') return null;
+      return { personaId: p.id, name: p.name, cash: getPersonaCash(st, p.id), equity: getPersonaTotalPortfolio(st, p.id) };
+    } catch (_) { return null; }
+  };
+
   function mirrorToShopStore(state) {
     try {
       const p = PERSONAS[state.personaId] || PERSONAS.guest;
@@ -787,6 +796,7 @@
       }
       try {
         window.dispatchEvent(new CustomEvent('wl:cart-sync', { detail: { cart: mapped, personaId: state.personaId } }));
+        window.dispatchEvent(new CustomEvent('wl:wallet-sync', { detail: { personaId: state.personaId, wallet: raw.p38Wallet } }));
       } catch (_) {}
     } catch (_) {}
   }
@@ -3845,6 +3855,8 @@
         p383Text(a.querySelector(':scope > div > b'), formatPrice(P383_FOUNDER_CHOICES.Q1_spotData === 'dec23' ? market.mark : c.price));
         const change = a.querySelector(':scope > div > span');
         if (change) p383Text(change, p383Signed(market.d1, 2) + ' · 24H');
+        const levEm = a.querySelector('strong > em');
+        if (levEm && market.maxLev) p383Text(levEm, market.maxLev + '× max');
       }
     });
 
@@ -5226,53 +5238,92 @@
   // or mutating any target chart slot. Rejects truncated candle sets, background grid-only SVGs,
   // malformed candle groups, duplicate data-period figures, or missing/empty SVGs.
   const PERP_CHART_EXPECTED_CANDLES = { '1m': 60, '1h': 96 };
+  const PERP_STRICT_NUM_RE = /^-?\d+(?:\.\d+)?$/;
+
+  function readStrictPerpNumAttr(el, attr) {
+    if (!el) return null;
+    const raw = el.getAttribute(attr);
+    if (raw === null) return null;
+    const trimmed = raw.trim();
+    if (!trimmed || !PERP_STRICT_NUM_RE.test(trimmed)) return null;
+    const n = Number(trimmed);
+    return Number.isFinite(n) ? n : null;
+  }
 
   function isValidPerpCandleGroup(g) {
-    if (!g || !(g.classList.contains('up48') || g.classList.contains('dn48'))) return false;
+    if (!g || !(g.classList.contains('up48') || g.classList.contains('dn48'))) return null;
     const titleEl = g.querySelector('title');
-    if (!titleEl) return false;
+    if (!titleEl) return null;
     const ohlc = /\bO\s+([\d.]+)\s+H\s+([\d.]+)\s+L\s+([\d.]+)\s+C\s+([\d.]+)/.exec(titleEl.textContent || '');
-    if (!ohlc) return false;
+    if (!ohlc) return null;
     const o = Number(ohlc[1]);
     const h = Number(ohlc[2]);
     const l = Number(ohlc[3]);
     const c = Number(ohlc[4]);
-    if (!(o > 0 && h > 0 && l > 0 && c > 0) || !(h >= l && h >= o && h >= c && l <= o && l <= c)) return false;
+    if (!(o > 0 && h > 0 && l > 0 && c > 0) || !(h >= l && h >= o && h >= c && l <= o && l <= c)) return null;
 
     const wick = g.querySelector('path[d]');
-    if (!wick) return false;
-    const wickM = /^M\s*([-+]?\d+(?:\.\d+)?)\s+([-+]?\d+(?:\.\d+)?)\s*V\s*([-+]?\d+(?:\.\d+)?)$/.exec((wick.getAttribute('d') || '').trim());
-    if (!wickM) return false;
-    if (!Number.isFinite(Number(wickM[1])) || !Number.isFinite(Number(wickM[2])) || !Number.isFinite(Number(wickM[3]))) return false;
+    if (!wick) return null;
+    const rawD = wick.getAttribute('d');
+    if (rawD === null || !rawD.trim()) return null;
+    const wickM = /^M\s*([-+]?\d+(?:\.\d+)?)\s+([-+]?\d+(?:\.\d+)?)\s*V\s*([-+]?\d+(?:\.\d+)?)$/.exec(rawD.trim());
+    if (!wickM) return null;
+    const wx = Number(wickM[1]);
+    const wy1 = Number(wickM[2]);
+    const wy2 = Number(wickM[3]);
+    if (!Number.isFinite(wx) || !Number.isFinite(wy1) || !Number.isFinite(wy2)) return null;
 
     const rects = [...g.querySelectorAll('rect')];
     const bodyRect = rects.find((r) => !r.classList.contains('vol48'));
-    if (!bodyRect) return false;
-    const rx = Number(bodyRect.getAttribute('x'));
-    const ry = Number(bodyRect.getAttribute('y'));
-    const rw = Number(bodyRect.getAttribute('width'));
-    const rh = Number(bodyRect.getAttribute('height'));
-    if (!Number.isFinite(rx) || !Number.isFinite(ry) || !Number.isFinite(rw) || !(rw > 0) || !Number.isFinite(rh) || !(rh >= 0)) return false;
+    if (!bodyRect) return null;
+    const rx = readStrictPerpNumAttr(bodyRect, 'x');
+    const ry = readStrictPerpNumAttr(bodyRect, 'y');
+    const rw = readStrictPerpNumAttr(bodyRect, 'width');
+    const rh = readStrictPerpNumAttr(bodyRect, 'height');
+    if (rx === null || ry === null || rw === null || rh === null || !(rw > 0) || !(rh >= 0)) return null;
 
-    return true;
+    return { wickX: wx, rectX: rx };
   }
 
-  function isValidPerpChartFigure(fig, period) {
+  function isValidPerpChartFigure(fig, period, expectedSym) {
     const expectedCount = PERP_CHART_EXPECTED_CANDLES[period];
     if (!expectedCount || !fig) return false;
     const svg = fig.querySelector('svg');
     if (!svg) return false;
+    if (expectedSym) {
+      const wantSym = String(expectedSym).trim().toUpperCase();
+      const aria = (svg.getAttribute('aria-label') || '').trim();
+      if (!new RegExp('^' + wantSym + '\\s+candles\\b', 'i').test(aria)) return false;
+    }
     const allGroups = svg.querySelectorAll('g');
     const candleGroups = svg.querySelectorAll('g.up48, g.dn48');
     if (allGroups.length !== expectedCount || candleGroups.length !== expectedCount) return false;
+    let prevWickX = -Infinity;
+    let prevRectX = -Infinity;
     for (let i = 0; i < candleGroups.length; i++) {
-      if (!isValidPerpCandleGroup(candleGroups[i])) return false;
+      const pos = isValidPerpCandleGroup(candleGroups[i]);
+      if (!pos) return false;
+      if (!(pos.wickX > prevWickX) || !(pos.rectX > prevRectX)) return false;
+      prevWickX = pos.wickX;
+      prevRectX = pos.rectX;
     }
     return true;
   }
 
-  function matchPerpChartFigures(doc, dstFigs) {
+  function matchesPerpSourceMarket(doc, expectedSym) {
+    const wantSym = String(expectedSym || '').trim().toUpperCase();
+    if (!doc || !wantSym || !/^[A-Z0-9]+$/.test(wantSym)) return false;
+    const titleText = (doc.querySelector('title')?.textContent || '').trim();
+    if (!new RegExp('(?:^|[^A-Z0-9])' + wantSym + '(?:[^A-Z0-9]|$)', 'i').test(titleText)) return false;
+    const pickText = (doc.querySelector('.pick48 > summary')?.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!new RegExp('^' + wantSym + '\\s+Perp\\b', 'i').test(pickText)) return false;
+    return true;
+  }
+
+  function matchPerpChartFigures(doc, dstFigs, expectedSym) {
     if (!doc || !dstFigs || !dstFigs.length) return null;
+    const wantSym = String(expectedSym || '').trim().toUpperCase();
+    if (!matchesPerpSourceMarket(doc, wantSym)) return null;
     const srcByPeriod = new Map();
     const srcFigs = doc.querySelectorAll('figure.chart48');
     for (let i = 0; i < srcFigs.length; i++) {
@@ -5280,7 +5331,7 @@
       const period = (sf.getAttribute('data-period') || '').trim();
       if (!period) return null;
       if (srcByPeriod.has(period)) return null;
-      if (!isValidPerpChartFigure(sf, period)) return null;
+      if (!isValidPerpChartFigure(sf, period, wantSym)) return null;
       srcByPeriod.set(period, sf);
     }
     const matched = [];
@@ -5499,7 +5550,7 @@
           if (reqSeq !== p387PartialStopFetchSeq || curWalletId !== activeWalletId || p388PsPendingKey !== nextPsKey) return;
           const doc = new DOMParser().parseFromString(html || '', 'text/html');
           const dstFigs = [...document.querySelectorAll('figure.chart48')];
-          const matchedFigs = matchPerpChartFigures(doc, dstFigs);
+          const matchedFigs = matchPerpChartFigures(doc, dstFigs, sym);
           if (!matchedFigs) {
             throw new Error('Incomplete or invalid chart figures');
           }
@@ -5935,7 +5986,7 @@
         if ((curP.walletId || curP.id) !== activeWalletId) return;
         const doc = new DOMParser().parseFromString(html || '', 'text/html');
         const dstFigs = [...document.querySelectorAll('figure.chart48')];
-        const matchedFigs = matchPerpChartFigures(doc, dstFigs);
+        const matchedFigs = matchPerpChartFigures(doc, dstFigs, sym);
         if (!matchedFigs) {
           throw new Error('Incomplete or invalid chart figures');
         }
