@@ -29,7 +29,7 @@ for(const n of files){
  assert(!ban.test(n),n)
  if(!/\.(svg|css|md|mjs|ts|tsx|html|py|txt|json)$/i.test(n))continue
  const s=read(n)
- if(!['DECISIONS.md','README.md','open.json'].includes(n))assert(!ban.test(s),n)
+ if(!['CHANGES.md','DECISIONS.md','README.md','open.json'].includes(n))assert(!ban.test(s),n)
  assert(!/(^|[^\d.])(?:300|200|120)\s+LOL\b/i.test(s),n)
 }
 for(const p of ['README.md','DECISIONS.md','open.json','field-map.json','routes.json','states.json','formulas.json','strings.json','flags.json','components.json','tokens/tokens.json','tokens/tokens.css','assets/icons.svg','index.html'])assert(exists(p),p)

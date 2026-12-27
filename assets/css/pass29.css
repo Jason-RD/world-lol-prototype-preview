@@ -2001,3 +2001,17 @@ body.wl[data-page="wallet"] header.w-head .w-cartbtn svg {
   body, main, .w-page, #p29-cart-live { padding-bottom: max(96px, calc(76px + env(safe-area-inset-bottom, 0px))) !important; }
   .w-buy { margin-bottom: 24px; }
 }
+
+/* Pass 38.20: P1.8 Phone Shop tab + button never covers coin name */
+@media (max-width: 720px) {
+  .w-tile { position: relative; }
+  .w-tile .w-tile__top, .w-tile .w-tile__head, .w-tile .w-tile__id { padding-right: 42px !important; }
+  .w-tile .w-add.p-plus, .w-tile .w-tile__add { position: absolute !important; top: 8px !important; right: 8px !important; left: auto !important; z-index: 3; }
+}
+/* Pass 38.20: P1.12 Phone Perp Tokens Sell pill sits cleanly below NAV */
+[data-p38-pt-sell] { display: inline-flex; align-items: center; justify-content: center; margin-top: 6px; position: relative; z-index: 2; }
+@media (max-width: 720px) {
+  .s-token.w-tile [data-p38-pt-sell], .w-tile [data-p38-pt-sell] { display: block !important; width: 100% !important; margin: 8px 0 4px 0 !important; position: static !important; }
+}
+/* Pass 38.20: P2.21 unify header look across pages */
+header.top48, header.p34-perps-header { background: var(--paper, #fbf9f4) !important; border-bottom: 1px solid var(--line, #e6e0d4) !important; }
