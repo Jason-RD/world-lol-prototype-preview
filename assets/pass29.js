@@ -1022,7 +1022,7 @@
         return { ok: false, error: 'Exceeds remaining 10% vault capacity ($' + ((info && info.remainingCapacity) || 0).toFixed(2) + ' left).' };
       }
       const prevCartUsd = info.cartUsd;
-      const ok = commitAddToCart(coin, cleanUsd, 'buy', null, 'HyperEVM');
+      const ok = commitAddToCart(coin, cleanUsd, 'buy', null, 'HyperEVM', st);
       if (!ok) return { ok: false, error: coin.sym + ' could not be added to cart.' };
       const after = loadState();
       const afterUsd = roundCents((after.cart || []).filter((i) => i.id === coin.id && (i.side || 'buy') === 'buy').reduce((s, i) => s + (Number(i.usd) || 0), 0));
@@ -1392,7 +1392,19 @@
     return { usd: roundCents(nextUsd), capped: false, maxUsd: remainingMax, totalVaultMax, alreadyHeld };
   }
 
-  function confirmPerpTokenRisk(coinOrList, onConfirm) {
+  // A risk prompt belongs to the wallet and the cart that produced the quote.
+  function riskSnapshot(st) {
+    const id = st.personaId;
+    return JSON.stringify([id, st.cart, st.holdingsByPersona[id], st.balances[id]]);
+  }
+  function expireChangedRisk(st) {
+    const modal = document.querySelector('.p34-risk-backdrop');
+    if (!modal || modal._wlRiskSnapshot === riskSnapshot(st)) return false;
+    modal.remove();
+    showToast('Wallet or cart changed. Review the order again.');
+    return true;
+  }
+  function confirmPerpTokenRisk(coinOrList, onConfirm, initial = loadState()) {
     const list = Array.isArray(coinOrList) ? coinOrList : [coinOrList];
     const titleSyms = list.map((c) => c.sym + ' (' + (c.leverageLabel || 'Perp Token') + ')').join(', ');
     const btnSyms = list.map((c) => c.sym).join(' + ');
@@ -1400,6 +1412,7 @@
     if (existing) existing.remove();
     const back = document.createElement('div');
     back.className = 'p34-risk-backdrop';
+    back._wlRiskSnapshot = riskSnapshot(initial);
     back.innerHTML =
       '<div class="p34-risk-modal" role="dialog" aria-modal="true" aria-labelledby="p34-risk-title">' +
         '<h3 id="p34-risk-title">Before you add ' + esc(titleSyms) + '</h3>' +
@@ -1412,12 +1425,17 @@
       '</div>';
     document.body.appendChild(back);
     back.querySelector('[data-p34-risk-cancel]').addEventListener('click', () => back.remove());
-    back.querySelector('[data-p34-risk-ok]').addEventListener('click', () => { back.remove(); onConfirm(); });
+    back.querySelector('[data-p34-risk-ok]').addEventListener('click', () => {
+      if (!back.isConnected) return;
+      const current = loadState();
+      if (expireChangedRisk(current)) return;
+      back.remove();
+      onConfirm(current);
+    }, { once: true });
   }
 
-  function commitAddToCart(coin, usd, side, onDone, wantChain) {
+  function commitAddToCart(coin, usd, side, onDone, wantChain, state = loadState()) {
     if (!isCoinTradable(coin)) { showToast(coin.sym + ': Trading unavailable · Sell check failed.'); return false; }
-    const state = loadState();
     const p = PERSONAS[state.personaId] || PERSONAS.guest;
     if (side === 'sell') {
       // Pass 38.5 (ChatGPT P0-3): bind chain-specific sells strictly to that chain's holding;
@@ -1475,9 +1493,12 @@
     else { state.cart.push({ id: coin.id, sym: coin.sym, name: coin.name, chain: buyChain, contract: buyContract, logo: coin.logo, isPerp: !!coin.isPerp, sector: coin.sector || 'defi', side: 'buy', usd: rowUsd }); }
     saveState(state);
     syncAll();
-    const econ = calcItemEconomics({ id: coin.id, usd: rowUsd, isPerp: !!coin.isPerp, sector: coin.sector, side: 'buy', chain: buyChain });
+    const rewardAt = (usd) => calcLolForItem({ id: coin.id, usd, isPerp: !!coin.isPerp,
+      sector: coin.sector, side: 'buy', chain: buyChain });
+    const extraLol = roundCents(rewardAt(rowUsd) - rewardAt(prevUsd));
     const capNote = capRes.capped ? ' (capped at $' + capRes.maxUsd.toLocaleString() + ' max)' : '';
-    showToast('Added ' + coin.sym + ' ($' + capRes.usd.toLocaleString() + ')' + capNote + ' · +' + econ.lol.toFixed(2).replace(/\.00$/, '') + ' LOL');
+    showToast('Added ' + coin.sym + ' ($' + deltaUsd.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ')' +
+      capNote + ' · +' + extraLol.toFixed(2).replace(/\.00$/, '') + ' LOL');
     if (typeof onDone === 'function') onDone(true);
     return true;
   }
@@ -1488,7 +1509,7 @@
     if (!isCoinTradable(coin)) { showToast(coin.sym + ': Trading unavailable · Sell check failed.'); return; }
     const cleanUsd = Math.max(1, roundCents(usd));
     if (coin.isPerp && side === 'buy' && !skipRiskCheck) {
-      confirmPerpTokenRisk(coin, () => commitAddToCart(coin, cleanUsd, 'buy', onDone, chain));
+      confirmPerpTokenRisk(coin, (current) => commitAddToCart(coin, cleanUsd, 'buy', onDone, chain, current));
       return;
     }
     commitAddToCart(coin, cleanUsd, side, onDone, chain);
@@ -1537,8 +1558,7 @@
       showToast('Pack not added: Not enough balance ($' + availCash.toFixed(2) + ' available). This pack needs $' + packAllIn.toFixed(2) + ' with fees. Nothing was added.');
       return false;
     }
-    const commitPack = () => {
-      const st = loadState();
+    const commitPack = (st = loadState()) => {
       validLegs.forEach((leg) => {
         const legChain = chainKey(leg.chain);
         const legContract = contractFor(leg.coin.id, legChain);
@@ -1553,7 +1573,7 @@
       if (typeof onSuccess === 'function') onSuccess();
     };
     const perpLegs = validLegs.filter((l) => l.coin.isPerp).map((l) => l.coin);
-    if (perpLegs.length) confirmPerpTokenRisk(perpLegs, commitPack);
+    if (perpLegs.length) confirmPerpTokenRisk(perpLegs, commitPack, state);
     else commitPack();
     return true;
   }
@@ -1809,6 +1829,32 @@
   }
 
   // --- Sync Header Wallet & Cart Badge across ALL pages ---
+  function cartNavigation(st) {
+    let pay = 0, receive = 0, rebate = 0, hasSell = false;
+    for (const leg of st.cart) {
+      const q = calcItemEconomics(leg);
+      if (q.side === 'sell') { hasSell = true; receive += q.sellArrivesCents; }
+      else pay += q.buyLeavesCents;
+      rebate += q.lol;
+    }
+    const count = st.cart.length;
+    const dollars = cents => '$' + (cents / 100).toFixed(2);
+    const amounts = [];
+    if (pay) amounts.push('you pay ' + dollars(pay));
+    if (hasSell) amounts.push('you receive ' + dollars(receive));
+    const label = count ? 'Cart, ' + count + (count === 1 ? ' item, ' : ' items, ') +
+      amounts.join(', ') : 'Cart, empty';
+    // A sale is a credit. Never add its face value to a purchase.
+    const display = !hasSell && pay && dollars(pay).length <= 9 ? dollars(pay) : 'Cart';
+    const badge = count ? '<span class="p29-cart-badge">' + count + '</span>' : '';
+    const mobileBadge = count ? '<span class="p29-cart-badge" style="position:absolute;left:52%;top:-1px;margin:0">' + count + '</span>' : '';
+    return {
+      count, label, display, lol: roundCents(rebate),
+      desktop: badge + '<span class="w-cartbtn__w">' + display + '</span>',
+      phone: mobileBadge + '<span>' + display + '</span>',
+    };
+  }
+  window.__wlCartNav = () => cartNavigation(loadState());
   window.__wlSyncHeader = function () { try { syncHeader(loadState()); } catch (_) {} };
   function syncHeader(state) {
     const p = PERSONAS[state.personaId] || PERSONAS.guest;
@@ -1854,39 +1900,38 @@
       else if (!sp && a.textContent.trim() === 'LOL') a.textContent = 'Your coins';
     });
 
-    const count = state.cart.length;
-    const total = roundCents(state.cart.reduce((s, i) => s + i.usd, 0));
-    document.querySelectorAll('.w-cartbtn, [data-p29-cart-link], .w-tabs a[href*="cart"], .p34-phone-nav a[href*="cart"]').forEach((cartLink) => {
-      cartLink.querySelectorAll('.cart-count, .w-cartbtn__n, .p34-perps-header__badge').forEach((oldB) => oldB.remove());
-      cartLink.querySelectorAll('b, small, em, span').forEach((ch) => {
-        if (/\$101\.28|\$\d+\.\d{2}/.test(ch.textContent || '') && !ch.classList.contains('p29-cart-badge')) {
-          if (ch.tagName === 'SPAN') ch.textContent = 'Cart';
-          else ch.remove();
+    const nav = cartNavigation(state);
+    const count = nav.count;
+    document.querySelectorAll('.w-cartbtn, [data-p29-cart-link], .w-tabs a[href*="cart"], .p34-phone-nav a[href*="cart"]').forEach((link) => {
+      link.setAttribute('aria-label', nav.label);
+      const head = link.classList.contains('w-cartbtn');
+      const tab = !!link.closest('.w-tabs');
+      if (head || tab) {
+        const markup = tab ? nav.phone : nav.desktop;
+        // Preserve the existing icon, link, focus, listeners and routing.
+        const previous = link.querySelectorAll(':scope > b, :scope > span, :scope > em, :scope > small');
+        if (link._cartMarkup !== markup || !link._cartLabel?.isConnected ||
+            link._cartLabel.textContent !== nav.display ||
+            previous.length !== (count ? 2 : 1) ||
+            (count && previous[0]?.textContent !== String(count))) {
+          previous.forEach(node => node.remove());
+          link.insertAdjacentHTML('beforeend', markup);
+          link._cartMarkup = markup;
+          link._cartLabel = link.lastElementChild;
         }
-      });
-      let badge = cartLink.querySelector('.p29-cart-badge');
-      if (count > 0) {
-        if (!badge) {
-          badge = document.createElement('span');
-          badge.className = 'p29-cart-badge';
-          cartLink.appendChild(badge);
-        }
-        badge.textContent = String(count);
-        cartLink.setAttribute('aria-label', 'Cart, ' + count + ' items ($' + total + ')');
-      } else {
-        if (badge) badge.remove();
-        if (cartLink.classList.contains('w-cartbtn') && !cartLink.querySelector('.w-cartbtn__w')) {
-          const w = document.createElement('span');
-          w.className = 'w-cartbtn__w';
-          w.textContent = 'Cart';
-          cartLink.appendChild(w);
-        }
-        cartLink.setAttribute('aria-label', 'Cart, empty');
+        return;
       }
+      link.querySelectorAll('.cart-count, .w-cartbtn__n, .p34-perps-header__badge').forEach(node => node.remove());
+      let badge = link.querySelector('.p29-cart-badge');
+      if (!count) { badge?.remove(); return; }
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'p29-cart-badge';
+        link.appendChild(badge);
+      }
+      if (badge.textContent !== String(count)) badge.textContent = String(count);
     });
-
-    // Pass 38.16 (ChatGPT P2-8 & Gemini P1-2): sync header LOL pill (.w-lolchip) and clean stale empty-cart accessible labels.
-    const cartLol = roundCents((state.cart || []).reduce((s, i) => s + calcLolForItem(i), 0));
+    const cartLol = nav.lol;
     const lolStr = cartLol.toFixed(2).replace(/\.?0+$/, '');
     document.querySelectorAll('.w-lolchip').forEach((chip) => {
       let bEl = chip.querySelector('b');
@@ -4799,6 +4844,7 @@
     ensureCss();
     watchCss();
     const state = loadState();
+    expireChangedRisk(state);
     syncHeader(state);
     syncHomePage(state);
     syncCartPage(state);
