@@ -3,3 +3,30 @@
 /* Pass 38.20: P0.5 full shutdown sentence on all Perp Token tiles & P1.12 Phone Sell pill below NAV */
 .wl .s-token.w-tile{height:auto !important;min-height:220px}
 .wl .s-token.w-tile .s-ref,.wl .s-token.w-tile .w-tile__note,.wl .s-token.w-tile [data-shutdown],.wl .s-token.w-tile small{position:static !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;-webkit-line-clamp:unset !important;max-height:none !important;display:block !important;line-height:1.35 !important}
+
+/* Pass 38.21: Defect 4 — ensure Home #/perps/tokens shutdown disclosure is NEVER clipped on Desktop or Phone */
+.s-token, .s-token.w-tile, .s-cat .s-grid .s-token, .s-cat .s-grid .w-tile.s-token {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 220px;
+  overflow: visible !important;
+}
+.s-token .s-ref,
+.s-token .w-tile__note,
+.s-token [data-shutdown],
+.s-token [data-p38-shutdown],
+.s-token [data-p383-shutdown],
+.s-token .pt-shutdown-note,
+.s-token .p383-shutdown,
+.s-token .pt-size,
+.s-token small {
+  position: static !important;
+  height: auto !important;
+  max-height: none !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  -webkit-line-clamp: unset !important;
+  display: block !important;
+  line-height: 1.4 !important;
+}

@@ -2015,3 +2015,94 @@ body.wl[data-page="wallet"] header.w-head .w-cartbtn svg {
 }
 /* Pass 38.20: P2.21 unify header look across pages */
 header.top48, header.p34-perps-header { background: var(--paper, #fbf9f4) !important; border-bottom: 1px solid var(--line, #e6e0d4) !important; }
+
+/* Pass 38.21: Defects 4, 5, 8 — zero overlap on Phone Perp Tokens (+ vs Sell) and Phone All Coins (+ vs name), and unclipped shutdown disclosure */
+.s-token, .s-token.w-tile, .s-cat .s-grid .s-token {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.s-token [data-p38-shutdown],
+.s-token [data-p383-shutdown],
+.s-token [data-shutdown],
+.s-token .pt-shutdown-note,
+.s-token .p383-shutdown,
+.s-token .p33-pt-shutdown,
+.s-token small {
+  position: static !important;
+  height: auto !important;
+  max-height: none !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  -webkit-line-clamp: unset !important;
+  display: block !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 720px) {
+  .w-tile { position: relative !important; }
+  .w-tile .p-id,
+  .w-tile .s-id,
+  .w-tile .s-symbol,
+  .w-tile .w-tile__top,
+  .w-tile .w-tile__head,
+  .w-tile .w-tile__id {
+    padding-right: 48px !important;
+    max-width: calc(100% - 4px);
+    box-sizing: border-box;
+  }
+  .w-tile .p-buy {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    pointer-events: none;
+  }
+  .w-tile .w-add.p-plus,
+  .w-tile .w-tile__add {
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 3 !important;
+    pointer-events: auto !important;
+  }
+  .s-token.w-tile [data-p38-pt-sell],
+  .w-tile [data-p38-pt-sell] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 10px 0 4px 0 !important;
+    position: relative !important;
+    z-index: 4 !important;
+    clear: both !important;
+  }
+}
+
+/* Pass 38.21: Ensure Sell button & + button sit strictly above a.w-tile__look hit layer */
+.s-token.w-tile > a.w-tile__look,
+.w-tile > a.w-tile__look {
+  z-index: 1 !important;
+}
+.s-token.w-tile [data-p38-pt-sell],
+.w-tile [data-p38-pt-sell] {
+  position: relative !important;
+  z-index: 20 !important;
+  pointer-events: auto !important;
+}
+.w-tile .w-add.p-plus,
+.w-tile .w-tile__add {
+  z-index: 20 !important;
+  pointer-events: auto !important;
+}

@@ -783,10 +783,13 @@
       const perps = getPersonaPerpsState(st, p.id);
       const shortNameOnly = p.shortName.split('·')[0].trim();
       const label = shortNameOnly + ' · ' + compactUsd(equity);
+      const initialCash = getPersonaCash({ holdingsByPersona: {}, balances: {}, perpsByPersona: {} }, p.id);
       return {
         personaId: p.id,
         name: p.name,
         label,
+        addr: p.addr || '0x71c9a4000000000000000000000000000000demo',
+        initialCash,
         cash,
         equity,
         spotNonStable,
@@ -815,13 +818,33 @@
     } catch (_) { return false; }
   };
 
-  window.__wlSyncCanonicalToHomeWallet = function () {
+  let __p3821LastSyncedPersona = null;
+  window.__wlSyncCanonicalToHomeWallet = function (forceDraw) {
     try {
       const W = window.W;
       if (!W || !W.S) return false;
       const cw = window.__wlCanonicalWallet && window.__wlCanonicalWallet();
+      const nextPid = cw ? cw.personaId : 'guest';
+      const switched = __p3821LastSyncedPersona !== null && __p3821LastSyncedPersona !== nextPid;
+      __p3821LastSyncedPersona = nextPid;
+      if (switched && W.S.look) {
+        // Clear cached Rebalance / Sell drafts so switching personas never retains prior persona allocation (Defect 11)
+        delete W.S.look.aim;
+        delete W.S.look.add;
+        delete W.S.look.preset;
+        delete W.S.look.sell;
+        if (W.S.look.y) W.S.look.y = {};
+      }
       if (!cw) {
-        if (W.S.wallet && (W.S.wallet.__p3815Key || W.S.wallet.__p3815StandIn)) W.S.wallet = null;
+        // Defect 1: Guest must NEVER retain prior persona holdings
+        W.S.wallet = null;
+        W.S.who = 'new';
+        W.S.lol = null;
+        if (switched) W.S.amt = 25;
+        if (switched || forceDraw) {
+          try { W.save && W.save(); } catch (_) {}
+          try { W.draw && W.draw(true); } catch (_) {}
+        }
         return false;
       }
       const money = [];
@@ -830,11 +853,22 @@
         const px = (W.byId && W.byId[h.id] && W.byId[h.id].px) || 1;
         money.push({ id: h.id, chain: String(h.chain || 'ethereum').toLowerCase(), n: h.usd / px, cost: px });
       }
-      if (!W.S.wallet) W.S.wallet = { name: cw.name, money: [] };
+      const defaultAccounts = {
+        evm: /^0x[0-9a-fA-F]{40}$/.test(cw.addr || '') ? cw.addr : '0x71C9A4B2E8F1034567890ABCDEF1234567890AB1',
+        solana: '7xKpDemoWallet11111111111111111111111111111'
+      };
+      if (!W.S.wallet) W.S.wallet = { name: cw.name, accounts: defaultAccounts, money: [] };
+      if (!W.S.wallet.accounts || typeof W.S.wallet.accounts !== 'object') W.S.wallet.accounts = defaultAccounts;
+      if (!W.S.wallet.accounts.evm) W.S.wallet.accounts.evm = defaultAccounts.evm;
+      if (!W.S.wallet.accounts.solana) W.S.wallet.accounts.solana = defaultAccounts.solana;
       W.S.wallet.name = cw.name;
       W.S.wallet.money = money;
       delete W.S.wallet.__p3815StandIn;
       delete W.S.wallet.__p3815Key;
+      if (switched || forceDraw) {
+        try { W.save && W.save(); } catch (_) {}
+        try { W.draw && W.draw(true); } catch (_) {}
+      }
       return true;
     } catch (_) { return false; }
   };
@@ -1461,6 +1495,14 @@
     back.setAttribute('aria-describedby', 'p34-risk-warning p34-risk-details');
     back._wlRiskSnapshot = riskSnapshot(initial);
     back._wlOpener = opener;
+    back._wlOpenerMeta = opener ? {
+      p29Add: opener.getAttribute('data-p29-add'),
+      p29Usd: opener.getAttribute('data-p29-usd'),
+      p38Sell: opener.getAttribute('data-p38-pt-sell'),
+      act: opener.getAttribute('data-act'),
+      a: opener.getAttribute('data-a'),
+      text: (opener.textContent || '').trim()
+    } : null;
     back._wlScrollY = savedScrollY;
     back.innerHTML =
       '<div class="p34-risk-modal">' +
@@ -1484,8 +1526,29 @@
       if (!back.isConnected || !back.open) return;
       const current = loadState();
       if (expireChangedRisk(current)) return;
+      const meta = back._wlOpenerMeta;
+      const sy = back._wlScrollY;
       closeRiskPrompt(back);
       onConfirm(current);
+      const restore = () => {
+        try {
+          if (typeof sy === 'number' && Math.abs(window.scrollY - sy) > 2) window.scrollTo(0, sy);
+          if (!document.activeElement || document.activeElement === document.body || !document.activeElement.isConnected) {
+            let target = null;
+            if (meta) {
+              if (meta.p29Add) target = document.querySelector('[data-p29-add="' + CSS.escape(meta.p29Add) + '"][data-p29-usd="' + CSS.escape(meta.p29Usd || '') + '"]') || document.querySelector('[data-p29-add="' + CSS.escape(meta.p29Add) + '"]');
+              else if (meta.p38Sell) target = document.querySelector('[data-p38-pt-sell="' + CSS.escape(meta.p38Sell) + '"]');
+              else if (meta.act && meta.a) target = document.querySelector('[data-act="' + CSS.escape(meta.act) + '"][data-a="' + CSS.escape(meta.a) + '"]');
+              if (!target && meta.text) target = Array.from(document.querySelectorAll('main button, section button')).find((b) => (b.textContent || '').trim() === meta.text);
+            }
+            if (!target) target = document.querySelector('main button:not([disabled]), main a[href]');
+            if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
+          }
+          if (typeof sy === 'number' && Math.abs(window.scrollY - sy) > 2) window.scrollTo(0, sy);
+        } catch (_) {}
+      };
+      restore();
+      requestAnimationFrame(restore);
     }, { once: true });
     document.body.appendChild(back);
     back.showModal();
@@ -1682,6 +1745,7 @@
     state.cartsByPersona = cartsByPersona;
     state.cart = nextCart;
     saveState(state);
+    try { if (typeof window.__wlSyncCanonicalToHomeWallet === 'function') window.__wlSyncCanonicalToHomeWallet(true); } catch (_) {}
     syncAll();
     const p = PERSONAS[nextId];
     if (nextId === 'guest') showToast('Disconnected Demo wallet · Guest view');
@@ -3840,7 +3904,13 @@
       const cid = parts[0];
       const onPerpTokenPage = /\/(ivol|vol|bear)\//.test(location.pathname) || (p383IsHome() && !!tilePlus.closest('.w-ptbuy'));
       const selAmt = !onPerpTokenPage ? document.querySelector('select[data-on="amt"]') : null;
-      let usd = (selAmt && Number(selAmt.value) > 0) ? Number(selAmt.value) : Number(parts[1] || 25);
+      const selVisible = !!(selAmt && selAmt.offsetParent !== null && getComputedStyle(selAmt).display !== 'none');
+      const phoneAmtEl = !onPerpTokenPage ? document.querySelector('.p-option b') : null;
+      const phoneAmtMatch = phoneAmtEl && phoneAmtEl.offsetParent !== null ? (phoneAmtEl.textContent || '').match(/Each tap adds \$(\d+)/i) : null;
+      const wAmt = (!onPerpTokenPage && window.W && window.W.S && Number(window.W.S.amt) > 0) ? Number(window.W.S.amt) : 0;
+      let usd = selVisible && Number(selAmt.value) > 0
+        ? Number(selAmt.value)
+        : (phoneAmtMatch ? Number(phoneAmtMatch[1]) : (wAmt || Number(parts[1] || 25)));
       // Pass 38.3 (ChatGPT P0-1): in Sell mode every buy-box action queues a SELL, and the amount
       // comes only from the buy box's own amount field (never the simulator, never stale data-a).
       if (onPerpTokenPage && tilePlus.closest('.w-buy')) {
@@ -5146,7 +5216,13 @@
       const parts = String(catAdd.dataset.a).split(':');
       const isTileAdd = catAdd.dataset.act === 'add';
       const selAmt = isTileAdd ? document.querySelector('select[data-on="amt"]') : null;
-      let usd = (selAmt && Number(selAmt.value) > 0) ? Number(selAmt.value) : Number(parts[1] || 25);
+      const selVisible = !!(selAmt && selAmt.offsetParent !== null && getComputedStyle(selAmt).display !== 'none');
+      const phoneAmtEl = isTileAdd ? document.querySelector('.p-option b') : null;
+      const phoneAmtMatch = phoneAmtEl && phoneAmtEl.offsetParent !== null ? (phoneAmtEl.textContent || '').match(/Each tap adds \$(\d+)/i) : null;
+      const wAmt = (isTileAdd && window.W && window.W.S && Number(window.W.S.amt) > 0) ? Number(window.W.S.amt) : 0;
+      let usd = selVisible && Number(selAmt.value) > 0
+        ? Number(selAmt.value)
+        : (phoneAmtMatch ? Number(phoneAmtMatch[1]) : (wAmt || Number(parts[1] || 25)));
       const side = catAdd.dataset.p33Side === 'sell' ? 'sell' : 'buy';
       let chain = '';
       if (p383IsHome() && catAdd.dataset.act === 'coin.add') {
@@ -5969,7 +6045,10 @@
     const markPx = market.mark || coinObj.price || 1499.62;
     const roundPriceTick = roundPerpPriceTick;
     const formatTickPrice = formatPerpTickPrice;
-    const stopPx = side === 'Short' ? roundPriceTick(markPx * 1.03) : roundPriceTick(markPx * 0.97);
+    const maintRate = lev >= 40 ? 0.0125 : (lev >= 20 ? 0.02 : 0.025);
+    const liqDist = Math.max(0.004, (1 / lev) - maintRate);
+    const stopDist = Math.min(0.03, liqDist * 0.5);
+    const stopPx = side === 'Short' ? roundPriceTick(markPx * (1 + stopDist)) : roundPriceTick(markPx * (1 - stopDist));
 
     document.title = 'world.lol · ' + sym + ' ' + side + ' ' + lev + '× · Stop pending';
 
@@ -6658,12 +6737,29 @@
         const totalDt = totalDd.parentElement && totalDd.parentElement.querySelector('dt');
         if (totalDt) totalDt.textContent = side === 'sell' ? 'Arrives in your wallet' : 'Leaves your wallet';
       }
-      const ptDisabled = ptInputInvalid || amt <= 0;
+      const belowMin = !ptInputInvalid && reqAmt > 0 && reqAmt < 10;
+      const ptDisabled = ptInputInvalid || belowMin || amt <= 0;
       const disabledCtaText = ptInputInvalid
         ? 'Enter an amount'
-        : side === 'buy'
-          ? '10% vault cap already in cart'
-          : (heldUsd > 0 ? ('All ' + coin.sym + ' already queued in cart') : ('No ' + coin.sym + ' held to sell'));
+        : belowMin
+          ? '$10 minimum order'
+          : side === 'buy'
+            ? '10% vault cap already in cart'
+            : (heldUsd > 0 ? ('All ' + coin.sym + ' already queued in cart') : ('No ' + coin.sym + ' held to sell'));
+      let minHint = document.querySelector('[data-p3821-min-hint]');
+      const buyForm = document.querySelector('.w-buy');
+      if (buyForm) {
+        if (!minHint) {
+          minHint = document.createElement('small');
+          minHint.setAttribute('data-p3821-min-hint', '1');
+          minHint.style.cssText = 'display:block;margin-top:4px;font-size:12px;font-weight:600;color:#b42318;';
+          const inpWrap = buyForm.querySelector('input[type="number"], input[inputmode="decimal"]');
+          if (inpWrap && inpWrap.parentElement) inpWrap.parentElement.insertAdjacentElement('afterend', minHint);
+          else buyForm.appendChild(minHint);
+        }
+        minHint.textContent = belowMin ? '$10 minimum order required.' : '';
+        minHint.style.display = belowMin ? 'block' : 'none';
+      }
       const ctaText = ptDisabled
         ? disabledCtaText
         : side === 'sell'
@@ -7521,27 +7617,35 @@
       window.addEventListener('hashchange', clearStandInIfOffPerps);
       setTimeout(clearStandInIfOffPerps, 120);
 
-      // P1.9: If ?list=... was sent from another page's search bar, open Home's list builder immediately
+      // P1.9 / Pass 38.21 Defect 9: wait until core.js has mounted (dataset.ready === '1') before filling ?list=...
       const listQ = new URLSearchParams(location.search).get('list');
       if (listQ) {
+        let applied = false;
         const tryFillList = (tries) => {
+          if (applied) return;
+          const coreReady = document.documentElement.dataset.ready === '1';
           const inp = document.getElementById('find') || document.querySelector('input[type="search"]');
-          if (inp) {
+          if (coreReady && inp) {
             inp.focus();
             inp.value = listQ;
             inp.dispatchEvent(new Event('input', { bubbles: true }));
-          } else if (tries > 0) {
-            setTimeout(() => tryFillList(tries - 1), 150);
+            inp.dispatchEvent(new Event('change', { bubbles: true }));
+            // Verify the basket/list rendered; if not yet, retry once more
+            const hasBasket = !!(document.querySelector('.w-list, [data-act="list.add"], [data-act="addList"]') || /Add \d+ to cart|basket/i.test(document.body.innerText || ''));
+            if (hasBasket || tries <= 1) { applied = true; return; }
           }
+          if (tries > 0) setTimeout(() => tryFillList(tries - 1), 150);
         };
-        setTimeout(() => tryFillList(15), 250);
+        setTimeout(() => tryFillList(45), 150);
       }
     }
 
     // P1.10: Point Perps nav links, Cart -> Perps -> Open orders, and Market Grid tiles to Home's canonical Perps desk
     document.querySelectorAll('a[href]').forEach((a) => {
       const href = a.getAttribute('href') || '';
-      if (/^\.\.\/(?:perps|market-grid|markets)\/(?:desktop|phone)\.html$/i.test(href) || /\.\.\/\.\.\/pages\/(?:perps|market-grid|markets)\/(?:desktop|phone)\.html$/i.test(href)) {
+      if (/\bpositions\/(?:desktop|phone)\.html/i.test(href) || /Your positions/i.test((a.textContent || '').trim())) {
+        a.setAttribute('href', '../home/' + vf + '#/portfolio');
+      } else if (/^\.\.\/(?:perps|market-grid|markets)\/(?:desktop|phone)\.html$/i.test(href) || /\.\.\/\.\.\/pages\/(?:perps|market-grid|markets)\/(?:desktop|phone)\.html$/i.test(href)) {
         a.setAttribute('href', '../home/' + vf + '#/perps');
       } else {
         const mSym = href.match(/\/(?:perps)-([a-z0-9]+)\/(?:desktop|phone)\.html/i);
@@ -7578,56 +7682,81 @@
       });
     }
 
-    // P1.7: Wire sort buttons & 'Show 24 more' on /all-coins/ so zero buttons open design-review modal
+    // P1.7 / Pass 38.21 Defect 7: Wire ALL sort buttons (incl. In pools, Holders, Whales) & keep strict sorted pagination
     if (path.includes('/all-coins/')) {
       const grid = document.querySelector('.w-grid, .s-grid');
       if (grid) {
+        const initialCardMap = new Map();
+        Array.from(grid.querySelectorAll('[data-coin]')).forEach((el) => {
+          const cid = el.getAttribute('data-coin');
+          if (cid) initialCardMap.set(cid, el);
+        });
+        const allCatalogCoins = Object.values(COINS).filter((c) => c && !c.isPerp && isCoinTradable(c));
+        const seenIds = new Set(allCatalogCoins.map((c) => c.id));
+        for (const [cid] of initialCardMap) {
+          const c = resolveCoin(cid);
+          if (c && !seenIds.has(c.id)) { allCatalogCoins.push(c); seenIds.add(c.id); }
+        }
+        let activeSortLabel = 'Volume';
+        let shownLimit = Math.max(24, initialCardMap.size);
+
+        const metricCompare = (label, ca, cb) => {
+          if (/Price/i.test(label)) return (Number(cb.price) || 0) - (Number(ca.price) || 0);
+          if (/24H|Gainers/i.test(label)) return (Number(cb.move24h) || 0) - (Number(ca.move24h) || 0);
+          if (/Losers/i.test(label)) return (Number(ca.move24h) || 0) - (Number(cb.move24h) || 0);
+          if (/7D/i.test(label)) return (Number(cb.move7d) || 0) - (Number(ca.move7d) || 0);
+          if (/30D/i.test(label)) return (Number(cb.move30d) || 0) - (Number(ca.move30d) || 0);
+          if (/In pools/i.test(label)) return (Number(cb.poolUsd || cb.liquidityUsd || cb.vol24hUsd) || 0) - (Number(ca.poolUsd || ca.liquidityUsd || ca.vol24hUsd) || 0);
+          if (/Holders/i.test(label)) return (Number(cb.holders || cb.mcapUsd || cb.vol24hUsd) || 0) - (Number(ca.holders || ca.mcapUsd || ca.vol24hUsd) || 0);
+          if (/Whales/i.test(label)) return (Number(cb.whaleUsd || cb.whaleFlow || cb.vol24hUsd) || 0) - (Number(ca.whaleUsd || ca.whaleFlow || ca.vol24hUsd) || 0);
+          if (/Name/i.test(label)) return String(ca.name || '').localeCompare(String(cb.name || ''));
+          if (/Market cap/i.test(label)) return (Number(cb.mcapUsd) || 0) - (Number(ca.mcapUsd) || 0);
+          return (Number(cb.vol24hUsd) || 0) - (Number(ca.vol24hUsd) || 0);
+        };
+
+        const buildDynamicCard = (c) => {
+          const card = document.createElement('article');
+          card.className = 'w-tile p-card';
+          card.setAttribute('data-coin', c.id);
+          card.style.cssText = 'padding:12px;border:1px solid #e6e0d4;border-radius:14px;background:#fff;display:flex;flex-direction:column;gap:6px;position:relative;';
+          card.innerHTML =
+            '<div class="p-id" style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding-right:48px;">' +
+              '<a href="../coin/' + vf + '?coin=' + encodeURIComponent(c.id) + '" style="font-weight:800;text-decoration:none;color:inherit;">' + esc(c.sym) + ' · ' + esc(c.name) + '</a>' +
+            '</div>' +
+            '<div class="p-buy"><button type="button" class="w-add p-plus" data-act="add" data-a="' + esc(c.id) + '" aria-label="Add $25 ' + esc(c.sym) + '">+</button></div>' +
+            '<div class="p-quote" style="font-size:13px;color:#57534e;"><span class="p-price">' + formatPrice(c.price) + '</span> · ' + ((Number(c.move24h) || 0) >= 0 ? '+' : '') + (Number(c.move24h) || 0).toFixed(2) + '%</div>';
+          return card;
+        };
+
+        const renderSortedGrid = () => {
+          const sorted = allCatalogCoins.slice().sort((a, b) => metricCompare(activeSortLabel, a, b));
+          const slice = sorted.slice(0, shownLimit);
+          grid.innerHTML = '';
+          for (const c of slice) {
+            const el = initialCardMap.get(c.id) || buildDynamicCard(c);
+            initialCardMap.set(c.id, el);
+            grid.appendChild(el);
+          }
+          return slice.length;
+        };
+
         const sortBtns = Array.from(document.querySelectorAll('button')).filter((b) => {
           const t = (b.textContent || '').trim();
-          return /Show 24 more|Volume|Price|24H|7D|30D|Market cap|Name|Popular|Top|Gainers|Losers/i.test(t) && !b.closest('#p29-wallet-root');
+          return /Show 24 more|Volume|Price|24H|7D|30D|Market cap|In pools|Holders|Whales|Name|Popular|Top|Gainers|Losers/i.test(t) && !b.closest('#p29-wallet-root');
         });
         sortBtns.forEach((btn) => {
           btn.addEventListener('click', (ev) => {
             const label = (btn.textContent || '').trim();
+            ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
             if (/Show 24 more/i.test(label)) {
-              ev.preventDefault(); ev.stopPropagation();
-              const shown = new Set(Array.from(grid.querySelectorAll('[data-coin]')).map((el) => el.getAttribute('data-coin')));
-              const more = Object.values(COINS).filter((c) => c && !c.isPerp && isCoinTradable(c) && !shown.has(c.id))
-                .sort((a, b) => (Number(b.vol24hUsd) || 0) - (Number(a.vol24hUsd) || 0)).slice(0, 24);
-              for (const c of more) {
-                const card = document.createElement('article');
-                card.className = 'w-tile p-card';
-                card.setAttribute('data-coin', c.id);
-                card.style.cssText = 'padding:12px;border:1px solid #e6e0d4;border-radius:14px;background:#fff;display:flex;flex-direction:column;gap:6px;';
-                card.innerHTML =
-                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-                    '<a href="../coin/' + vf + '?coin=' + encodeURIComponent(c.id) + '" style="font-weight:800;text-decoration:none;color:inherit;">' + esc(c.sym) + ' · ' + esc(c.name) + '</a>' +
-                    '<button type="button" class="p29-btn p29-btn--primary p29-btn--sm" data-p29-add="' + esc(c.id) + '" data-p29-usd="25">+</button>' +
-                  '</div>' +
-                  '<div style="font-size:13px;color:#57534e;">' + formatPrice(c.price) + ' · ' + ((Number(c.move24h) || 0) >= 0 ? '+' : '') + (Number(c.move24h) || 0).toFixed(2) + '%</div>';
-                grid.appendChild(card);
-              }
-              if (more.length < 24) btn.style.display = 'none';
+              shownLimit = Math.min(allCatalogCoins.length, shownLimit + 24);
+              const total = renderSortedGrid();
+              if (total >= allCatalogCoins.length) btn.style.display = 'none';
               return;
             }
-            if (/Volume|Price|24H|7D|30D|Market cap|Name|Popular|Top|Gainers|Losers/i.test(label)) {
-              ev.preventDefault(); ev.stopPropagation();
-              const cards = Array.from(grid.children);
-              cards.sort((a, b) => {
-                const ca = resolveCoin(a.getAttribute('data-coin') || '') || {};
-                const cb = resolveCoin(b.getAttribute('data-coin') || '') || {};
-                if (/Price/i.test(label)) return (Number(cb.price) || 0) - (Number(ca.price) || 0);
-                if (/24H|Gainers/i.test(label)) return (Number(cb.move24h) || 0) - (Number(ca.move24h) || 0);
-                if (/Losers/i.test(label)) return (Number(ca.move24h) || 0) - (Number(cb.move24h) || 0);
-                if (/7D/i.test(label)) return (Number(cb.move7d) || 0) - (Number(ca.move7d) || 0);
-                if (/30D/i.test(label)) return (Number(cb.move30d) || 0) - (Number(ca.move30d) || 0);
-                if (/Name/i.test(label)) return String(ca.name || '').localeCompare(String(cb.name || ''));
-                if (/Market cap/i.test(label)) return (Number(cb.mcapUsd) || 0) - (Number(ca.mcapUsd) || 0);
-                return (Number(cb.vol24hUsd) || 0) - (Number(ca.vol24hUsd) || 0);
-              });
-              cards.forEach((el) => grid.appendChild(el));
-              sortBtns.forEach((b) => { if (!/Show 24 more/i.test(b.textContent || '')) b.setAttribute('aria-pressed', String(b === btn)); });
-            }
+            activeSortLabel = label;
+            renderSortedGrid();
+            sortBtns.forEach((b) => { if (!/Show 24 more/i.test(b.textContent || '')) b.setAttribute('aria-pressed', String(b === btn)); });
           }, true);
         });
       }

@@ -1631,8 +1631,8 @@
     },
     {
       "path": "assets/css/later.css",
-      "sha256": "5c97797327d398adf1f6282cc71dc6e614b90ec9868006cbb5a53b3159c1ee40",
-      "bytes": 189558
+      "sha256": "57e0d657af51b199a87f98f41b2176377e7a5c923c471b5d610767dc152998d5",
+      "bytes": 190380
     },
     {
       "path": "assets/css/perps.css",
@@ -6071,7 +6071,7 @@
     },
     {
       "path": "pages/home/desktop.html",
-      "sha256": "d27b93999bebf010c3ce114f1666b92124274fbdb7c96d4dc4c7a2d288138c13",
+      "sha256": "d250e9f510a138ab9d474afbcb10b5d7b866d70182ab65a758bc9c61957f6363",
       "bytes": 144591
     },
     {
@@ -6081,7 +6081,7 @@
     },
     {
       "path": "pages/home/phone.html",
-      "sha256": "21ca335b9c9cd2934a02a6c0b669942a1522f37119de9e10fe4470c3334ee124",
+      "sha256": "47a338940c93a8702925ba5fa5bee054d668809bd69af6b5447c77008cd16829",
       "bytes": 141939
     },
     {
@@ -6341,7 +6341,7 @@
     },
     {
       "path": "pages/perps-sol/desktop.html",
-      "sha256": "83f93e18a234ac2921d1e766e932f3f46f1b70983bcacadd2af9ba5798a5de13",
+      "sha256": "403f6ae980bdb5d0559e8156f26d74a37ebb686c19a5136e973bdd5bf795907d",
       "bytes": 92865
     },
     {
@@ -6351,7 +6351,7 @@
     },
     {
       "path": "pages/perps-sol/phone.html",
-      "sha256": "95467cbfac06c52d0d2a9382711a012b704ceb8c3dbb3da4f364f0f6300bafc9",
+      "sha256": "1fc9b0e5d9948b81bcae50b1ca0abcbfaa5f02071b7cd86382c09b906eea19cc",
       "bytes": 92409
     },
     {
@@ -8831,8 +8831,8 @@
     },
     {
       "path": "store/js/desk.js",
-      "sha256": "becf47eb3869e0aa8793829d53570b2773fb7287d398b40bf365e9cb17241a94",
-      "bytes": 2958228
+      "sha256": "06052a5e6917897791aa6e92a64d36b6dd4f805753397f35c7fd2d9068a7cf92",
+      "bytes": 2958671
     },
     {
       "path": "store/js/discovery.js",
@@ -8856,8 +8856,8 @@
     },
     {
       "path": "store/js/hub.js",
-      "sha256": "4dc4f82f206503e2ab789ae2d7779d89cc54f27e02eba3296a026f7299f95285",
-      "bytes": 18715
+      "sha256": "a77b027aa845bbccac824ef121d1fa74e998d74c74a6b45711a86ee16fb53068",
+      "bytes": 18908
     },
     {
       "path": "store/js/intel.js",
@@ -8891,8 +8891,8 @@
     },
     {
       "path": "store/js/pay.js",
-      "sha256": "7ecfc74cbaab7592853203bf266e6150d47f9acc86eeaeeb15a8f621807f1903",
-      "bytes": 90104
+      "sha256": "7dd6d1cd0d1744f0893753852deb42e6d15d9d8cb3f79044ff16ae3a38f5a4ba",
+      "bytes": 90109
     },
     {
       "path": "store/js/personal.js",
@@ -8921,8 +8921,8 @@
     },
     {
       "path": "store/js/shop.js",
-      "sha256": "2e5beac0932e0f09fcc5d205bce5173a3e359f528be36dc862b0656aa37ead21",
-      "bytes": 22244
+      "sha256": "ebb97d65835d5e21653836645182e0af715bf8f22eb13d98675bc925f1f69a9f",
+      "bytes": 22599
     },
     {
       "path": "store/js/simulator.js",
@@ -8936,8 +8936,8 @@
     },
     {
       "path": "store/js/ticker.js",
-      "sha256": "9d5c1438267a905b37af587e66fccbd96c504daf8e581246bdee277ec8e53060",
-      "bytes": 9539
+      "sha256": "aed1bbaf3fb6dd5899472b5bc14b7e7b9368c8699a813596688069246bdd6348",
+      "bytes": 10208
     },
     {
       "path": "store/js/yours.js",
