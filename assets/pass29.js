@@ -148,7 +148,7 @@
       unowned: ['bitcoin', 'ethereum', 'solana', 'chainlink'],
       pack: {
         title: 'Starter 3-Pack',
-        subtitle: 'Split $75 evenly across BTC, ETH, and SOL in a single tap.',
+        subtitle: 'Split $75 evenly across BTC, ETH, and SOL {prepChains} in a single tap.',
         coins: ['bitcoin', 'ethereum', 'solana'],
         usdEach: 25,
       },
@@ -199,7 +199,7 @@
       unowned: ['aave', 'uniswap', 'ethena', 'pt-vol'],
       pack: {
         title: 'Whale DeFi 3-Pack',
-        subtitle: 'Add AAVE, UNI, and ENA across your wallet chains in one cart.',
+        subtitle: 'Add AAVE, UNI, and ENA {prepChains} in one cart.',
         coins: ['aave', 'uniswap', 'ethena'],
         usdEach: 100,
       },
@@ -232,7 +232,7 @@
       ],
       unowned: ['venice-token', 'aero', 'raydium', 'chainlink'],
       pack: {
-        title: 'Solana & Base Momentum 3-Pack',
+        title: '{chains} Momentum 3-Pack',
         subtitle: '3 popping {chains} coins above the $5M liquidity floor — one checkout.',
         coins: ['venice-token', 'aero', 'raydium'],
         usdEach: 25,
@@ -300,7 +300,7 @@
       unowned: ['pt-ibear', 'pt-bull', 'pump-fun', 'hyperliquid'],
       pack: {
         title: 'Active Trader 3-Pack',
-        subtitle: 'Pair PUMP, HYPE, and SOL momentum across {chains} in one order.',
+        subtitle: 'Pair PUMP, HYPE, and SOL momentum {prepChains} in one order.',
         coins: ['pump-fun', 'hyperliquid', 'solana'],
         usdEach: 50,
       },
@@ -362,8 +362,8 @@
       ],
       unowned: ['aave', 'ondo-finance', 'ethena', 'dogwifcoin'],
       pack: {
-        title: 'Multi-Chain DeFi 3-Pack',
-        subtitle: 'Add AAVE, ONDO, and ENA in a single unified cart.',
+        title: '{chainsTitle} DeFi 3-Pack',
+        subtitle: 'Add AAVE, ONDO, and ENA {prepChains} in a single unified cart.',
         coins: ['aave', 'ondo-finance', 'ethena'],
         usdEach: 50,
       },
@@ -393,7 +393,7 @@
       ],
       unowned: ['virtual-protocol', 'venice-token', 'morpho', 'aerodrome-finance'],
       pack: {
-        title: 'Starter Base 3-Pack',
+        title: 'Starter {chains} 3-Pack',
         subtitle: 'Split $75 evenly across VIRTUAL, VVV, and MORPHO on {chains} in one tap.',
         coins: ['virtual-protocol', 'venice-token', 'morpho'],
         usdEach: 25,
@@ -421,8 +421,8 @@
       ],
       unowned: ['dogwifcoin', 'pump-fun', 'bonk'],
       pack: {
-        title: 'Solana Meme 3-Pack',
-        subtitle: 'Three Solana movers in one checkout.',
+        title: '{chains} Meme 3-Pack',
+        subtitle: 'Three {chains} movers in one checkout.',
         coins: ['dogwifcoin', 'pump-fun', 'jupiter-exchange-solana'],
         usdEach: 25,
       },
@@ -452,7 +452,7 @@
       unowned: ['uniswap', 'ondo-finance', 'bitcoin'],
       pack: {
         title: 'Smart Money 3-Pack',
-        subtitle: 'Add UNI, ONDO, and BTC alongside the Smart Money core.',
+        subtitle: 'Add UNI, ONDO, and BTC {prepChains} alongside the Smart Money core.',
         coins: ['uniswap', 'ondo-finance', 'bitcoin'],
         usdEach: 100,
       },
@@ -1916,11 +1916,25 @@
       : packChainsList.length === 2
         ? (packChainsList[0] + ' & ' + packChainsList[1])
         : (packChainsList.slice(0, -1).join(', ') + ' & ' + packChainsList[packChainsList.length - 1]);
+    // Pass 38.10 (ChatGPT P2-3): resolve dynamic network labels for EVERY pack title and subtitle across Desktop and Phone.
+    const packMultiOrChainTitle = packChainsList.length <= 1
+      ? (packChainsList[0] || 'Ethereum')
+      : 'Multi-Chain';
+    const packPrepChains = packChainsList.length <= 1
+      ? ('on ' + (packChainsList[0] || 'Ethereum'))
+      : ('across ' + packChainsPhrase);
+    const packTitle = p.pack
+      ? String(p.pack.title || '')
+          .replace(/\{chainsTitle\}/g, packMultiOrChainTitle)
+          .replace(/\{chains\}/g, packChainsPhrase)
+      : '';
     const packSubtitle = p.pack ? (packReplaced
       ? ('Updated for this wallet: ' + effPackCoins.map((id) => { const c = resolveCoin(id); return (c ? c.sym : id) + ' on ' + resolveChainForPersona(c, p); }).join(', ') + '. Every coin passed the sell check and clears the $5M volume floor.')
       : (p.pack.subtitle
-          ? p.pack.subtitle.replace(/\{chains\}/g, packChainsPhrase)
-          : (packCoins + ' on ' + packChainsPhrase + ' in one checkout.'))) : '';
+          ? p.pack.subtitle
+              .replace(/\{prepChains\}/g, packPrepChains)
+              .replace(/\{chains\}/g, packChainsPhrase)
+          : (packCoins + ' ' + packPrepChains + ' in one checkout.'))) : '';
     const perpCoin = p.perpPitch ? resolveCoin(p.perpPitch.coinId) : null;
     const dynamicPerpPitchBody = (() => {
       if (!p.perpPitch || !perpCoin) return p.perpPitch ? p.perpPitch.body : '';
@@ -1938,7 +1952,7 @@
     const phone = isPhone();
     bar.classList.toggle('p29-bar--phone', phone);
     if (phone) {
-      renderPhonePersonalizationBar(bar, p, { vf, unownedHtml, ownedHtml, packTotal, packCoins, effPackCoins, perpCoin, perpDest, packSubtitle, dynamicPerpPitchBody });
+      renderPhonePersonalizationBar(bar, p, { vf, unownedHtml, ownedHtml, packTotal, packCoins, effPackCoins, perpCoin, perpDest, packTitle, packSubtitle, dynamicPerpPitchBody });
       return;
     }
     bar.innerHTML =
@@ -1966,7 +1980,7 @@
           '</div>' +
           '<div class="p29-subbox">' +
             (p.pack
-              ? '<div class="p29-subbox__head"><h3>' + esc(p.pack.title) + '</h3><span class="p29-pill">3-Pack · You pay $' + p383PackTotal(effPackCoins, p.pack.usdEach, p).toFixed(2) + '</span></div>' +
+              ? '<div class="p29-subbox__head"><h3>' + esc(packTitle || p.pack.title) + '</h3><span class="p29-pill">3-Pack · You pay $' + p383PackTotal(effPackCoins, p.pack.usdEach, p).toFixed(2) + '</span></div>' +
                 '<p style="margin:0 0 8px;font-size:12.5px;color:var(--p29-muted);">' + esc(packSubtitle) + '</p>' +
                 '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
                   '<button type="button" class="p29-btn p29-btn--primary p29-btn--sm" data-p29-add-pack="' + esc(effPackCoins.join(',')) + '" data-p29-usd="' + p.pack.usdEach + '">Buy 3-Pack (' + esc(packCoins) + ') · You pay $' + p383PackTotal(effPackCoins, p.pack.usdEach, p).toFixed(2) + '</button>' +
@@ -1999,7 +2013,7 @@
       '</div>' +
       (p.pack ? '<div class="p29-subbox">' +
         '<div class="p29-subbox__head"><h3>Buy 3 as a pack</h3><span class="p29-pill p29-pill--ink">You pay $' + p383PackTotal(bits.effPackCoins || p.pack.coins, p.pack.usdEach, p).toFixed(2) + '</span></div>' +
-        '<div style="font-weight:800;font-size:13px;margin-bottom:4px;">' + esc(p.pack.title) + '</div>' +
+        '<div style="font-weight:800;font-size:13px;margin-bottom:4px;">' + esc(bits.packTitle || p.pack.title) + '</div>' +
         '<p class="p29-pitch-copy">' + esc(bits.packSubtitle || p.pack.subtitle) + '</p>' +
         '<div class="p29-pitch-row">' +
           '<button type="button" class="p29-btn p29-btn--primary p29-btn--sm" data-p29-add-pack="' + esc((bits.effPackCoins || p.pack.coins).join(',')) + '" data-p29-usd="' + p.pack.usdEach + '">Add ' + esc(bits.packCoins) + ' · You pay $' + p383PackTotal(bits.effPackCoins || p.pack.coins, p.pack.usdEach, p).toFixed(2) + '</button>' +
@@ -5388,7 +5402,8 @@
           p387PartialStopKey = nextPsKey;
           syncPerpChartAxes(document);
         }).catch(() => {}).finally(() => {
-          if (p388PsPendingKey === nextPsKey) p388PsPendingKey = '';
+          // Pass 38.10 (ChatGPT P1-1): require BOTH reqSeq and pending key to match so an obsolete overlapping request never clears a newer request's pending key.
+          if (reqSeq === p387PartialStopFetchSeq && p388PsPendingKey === nextPsKey) p388PsPendingKey = '';
         });
       } else if (alreadyLoaded) {
         p387PartialStopFetchSeq++;
@@ -5793,7 +5808,8 @@
         document.body.dataset.p383PosChart = sym;
         syncPerpChartAxes(document);
       }).catch(() => {}).finally(() => {
-        if (p388PosPendingKey === nextPosKey) p388PosPendingKey = '';
+        // Pass 38.10 (ChatGPT P1-1): require BOTH reqSeq and pending key to match so an obsolete overlapping request never clears a newer request's pending key.
+        if (reqSeq === p387PosFetchSeq && p388PosPendingKey === nextPosKey) p388PosPendingKey = '';
       });
     } else if (sym === 'BTC') {
       p387PosFetchSeq++;
@@ -6349,17 +6365,20 @@
           weighted += (usd / exactTotal) * mv;
         }
       });
-      if (coveredUsd <= 0) return { value: null, coveredUsd: 0, totalUsd: holdingsTotalUsd, covPct: 0, partial: false };
-      const covPct = holdingsTotalUsd > 0 ? Math.round((coveredUsd / holdingsTotalUsd) * 100) : 100;
+      if (coveredUsd <= 0) return { value: null, coveredUsd: 0, totalUsd: holdingsTotalUsd, covPct: 0, covLabel: '0%', partial: false };
+      const rawCovPct = holdingsTotalUsd > 0 ? (coveredUsd / holdingsTotalUsd) * 100 : 100;
+      const covPct = Math.round(rawCovPct);
+      const covLabel = rawCovPct <= 0 ? '0%' : rawCovPct >= 100 ? '100%' : rawCovPct < 1 ? '<1%' : rawCovPct > 99 ? '>99%' : (Math.round(rawCovPct) + '%');
       const partial = holdingsTotalUsd > 0 && coveredUsd < holdingsTotalUsd - 0.01;
-      return { value: Math.round(weighted * 100) / 100, coveredUsd, totalUsd: holdingsTotalUsd, covPct, partial };
+      return { value: Math.round(weighted * 100) / 100, coveredUsd, totalUsd: holdingsTotalUsd, covPct, covLabel, partial };
     };
     const ch24Info = wChangeInfo('move24h'), ch7Info = wChangeInfo('move7d'), ch30Info = wChangeInfo('move30d');
     const ch24 = ch24Info.value, ch7 = ch7Info.value, ch30 = ch30Info.value;
+    // Pass 38.10 (ChatGPT P2-2): format partial coverage with <1% and >99% boundary labels; reserve 0% and 100% strictly for exact states.
     const partialNotes = [
-      ch24Info.partial ? ('24H: ' + ch24Info.covPct + '%') : '',
-      ch7Info.partial ? ('7D: ' + ch7Info.covPct + '%') : '',
-      ch30Info.partial ? ('30D: ' + ch30Info.covPct + '%') : '',
+      ch24Info.partial ? ('24H: ' + ch24Info.covLabel) : '',
+      ch7Info.partial ? ('7D: ' + ch7Info.covLabel) : '',
+      ch30Info.partial ? ('30D: ' + ch30Info.covLabel) : '',
     ].filter(Boolean);
     const fmtChg = (v) => {
       if (v === null || v === undefined || !Number.isFinite(v)) {
