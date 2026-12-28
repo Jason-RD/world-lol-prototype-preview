@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 const read=f=>get(f,'utf8');
-const list=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(x=>x.isDirectory()?list(join(dir,x.name)):[join(dir,x.name)]);
+const list=dir=>readdirSync(dir,{withFileTypes:true}).filter(x=>x.name!=='.git').flatMap(x=>x.isDirectory()?list(join(dir,x.name)):[join(dir,x.name)]);
 const files=list('.');
 for(const name of ['PerpsDesk.tsx','perps.html','perps-390.png','perps-1440.png','field-map.json','index.html','pages/home/phone.html','pages/home/desktop.html','open.json','README.md','DECISIONS.md'])assert(existsSync(name),name);
 const f=read('samples/perps.html'),m=JSON.parse(read('samples/field-map.json')),c=read('samples/PerpsDesk.tsx');

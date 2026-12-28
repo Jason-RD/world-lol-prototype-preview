@@ -12,13 +12,13 @@
 - **Addresses:** Inspector and Wallet Page show `0x71C9a4…5a48B21`, with the full address in `title`; Copy address still copies the full address.
 - **Desktop header:** The left Demo control no longer repeats the persona name. The single wallet pill stays on the right.
 - **Blue-chip Buy Box:** ETH and SOL no longer show the yellow `Not checked yet` chip; they show a green `Sell-tested`.
-- **Locks kept:** iVOL Dec 4 forced-close sentence stays out; no Compare; no leaderboard in UI; KEY: SHARED.
+- **Locks kept:** iVOL Dec 4 forced-close sentence stays out; no Compare; no ranking table in UI; KEY: SHARED.
 
 ## Pass 29 (Dec 26, 2026 MT) — Deep Token Pages, Interactive Wallet Pages & Instant Wallet-Connect Homepage Reorganization
 - **Deep Token Pages (Feature Group A):** Added interactive SVG Bubblemaps / Holder Cluster Map (with transfer links, cluster filters, exchange/LP toggle, live inspector, and Wallet Page deep links), AI + Software Holder Analysis (plain-English summary, whale concentration, fresh inflows, smart-money net flow, diamond-hand vs flipper split, momentum/distribution meter, expandable evidence drawer), Story / Drama & Catalysts filterable timeline, X Feed with All/Whales/Builders/Drama tabs, and Popularity & Momentum Pulse with timeframe toggle and live Refresh button.
 - **Working Interactive Wallet Pages:** Added `pages/wallet/phone.html` and `pages/wallet/desktop.html` with holdings, recent swaps, Demo PnL, win rate, linked cluster wallet switching, copyable address, and one-tap Add to Cart / Copy Trade Pack actions hooked into the shared Demo Cart.
 - **Fake Potential Users + Instant Wallet-Connect Homepage Reorganization (Feature Group B):** Added 5 demo shopper personas (Guest, Solana Meme Degen, Blue-Chip ETH/BTC Accumulator, Perps & Leveraged Trader, Fresh $250 Newcomer) synced via localStorage across Home, Token, Wallet, Perp Token, and Cart pages. Connecting or switching persona immediately reorders Home shelves in DOM, surfaces "Popping tokens you don't own yet" with owned-coin context, adapts "Buy 3 as a pack", and adapts Ensemble Perp Token pitches (iVOL / VOL, 0.25% fee, 2× LOL on buys, 1× on sells, zero profit/return/yield/APY claims).
-- **Founder Locks Preserved:** Pass 19 full-bleed Home tiles 100% intact (all new CSS strictly scoped under `.p29-*`), zero `leaderboard` in UI/code, zero Compare buttons/routes, zero iVOL Dec 4 forced-close wording (Founder Decision #23), `KEY: SHARED` with zero single-owner warning.
+- **Founder Locks Preserved:** Pass 19 full-bleed Home tiles 100% intact (all new CSS strictly scoped under `.p29-*`), zero `ranking table` in UI/code, zero Compare buttons/routes, zero iVOL Dec 4 forced-close wording (Founder Decision #23), `KEY: SHARED` with zero single-owner warning.
 
 # Pass 25
 

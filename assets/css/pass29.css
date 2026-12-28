@@ -2089,13 +2089,21 @@ body.wl[data-page="wallet"] header.w-head .w-cartbtn svg {
   }
 }
 
-/* The chart follows the NAV line, not the tile height. */
-.wl .s-grid .s-token .nav-tape { position: relative; inset: auto; width: calc(100% + 22px); height: 280px; margin: -91px -11px -189px; }
+/* Perp Token charts sit between the NAV line and the start NAVs, at every time range. */
+html .wl .s-grid .s-token.w-tile .nav-tape, html:not([data-page="home"]) .wl .s-rail .s-token.w-tile .nav-tape { position: relative; inset: auto; width: calc(100% + 22px); height: 82px; margin: -2px -11px; padding: 0; }
+html .wl .s-single .s-token.w-tile .nav-tape { position: relative; inset: auto; width: calc(100% + 32px); height: clamp(156px, 27vh, 310px); margin: 0 -16px; padding: 0; }
+html .wl :is(.s-grid, .s-single) .s-token.w-tile .nav-marks, html:not([data-page="home"]) .wl .s-rail .s-token.w-tile .nav-marks { margin-top: 0; }
+@media (max-width: 719px) {
+  html .wl .w-ck--pt .s-single .s-token.w-tile .nav-tape { width: calc(100% + 26px); height: 56px; margin: -3px -13px; padding: 0; }
+}
 @media (min-width: 720px) {
   .s-grid .s-token .p-buy .p-plus { margin-left: auto; }
   /* The filter buttons no longer cover the Ensemble withdrawal fee. */
   .s-cat > header + p { padding-right: 400px; }
 }
+/* Controls that only opened the design-review notice stay out of the live Demo. */
+.wl :is([data-act="adjust"], [data-act="coin.save"], [data-act="coin.tab"], .w-ctabs, [data-act="qv.open"]):not([data-page="home"] *) { display: none; }
+wl-signals .f-times, wl-signals .f-stack :is(.f-grip, [data-step]) { display: none; }
 /* Pass 38.21: Ensure Sell button & + button sit strictly above a.w-tile__look hit layer */
 .s-token.w-tile > a.w-tile__look,
 .w-tile > a.w-tile__look {
@@ -2111,4 +2119,38 @@ body.wl[data-page="wallet"] header.w-head .w-cartbtn svg {
 .w-tile .w-tile__add {
   z-index: 20 !important;
   pointer-events: auto !important;
+}
+
+/* Pass 38.23: contain only the Perp Tokens chart, leaving tile text and controls unclipped. */
+@media (max-width: 640px) {
+  .wl .s-token svg.nav-tape {
+    overflow: hidden !important;
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Pass 38.23: reserve separate space for the phone detail chart and its NAV statistics. */
+@media (max-width: 640px) {
+  .wl .s-single .s-token.w-tile > svg.nav-tape {
+    position: relative !important;
+    inset: auto !important;
+    width: calc(100% + 26px) !important;
+    height: 180px !important;
+    margin: 8px -13px 10px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .wl .s-single .s-token.w-tile > .nav-marks {
+    margin-top: 0 !important;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Pass 38.23: keep only one visible Check and swap button on phone (sticky .w-cobar handles it). */
+@media (max-width: 900px) {
+  .wl .w-ck__side [data-act="swap.sign"] { display: none !important; }
 }
