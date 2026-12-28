@@ -2151,6 +2151,6 @@ wl-signals .f-times, wl-signals .f-stack :is(.f-grip, [data-step]) { display: no
 }
 
 /* Pass 38.23: keep only one visible Check and swap button on phone (sticky .w-cobar handles it). */
-@media (max-width: 900px) {
+@media (max-width: 719px) {
   .wl .w-ck__side [data-act="swap.sign"] { display: none !important; }
 }

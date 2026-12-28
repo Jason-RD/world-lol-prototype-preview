@@ -7201,11 +7201,18 @@
     if (l.to && !FUNDING_IDS.has(l.to.id)) {
       const coin = resolveCoin(l.to.id);
       const chain = chainKey(l.to.chain || (coin && coin.chain) || 'Ethereum');
+      let buyUsd = usd;
+      if (coin && l.from) {
+        const st = loadState();
+        const funds = getPersonaCash(st, st.personaId) + (items[0] ? calcItemEconomics(items[0]).sellArrives : 0);
+        const e = calcItemEconomics({ id: coin.id, usd, isPerp: !!coin.isPerp, sector: coin.sector, side: 'buy', chain });
+        if (e.buyLeaves > funds && funds > e.networkBridgeFeeUsd) buyUsd = Math.max(1, Math.floor((funds - e.networkBridgeFeeUsd) / (1 + e.rawFeeUsd / usd) * 100) / 100);
+      }
       items.push({
         id: coin ? coin.id : l.to.id, sym: coin ? coin.sym : l.to.id, name: coin ? coin.name : l.to.id,
         chain, contract: contractFor(coin ? coin.id : l.to.id, chain),
         logo: coin ? coin.logo : '', isPerp: !!(coin && coin.isPerp), sector: (coin && coin.sector) || 'defi',
-        side: 'buy', usd, swapGroup: groupId,
+        side: 'buy', usd: buyUsd, swapGroup: groupId,
       });
     }
     return items;
@@ -7215,7 +7222,7 @@
     const items = quotedCartItems(l, '');
     return items.map((item) => {
       const e = calcItemEconomics(item);
-      return { side: item.side, chain: item.chain, fee: e.allocatedShopFeeCents, network: e.networkBridgeCents, redeem: item.side === 'sell' ? e.redeemFeeCents : 0, total: e.totalFeeCents, lol: e.lol };
+      return { side: item.side, usd: item.usd, chain: item.chain, fee: e.allocatedShopFeeCents, network: e.networkBridgeCents, redeem: item.side === 'sell' ? e.redeemFeeCents : 0, total: e.totalFeeCents, lol: e.lol };
     });
   };
 

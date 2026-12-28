@@ -1,8 +1,23 @@
+## Pass 38.24 (Dec 28, 2026 MT) — Claude + ChatGPT Pass 38.23 HOLD fixes
+
+- Sale quotes into dollars now match checkout net payouts ("You get, about" and ETH → USDC quote = payout, without double-counting Ensemble's 0.3% sell fee).
+- Swap button remains visible at 720–900px widths (media query tightened from max-width 900px to 719px).
+- Mixed-tier swap fee lines split meme (1%) and standard (0.25%) legs separately (e.g. ETH → PEPE and PEPE → AERO).
+- Removed redundant "Bridge $0.00" row on canonical quotes and the "not on this bill" note when Ensemble redemption fee is itemized.
+- All-dollar and coin-to-coin swap quotes cap to wallet-payable funds so checkout never refuses a quoted swap.
+- Scoped `o` locally in `store/js/ticker.js` instead of leaking a global.
+- Synced 5 stale HTML values in `field-map.json` (BEAR/VOL largest-sale amounts and perp-tokens row label) and updated `numericLabels` from 7055 to 6785.
+- Updated README.md, CHANGES.md, QA.md, manifest.json, and SHA256SUMS.txt.
+
+## Pass 38.23 (Dec 28, 2026 MT) — Claude Pass 38.22 items, Perps receipts/stability, PEPE trading & Phone swap CTA
+
+- Addressed all 22 Claude Pass 38.22 items, Perps receipts/stability, PEPE trading, Phone swap CTA, QA, and hashes.
+
 ## Pass 38.22 (Dec 27, 2026 MT) — ChatGPT, Gemini and Claude review fixes
 
 - Addresses the ChatGPT, Gemini and Claude findings from Pass 38.21.
 - Connects Home to the shared Demo wallet and cart, and redirects the old All coins page to Home's unified #/all list.
-- Refreshes the hand-off documentation, manifest and checksums. formulas.json remains unchanged with daily_ai_storefront_v2_1 version 2.1.0.
+- Refreshes the hand-off documentation, manifest and checksums. Refreshes hand-off metadata; formulas.json holds the 12 core formulas (rev2.42 / 48.0) while 2.1.0 storefront weights live in rules.json.
 
 ## Pass 30 (Dec 26, 2026 MT) — Seven polish fixes on top of Pass 29
 - **Phone toast:** Sits above the fixed bottom tab bar (`bottom: 78px`), wraps within `calc(100vw - 24px)`, and uses shorter copy (`Connected Solana Degen · Home reordered`) so it never clips or covers nav icons.

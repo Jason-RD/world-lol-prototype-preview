@@ -1,7 +1,7 @@
 {
   "version": "rev2.48",
   "routes": "routes.json",
-  "numericLabels": 7055,
+  "numericLabels": 6785,
   "fields": [
     {
       "field": "all-coins.amt.n.1",
@@ -10620,7 +10620,7 @@
       "selector": "[data-field=\"bear.w-bill.8\"]",
       "source": "data/display.json",
       "formula": "Display the Lane 42 observation or control as formatted. Related formulas describe this panel.",
-      "example": "$50,000",
+      "example": "$22,129",
       "route": "bear",
       "path": "pages/bear/phone.html",
       "unit": "USD display",
@@ -10630,10 +10630,10 @@
         "shop-credit"
       ],
       "name": "bear.w-bill.8",
-      "display": "$50,000",
+      "display": "$22,129",
       "state": "initial design and chart alternatives",
       "worked_example": {
-        "display": "$50,000",
+        "display": "$22,129",
         "calculation": "Display the Lane 42 observation or control as formatted. Related formulas describe this panel."
       }
     },
@@ -12426,7 +12426,7 @@
       "selector": "[data-field=\"bear.w-bill.8\"]",
       "source": "data/display.json",
       "formula": "Display the Lane 42 observation or control as formatted. Related formulas describe this panel.",
-      "example": "$50,000",
+      "example": "$22,129",
       "route": "bear",
       "path": "pages/bear/desktop.html",
       "unit": "USD display",
@@ -12436,10 +12436,10 @@
         "shop-credit"
       ],
       "name": "bear.w-bill.8",
-      "display": "$50,000",
+      "display": "$22,129",
       "state": "initial design and chart alternatives",
       "worked_example": {
-        "display": "$50,000",
+        "display": "$22,129",
         "calculation": "Display the Lane 42 observation or control as formatted. Related formulas describe this panel."
       }
     },
@@ -86390,7 +86390,7 @@
       "selector": "[data-field=\"perp-tokens.w-main.1\"]",
       "source": "data/display.json",
       "formula": "Display the Lane 42 observation or control as formatted. Related formulas describe this panel.",
-      "example": "20 rows · Drag or use the arrows",
+      "example": "20 rows",
       "route": "perp-tokens",
       "path": "pages/perp-tokens/desktop.html",
       "unit": "formatted text",
@@ -86400,10 +86400,10 @@
         "shop-credit"
       ],
       "name": "perp-tokens.w-main.1",
-      "display": "20 rows · Drag or use the arrows",
+      "display": "20 rows",
       "state": "initial design and chart alternatives",
       "worked_example": {
-        "display": "20 rows · Drag or use the arrows",
+        "display": "20 rows",
         "calculation": "Display the Lane 42 observation or control as formatted. Related formulas describe this panel."
       }
     },
@@ -106952,7 +106952,7 @@
       "selector": "[data-field=\"vol.w-bill.8\"]",
       "source": "data/display.json",
       "formula": "Display the Lane 42 observation or control as formatted. Related formulas describe this panel.",
-      "example": "$50,000",
+      "example": "$76,437",
       "route": "vol",
       "path": "pages/vol/phone.html",
       "unit": "USD display",
@@ -106962,10 +106962,10 @@
         "shop-credit"
       ],
       "name": "vol.w-bill.8",
-      "display": "$50,000",
+      "display": "$76,437",
       "state": "initial design and chart alternatives",
       "worked_example": {
-        "display": "$50,000",
+        "display": "$76,437",
         "calculation": "Display the Lane 42 observation or control as formatted. Related formulas describe this panel."
       }
     },
@@ -108538,7 +108538,7 @@
       "selector": "[data-field=\"vol.w-bill.8\"]",
       "source": "data/display.json",
       "formula": "Display the Lane 42 observation or control as formatted. Related formulas describe this panel.",
-      "example": "$50,000",
+      "example": "$76,437",
       "route": "vol",
       "path": "pages/vol/desktop.html",
       "unit": "USD display",
@@ -108548,10 +108548,10 @@
         "shop-credit"
       ],
       "name": "vol.w-bill.8",
-      "display": "$50,000",
+      "display": "$76,437",
       "state": "initial design and chart alternatives",
       "worked_example": {
-        "display": "$50,000",
+        "display": "$76,437",
         "calculation": "Display the Lane 42 observation or control as formatted. Related formulas describe this panel."
       }
     },
@@ -136867,7 +136867,7 @@
       "bear.w-bill.5": "0.25% · 2× buy / 1× sell",
       "bear.w-bill.6": "$10",
       "bear.w-bill.7": "$25,000",
-      "bear.w-bill.8": "$50,000",
+      "bear.w-bill.8": "$22,129",
       "bear.w-bill.9": "$500,000",
       "bear.w-bill.10": "every 4 hours, or when 10% off",
       "bear.w-ptaddr.1": "0xE12f47589a272665203ce727854Cf3FEF8A8ED94",
@@ -136954,7 +136954,7 @@
       "bear.w-bill.5": "0.25% · 2× buy / 1× sell",
       "bear.w-bill.6": "$10",
       "bear.w-bill.7": "$25,000",
-      "bear.w-bill.8": "$50,000",
+      "bear.w-bill.8": "$22,129",
       "bear.w-bill.9": "$500,000",
       "bear.w-bill.10": "every 4 hours, or when 10% off",
       "bear.w-ptaddr.1": "0xE12f47589a272665203ce727854Cf3FEF8A8ED94",
@@ -140743,7 +140743,7 @@
       "perp-tokens.f-times.2": "24H",
       "perp-tokens.f-times.3": "7D",
       "perp-tokens.f-times.4": "30D",
-      "perp-tokens.w-main.1": "20 rows · Drag or use the arrows",
+      "perp-tokens.w-main.1": "20 rows",
       "perp-tokens.f-row.1": "12-24 14:00 to 12-25 14:00 · 24H · 6 coins",
       "perp-tokens.f-nav.1": "6× short",
       "perp-tokens.f-nav.2": "2.90%",
@@ -141839,7 +141839,7 @@
       "vol.w-bill.5": "0.25% · 2× buy / 1× sell",
       "vol.w-bill.6": "$10",
       "vol.w-bill.7": "$25,000",
-      "vol.w-bill.8": "$50,000",
+      "vol.w-bill.8": "$76,437",
       "vol.w-bill.9": "$500,000",
       "vol.w-bill.10": "every 4 hours, or when 10% off",
       "vol.w-ptaddr.1": "0xEb22eC1b402dcc4155B9D8d2E1db2f2d229162CC",
@@ -141916,7 +141916,7 @@
       "vol.w-bill.5": "0.25% · 2× buy / 1× sell",
       "vol.w-bill.6": "$10",
       "vol.w-bill.7": "$25,000",
-      "vol.w-bill.8": "$50,000",
+      "vol.w-bill.8": "$76,437",
       "vol.w-bill.9": "$500,000",
       "vol.w-bill.10": "every 4 hours, or when 10% off",
       "vol.w-ptaddr.1": "0xEb22eC1b402dcc4155B9D8d2E1db2f2d229162CC",
