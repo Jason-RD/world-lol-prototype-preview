@@ -1,3 +1,9 @@
+## Pass 38.22 (Dec 27, 2026 MT) — ChatGPT, Gemini and Claude review fixes
+
+- Addresses the ChatGPT, Gemini and Claude findings from Pass 38.21.
+- Connects Home to the shared Demo wallet and cart, and redirects the old All coins page to Home's unified #/all list.
+- Refreshes the hand-off documentation, manifest and checksums. formulas.json remains unchanged with daily_ai_storefront_v2_1 version 2.1.0.
+
 ## Pass 30 (Dec 26, 2026 MT) — Seven polish fixes on top of Pass 29
 - **Phone toast:** Sits above the fixed bottom tab bar (`bottom: 78px`), wraps within `calc(100vw - 24px)`, and uses shorter copy (`Connected Solana Degen · Home reordered`) so it never clips or covers nav icons.
 - **Wallet naming:** `Whale Vault · Long-Term Fund` is now `Whale Wallet · Long-Term Fund`. Exchange custody labels no longer say Vault. “Vault” remains only for Ensemble ERC-4626 vaults.

@@ -2005,8 +2005,7 @@ body.wl[data-page="wallet"] header.w-head .w-cartbtn svg {
 /* Pass 38.20: P1.8 Phone Shop tab + button never covers coin name */
 @media (max-width: 720px) {
   .w-tile { position: relative; }
-  .w-tile .w-tile__top, .w-tile .w-tile__head, .w-tile .w-tile__id { padding-right: 42px !important; }
-  .w-tile .w-add.p-plus, .w-tile .w-tile__add { position: absolute !important; top: 8px !important; right: 8px !important; left: auto !important; z-index: 3; }
+  html:not([data-page="home"]) .w-tile .w-add.p-plus, html:not([data-page="home"]) .w-tile .w-tile__add { position: absolute !important; top: 8px !important; right: 8px !important; left: auto !important; z-index: 3; }
 }
 /* Pass 38.20: P1.12 Phone Perp Tokens Sell pill sits cleanly below NAV */
 [data-p38-pt-sell] { display: inline-flex; align-items: center; justify-content: center; margin-top: 6px; position: relative; z-index: 2; }
@@ -2014,7 +2013,7 @@ body.wl[data-page="wallet"] header.w-head .w-cartbtn svg {
   .s-token.w-tile [data-p38-pt-sell], .w-tile [data-p38-pt-sell] { display: block !important; width: 100% !important; margin: 8px 0 4px 0 !important; position: static !important; }
 }
 /* Pass 38.20: P2.21 unify header look across pages */
-header.top48, header.p34-perps-header { background: var(--paper, #fbf9f4) !important; border-bottom: 1px solid var(--line, #e6e0d4) !important; }
+
 
 /* Pass 38.21: Defects 4, 5, 8 — zero overlap on Phone Perp Tokens (+ vs Sell) and Phone All Coins (+ vs name), and unclipped shutdown disclosure */
 .s-token, .s-token.w-tile, .s-cat .s-grid .s-token {
@@ -2041,24 +2040,24 @@ header.top48, header.p34-perps-header { background: var(--paper, #fbf9f4) !impor
 }
 @media (max-width: 720px) {
   .w-tile { position: relative !important; }
-  .w-tile .p-id,
-  .w-tile .s-id,
-  .w-tile .s-symbol,
-  .w-tile .w-tile__top,
-  .w-tile .w-tile__head,
-  .w-tile .w-tile__id {
-    padding-right: 48px !important;
+  html:not([data-page="home"]) .w-tile .p-id,
+  html:not([data-page="home"]) .w-tile .s-id,
+  html:not([data-page="home"]) .w-tile .s-symbol,
+  html:not([data-page="home"]) .w-tile .w-tile__top,
+  html:not([data-page="home"]) .w-tile .w-tile__head,
+  html:not([data-page="home"]) .w-tile .w-tile__id {
+    padding-right: 36px !important;
     max-width: calc(100% - 4px);
     box-sizing: border-box;
   }
-  .w-tile .p-buy {
+  html:not([data-page="home"]) .w-tile .p-buy {
     position: static !important;
     width: auto !important;
     height: auto !important;
     pointer-events: none;
   }
-  .w-tile .w-add.p-plus,
-  .w-tile .w-tile__add {
+  html:not([data-page="home"]) .w-tile .w-add.p-plus,
+  html:not([data-page="home"]) .w-tile .w-tile__add {
     position: absolute !important;
     top: 8px !important;
     right: 8px !important;
@@ -2090,6 +2089,13 @@ header.top48, header.p34-perps-header { background: var(--paper, #fbf9f4) !impor
   }
 }
 
+/* The chart follows the NAV line, not the tile height. */
+.wl .s-grid .s-token .nav-tape { position: relative; inset: auto; width: calc(100% + 22px); height: 280px; margin: -91px -11px -189px; }
+@media (min-width: 720px) {
+  .s-grid .s-token .p-buy .p-plus { margin-left: auto; }
+  /* The filter buttons no longer cover the Ensemble withdrawal fee. */
+  .s-cat > header + p { padding-right: 400px; }
+}
 /* Pass 38.21: Ensure Sell button & + button sit strictly above a.w-tile__look hit layer */
 .s-token.w-tile > a.w-tile__look,
 .w-tile > a.w-tile__look {

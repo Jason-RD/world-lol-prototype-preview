@@ -1,8 +1,8 @@
 {
-  "version": "R4-Pass25",
+  "version": "R4-Pass38.22",
   "date": "2026-12-27",
   "mode": "Demo",
-  "source": "R4 Pass 24 + Lane 61 + sell layout and batched desk chart. Demo only.",
+  "source": "R4 Pass 38.22, based on Pass 38.21 (516aaca). ChatGPT, Gemini and Claude Pass 38.21 review fixes. Demo only.",
   "purposes": {
     "CHANGES.md": "Root design handback · CHANGES.md",
     "DECISIONS.md": "Root design handback · DECISIONS.md",
@@ -1506,13 +1506,13 @@
   "files": [
     {
       "path": "CHANGES.md",
-      "sha256": "f6caa36339a62952eef5b6055311c083c2a0dd7e7d9b189bb1f10d9c0897dfbc",
-      "bytes": 5833
+      "sha256": "b9d8ba6ab1c6bed315bc58e3087a4b29db2f46a05a42eca5f8efc1bf345f0d5b",
+      "bytes": 6240
     },
     {
       "path": "DECISIONS.md",
-      "sha256": "6ff468fa93fdc86be722829468efdd0037bc2cf1305047072549b995dace5705",
-      "bytes": 6539
+      "sha256": "7ed6c7bcd0067ea857f3b16e96cbda2e131722915d06a2e61f372a916b50903c",
+      "bytes": 6639
     },
     {
       "path": "PerpsDesk.tsx",
@@ -1521,23 +1521,23 @@
     },
     {
       "path": "QA.md",
-      "sha256": "a6d13006ff1962b9fb9211b70580103f2c2424d9e57d77f8d3118b8888a0cbd3",
-      "bytes": 3228
+      "sha256": "881d59ea5596a11b87693c8a9bd398d64b3a4274077002c050847c9cd47dda20",
+      "bytes": 3904
     },
     {
       "path": "README.md",
-      "sha256": "02049bdaa1d83906204ac7b2cefb18aee65eed2aa52107c4cb0a060199f688e5",
-      "bytes": 3477
+      "sha256": "24074eb9cffd2fd7503746409b1ad3202960cad31b03065f6a414290bcccef49",
+      "bytes": 4065
     },
     {
       "path": "SHA256SUMS.txt",
-      "sha256": "e4864017f7ed1d9aa3916802fd81479e78fb8131ebd42daed3637d7cada39462",
+      "sha256": "7388b3896fbc2da740f34d60fe928d4d185c366103bb16e346a65a87501aa1ee",
       "bytes": 145302
     },
     {
       "path": "TEST-REPORT.md",
-      "sha256": "331999067b6d8870611ede9f6e0531982d51c78a98a63f4cb87242969616684d",
-      "bytes": 6536
+      "sha256": "b1aa47d15b146b81e36e0524a5bb2f1e11edd12493517a131b337e2534190691",
+      "bytes": 6971
     },
     {
       "path": "Views.tsx",
@@ -5921,8 +5921,8 @@
     },
     {
       "path": "lanes/B09.md",
-      "sha256": "7eb83c0744f04ada544adf950a6e2210a92662a1f534b61f6091737616a19036",
-      "bytes": 357
+      "sha256": "0e98d0b5c1d0ecea19366916fe6e4c71f5b835321eb2ffa8827f562cc464c8d5",
+      "bytes": 412
     },
     {
       "path": "open.json",
@@ -6086,7 +6086,7 @@
     },
     {
       "path": "pages/ivol/desktop.html",
-      "sha256": "baf2f40ec77e6be9e4df7efa7625ae66cf289ee9c686dc8224389b28bd7ef0fc",
+      "sha256": "b1a9b4bfa2a1337c63400c9f6a3f9d904d4c3fb58ecf994d9aaef6a15f59b5da",
       "bytes": 51396
     },
     {
@@ -6096,7 +6096,7 @@
     },
     {
       "path": "pages/ivol/phone.html",
-      "sha256": "db9d7501f7269e998fddb7ae301be84f9009ba90bd35250e205cacabe0e542e6",
+      "sha256": "27ada149314f65dd64594c38308f2bb3cc0cdf3c5dd7a0f0132cc16ae4c36392",
       "bytes": 51265
     },
     {
@@ -8821,8 +8821,8 @@
     },
     {
       "path": "store/js/core.js",
-      "sha256": "9a0eaf00b10a8d4821f1020db618bebb8ac895e5e9a36046673d301b73462255",
-      "bytes": 176332
+      "sha256": "071b8ae7484b3eab87c52e1e31e8643c11785a6509ab32dc4e5b02ff7c43bad2",
+      "bytes": 176529
     },
     {
       "path": "store/js/demo.js",
@@ -8831,8 +8831,8 @@
     },
     {
       "path": "store/js/desk.js",
-      "sha256": "06052a5e6917897791aa6e92a64d36b6dd4f805753397f35c7fd2d9068a7cf92",
-      "bytes": 2958671
+      "sha256": "b52d900894f9b2acbae1d0ef090ab2c653be3d40231cb3219c3a76adedca5402",
+      "bytes": 2960090
     },
     {
       "path": "store/js/discovery.js",
@@ -8891,8 +8891,8 @@
     },
     {
       "path": "store/js/pay.js",
-      "sha256": "7dd6d1cd0d1744f0893753852deb42e6d15d9d8cb3f79044ff16ae3a38f5a4ba",
-      "bytes": 90109
+      "sha256": "967057630cf8130e4de50bb8fc36fa9f025e63595a43d8e7f48ab7a4f043b6ab",
+      "bytes": 90420
     },
     {
       "path": "store/js/personal.js",
@@ -8921,8 +8921,8 @@
     },
     {
       "path": "store/js/shop.js",
-      "sha256": "ebb97d65835d5e21653836645182e0af715bf8f22eb13d98675bc925f1f69a9f",
-      "bytes": 22599
+      "sha256": "bd187fc1036eac409385071fc1bb3b8e8710dbda77c07a43cd6f985a5e41a181",
+      "bytes": 22600
     },
     {
       "path": "store/js/simulator.js",
@@ -8936,13 +8936,13 @@
     },
     {
       "path": "store/js/ticker.js",
-      "sha256": "aed1bbaf3fb6dd5899472b5bc14b7e7b9368c8699a813596688069246bdd6348",
-      "bytes": 10208
+      "sha256": "f0b3bce2665b51c4029d90b207b476af740137cc5fa780d6b3433e8efaa0a477",
+      "bytes": 10781
     },
     {
       "path": "store/js/yours.js",
-      "sha256": "6b73a2b75340125b94677f52db8c83fedff1e650aedf344b7069b788d2c2bb8e",
-      "bytes": 45296
+      "sha256": "b398dc67323b3b9e2d5357248e7d7a7827aa7fd9370c4317b4932866493e8074",
+      "bytes": 45729
     },
     {
       "path": "store/marks.js",

@@ -800,18 +800,19 @@
     } catch (_) { return null; }
   };
 
-  window.__wlResetCanonicalWallet = function () {
+  window.__wlResetCanonicalWallet = function (expectedPersonaId) {
     try {
       const st = loadState();
       const pid = st.personaId;
       if (!pid || pid === 'guest' || !PERSONAS[pid]) return false;
+      if (expectedPersonaId && expectedPersonaId !== pid) return false;
       delete st.balances[pid];
       delete st.holdingsByPersona[pid];
       if (st.perpsByPersona) delete st.perpsByPersona[pid];
       if (st.lolByPersona) st.lolByPersona[pid] = 0;
       if (st.cartsByPersona) st.cartsByPersona[pid] = [];
       st.cart = [];
-      st.orders = (st.orders || []).filter((o) => o && o.personaId !== pid);
+      st.orders = (st.orders || []).filter((o) => o && o.persona !== pid);
       saveState(st);
       try { syncAll(); } catch (_) {}
       return true;
@@ -923,6 +924,42 @@
       st.balances[pid] = reserve;
       st.holdingsByPersona = st.holdingsByPersona || {};
       st.holdingsByPersona[pid] = nextHoldings;
+      const prevPerps = st.perpsByPersona && st.perpsByPersona[pid];
+      const prevFillsCount = prevPerps && prevPerps.book && Array.isArray(prevPerps.book.fills) ? prevPerps.book.fills.length : 0;
+      const nextFills = payload.book && Array.isArray(payload.book.fills) ? payload.book.fills : [];
+      if (nextFills.length > prevFillsCount) {
+        st.orders = Array.isArray(st.orders) ? st.orders : [];
+        const seenIds = new Set(st.orders.map((o) => o && o.id).filter(Boolean));
+        const afterTotal = roundCents(
+          nextHoldings.reduce((s, h) => s + (Number(h.usd) || 0), 0) + reserve +
+          Math.max(0, Number(payload.margin) || 0) + Math.max(0, Number(payload.reserved) || 0) + (Number(payload.openPnl) || 0)
+        );
+        for (let fi = prevFillsCount; fi < nextFills.length; fi++) {
+          const fl = nextFills[fi] || {};
+          const fillId = 'PERP-' + pid + '-' + (fl.id ?? fl.seq ?? (fi + 1));
+          if (seenIds.has(fillId)) continue;
+          const mkt = String(fl.market || fl.m || 'PERP').toUpperCase();
+          const side = fl.side === -1 ? 'sell' : 'buy';
+          const notional = roundCents(Math.abs(Number(fl.notional || fl.usd || (Number(fl.units || 0) * Number(fl.px || fl.price || 0)) || Number(fl.margin || 0)) || 0));
+          const marginUsed = roundCents(Math.abs(Number(fl.margin || payload.margin || notional) || 0));
+          const feeUsd = roundCents(Math.abs(Number(fl.fee || 0)));
+          const lolAmt = Number(fl.reward || (feeUsd * 100) || 0);
+          st.orders.unshift({
+            id: fillId,
+            persona: pid,
+            kind: 'perps',
+            ts: fl.ts || Date.now(),
+            items: [{ id: 'perp-' + mkt.toLowerCase(), sym: mkt + ' Perp', side, usd: notional || marginUsed }],
+            buyLeaves: marginUsed || notional,
+            sellArrives: 0,
+            fee: feeUsd,
+            lolEarned: Number(lolAmt.toFixed(4)),
+            beforeTotal: roundCents(afterTotal + feeUsd),
+            afterTotal,
+            remainingCash: targetCash,
+          });
+        }
+      }
       st.perpsByPersona = st.perpsByPersona || {};
       st.perpsByPersona[pid] = {
         book: payload.book ? JSON.parse(JSON.stringify(payload.book)) : null,
@@ -937,6 +974,70 @@
       saveState(st);
       syncHeader(st);
       if (typeof syncPortfolioAndSubpages === 'function') syncPortfolioAndSubpages();
+      return true;
+    } catch (_) { return false; }
+  };
+
+  // Pass 38.22 (ChatGPT P0-2): sync moving Perps mark-to-market unrealized P&L into canonical wallet equity without altering cash or fees.
+  window.__wlSyncPerpsOpenPnl = function (payload) {
+    try {
+      if (!payload || !payload.personaId || payload.personaId === 'guest') return false;
+      const st = loadState();
+      const p = PERSONAS[st.personaId] || PERSONAS.guest;
+      if (!p || p.id === 'guest' || p.id !== payload.personaId) return false;
+      const pid = p.id;
+      const ps = st.perpsByPersona && st.perpsByPersona[pid];
+      if (!ps) return false;
+      const nextPnl = Number(payload.openPnl) || 0;
+      const prevCents = Math.round((Number(ps.openPnl) || 0) * 100);
+      const nextCents = Math.round(nextPnl * 100);
+      if (prevCents === nextCents) return false;
+      ps.openPnl = nextPnl;
+      if (payload.marks && typeof payload.marks === 'object' && ps.book) {
+        ps.book.marks = JSON.parse(JSON.stringify(payload.marks));
+      }
+      ps.updatedAt = Date.now();
+      saveState(st);
+      syncHeader(st);
+      if (typeof syncPortfolioAndSubpages === 'function' && location.pathname.includes('/your-coins/')) {
+        syncPortfolioAndSubpages();
+      }
+      return true;
+    } catch (_) { return false; }
+  };
+
+  // Pass 38.22 (ChatGPT P1-1): commit multi-coin search / addMany legs into canonical cart alongside existing items.
+  window.__wlAddManyToCart = function (items, opts) {
+    try {
+      if (!Array.isArray(items) || !items.length) return false;
+      const st = loadState();
+      const pid = st.personaId || 'guest';
+      const replace = !!(opts && opts.replace);
+      if (replace) {
+        const ids = new Set(items.map((x) => (resolveCoin(x && x.id)?.id || (x && x.id))).filter(Boolean));
+        st.cart = (st.cart || []).filter((c) => !ids.has(c.id));
+      }
+      let added = 0;
+      for (const raw of items) {
+        if (!raw || !raw.id) continue;
+        const coin = resolveCoin(raw.id);
+        if (!coin || !isCoinTradable(coin)) continue;
+        const addUsd = roundCents(Math.max(1, Number(raw.usd) || 25));
+        const chain = chainKey(raw.chain || coin.chain || 'Ethereum');
+        const existing = (st.cart || []).find((c) => c.id === coin.id && (c.side || 'buy') === 'buy');
+        if (existing) {
+          existing.usd = roundCents((Number(existing.usd) || 0) + addUsd);
+        } else {
+          st.cart.push({ id: coin.id, usd: addUsd, side: 'buy', chain });
+        }
+        added++;
+      }
+      if (!added) return false;
+      st.cartsByPersona = st.cartsByPersona || {};
+      st.cartsByPersona[pid] = st.cart;
+      saveState(st);
+      syncAll();
+      try { window.dispatchEvent(new CustomEvent('wl:cart-sync')); } catch (_) {}
       return true;
     } catch (_) { return false; }
   };
@@ -1171,7 +1272,7 @@
 
   function isCoinTradable(coin) {
     if (!coin) return false;
-    if (coin.sale === 0 || coin.hp === 1 || coin.sellTested === false) return false;
+    if (coin.sale === 0 || coin.hp === 1 || coin.sellTested === false || coin.on === 0) return false;
     return true;
   }
 
@@ -2684,6 +2785,10 @@
     fixBlueChipBuyBadge(coin.id);
 
     document.title = 'world.lol · ' + coin.name + ' (' + coin.sym + ')';
+      const catNames = { stablecoin: 'Stablecoins', stable: 'Stablecoins', defi: 'DeFi', meme: 'Memes', layer1: 'Layer 1', 'layer-1': 'Layer 1', layer2: 'Layer 2', 'layer-2': 'Layer 2', ai: 'AI', rwa: 'RWA', perp_token: 'Perp Tokens', gaming: 'Gaming', infra: 'Infrastructure', other: 'All coins' };
+      const realCat = catNames[String(coin.aisle || coin.sector || '').toLowerCase()] || 'All coins';
+      const bcCat = document.querySelector('[data-field="coin.cat.layer-1.1"]');
+      if (bcCat) bcCat.textContent = realCat;
     const h1 = document.querySelector('h1');
     if (h1) h1.textContent = coin.name;
 
@@ -3774,13 +3879,13 @@
       '<div id="p38-order-receipt" class="p29-card" style="margin-top:14px;border-color:#0d7a5f;background:#f0fdf4;">' +
         '<div class="p29-card__head">' +
           '<div><h2 class="p29-card__title" style="color:#0d7a5f;">Demo Order Receipt · ' + esc(lastOrder.id || 'W-1053') + '</h2>' +
-          '<p class="p29-card__sub">Wallet: <strong>' + esc(lastOrder.personaName || p.name) + '</strong> · Cash after this order: <strong>' + (Number.isFinite(lastOrder.remainingCash) ? '$' + roundCents(lastOrder.remainingCash).toFixed(2) : '—') + '</strong></p></div>' +
+          '<p class="p29-card__sub">Wallet: <strong>' + esc(lastOrder.personaName || p.name) + '</strong> · Cash after this order: <strong>' + (Number.isFinite(lastOrder.remainingCash) ? '$' + Number(lastOrder.remainingCash).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—') + '</strong></p></div>' +
           '<a class="p29-btn p29-btn--sm" href="../your-coins/' + vf + '">View Portfolio →</a>' +
         '</div>' +
         '<div class="p29-evidence__rows">' +
-          (lastOrder.items || []).map((it) => '<div class="p29-ev-row"><span>' + ((it.side === 'sell') ? 'SELL ' : 'BUY ') + esc(it.sym || it.id) + ' (' + esc(it.chain || '') + ')</span><strong>$' + Number(it.usd || 0).toFixed(2) + '</strong></div>').join('') +
+          (lastOrder.items || []).map((it) => '<div class="p29-ev-row"><span>' + ((it.side === 'sell') ? 'SELL ' : 'BUY ') + esc(it.sym || it.id) + ' (' + esc(it.chain || '') + ')</span><strong>$' + Number(it.usd || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></div>').join('') +
           '<div class="p29-ev-row"><span>You paid (all-in, incl. shop + network &amp; bridge fees)</span><strong>$' + Number(lastOrder.buyLeaves || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></div>' +
-          (lastOrder.sellArrives > 0 ? '<div class="p29-ev-row"><span>Sell proceeds credited</span><strong style="color:#0d7a5f;">+$' + Number(lastOrder.sellArrives).toFixed(2) + '</strong></div>' : '') +
+          (lastOrder.sellArrives > 0 ? '<div class="p29-ev-row"><span>Sell proceeds credited</span><strong style="color:#0d7a5f;">+$' + Number(lastOrder.sellArrives).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></div>' : '') +
           (() => {
             const its = lastOrder.items || [];
             const es = its.map((it) => calcItemEconomics(it));
@@ -3794,10 +3899,10 @@
             const perpPrincipal = roundCents(perpBuys.reduce((a, it) => a + Number(it.usd || 0), 0));
             const creditedPrincipal = roundCents(perpPrincipal - depDed);
             return '<div class="p29-ev-row" data-p383-fee-breakdown="1"><span>Fee breakdown</span><strong>Shop fee $' + shop.toFixed(2) + (redeem > 0 ? ' · Ensemble redemption fee $' + redeem.toFixed(2) : '') + ' · Network &amp; bridge fee $' + route.toFixed(2) + '</strong></div>' +
-              (depDed > 0 ? '<div class="p29-ev-row" data-p386-deposit-deduction="1"><span>Internal Ensemble deposit deduction (0.10%, taken from principal)</span><strong>−$' + depDed.toFixed(2) + ' · Credited principal $' + creditedPrincipal.toFixed(2) + '</strong></div>' : '');
+              (depDed > 0 ? '<div class="p29-ev-row" data-p386-deposit-deduction="1"><span>Internal Ensemble deposit deduction (0.10%, taken from principal)</span><strong>−$' + depDed.toFixed(2) + ' · Credited principal $' + Number(creditedPrincipal).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></div>' : '');
           })() +
           '<div class="p29-ev-row"><span>LOL earned</span><strong style="color:#6f4bd7;">+' + Number(lastOrder.lolGain || 0).toFixed(2).replace(/\.00$/, '') + ' LOL</strong></div>' +
-          '<div class="p29-ev-row"><span>Total portfolio (Before → After)</span><strong>$' + Number(lastOrder.beforeTotal || 0).toFixed(2) + ' → $' + Number(lastOrder.afterTotal || 0).toFixed(2) + '</strong></div>' +
+          '<div class="p29-ev-row"><span>Total portfolio (Before → After)</span><strong>$' + Number(lastOrder.beforeTotal || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' → $' + Number(lastOrder.afterTotal || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</strong></div>' +
         '</div>' +
       '</div>'
     ) : '';
@@ -3863,7 +3968,7 @@
     if (!t || !t.closest) return;
 
     // 1. Open persona modal
-    const openPersona = t.closest('[data-p29-open-personas], [data-act="demo.people"], .w-walletbtn[data-act="wal.open"], .wallet-choice');
+    const openPersona = t.closest('[data-p29-open-personas], [data-act="demo.people"], [data-act="wal.open"], [data-act="who"], .wallet-choice');
     if (openPersona) {
       ev.preventDefault();
       ev.stopImmediatePropagation();
@@ -4997,7 +5102,7 @@
   }
 
   window.addEventListener('wl:state', syncAll);
-  window.addEventListener('storage', (e) => { if (e.key === STORAGE_KEY) syncAll(); });
+  window.addEventListener('storage', (e) => { if (e.key === STORAGE_KEY) { syncAll(); try { window.dispatchEvent(new CustomEvent('wl:wallet-sync')); } catch (_) {} } });
 
   function loadFormulaSignals() {
     if (window.WL_SIGNALS || !location.pathname.includes('/home/')) return;
@@ -5371,8 +5476,10 @@
   function portfolioPerpPrice(px) {
     const n = Number(px);
     if (!Number.isFinite(n) || n <= 0) return '—';
+    const maxFrac = n >= 100 ? 2 : n >= 1 ? 3 : n >= 0.01 ? 4 : 6;
+    const minFrac = n >= 100 ? 2 : n >= 1 ? 2 : 4;
     return '$' + n.toLocaleString('en-US', {
-      minimumFractionDigits: 2, maximumFractionDigits: 12
+      minimumFractionDigits: minFrac, maximumFractionDigits: maxFrac
     });
   }
 
@@ -6886,6 +6993,27 @@
     const onHome = location.pathname.includes('/home/');
     const onStore = /\/store\/(index|home)\.html$/.test(location.pathname) || /\/store\/?$/.test(location.pathname);
     if (!onHome && !onStore) return;
+    const hookOldOrders = () => {
+      const pay = window.WP;
+      if (!pay || typeof pay.ask !== 'function') return setTimeout(hookOldOrders, 120);
+      pay.ask = (req) => {
+        const legs = (req && req.q && req.q.legs) || [];
+        const fill = () => {
+          legs.forEach((l) => {
+            if (l.from && !FUNDING_IDS.has(l.from.id)) addToCart(l.from.id, l.usd, 'sell', true, null, l.from.chain);
+            if (l.to && !FUNDING_IDS.has(l.to.id)) addToCart(l.to.id, l.usd, 'buy', true, null, l.to.chain);
+          });
+          location.href = '../cart/' + viewFile();
+        };
+        const perpTokens = legs.map((l) => l.to && resolveCoin(l.to.id)).filter((c) => c && c.isPerp);
+        if (perpTokens.length) confirmPerpTokenRisk(perpTokens, fill); else fill();
+      };
+    };
+    const clearOldWallet = () => {
+      if (!window.W || !window.W.S || !window.W.draw) return setTimeout(clearOldWallet, 120);
+      window.__wlSyncCanonicalToHomeWallet(true);
+    };
+    if (onHome) { hookOldOrders(); clearOldWallet(); }
     const checkHash = () => {
       const target = canonicalForHash(location.hash);
       if (target) location.replace(pagesPrefix() + target + '/' + viewFile());
@@ -7232,10 +7360,10 @@
     const ordersHtml = orders.length ? orders.slice(0, 10).map((o) =>
       '<tr>' +
         '<td><strong>' + esc(o.id || 'W-1053') + '</strong></td>' +
-        '<td>' + (o.items || []).map((i) => ((i.side === 'sell') ? 'SELL ' : 'BUY ') + esc(i.sym || i.id) + ' $' + Number(i.usd || 0).toFixed(2)).join(', ') + '</td>' +
-        '<td>$' + Number(o.buyLeaves || 0).toFixed(2) + '</td>' +
+        '<td>' + (o.items || []).map((i) => ((i.side === 'sell') ? 'SELL ' : 'BUY ') + esc(i.sym || i.id) + ' $' + Number(i.usd || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })).join(', ') + '</td>' +
+        '<td>$' + Number(o.buyLeaves || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</td>' +
         '<td style="color:#6f4bd7;font-weight:700;">+' + Number(o.lolGain || 0).toFixed(2).replace(/\.00$/, '') + ' LOL</td>' +
-        '<td>$' + Number(o.beforeTotal || 0).toFixed(2) + ' → $' + Number(o.afterTotal || 0).toFixed(2) + '</td>' +
+        '<td>$' + Number(o.beforeTotal || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' → $' + Number(o.afterTotal || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</td>' +
       '</tr>'
     ).join('') : '<tr><td colspan="5" style="color:#6b6679;">No Demo orders placed yet in this wallet.</td></tr>';
 
@@ -7267,7 +7395,15 @@
         '</div>' +
         '<table><thead><tr><th>Asset</th><th>Chain &amp; Contract</th><th>Price</th><th>Quantity</th><th>Value</th><th>Weight</th><th>24H</th><th>7D</th><th>30D</th><th>Actions</th></tr></thead><tbody>' +
           ((rowsHtml || '') + (perpsPositions.map((pos) => {
-            const pm = roundCents(Number(pos.margin) || 0);
+            const rawMargin = Number(pos.margin) || 0;
+            const markPx = perpsState && perpsState.book && perpsState.book.marks && Number(perpsState.book.marks[pos.market]);
+            const entryPx = Number(pos.entry) || 0;
+            const units = Number(pos.units) || 0;
+            const sideDir = pos.side === -1 ? -1 : 1;
+            const posPnl = (Number.isFinite(markPx) && markPx > 0 && entryPx > 0 && units > 0)
+              ? (markPx - entryPx) * units * sideDir
+              : (perpsPositions.length === 1 ? (Number(perpsState && perpsState.openPnl) || 0) : 0);
+            const pm = roundCents(Math.max(0, rawMargin + posPnl));
             const wt = exactTotal > 0 ? (pm / exactTotal) * 100 : 0;
             const sideTxt = pos.side === -1 ? 'Short' : 'Long';
             const levTxt = (pos.lev || 1) + '×';
@@ -7617,26 +7753,43 @@
       window.addEventListener('hashchange', clearStandInIfOffPerps);
       setTimeout(clearStandInIfOffPerps, 120);
 
-      // P1.9 / Pass 38.21 Defect 9: wait until core.js has mounted (dataset.ready === '1') before filling ?list=...
+      // P1.9 / Pass 38.22 (ChatGPT P2-1): fill ?list=... once core.js mounts, and stop immediately on basket render or user edit/Escape
       const listQ = new URLSearchParams(location.search).get('list');
       if (listQ) {
         let applied = false;
+        let userTouched = false;
+        let retryTimer = null;
+        const cancelFill = () => {
+          userTouched = true;
+          applied = true;
+          if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+        };
+        const onUserEdit = (ev) => {
+          const tgt = ev.target;
+          if (!tgt) return;
+          if (ev.type === 'keydown' && ev.key === 'Escape') { cancelFill(); return; }
+          if (tgt.id === 'find' || (tgt.matches && tgt.matches('input[type="search"]'))) {
+            if (ev.isTrusted || (tgt.value !== listQ && applied)) cancelFill();
+          }
+        };
+        document.addEventListener('input', onUserEdit, true);
+        document.addEventListener('keydown', onUserEdit, true);
         const tryFillList = (tries) => {
-          if (applied) return;
+          if (applied || userTouched) return;
           const coreReady = document.documentElement.dataset.ready === '1';
           const inp = document.getElementById('find') || document.querySelector('input[type="search"]');
           if (coreReady && inp) {
+            if (inp.value && inp.value !== listQ) { cancelFill(); return; }
             inp.focus();
             inp.value = listQ;
             inp.dispatchEvent(new Event('input', { bubbles: true }));
             inp.dispatchEvent(new Event('change', { bubbles: true }));
-            // Verify the basket/list rendered; if not yet, retry once more
-            const hasBasket = !!(document.querySelector('.w-list, [data-act="list.add"], [data-act="addList"]') || /Add \d+ to cart|basket/i.test(document.body.innerText || ''));
+            const hasBasket = !!(document.querySelector('[data-act="find.list"], .w-find__bill, .w-list, [data-act="list.add"], [data-act="addList"]') || /Add all \d+|Add 1 coin|Add \d+ to cart/i.test(document.body.innerText || ''));
             if (hasBasket || tries <= 1) { applied = true; return; }
           }
-          if (tries > 0) setTimeout(() => tryFillList(tries - 1), 150);
+          if (tries > 0 && !userTouched && !applied) retryTimer = setTimeout(() => tryFillList(tries - 1), 150);
         };
-        setTimeout(() => tryFillList(45), 150);
+        retryTimer = setTimeout(() => tryFillList(45), 150);
       }
     }
 
@@ -7672,7 +7825,7 @@
               const show = f === 'all'
                 || (f === 'long' && /long/.test(t))
                 || (f === 'short' && /short/.test(t))
-                || (f === 'btc' && /btc/.test(t))
+                || (f === 'btc' && /btc/.test(t) && !/\+/.test(t))
                 || (f === 'multi-asset' && /\+/.test(t))
                 || (f === 'hype' && /hype/.test(t));
               tile.style.display = show ? '' : 'none';
@@ -7682,7 +7835,7 @@
       });
     }
 
-    // P1.7 / Pass 38.21 Defect 7: Wire ALL sort buttons (incl. In pools, Holders, Whales) & keep strict sorted pagination
+    // P1.7 / Pass 38.22 (ChatGPT P1-3, P1-4, P1-5, P1-6): Recorded Holders/Whales signals, strict on-shelf filtering, Market cap default, and separated chart-span controls
     if (path.includes('/all-coins/')) {
       const grid = document.querySelector('.w-grid, .s-grid');
       if (grid) {
@@ -7691,27 +7844,42 @@
           const cid = el.getAttribute('data-coin');
           if (cid) initialCardMap.set(cid, el);
         });
-        const allCatalogCoins = Object.values(COINS).filter((c) => c && !c.isPerp && isCoinTradable(c));
-        const seenIds = new Set(allCatalogCoins.map((c) => c.id));
-        for (const [cid] of initialCardMap) {
-          const c = resolveCoin(cid);
-          if (c && !seenIds.has(c.id)) { allCatalogCoins.push(c); seenIds.add(c.id); }
-        }
-        let activeSortLabel = 'Volume';
+        const isOnShelf = (c) => !!(c && !c.isPerp && !c.stock && c.id !== 'test-3' && c.on === 1 && isCoinTradable(c));
+        const allSpotCoins = Object.values(COINS).filter((c) => c && !c.isPerp && c.id !== 'test-3');
+        const onShelfCoins = allSpotCoins.filter(isOnShelf);
+        const everyCheckbox = document.querySelector('input[type="checkbox"][data-on="br.every"]');
+        const moreBtn = document.querySelector('button[data-act="br.more"]');
+        const sortBtns = Array.from(document.querySelectorAll('button[data-act="br.by"]'));
+        const spanBtns = Array.from(document.querySelectorAll('button[data-act="br.span"]'));
+
+        const pressedSortBtn = sortBtns.find((b) => b.getAttribute('aria-pressed') === 'true');
+        let activeSortKey = (pressedSortBtn && pressedSortBtn.getAttribute('data-a')) || 'all:mcap';
+        let activeSpanKey = (spanBtns.find((b) => b.getAttribute('aria-pressed') === 'true')?.getAttribute('data-a')) || 'all:w';
         let shownLimit = Math.max(24, initialCardMap.size);
 
-        const metricCompare = (label, ca, cb) => {
-          if (/Price/i.test(label)) return (Number(cb.price) || 0) - (Number(ca.price) || 0);
-          if (/24H|Gainers/i.test(label)) return (Number(cb.move24h) || 0) - (Number(ca.move24h) || 0);
-          if (/Losers/i.test(label)) return (Number(ca.move24h) || 0) - (Number(cb.move24h) || 0);
-          if (/7D/i.test(label)) return (Number(cb.move7d) || 0) - (Number(ca.move7d) || 0);
-          if (/30D/i.test(label)) return (Number(cb.move30d) || 0) - (Number(ca.move30d) || 0);
-          if (/In pools/i.test(label)) return (Number(cb.poolUsd || cb.liquidityUsd || cb.vol24hUsd) || 0) - (Number(ca.poolUsd || ca.liquidityUsd || ca.vol24hUsd) || 0);
-          if (/Holders/i.test(label)) return (Number(cb.holders || cb.mcapUsd || cb.vol24hUsd) || 0) - (Number(ca.holders || ca.mcapUsd || ca.vol24hUsd) || 0);
-          if (/Whales/i.test(label)) return (Number(cb.whaleUsd || cb.whaleFlow || cb.vol24hUsd) || 0) - (Number(ca.whaleUsd || ca.whaleFlow || ca.vol24hUsd) || 0);
-          if (/Name/i.test(label)) return String(ca.name || '').localeCompare(String(cb.name || ''));
-          if (/Market cap/i.test(label)) return (Number(cb.mcapUsd) || 0) - (Number(ca.mcapUsd) || 0);
-          return (Number(cb.vol24hUsd) || 0) - (Number(ca.vol24hUsd) || 0);
+        const getActivePool = () => (everyCheckbox && everyCheckbox.checked) ? allSpotCoins : onShelfCoins;
+
+        const metricVal = (sortKey, c) => {
+          const k = String(sortKey || 'all:mcap').replace(/^[^:]+:/, '').toLowerCase();
+          if (k === 'px' || k === 'price') return Number.isFinite(Number(c.price)) ? Number(c.price) : null;
+          if (k === 'd1') return Number.isFinite(Number(c.move24h)) ? Number(c.move24h) : null;
+          if (k === 'd7') return Number.isFinite(Number(c.move7d)) ? Number(c.move7d) : null;
+          if (k === 'd30') return Number.isFinite(Number(c.move30d)) ? Number(c.move30d) : null;
+          if (k === 'dex') return Number.isFinite(Number(c.dexVolUsd)) ? Number(c.dexVolUsd) : (Number.isFinite(Number(c.vol24hUsd)) ? Number(c.vol24hUsd) : null);
+          if (k === 'pool') return Number.isFinite(Number(c.poolUsd)) ? Number(c.poolUsd) : null;
+          if (k === 'holders') return (c.holders !== null && c.holders !== undefined && Number.isFinite(Number(c.holders))) ? Number(c.holders) : null;
+          if (k === 'whale') return (c.whaleUsd !== null && c.whaleUsd !== undefined && Number.isFinite(Number(c.whaleUsd))) ? Number(c.whaleUsd) : null;
+          return Number.isFinite(Number(c.mcapUsd)) ? Number(c.mcapUsd) : null;
+        };
+
+        const metricCompare = (sortKey, ca, cb) => {
+          const va = metricVal(sortKey, ca);
+          const vb = metricVal(sortKey, cb);
+          if (va === null && vb === null) return (Number(cb.mcapUsd) || 0) - (Number(ca.mcapUsd) || 0);
+          if (va === null) return 1;
+          if (vb === null) return -1;
+          if (vb !== va) return vb - va;
+          return (Number(cb.mcapUsd) || 0) - (Number(ca.mcapUsd) || 0);
         };
 
         const buildDynamicCard = (c) => {
@@ -7719,46 +7887,93 @@
           card.className = 'w-tile p-card';
           card.setAttribute('data-coin', c.id);
           card.style.cssText = 'padding:12px;border:1px solid #e6e0d4;border-radius:14px;background:#fff;display:flex;flex-direction:column;gap:6px;position:relative;';
+          const excluded = !isOnShelf(c);
+          const reason = c.why ? String(c.why) : (c.stock ? 'view only' : 'off shelf');
+          const moveVal = activeSpanKey === 'all:m' ? c.move30d : (activeSpanKey === 'all:d' ? c.move24h : c.move7d);
+          const mvNum = Number(moveVal) || 0;
           card.innerHTML =
             '<div class="p-id" style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding-right:48px;">' +
               '<a href="../coin/' + vf + '?coin=' + encodeURIComponent(c.id) + '" style="font-weight:800;text-decoration:none;color:inherit;">' + esc(c.sym) + ' · ' + esc(c.name) + '</a>' +
             '</div>' +
-            '<div class="p-buy"><button type="button" class="w-add p-plus" data-act="add" data-a="' + esc(c.id) + '" aria-label="Add $25 ' + esc(c.sym) + '">+</button></div>' +
-            '<div class="p-quote" style="font-size:13px;color:#57534e;"><span class="p-price">' + formatPrice(c.price) + '</span> · ' + ((Number(c.move24h) || 0) >= 0 ? '+' : '') + (Number(c.move24h) || 0).toFixed(2) + '%</div>';
+            (excluded
+              ? '<div class="p-buy"><span class="p38-chip" style="background:#fef3c7;color:#92400e;font-size:11px;padding:2px 6px;border-radius:999px;">Off shelf: ' + esc(reason) + '</span></div>'
+              : '<div class="p-buy"><button type="button" class="w-add p-plus" data-act="add" data-a="' + esc(c.id) + '" aria-label="Add $25 ' + esc(c.sym) + '">+</button></div>') +
+            '<div class="p-quote" style="font-size:13px;color:#57534e;"><span class="p-price">' + formatPrice(c.price) + '</span> · <span class="p-move">' + (mvNum >= 0 ? '+' : '') + mvNum.toFixed(2) + '%</span></div>';
           return card;
         };
 
+        const updateCountText = (shown, total) => {
+          const countEl = document.querySelector('.w-row__count b, [data-field="all-coins.row.count.1"]');
+          if (countEl) countEl.textContent = shown + ' of ' + total + ' coins';
+          else {
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+              if (/^\s*\d+\s+of\s+\d+\s+coins\s*$/i.test(node.nodeValue || '')) {
+                node.nodeValue = shown + ' of ' + total + ' coins';
+                break;
+              }
+            }
+          }
+          if (moreBtn) {
+            const rem = Math.max(0, total - shown);
+            if (rem <= 0) {
+              moreBtn.style.display = 'none';
+            } else {
+              moreBtn.style.display = '';
+              const sp = moreBtn.querySelector('span');
+              const txt = 'Show ' + Math.min(24, rem) + ' more';
+              if (sp) sp.textContent = txt; else moreBtn.textContent = txt;
+            }
+          }
+        };
+
         const renderSortedGrid = () => {
-          const sorted = allCatalogCoins.slice().sort((a, b) => metricCompare(activeSortLabel, a, b));
-          const slice = sorted.slice(0, shownLimit);
+          const pool = getActivePool();
+          const sorted = pool.slice().sort((a, b) => metricCompare(activeSortKey, a, b));
+          const slice = sorted.slice(0, Math.min(shownLimit, sorted.length));
           grid.innerHTML = '';
           for (const c of slice) {
             const el = initialCardMap.get(c.id) || buildDynamicCard(c);
             initialCardMap.set(c.id, el);
             grid.appendChild(el);
           }
+          updateCountText(slice.length, pool.length);
           return slice.length;
         };
 
-        const sortBtns = Array.from(document.querySelectorAll('button')).filter((b) => {
-          const t = (b.textContent || '').trim();
-          return /Show 24 more|Volume|Price|24H|7D|30D|Market cap|In pools|Holders|Whales|Name|Popular|Top|Gainers|Losers/i.test(t) && !b.closest('#p29-wallet-root');
-        });
         sortBtns.forEach((btn) => {
           btn.addEventListener('click', (ev) => {
-            const label = (btn.textContent || '').trim();
             ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
-            if (/Show 24 more/i.test(label)) {
-              shownLimit = Math.min(allCatalogCoins.length, shownLimit + 24);
-              const total = renderSortedGrid();
-              if (total >= allCatalogCoins.length) btn.style.display = 'none';
-              return;
-            }
-            activeSortLabel = label;
+            activeSortKey = btn.getAttribute('data-a') || 'all:mcap';
             renderSortedGrid();
-            sortBtns.forEach((b) => { if (!/Show 24 more/i.test(b.textContent || '')) b.setAttribute('aria-pressed', String(b === btn)); });
+            sortBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
           }, true);
         });
+
+        spanBtns.forEach((btn) => {
+          btn.addEventListener('click', (ev) => {
+            ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+            activeSpanKey = btn.getAttribute('data-a') || 'all:w';
+            spanBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          }, true);
+        });
+
+        if (moreBtn) {
+          moreBtn.addEventListener('click', (ev) => {
+            ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+            const pool = getActivePool();
+            shownLimit = Math.min(pool.length, shownLimit + 24);
+            renderSortedGrid();
+          }, true);
+        }
+
+        if (everyCheckbox) {
+          everyCheckbox.addEventListener('change', (ev) => {
+            ev.stopPropagation();
+            renderSortedGrid();
+          }, true);
+        }
       }
     }
 
@@ -7857,6 +8072,34 @@
     }
   }
 
+  if (/\/pages\/solana\//.test(location.pathname)) {
+    location.replace('../coin/' + viewFile() + '?coin=solana');
+    return;
+  }
+  if (/\/pages\/all-coins\//.test(location.pathname)) {
+    location.replace('../home/' + viewFile() + '#/all');
+    return;
+  }
+  if (/\/pages\/lol\//.test(location.pathname)) {
+    location.replace('../home/' + viewFile() + '#/lol');
+    return;
+  }
+  if (/\/pages\/help\//.test(location.pathname)) {
+    location.replace('../home/' + viewFile() + '#/how');
+    return;
+  }
+  if (/\/pages\/perps\//.test(location.pathname)) {
+    location.replace('../home/' + viewFile() + '#/perps');
+    return;
+  }
+  if (/\/pages\/positions\//.test(location.pathname)) {
+    location.replace('../your-coins/' + viewFile());
+    return;
+  }
+  if (/\/pages\/limit\//.test(location.pathname)) {
+    location.replace('../home/' + viewFile() + '#/perps/SOL');
+    return;
+  }
   const runPass38Boot = () => {
     loadRulesJson();
     initOneShopBridge();

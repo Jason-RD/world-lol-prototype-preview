@@ -1,6 +1,10 @@
-# Pass 25 · local verification
+# Pass 38.22 · verification record
 
-This is an offline Demo. The hosted preview stays on Pass 23 according to the project brief. No deployment or real trade took place.
+Pass 38.22 is the Dec 27, 2026 (MT) Demo preview, hosted at https://jason-rd.github.io/world-lol-prototype-preview/. Its live desktop and phone verification uses verify-pass38-22-claude.cjs, verify-pass38-22.cjs, verify-pass38-21.cjs and verify-pass38-20.cjs, maintained outside this repository. No real trade takes place in this Demo.
+
+## Historical verification from earlier passes
+
+The measurements and counts below were recorded for earlier passes, primarily Pass 25. They are retained for reference and are not Pass 38.22 test results.
 
 ## Sell header
 
@@ -52,4 +56,4 @@ Each profile covers four Home period changes and six advanced chart changes. The
 
 ## Scope
 
-These are local design and functional tests. No live accounts, market execution, regional screening, public launch or production approval. The result applies to this interactive candidate, separate from World Manager's static design format. Prior screenshots and wallet metrics outside the new evidence are historical. No claim is made about a new wallet-switch speed record.
+The historical results above are local design and functional tests. No live accounts, market execution, regional screening, public launch or production approval. The result applies to this interactive candidate, separate from World Manager's static design format. Prior screenshots and wallet metrics outside the new evidence are historical. No claim is made about a new wallet-switch speed record.

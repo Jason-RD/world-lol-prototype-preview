@@ -1,6 +1,6 @@
-# Reproducing Pass 25
+# Reproducing Pass 38.22
 
-Start from an extracted copy. Open index.html → Open interactive Demo or launch pages/home/phone.html or pages/home/desktop.html. No network is required to shop. For validation, use Node 24, Playwright 1.62.1 available in the parent folder and CHROME_BIN set to a compatible local Chromium executable. The recorded matrix used headless Chromium 158.0.8127.0 on Linux.
+Start from an extracted copy. Open index.html → Open interactive Demo or launch pages/home/phone.html or pages/home/desktop.html. No network is required to shop. For validation, use Node 24, Playwright 1.62.1 available in the parent folder and CHROME_BIN set to a compatible local Chromium executable. The historical Pass 25 recorded matrix used headless Chromium 158.0.8127.0 on Linux.
 
 ## Unmodified performance probe
 
@@ -43,6 +43,12 @@ To compare SVG geometry against the prior implementation, run `node qa/bar-parit
 ## Evidence and integrity
 
 - qa/layout contains the new text-zoom matrix plus the comparison captures. In before.json the first two coordinates are left and top, followed by width, height and bottom.
-- qa/chart-switches.json records the last complete Pass 25 chart matrix. qa/p25 contains the separate runs, interrupted attempts, the raw checkout evidence and the integration results. The inherited Lane 61 matrix is labeled separately.
+- qa/chart-switches.json records the last complete historical Pass 25 chart matrix. qa/p25 contains the separate runs, interrupted attempts, the raw checkout evidence and the integration results. The inherited Lane 61 matrix is labeled separately.
 - qa/sell-390.json, qa/sell-1440.json and the associated redemption captures were refreshed. Other inherited evidence such as wallet-switches.json is retained for history.
-- Run `node qa/verify.mjs` and `sha256sum -c SHA256SUMS.txt` on an untouched extraction. The SHA list covers all payloads except itself and manifest.json. The manifest also hashes the SHA list. This interactive candidate has its own integrity checks. World Manager's design-only archive is a separate format.
+- Run `node qa/verify.mjs` and `sha256sum -c SHA256SUMS.txt` on an untouched extraction. The SHA list covers its listed payloads, including manifest.json, and excludes itself. The manifest hashes its listed payloads and excludes SHA256SUMS.txt. This interactive candidate has its own integrity checks. World Manager's design-only archive is a separate format.
+
+## Pass 38.22 live verification
+
+Pass 38.22 is checked on desktop and phone against https://jason-rd.github.io/world-lol-prototype-preview. The current Playwright suites are maintained outside this repository in next-pass/master-pass38-local/: verify-pass38-22-claude.cjs, verify-pass38-22.cjs, verify-pass38-21.cjs and verify-pass38-20.cjs. Set PREVIEW_BASE to the live preview URL to run them.
+
+check.py is not included in this package and is void for intake. Do not use it to approve this preview. Earlier results retained in TEST-REPORT.md are historical and are not Pass 38.22 results.

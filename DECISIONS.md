@@ -1,4 +1,6 @@
-# Pass 25 design record
+# Pass 38.22 design record
+
+Current preview: Pass 38.22 (Dec 27, 2026 MT). Earlier decisions are retained below as history.
 
 Pass 25 keeps the Dec 25 fee rules and the complete Pass 24 shop. Holding text sets the height of the sell header. The chart sits below it. Perps and Perp Tokens remain on, with geography checks off. The shared Demo balance remains local.
 

@@ -1,4 +1,6 @@
-# world.lol · Round 4 · Pass 27 local candidate
+# world.lol · Round 4 · Pass 38.22
+
+Updated Dec 27, 2026 (MT). Live Demo preview: https://jason-rd.github.io/world-lol-prototype-preview/
 
 Unzip first. Open **index.html** and choose **Open interactive Demo**. The same shop opens from **store/home.html**. The phone and desktop links in the directory are annotated design references. Open **pages/home/phone.html** or **pages/home/desktop.html** without a review query to start the interactive shop at those entry points. No server or login is needed.
 
@@ -11,11 +13,13 @@ Unzip first. Open **index.html** and choose **Open interactive Demo**. The same 
 5. Open ONDO from search, select Explore ONDO research and choose a holder. Research opens as a separate offline view. Browser Back retraces that path. The logo returns to Home. Research and the chart sample use dated data.
 6. The two unavailable designs can be inspected in pages/not-offered-perps and pages/not-offered-tokens. They cannot restrict a visitor. Both product areas remain enabled.
 
-## What to check in Pass 27
+## What to check in Pass 38.22
 
-Pass 27 is built on the Pass 26 clean candidate. Home keeps the Pass 19 full-bleed coin tiles. On a phone, the sell page keeps the holding sentence on its own row above the chart. A $100 Ensemble buy earns 2× LOL, and a sell earns 1× LOL, both at the 0.25% shop fee. The holder Home basket link reads **View basket breakdown**.
+Pass 38.22 builds on Pass 38.21 and addresses the ChatGPT, Gemini and Claude review findings. Home uses the shared Demo wallet and cart, including Home's Sell, Swap, Rebalance and list controls. The old All coins page opens Home's unified #/all list. Swap and Rebalance charge the shop fee on both the sale and the purchase, consistent with the cart.
 
-New in Pass 27, each Perp Token detail page now says:
+The following behavior was introduced in earlier passes and remains part of Pass 38.22. Home keeps the Pass 19 full-bleed coin tiles. On a phone, the sell page keeps the holding sentence on its own row above the chart. A $100 Ensemble buy earns 2× LOL, and a sell earns 1× LOL, both at the 0.25% shop fee. The holder Home basket link reads **View basket breakdown**.
+
+Each Perp Token detail page says:
 
 > If this vault is shut down, you are paid only when its owner opens the payout. The code sets no time limit for that.
 
@@ -25,4 +29,6 @@ Open **Your coins** with a funded Demo wallet. Choose a holding, then **Sell**. 
 
 ## Status
 
-This is a local Pass 27 candidate built on Pass 26 clean. The independent audit is recorded outside this package, in `next-pass/master-pass27-local/PASS27-INDEPENDENT-AUDIT.md`. The demo has no real account connection or execution.
+This is the Pass 38.22 Demo preview, built on Pass 38.21. The demo has no real account connection or execution. formulas.json retains daily_ai_storefront_v2_1, version 2.1.0.
+
+Verify file integrity with sha256sum -c SHA256SUMS.txt. The check.py script is not included in this package and is void for intake. See QA.md for the available verification steps.
